@@ -1,0 +1,48 @@
+{
+  "name": "Sedge",
+  "title": "The Wispkeeper",
+  "rarity": "uncommon",
+  "faction": "sallow-fen",
+  "roles": ["support"],
+  "style": "fen-wicker",
+  "tagline": "Follow the light. Not that one. This one.",
+  "tags": ["healer", "lantern", "marsh", "wisp", "toad"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "It likes you. That's the good news.",
+  "lore": [
+    "In the Sallow Fen, lights lead travellers into deep water. Sedge caught one, scolded it for a week, and has walked lost people home with it ever since.",
+    "The toad on the hat was there when Sedge bought the hat. Neither of them has mentioned it."
+  ],
+  "stats": { "Health": 15690, "Attack": 760, "Defense": 980, "Speed": 101, "Crit rate": 15, "Crit damage": 50 },
+  "abilities": [
+    { "name": "Go On, Then", "clip": "attack", "kind": "Basic", "text": "Sends the wisp at one enemy. It comes back with a little of their strength and heals the ally with the least health.",
+      "icon": ["......##...", ".....####..", "....######.", "....#.##.#.", "....######.", ".##..####..", "....#......", "..##.......", ".#.........", "#.........."] },
+    { "name": "Fen Remedy", "clip": "ability1", "kind": "Ability", "cooldown": 4, "text": "Plants the crook and lets the wisp run. Reeds spring up around the team, healing everyone and washing off one debuff each.",
+      "icon": [".....#.....", "..#..#..#..", "..#.##.##..", ".##.##.##..", ".##.######.", ".#########.", "..#######..", "..#######..", "###########", ".#########."] }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 20, "el": 5, "dist": 9.4, "y": 1.42, "fov": 27 },
+    "close": { "az": 14, "el": 0, "dist": 4.8, "y": 1.95, "fov": 27 },
+    "back": { "az": 205, "el": 10, "dist": 9.6, "y": 1.4, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 0.4, "az": 16, "el": 0, "dist": 6.4, "y": 1.9, "x": -0.25, "fov": 27 },
+  "banner": { "clip": "idle", "t": 0.4, "az": 18, "el": 1, "dist": 8.2, "y": 1.45, "x": -0.75, "fov": 27 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Straw", "hex": "#b59858" }, { "name": "Cut reed", "hex": "#5c703a" }, { "name": "Peat wool", "hex": "#544141" },
+      { "name": "Moss scarf", "hex": "#38665b" }, { "name": "Copper", "hex": "#d9834b" }, { "name": "Wisp light", "hex": "#c8ff5a" }
+    ],
+    "proportions": "Small and stooped, about four and a half heads, 2.7 m to the hat's tip. The hat is wider than the shoulders and the crook taller than both, so the silhouette is a mushroom next to a question mark.",
+    "techniques": [
+      "244 cubes at 2 texels per unit on one 384 px atlas",
+      "One light only: the wisp. Everything else is matte reed, wool and driftwood with copper as the single accent metal",
+      "The wisp exists twice, in the lantern and on the loose, and clips hand over between the two. Its glow and light follow whichever is visible",
+      "Fen Remedy's reeds are part of the model and grow from nothing by bone scale",
+      "The lantern hangs from the crook by gravity, whatever angle the staff has"
+    ],
+    "feedback": []
+  }
+}

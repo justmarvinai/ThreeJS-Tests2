@@ -1,0 +1,50 @@
+{
+  "name": "Maren",
+  "title": "The Drowned Bell",
+  "rarity": "rare",
+  "faction": "drowned-choir",
+  "roles": ["control"],
+  "style": "tidebound",
+  "tagline": "The rope went slack. The bell kept ringing.",
+  "tags": ["hammer", "bell", "diver", "sea", "coral"],
+  "added": "2026-12-30",
+  "stage": "last-noon",
+  "quote": "Hold your breath.",
+  "lore": [
+    "The ship Saint Orla went down with her bell still ringing, and Maren was sent to bring it up. The crew above heard it stop. Then it started again, slower, and it was coming closer.",
+    "Something in the deep had answered the bell and moved into the suit. It cut its own air hose. It has no use for air, and it has been walking ever since to find out who rang first."
+  ],
+  "stats": { "Health": 17340, "Attack": 958, "Defense": 1156, "Speed": 89, "Crit rate": 15, "Crit damage": 57 },
+  "abilities": [
+    { "name": "Knell", "clip": "attack", "kind": "Basic", "text": "Swings the mouth of the bell through one enemy. Has a 30% chance to Stun for one turn.",
+      "icon": ["....##.....", "...####....", "..######..#", "..######.#.", "..######.#.", "..######.#.", ".########.#", "##########.", "....##.....", "....##....."] },
+    { "name": "Low Tide", "clip": "ability1", "kind": "Ability", "cooldown": 3, "text": "Brings the bell down mouth first. The wave hits all enemies, and the water running back takes 20% of their turn meters with it.",
+      "icon": ["....###....", "...#####...", "...#####...", "..#######..", "..#######..", ".#########.", "...........", "##..###..##", "..##...##..", ".....#....."] },
+    { "name": "Toll of the Deep", "clip": "ability2", "kind": "Ability", "cooldown": 5, "text": "Rings the bell three times by hand. The first toll strips a buff from every enemy, the second Slows them, and the third deals damage and Freezes anyone already slowed.",
+      "icon": ["#..#...#..#", "#.#..#..#.#", "#.#.###.#.#", "#.#.###.#.#", "#.#.###.#.#", "#.#######.#", "#.#..#..#.#", "#..#...#..#"] }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 20, "el": 5, "dist": 11.6, "y": 1.75, "fov": 27 },
+    "close": { "az": 16, "el": 2, "dist": 5.6, "y": 2.55, "fov": 27 },
+    "back": { "az": 205, "el": 9, "dist": 11.8, "y": 1.75, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 1.3, "az": 18, "el": 1, "dist": 7.9, "y": 2.2, "x": -0.42, "fov": 27 },
+  "banner": { "clip": "idle", "t": 1.3, "az": 20, "el": 0, "dist": 10, "y": 1.8, "x": -0.9, "fov": 27 },
+  "render": { "emissiveStrength": 1.45 },
+  "design": {
+    "palette": [
+      { "name": "Sea iron", "hex": "#334557" }, { "name": "Wet bronze", "hex": "#c59348" }, { "name": "Verdigris", "hex": "#3d7672" },
+      { "name": "Drowned blue", "hex": "#223e5e" }, { "name": "Coral", "hex": "#c55a49" }, { "name": "Deep light", "hex": "#22c8e6" }
+    ],
+    "proportions": "Heavy and round, about five and a half heads, 3.4 m tall. A sphere for a head, lead soles, a reef on one shoulder and a bell as big as the torso. Reads as circle over block from any side.",
+    "techniques": [
+      "254 cubes at 2 texels per unit on one 448 px atlas",
+      "Two metals with one material each: iron stays dark, bronze has a second ramp of verdigris that grows in patches and stays off the edges",
+      "Two tiers of glow: the eyes behind the glass, and the throat of the bell. Coral is the only warm accent",
+      "The bell is an open octagon with a clapper on its own bone that hangs by gravity, so it swings with every move",
+      "The mouth of the bell always faces the strike. She rings it with an oversized left gauntlet"
+    ],
+    "feedback": []
+  }
+}

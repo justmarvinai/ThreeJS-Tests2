@@ -14,6 +14,8 @@ export const hex = (c: string) => { let k = cache.get(c); if (!k) cache.set(c, k
 export interface Ctx {
   /** World position of a bone (plus an offset in metres turning with the bone, +Z forward; or fixed to the world when `flat`) */
   point(bone: string | undefined, off: V3 | undefined, out: THREE.Vector3, flat?: boolean): THREE.Vector3;
+  /** 0..1, how far a bone is scaled up: light sitting on a part that a clip hides shrinks away with it */
+  size(bone: string | undefined): number;
   rnd(): number; range(r: number | [number, number]): number;
   scene: THREE.Object3D; ground: number; /** the model's current glow level, followed by effects marked `body` */ bodyGlow: number;
 }

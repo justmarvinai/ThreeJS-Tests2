@@ -8,11 +8,11 @@
     "environments": { "label": "Environments", "singular": "Environment" }
   },
   "rarities": {
-    "common": { "label": "Common", "rank": 1, "color": "#9aa0a6" },
-    "uncommon": { "label": "Uncommon", "rank": 2, "color": "#7fb069" },
-    "rare": { "label": "Rare", "rank": 3, "color": "#5b9bd5" },
-    "epic": { "label": "Epic", "rank": 4, "color": "#b06adf" },
-    "legendary": { "label": "Legendary", "rank": 5, "color": "#f2b23e" },
+    "common": { "label": "Common", "rank": 1, "color": "#9aa0a6", "abilities": [1, 1], "passives": 0 },
+    "uncommon": { "label": "Uncommon", "rank": 2, "color": "#7fb069", "abilities": [1, 1], "passives": 0 },
+    "rare": { "label": "Rare", "rank": 3, "color": "#5b9bd5", "abilities": [2, 2], "passives": 0 },
+    "epic": { "label": "Epic", "rank": 4, "color": "#b06adf", "abilities": [2, 3], "passives": 0 },
+    "legendary": { "label": "Legendary", "rank": 5, "color": "#f2b23e", "abilities": [3, 3], "passives": 1 },
     "mythic": { "label": "Mythic", "rank": 6, "color": "#e8483f" }
   },
   "roles": {
@@ -27,9 +27,33 @@
       "label": "Ashen Meridian",
       "color": "#ff9a2e",
       "about": "The last congregation of a sun that no longer rises. They wear mourning black, gild what is broken, and keep every remaining hour of daylight locked in reliquaries of bone and gold."
+    },
+    "hearthless": {
+      "label": "The Hearthless",
+      "color": "#d08a55",
+      "about": "Villagers whose homes went dark when the sun did. They have no banner and no captain, only what they could carry out of the fire, and they are done with running."
+    },
+    "sallow-fen": {
+      "label": "Sallow Fen",
+      "color": "#b9c95a",
+      "about": "Marsh people who never trusted the sun in the first place. They farm reeds, mist and small stray lights, and know a cure for most things if you do not ask what is in it."
+    },
+    "drowned-choir": {
+      "label": "Drowned Choir",
+      "color": "#57b3cf",
+      "about": "The crew and congregation of a cathedral ship that sank with its bells still ringing. They walk the sea floor in bronze and glass, and surface only when a debt is called."
+    },
+    "moth-court": {
+      "label": "Moth Court",
+      "color": "#e08fc8",
+      "about": "A nobility of dusk that feeds on lamplight. When the sun failed they were the only ones who dressed for it."
     }
   },
   "styles": {
-    "gilded-relic": { "label": "Gilded Relic", "about": "Dark enamelled plate edged in antique gold, one hot emissive heart, sacred geometry behind the head. See docs/STYLE_GUIDE.md." }
+    "gilded-relic": { "label": "Gilded Relic", "about": "Dark enamelled plate edged in antique gold, one hot emissive heart, sacred geometry behind the head. See docs/STYLE_GUIDE.md." },
+    "hearth-timber": { "label": "Hearth and Timber", "about": "Weathered wood, quilted cloth and hand-forged iron. Household things pressed into service. Nothing shines." },
+    "fen-wicker": { "label": "Fen Wicker", "about": "Woven reed, moss and patched waxed cloth with a little green copper, and one small stray light." },
+    "tidebound": { "label": "Tidebound", "about": "Diver's bronze gone green, riveted iron and barnacles, with cold light behind thick glass." },
+    "moonsilk": { "label": "Moonsilk", "about": "Pale silver, fur and patterned wings. Soft shapes with needle-sharp ends, lit by glowing eyespots." }
   }
 }

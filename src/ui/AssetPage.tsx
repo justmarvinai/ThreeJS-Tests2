@@ -52,6 +52,7 @@ export default function AssetPage({ lib, category, id }: { lib: Library; categor
       </div>
 
       <header className="top"><Link href="/" className="back"><Pix name="back" /><span>Library</span></Link>
+        {sib.length > 1 && <nav className="next" aria-label="Browse"><button onClick={() => { const n = sib[(si - 1 + sib.length) % sib.length]; go(`/${n.category}/${n.id}`); }}>Previous</button><button onClick={() => { const n = sib[(si + 1) % sib.length]; go(`/${n.category}/${n.id}`); }}>Next</button></nav>}
         <div className="stages" role="group" aria-label="Lighting and environment">{lib.stages.map(x => <button key={x.id} aria-pressed={s?.stage === x.id} title={x.about} onClick={() => { sessionStorage.setItem(STAGE, x.id); viewer?.setStage(x); }}><i style={{ background: `linear-gradient(135deg, ${x.swatch[0]} 50%, ${x.swatch[1]} 50%)` }} /><span>{x.name}</span></button>)}</div>
       </header>
 
@@ -67,7 +68,10 @@ export default function AssetPage({ lib, category, id }: { lib: Library; categor
         </div>}
       </section>
 
-      {!!d?.abilities?.length && <section className="abilities" aria-label="Abilities"><ul>{d.abilities.map(a => <li key={a.name}><button className="ability" aria-pressed={s?.clip === a.clip} onClick={() => play(a.clip)}><span className="icon step"><Pix rows={a.icon} size={34} /></span><span><strong>{a.name}</strong><small>{a.kind}{a.cooldown ? `, ${a.cooldown} turn cooldown` : ''}</small><span className="text">{a.text}</span></span></button></li>)}</ul></section>}
+      {!!d?.abilities?.length && <section className="abilities" aria-label="Abilities"><ul>{d.abilities.map(a => {
+        const body = <><span className="icon step"><Pix rows={a.icon} size={34} /></span><span><strong>{a.name}</strong><small>{a.kind}{a.cooldown ? `, ${a.cooldown} turn cooldown` : ''}</small><span className="text">{a.text}</span></span></>;
+        return <li key={a.name}>{a.clip ? <button className="ability" aria-pressed={s?.clip === a.clip} onClick={() => play(a.clip!)}>{body}</button> : <div className="ability passive">{body}</div>}</li>;
+      })}</ul></section>}
 
       <footer className="deck">
         {!!clips.length && d && viewer && s && <Timeline viewer={viewer} detail={d} state={s} onPlay={play} />}
@@ -77,7 +81,6 @@ export default function AssetPage({ lib, category, id }: { lib: Library; categor
           <div className="group"><span className="qual"><button className="tool wide" aria-expanded={menu} onClick={() => setMenu(!menu)} title="Render quality">{s ? s.quality[0].toUpperCase() + s.quality.slice(1) : 'Quality'}</button>{menu && <span className="qmenu">{(['high', 'medium', 'low'] as Quality[]).map(q => <button key={q} aria-pressed={s?.quality === q} onClick={() => { viewer?.set({ quality: q }); setMenu(false); }}>{q[0].toUpperCase() + q.slice(1)}</button>)}</span>}</span><button className="tool" title="Hide interface (H)" aria-label="Hide interface" onClick={() => setBare(true)}><Pix name="hide" /></button></div>
         </div>
       </footer>
-      {sib.length > 1 && !bare && <nav className="next" aria-label="Browse"><button onClick={() => { const n = sib[(si - 1 + sib.length) % sib.length]; go(`/${n.category}/${n.id}`); }}>Previous</button><button onClick={() => { const n = sib[(si + 1) % sib.length]; go(`/${n.category}/${n.id}`); }}>Next</button></nav>}
       {bare && <button className="unbare" onClick={() => setBare(false)}>Show interface</button>}
       <p className="sr" aria-live="polite">{ready ? `${card.name} ready. Stage: ${stage?.name}` : ''}</p>
     </div>

@@ -37,6 +37,8 @@ export class VfxSystem implements Ctx {
     return out.set(-off[0], off[1], -off[2]).applyMatrix4(b.matrixWorld); // Blockbench bones face -Z; vfx.json always uses +Z = forward
   }
 
+  size(bone: string | undefined) { const e = bone ? this.bones.get(bone)?.matrixWorld.elements : undefined; return e ? sat(Math.hypot(e[0], e[1], e[2])) : 1; }
+
   setAsset(data: VfxData | null, bones: Map<string, THREE.Object3D>) { this.reset(); this.data = data; this.bones = bones; }
   events(clip: string) { return this.data?.clips[clip] ?? []; }
 
@@ -66,7 +68,7 @@ export class VfxSystem implements Ctx {
       if ((e as any).paused) { this.live[n++] = e; continue; } if (!e.update(dt, this)) { e.end(); continue; } this.live[n++] = e;
       if (e instanceof Track) {
         const ev = e.ev, w = e.w;
-        if (ev.type === 'flash') { if (e.light) { e.light.position.copy(e.p); e.light.intensity = (ev.intensity ?? 40) * w * (ev.body ? Math.min(2, this.bodyGlow) : 1); } if (ev.screen) { const k = ev.screen * envelope(e.age, ev.screenDur ?? .14, .01, .13); if (k > s.flash) { s.flash = k; s.flashColor.set(ev.color ?? '#fff'); } } }
+        if (ev.type === 'flash') { if (e.light) { e.light.position.copy(e.p); e.light.intensity = (ev.intensity ?? 40) * w * (ev.body ? Math.min(2, this.bodyGlow) : 1) * this.size(ev.bone); } if (ev.screen) { const k = ev.screen * envelope(e.age, ev.screenDur ?? .14, .01, .13); if (k > s.flash) { s.flash = k; s.flashColor.set(ev.color ?? '#fff'); } } }
         else if (ev.type === 'world') s.dim = Math.min(s.dim, 1 - (1 - (ev.dim ?? .3)) * w); else if (ev.type === 'emissive') s.glow *= 1 + ((ev.to ?? 2) - 1) * w; else if (ev.type === 'shake') s.shake = Math.max(s.shake, (ev.amp ?? .1) * w * (.55 + .45 * Math.sin(e.age * 60)));
         else if (ev.type === 'time') s.timeScale = Math.min(s.timeScale, 1 - (1 - (ev.scale ?? .1)) * w);
         else if (ev.type === 'camera') s.shots.push({ w: smooth(envelope(e.age, Math.min(e.dur, e.rel), ev.in ?? .5, ev.out ?? .6)), az: ev.az ?? 0, el: ev.el ?? 8, dist: ev.dist ?? 6, fov: ev.fov ?? 32, target: ev.bone ? e.p.clone() : new THREE.Vector3(...((ev.at ?? [0, 1.7, 0]) as V3)), roll: ev.roll ?? 0 });
@@ -85,4 +87,3 @@ export class VfxSystem implements Ctx {
     const undo = this.shapes.warm([...need].flatMap(([k, v]) => Array<string>(v).fill(k))), cubes = [this.glowCubes.mesh, this.debris.mesh].map(m => ({ m, v: m.visible, n: m.count })); cubes.forEach(({ m }) => { m.visible = true; m.count = Math.max(1, m.count); }); return () => { undo(); cubes.forEach(({ m, v, n }) => { m.visible = v; m.count = n; }); };
   }
 }
-void sat;

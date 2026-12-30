@@ -1,0 +1,48 @@
+{
+  "name": "Garrick",
+  "title": "The Doorward",
+  "rarity": "common",
+  "faction": "hearthless",
+  "roles": ["defense"],
+  "style": "hearth-timber",
+  "tagline": "They burned the house. He kept the door.",
+  "tags": ["shield", "hatchet", "door", "militia", "cauldron"],
+  "added": "2026-12-30",
+  "stage": "first-light",
+  "quote": "Knock first.",
+  "lore": [
+    "Raiders burned Number Seven to the ground in one night. In the morning the front door was still standing in its frame, so Garrick lifted it off the hinges and went after them.",
+    "His helmet is the soup pot, his breastplate the frying pan, his coat the quilt off the bed. The key still hangs on his belt. The lock works."
+  ],
+  "stats": { "Health": 15240, "Attack": 705, "Defense": 1095, "Speed": 92, "Crit rate": 10, "Crit damage": 50 },
+  "abilities": [
+    { "name": "Kindling", "clip": "attack", "kind": "Basic", "text": "Chops one enemy with the wood axe. Hits harder the more of his own health is missing.",
+      "icon": ["..#####....", ".#######...", ".########..", ".####.###..", "..##..##...", ".....##....", "....##.....", "...##......", "..##.......", ".##........"] },
+    { "name": "Nobody Home", "clip": "ability1", "kind": "Ability", "cooldown": 4, "text": "Sets the door down and hides behind it, shielding the whole team for two turns. Then he shoves it into one enemy and Provokes them.",
+      "icon": ["..#######..", "..#.....#..", "..#.....#..", "..#.###.#..", "..#...#.#..", "..#..#..#..", "..#..#..#..", "..#.....#..", "..#.....#..", "..#######.."] }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": -12, "el": 6, "dist": 9.6, "y": 1.45, "fov": 27 },
+    "close": { "az": -14, "el": 3, "dist": 4.6, "y": 2.2, "fov": 27 },
+    "back": { "az": 204, "el": 8, "dist": 9.6, "y": 1.45, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 1.1, "az": -14, "el": 2, "dist": 5.8, "y": 2.05, "fov": 27 },
+  "banner": { "clip": "idle", "t": 1.1, "az": -10, "el": 1, "dist": 8.2, "y": 1.5, "x": -0.75, "fov": 27 },
+  "render": { "emissiveStrength": 1 },
+  "design": {
+    "palette": [
+      { "name": "Flaked door blue", "hex": "#74949a" }, { "name": "Bare timber", "hex": "#906944" }, { "name": "Soot iron", "hex": "#474b55" },
+      { "name": "Old linen", "hex": "#bb9f7b" }, { "name": "Quilt red", "hex": "#7b4335" }, { "name": "Beard brown", "hex": "#7a4c31" }
+    ],
+    "proportions": "Stocky, about five heads, 3 m to the feet of the pot. Large head and hands, short legs, barrel chest. The silhouette is a man-high rectangle next to a three-legged pot.",
+    "techniques": [
+      "166 cubes at 2 texels per unit on one 320 px atlas",
+      "Household things standing in for armour: pot, lid, frying pan, quilt. Nothing glows and nothing floats",
+      "The door hangs from the left fist, so blocking, planting and shoving it are ordinary arm poses",
+      "Flaking paint is a second colour ramp that wears off at edges and in patches",
+      "The pot is a size too big and rattles a moment after every impact"
+    ],
+    "feedback": []
+  }
+}

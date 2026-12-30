@@ -15,6 +15,7 @@ import { ALL_EXTENSIONS, KHRMaterialsEmissiveStrength } from '@gltf-transform/ex
 import { resample, prune, quantize, reorder, meshopt } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
 import { findAsset, writeJSON, kb } from './lib.mjs';
+import { repairFlips } from './flips.mjs';
 
 const id = process.argv[2]; if (!id) { console.error('usage: npm run asset:build -- <id>'); process.exit(1); }
 import { LIB, readJSON } from './lib.mjs';
@@ -25,7 +26,9 @@ if (!isKit) { const n = readJSON(path.join(dir, id + '.bbmodel')); if (n.name &&
 
 await MeshoptEncoder.ready; await MeshoptDecoder.ready;
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
-const src = await io.read(raw), scene = src.getRoot().getDefaultScene() || src.getRoot().listScenes()[0];
+const src = await io.read(raw), flips = isKit ? 0 : repairFlips(src), scene = src.getRoot().getDefaultScene() || src.getRoot().listScenes()[0];
+
+if (flips) console.log(`  repaired ${flips} rotation tracks that flipped between two frames`);
 
 // ---- small mat4 helpers (column major)
 const mul = (a, b) => { const o = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
@@ -62,6 +65,9 @@ const visit = (node, bone) => {
   node.listChildren().forEach(c => visit(c, b));
 };
 scene.listChildren().forEach(c => visit(c, null));
+
+// Blockbench pads textures to a power of two on export and scales the UVs to match: undo that, the maps we ship are the originals
+{ const img = src.getRoot().listTextures()[0]?.getImage(), padded = img && (await sharp(Buffer.from(img)).metadata()).width, real = (await sharp(path.join(dir, 'textures/color.png')).metadata()).width; if (padded && padded !== real) for (let i = 0; i < uv.length; i++) uv[i] *= padded / real; }
 
 // ---- write a clean document
 const doc = new Document(), buf = doc.createBuffer(), out = doc.createScene(id); doc.getRoot().setDefaultScene(out);

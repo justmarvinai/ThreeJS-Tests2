@@ -50,7 +50,7 @@ Nothing in `/src` changes when an asset is added. The site reads whatever is in 
 Required: `name`, `rarity`, `style`, `tagline`, `added`. Champions also need `faction` and `roles`. Values must exist in `library/taxonomy.json`; add new factions, styles or categories there and they appear as filters.
 
 - `stage`: the environment shown first.
-- `abilities[]`: `name`, `clip`, `kind`, `cooldown`, `text`, `icon` (rows of `#` and `.`).
+- `abilities[]`: `name`, `clip`, `kind`, `cooldown`, `text`, `icon` (rows of `#` and `.`). `kind` is Basic, Ability, Ultimate or Passive. A passive has no `clip` and no `cooldown`. How many each rarity needs is in `library/taxonomy.json` under `rarities`, and `asset:check` enforces it.
 - `views`: camera presets `full`, `close`, `back` as `{ az, el, dist, y, x, fov }`. `az` 0 is the front. Left out, they are worked out from the model's size.
 - `render.emissiveStrength`: how strongly glow textures shine. Needs `asset:build` again after a change.
 - `design`: `palette`, `proportions`, `techniques`, `feedback`.
@@ -78,6 +78,48 @@ Clips named idle, walk, run, loop, fly or stun repeat. death and victory hold th
 | `flash` | Point light, and screen flash with `screen` | `intensity`, `distance`, `screen` |
 | `world`, `emissive`, `time` | Darken the stage, brighten the body, slow time | `dim`, `to`, `scale` |
 | `camera`, `shake` | Ability shot, camera shake | `az`, `el`, `dist`, `at`, `fov`, `roll`; `amp` |
+
+Easy to get wrong:
+
+- `world.dim` is the brightness that is **left**, not the amount removed. 0.15 is nearly black.
+- With `flat: true` the champion's right hand is at **negative** `x`. On a bone, offsets follow the bone.
+- A `ring` lies flat. `rot: [0, 0, 0]` with `ground: false` stands it up facing forward, and `move` pushes it on.
+- Orbs, streams and lights shrink with the scale of their bone, so a flame scaled to nothing takes its light with it.
+- Point lights stay low: intensity 2 to 4 for lights that never stop, 10 to 38 for hits.
+
+## Blockbench toolkit notes
+
+- `forge.js` painters: flat, plate, gilt, cloth, scale, carved, glow, leather, wrap, wood, quilt, weave, fur, patina. For a pattern that runs across many boxes (a wing), use the `paint` option and work from `p.pos`. See Velisande's recipe.
+- The atlas may have any size. Blockbench pads textures to a power of two on export; `asset:build` undoes that.
+- `ao: 'none'` on a bone keeps scarves, lanterns and upper arms free of baked shadow.
+- `F.rig({ edged: true })`: the weapon's +Z is the striking side and never turns round. `rw: 1` in a pose keeps a weapon where it is while the body leans; use it for staffs and long weapons.
+- Hide a part with `s: { bone: [.001, .001, .001] }`.
+- When an elbow crosses the line of the weapon, the hand flips within one frame. `asset:build` repairs what happens between the frames (`tools/pipeline/flips.mjs`), but a pose that keeps the elbow on one side is better. `node tools/pipeline/flips.mjs <id>` lists what is left.
+- In Node scripts never put recipe code into the second argument of `String.replace`: `$'` has a special meaning there.
+
+## Drafts
+
+An asset without a GLB and without a `build.json` is a draft. It is skipped with a warning and does not block the site.
+
+## Performance
+
+The user's PC got hot and loud, so the graphics load is a requirement, not a detail.
+
+- The viewer draws at most 60 frames per second, 30 when the window is not in focus or nobody has touched it for a minute, and none when it is off screen (`FULL`, `CALM` and `REST` in `src/viewer/viewer.ts`).
+- The sky's noise is baked once per stage (`src/viewer/sky.ts`). Do not put animated noise back into the sky shader.
+- Budget: at most 4 ms of graphics time per frame at 3440 x 1300 on the RTX 5060 Ti. `await __viewer.gpuMs()` in the browser console measures it.
+- Anything a model loads must be freed in `AssetModel.dispose()`. After switching through all champions twice, `__viewer.renderer.info.memory.textures` must not keep growing.
+
+Measured on that PC at 3440 pixels wide, 180 Hz screen (share of the graphics card used by the site, power of the whole card):
+
+| | Share | Power |
+| --- | --- | --- |
+| Before | 54 to 58 % at about 110 fps | 121 to 128 W |
+| Now, in use | 16 to 20 % at 60 fps | 56 to 79 W |
+| Now, resting | 8 to 10 % at 30 fps | 44 to 55 W |
+| Off screen | 0 % | 48 W |
+
+Other programs were running, so compare the shares rather than the watts.
 
 ## Stages
 

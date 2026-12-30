@@ -25,6 +25,7 @@ Before building or changing an asset also read `docs/PIPELINE.md`.
 - Every champion needs: idle, walk, run, attack, its abilities, hit, death, victory.
 - Adding an asset must not need changes in `/src`. If it does, improve the site so the next asset will not.
 - Before showing the user anything, look at it: several angles in Blockbench, then on the site during every clip (`tools/pipeline/shots.mjs`), front, side and back, with and without effects. Fix clipping, pivots, texture errors, weak silhouettes and flat light first. If it is merely okay, keep going.
+- The site must not heat up the user's PC: at most 4 ms of graphics time per frame, 60 fps, less when idle (`docs/PIPELINE.md`, Performance). Measure after every change to the viewer.
 - Budgets: 2.5 MB per GLB, one draw call per champion, 255 bones. The site must fit Vercel's free Hobby plan (limits in `docs/PIPELINE.md`).
 - Do not commit or push unless the user asks.
 

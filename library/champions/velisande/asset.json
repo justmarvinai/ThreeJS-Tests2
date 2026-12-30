@@ -1,0 +1,53 @@
+{
+  "name": "Velisande",
+  "title": "The Candle-Eater",
+  "rarity": "epic",
+  "faction": "moth-court",
+  "roles": ["attack"],
+  "style": "moonsilk",
+  "tagline": "She was invited to one wake. She has not left mourning since.",
+  "tags": ["lance", "wings", "moth", "candles", "silk"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "Leave the light on for me.",
+  "lore": [
+    "Velisande rules the Moth Court from a ballroom without windows. She wears five candles, and each was taken from the bedside of a king on the night he died. As long as they burn, none of the five can be buried.",
+    "She sews her enemies to the dark with a needle taller than she is. The thread is spun from lamplight, and she is always running out."
+  ],
+  "stats": { "Health": 15480, "Attack": 1377, "Defense": 872, "Speed": 103, "Crit rate": 15, "Crit damage": 70 },
+  "abilities": [
+    { "name": "Pinprick", "clip": "attack", "kind": "Basic", "text": "One long lunge at a single enemy. Ignores 25% of its Defense, and leaves a Thread in the wound for two turns.",
+      "icon": ["..........#", ".........#.", "........#..", ".......#...", "......#....", ".##..#.....", "#..##......", "#..##......", ".##........"] },
+    { "name": "Snuff", "clip": "ability1", "kind": "Ability", "cooldown": 3, "text": "Draws the light out of one enemy and drinks it. Steals up to two buffs, then heals Velisande by 15% of her Health for each one.",
+      "icon": [".....#.....", "....##.....", "....###....", "...####....", "...#.##....", "....##.....", "...........", "...####....", "...####....", "...####....", "..######..."] },
+    { "name": "Running Stitch", "clip": "ability2", "kind": "Ability", "cooldown": 4, "text": "Stabs three times, each at a random enemy, then pulls the thread tight. Everyone carrying a Thread takes extra damage and loses 15% of their turn meter.",
+      "icon": ["#.......#..", ".#.....#.#.", "..#...#...#", "...#.#....#", "....#....#.", "...#.#..#..", "..#...##...", ".#....##...", "#....#..#.."] },
+    { "name": "Lights Out", "clip": "ability3", "kind": "Ability", "cooldown": 6, "text": "Rises on open wings and falls needle first on all enemies. Any enemy carrying a Thread cannot be revived if this kills it.",
+      "icon": ["##...#...##", "###..#..###", "#.##.#.##.#", ".####.####.", "..###.###..", ".##..#..##.", ".#.#.#.#.#.", ".....#.....", "...#.#.#...", "....###....", ".....#....."] }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 18, "el": 4, "dist": 14.6, "y": 2.15, "fov": 27 },
+    "close": { "az": 14, "el": 2, "dist": 6, "y": 3.2, "fov": 27 },
+    "back": { "az": 196, "el": 8, "dist": 14.2, "y": 2.1, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 1.2, "az": 16, "el": 1, "dist": 8, "y": 2.95, "x": -0.1, "fov": 27 },
+  "banner": { "clip": "victory", "t": 3.2, "az": 16, "el": 0, "dist": 12, "y": 2.35, "x": -1.1, "fov": 27 },
+  "render": { "emissiveStrength": 1.8 },
+  "design": {
+    "palette": [
+      { "name": "Moon silver", "hex": "#b7b8cf" }, { "name": "Blackened silver", "hex": "#312b43" }, { "name": "Moon silk", "hex": "#9d95b2" },
+      { "name": "Wing plum", "hex": "#592c5f" }, { "name": "Court fur", "hex": "#ebdfc8" }, { "name": "Stolen light", "hex": "#ff3fa8" }
+    ],
+    "proportions": "Slender, seven and a half heads, 3.6 m to the circlet and 4.5 m to the antennae. Narrow waist between a wide ruff and a wide hem. Folded wings make a cloak; open, they double her width.",
+    "techniques": [
+      "298 cubes at 2 texels per unit on one 448 px atlas",
+      "Wing patterns are painted in wing space, so eyespots, veins and margins run unbroken across every box",
+      "Three tiers of glow: ember grooves in the needle, eyespots and thread, white-hot points in the eyes",
+      "Seven simulated gown panels, wing tails, antennae and a six-part thread that follows the needle everywhere",
+      "Each candle flame is its own bone, so they flare with her abilities and go out one by one when she dies",
+      "The left wing is torn, one tail is shorter, and both tears are mended in silver like the crack in her mask"
+    ],
+    "feedback": []
+  }
+}

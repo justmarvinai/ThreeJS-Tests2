@@ -25,7 +25,7 @@
   // ------------------------------------------------------------------ rig config (per humanoid; override through F.rig({...}))
   const DEF = {
     hips: 'hips', chest: 'chest', arms: { r: ['upperarm_r', 'forearm_r', 'hand_r'], l: ['upperarm_l', 'forearm_l', 'hand_l'] }, legs: { r: ['thigh_r', 'shin_r', 'foot_r'], l: ['thigh_l', 'shin_l', 'foot_l'] },
-    weapon: 'weapon', grip2: [0, -6, 0], pauldrons: { r: 'pauldron_r', l: 'pauldron_l' }, pauldronFollow: .42, wrist: 58, chains: [], lag: [], colliders: [],
+    weapon: 'weapon', grip2: [0, -6, 0], pauldrons: { r: 'pauldron_r', l: 'pauldron_l' }, pauldronFollow: .42, wrist: 58, edged: false /* true for axes and hammers: the weapon's +Z is its striking side and must never flip */, chains: [], lag: [], colliders: [],
     fists: { l: { fingers_l: [0, 0, 82], fingertips_l: [0, 0, 78], thumb_l: [-20, 0, 40] } },
   };
   F.rig = function (cfg = {}) {
@@ -72,7 +72,7 @@
       for (const n in o) {
         const v = o[n];
         if (n === 'e') continue;
-        if (n === 'rh') { if (v.p) k('rh.p', v.p); if (v.d) { const prev = (this.ch['rh.q'] || []).filter(x => x.t <= t).sort((a, b) => b.t - a.t)[0]; let q; if (prev && !v.e) { const od = new T.Vector3(0, 1, 0).applyQuaternion(prev.v); q = Q().setFromUnitVectors(od, V(v.d).normalize()).multiply(prev.v); } else { q = fromYZ(v.d, v.e || [0, 0, 1]); if (prev) { const q2 = fromYZ(v.d, v.e.map(x => -x)); if (Math.abs(q2.dot(prev.v)) > Math.abs(q.dot(prev.v))) q = q2; } } k('rh.q', q); } }
+        if (n === 'rh') { if (v.p) k('rh.p', v.p); if (v.d) { const prev = (this.ch['rh.q'] || []).filter(x => x.t <= t).sort((a, b) => b.t - a.t)[0]; let q; if (prev && !v.e) { const od = new T.Vector3(0, 1, 0).applyQuaternion(prev.v); q = Q().setFromUnitVectors(od, V(v.d).normalize()).multiply(prev.v); } else { q = fromYZ(v.d, v.e || [0, 0, 1]); if (prev && !F.R.C.edged) { const q2 = fromYZ(v.d, v.e.map(x => -x)); if (Math.abs(q2.dot(prev.v)) > Math.abs(q.dot(prev.v))) q = q2; } } k('rh.q', q); } }
         else if (n === 'lh') { if (v.p) k('lh.p', v.p); if (v.f) k('lh.q', F.handQ(v.f, v.n, -1)); }
         else if (n === 'fr' || n === 'fl') { if (v.p) k(n + '.p', v.p); if (v.r) k(n + '.r', v.r); }
         else if (n === 'hips') { if (v.p) k('hips.p', v.p); if (v.r) k('hips.r', v.r); }

@@ -23,7 +23,9 @@
     { "name": "Devouring Dusk", "clip": "ability2", "kind": "Ability", "cooldown": 4, "text": "Opens the reliquary and drinks the light around him. Steals every buff on the enemy team, then returns it as a nova.",
       "icon": ["#....#....#", ".#...#...#.", "...#####...", "..#.....#..", "##.......##", "..#.....#..", "...#####...", ".#...#...#.", "#....#....#"] },
     { "name": "Totality", "clip": "ultimate", "kind": "Ultimate", "cooldown": 6, "text": "The eclipse becomes complete. Strikes all enemies for damage that rises with every Burn on the field, and takes an extra turn if any of them fall.",
-      "icon": ["...#####...", "..#######..", ".####..###.", "####....###", "###......##", "###......##", "####....###", ".####..###.", "..#######..", "...#####..."] }
+      "icon": ["...#####...", "..#######..", ".####..###.", "####....###", "###......##", "###......##", "####....###", ".####..###.", "..#######..", "...#####..."] },
+    { "name": "Borrowed Noon", "kind": "Passive", "text": "Whenever a Burn ends on any enemy, its light returns to him and restores 6% of his health. The first blow that would kill him in a battle leaves him standing at 1 health instead.",
+      "icon": ["....###....", "..#######..", ".##.....##.", ".#..###..#.", "##.#####.##", "##.#####.##", ".#..###..#.", ".##.....##.", "..#######..", "....###...."] }
   ],
   "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
   "views": {

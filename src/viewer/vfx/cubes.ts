@@ -62,7 +62,7 @@ export class Emitter implements Effect {
   update(dt: number, c: Ctx) {
     this.age += dt; const ev = this.ev;
     if (this.left > 0) { const n = this.dur > 0 ? Math.min(this.left, Math.ceil((ev.count ?? 20) * dt / this.dur)) : this.left; for (let i = 0; i < n; i++) emit(ev, this.pool, c, this.lit); this.left -= n; return this.left > 0; }
-    if (ev.rate || ev.type === 'stream') { if (this.rel || this.age > this.dur) return false; this.acc += (ev.rate ?? 30) * dt; while (this.acc >= 1) { this.acc--; emit(ev, this.pool, c, this.lit); } return true; }
+    if (ev.rate || ev.type === 'stream') { if (this.rel || this.age > this.dur) return false; this.acc += (ev.rate ?? 30) * dt * c.size(ev.bone); while (this.acc >= 1) { this.acc--; emit(ev, this.pool, c, this.lit); } return true; }
     return false;
   }
   end() { } release() { this.rel = true; }

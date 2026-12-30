@@ -18,7 +18,7 @@ const hash = b => crypto.createHash('sha1').update(b).digest('hex').slice(0, 10)
 function glbNodes(file) { const b = fs.readFileSync(file), n = b.readUInt32LE(12); return new Set((JSON.parse(b.subarray(20, 20 + n).toString()).nodes || []).map(x => x.name)); }
 
 export function buildLibrary({ check = false, quiet = false } = {}) {
-  const tax = readJSON(path.join(LIB, 'taxonomy.json')), errors = [], warnings = [], assets = []; const out = path.join(ROOT, 'public/library'); let total = 0;
+  const tax = readJSON(path.join(LIB, 'taxonomy.json')), errors = [], warnings = [], assets = [], drafts = []; const out = path.join(ROOT, 'public/library'); let total = 0;
   const stages = fs.readdirSync(path.join(LIB, 'stages')).filter(f => f.endsWith('.json')).map(f => ({ id: f.slice(0, -5), ...readJSON(path.join(LIB, 'stages', f)) })).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
   const files = []; const emit = (rel, buf) => { files.push([rel, buf]); total += buf.length; return '/library/' + rel; };
   const emitFile = (id, src) => { const b = fs.readFileSync(src), e = path.extname(src); return emit(`${id}/${path.basename(src, e)}.${hash(b)}${e}`, b); };
@@ -29,11 +29,16 @@ export function buildLibrary({ check = false, quiet = false } = {}) {
     if (meta.rarity && !tax.rarities[meta.rarity]) E(`unknown rarity "${meta.rarity}"`); if (meta.faction && !tax.factions[meta.faction]) E(`unknown faction "${meta.faction}"`);
     if (meta.style && !tax.styles[meta.style]) E(`unknown style "${meta.style}"`); for (const r of meta.roles || []) if (!tax.roles[r]) E(`unknown role "${r}"`);
     if (category === 'champions') { if (!meta.faction) E('champions need a faction'); if (!meta.roles?.length) E('champions need at least one role'); }
-    const glb = path.join(dir, id + '.glb'); if (!fs.existsSync(glb)) { E(`${id}.glb not found (npm run asset:build -- ${id})`); continue; }
+    const glb = path.join(dir, id + '.glb'); if (!fs.existsSync(glb)) { // never exported yet = a draft: left out, but it must not hold back everything else
+      if (fs.existsSync(path.join(dir, 'build.json'))) E(`${id}.glb is gone although it was exported before (npm run asset:build -- ${id})`); else { drafts.push(id); W(`draft, not on the site yet (npm run asset:build -- ${id})`); } continue; }
     if (!fs.existsSync(path.join(dir, id + '.bbmodel'))) W('no editable .bbmodel next to the GLB');
     const build = fs.existsSync(path.join(dir, 'build.json')) ? readJSON(path.join(dir, 'build.json')) : { stats: {}, clips: [] }; const clips = new Set(build.clips.map(c => c.name)), bones = glbNodes(glb);
     if (category === 'champions') for (const c of ['idle', 'walk', 'run', 'attack', 'hit', 'death', 'victory']) if (!clips.has(c)) W(`missing clip "${c}"`);
-    for (const ab of meta.abilities || []) if (ab.clip && !clips.has(ab.clip)) E(`ability "${ab.name}" uses unknown clip "${ab.clip}"`);
+    for (const ab of meta.abilities || []) { if (ab.clip && !clips.has(ab.clip)) E(`ability "${ab.name}" uses unknown clip "${ab.clip}"`); if (!ab.clip && ab.kind !== 'Passive') E(`ability "${ab.name}" needs a clip (only passives have none)`); }
+    if (category === 'champions' && tax.rarities[meta.rarity]?.abilities) { // how many abilities a rarity gets is a game rule, see library/taxonomy.json
+      const r = tax.rarities[meta.rarity], n = k => (meta.abilities || []).filter(k).length, basic = n(x => x.kind === 'Basic'), passive = n(x => x.kind === 'Passive'), active = n(() => true) - basic - passive, [lo, hi] = r.abilities;
+      if (basic !== 1) W(`needs exactly one basic attack, has ${basic}`); if (active < lo || active > hi) W(`${r.label} champions have ${lo === hi ? lo : lo + ' to ' + hi} abilities besides the basic attack, this one has ${active}`); if (passive !== r.passives) W(`${r.label} champions have ${r.passives} passive(s), this one has ${passive}`);
+    }
     let vfx = null; const vf = path.join(dir, 'vfx.json');
     if (fs.existsSync(vf)) { vfx = readJSON(vf); const chk = (e, w) => { if (!VFX_TYPES.includes(e.type)) E(`vfx ${w}: unknown type "${e.type}"`); for (const k of ['bone', 'to', 'from', 'end']) if (typeof e[k] === 'string' && !(k === 'to' && e.type === 'emissive') && !bones.has(e[k])) E(`vfx ${w}: no bone "${e[k]}"`); }; (vfx.always || []).forEach((e, i) => chk(e, `always[${i}]`)); for (const c in vfx.clips || {}) { if (!clips.has(c)) E(`vfx for unknown clip "${c}"`); vfx.clips[c].forEach((e, i) => chk(e, `${c}[${i}]`)); } }
     const size = fs.statSync(glb).size; if (size > 2.5 * 1024 * 1024) W(`GLB is ${kb(size)}, budget is 2.5 MB`);
@@ -44,7 +49,7 @@ export function buildLibrary({ check = false, quiet = false } = {}) {
   }
   if (warnings.length && !quiet) warnings.forEach(w => console.warn('  ! ' + w));
   if (errors.length) { errors.forEach(e => console.error('  x ' + e)); throw new Error(`Library has ${errors.length} error(s)`); }
-  if (check) { console.log(`Library OK: ${findAssets().length} asset(s)`); return; }
+  if (check) { console.log(`Library OK: ${findAssets().length - drafts.length} asset(s)${drafts.length ? `, ${drafts.length} draft(s)` : ''}`); return; }
   const kit = path.join(LIB, 'environments/_stage-kit/stage-kit.glb'); const index = { taxonomy: tax, assets: assets.sort((a, b) => (tax.rarities[b.rarity].rank - tax.rarities[a.rarity].rank) || b.added.localeCompare(a.added)), stages, kit: emitFile('_stage-kit', kit) };
   files.push(['index.json', Buffer.from(JSON.stringify(index))]);
   // write only what changed, then drop stale hashed files

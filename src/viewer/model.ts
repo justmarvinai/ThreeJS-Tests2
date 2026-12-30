@@ -7,7 +7,7 @@ export const HOLD = new Set(['death', 'victory']), LOOP = new Set(['idle', 'walk
 export class AssetModel {
   readonly root = new THREE.Group(); readonly bones = new Map<string, THREE.Object3D>(); readonly clips = new Map<string, THREE.AnimationClip>(); readonly bounds = new THREE.Box3();
   readonly glow = uniform(1); readonly flash = uniform(0); readonly reveal = uniform(1); readonly rim = uniform(new THREE.Color('#000')); mixer!: THREE.AnimationMixer;
-  private actions = new Map<string, THREE.AnimationAction>(); current: THREE.AnimationAction | null = null; clip = '';
+  private actions = new Map<string, THREE.AnimationAction>(); private maps = new Set<THREE.Texture>(); current: THREE.AnimationAction | null = null; clip = '';
 
   static async load(url: string, loader: GLTFLoader, onProgress?: (f: number) => void) {
     const g = await loader.loadAsync(url, e => e.total && onProgress?.(e.loaded / e.total)), a = new AssetModel(); a.root.add(g.scene);
@@ -22,6 +22,8 @@ export class AssetModel {
 
   private material(s: THREE.MeshStandardMaterial, top: number) {
     const m = new THREE.MeshStandardNodeMaterial({ map: s.map, roughnessMap: s.roughnessMap, metalnessMap: s.metalnessMap, normalMap: s.normalMap, color: s.color, roughness: s.roughness, metalness: s.metalness, side: THREE.FrontSide });
+    // the emissive map is only used inside a node, so the material does not know it: keep a list for dispose()
+    for (const t of [s.map, s.normalMap, s.roughnessMap, s.metalnessMap, s.emissiveMap, s.aoMap]) if (t) this.maps.add(t);
     // summon: a front of blocky cells climbs the body, burning at its edge
     const cell = floor(positionWorld.mul(14)), n = hash(cell.x.mul(17).add(cell.y.mul(59)).add(cell.z.mul(113)).add(5000)).mul(.55).add(mx_noise_float(cell.mul(.21)).mul(.35)), front = this.reveal.mul(top + 1.6).sub(.8), d = front.sub(positionWorld.y).add(n.sub(.3).mul(.9));
     m.maskNode = d.greaterThan(0); const burn = smoothstep(.32, 0, d).mul(step(this.reveal, .999));
@@ -39,6 +41,6 @@ export class AssetModel {
   }
   /** Exact pose of one clip with no blending */
   pose(name: string, t: number) { const a = this.actions.get(name); if (!a) return; if (this.clip !== name || this.current !== a || a.getEffectiveWeight() < 1) { this.mixer.stopAllAction(); a.reset().play(); a.setEffectiveWeight(1); this.current = a; this.clip = name; } a.paused = false; a.enabled = true; a.time = t; this.mixer.update(0); this.root.updateMatrixWorld(true); }
-  dispose() { this.mixer.stopAllAction(); this.root.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) { m.geometry.dispose(); const k = m.material as THREE.MeshStandardMaterial; [k.map, k.normalMap, k.roughnessMap, k.emissiveMap].forEach(t => t?.dispose()); k.dispose(); } }); }
+  dispose() { this.mixer.stopAllAction(); this.root.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) { m.geometry.dispose(); (m as THREE.SkinnedMesh).skeleton?.dispose(); (m.material as THREE.Material).dispose(); } }); this.maps.forEach(t => t.dispose()); this.maps.clear(); }
 }
 void mix; void normalMap; void vec3;

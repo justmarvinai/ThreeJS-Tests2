@@ -214,6 +214,35 @@
   // Wrapped grip
   P.wrap = (f, m) => (x, y) => { const k = (x + y * 2) % 6; return { t: m.base + (k < 1 ? -.28 : k < 3 ? .12 : 0) + (hash2(x, y, f.seed) - .5) * .08, h: k < 1 ? -1 : k < 3 ? .4 : 0, r: m.rough }; };
 
+  // Sawn wood. Grain runs along the longer side (or `along: 'u' | 'v'`). `coat` = ramp of old paint that has flaked off at edges and in patches (`wear` 0..1)
+  P.wood = (f, m) => {
+    const s = f.seed, v = m.along ? m.along === 'v' : f.h >= f.w, R = rng(s), kn = Array.from({ length: Math.floor(f.w * f.h / 220 * (m.knots ?? 1) + R()) }, () => [R() * f.w, R() * f.h]);
+    return (x, y) => {
+      const a = v ? x : y, b = v ? y : x, e = edge(f, x, y); let t = m.base + (vnoise(a * .85, b * .07, s) - .5) * .42 + (hash2(a, b >> 2, s + 4) - .5) * .12 + .08 * (.5 - y / f.h), h = (vnoise(a * .9, b * .09, s + 1) - .5) * .9;
+      for (const [kx, ky] of kn) { const d = Math.hypot((x - kx) * (v ? 1.3 : .7), (y - ky) * (v ? .7 : 1.3)); if (d < 1) { t -= .3; h -= .6; } else if (d < 2) t -= .12; }
+      if (e === 0 && f.w > 2 && f.h > 2) { h = -1; t += y === 0 ? .16 : y === f.h - 1 ? -.18 : .04; } if (hash2(a, b >> 3, s + 7) < .04) { t -= .2; h -= .5; }
+      if (m.coat) { const w = m.wear ?? .4, q = vnoise(x * .22, y * .16, s + 11) * .6 + vnoise(x * .7, y * .4, s + 12) * .4 + (e === 0 ? -.3 : e === 1 ? -.1 : 0); if (q > w) return { t: (m.coatBase ?? .5) + (vnoise(a * .8, b * .1, s) - .5) * .18 + (hash2(x, y, s) - .5) * .06 + .1 * (.5 - y / f.h), h: .5, ramp: m.coat, r: .72 }; if (q > w - .05) t -= .16; }
+      return { t, h, r: m.rough };
+    };
+  };
+  // Patchwork: square patches (`cell` units) in the ramps listed in `patches`, puffed up between stitched seams. Continues across neighbouring boxes
+  P.quilt = (f, m) => {
+    const s = hashStr(m.shared || 'quilt'), C = m.cell ?? 3.2;
+    return (x, y) => {
+      const p = f.pos(x, y), side = Math.abs(f.n[0]) > .5, u = (side ? p[2] + 40 : p[0]) / C + 50.5, v = p[1] / C + 50, cu = Math.floor(u), cv = Math.floor(v), du = Math.min(u - cu, 1 - u + cu), dv = Math.min(v - cv, 1 - v + cv), d = Math.min(du, dv) * C;
+      const id = hash2(cu, cv + (side ? 90 : f.n[2] > .5 ? 40 : 0), s), ramp = m.patches[Math.floor(id * m.patches.length)], kind = hash2(cu, cv, s + 2); let t = m.base + (id * 7 % 1 - .5) * .12 + (((x + y) & 1) ? .02 : -.02), h = smooth(0, 1.2, d);
+      if (d < .5) { t -= .2; h = -.7; if (((x + y) % 3) === 0) t += .34; } else t += .1 * (.5 - (v - cv)) * -1 + .06;
+      if (kind > .72 && d > .5 && ((x + y) % 4 === 0)) t += .13; else if (kind < .2 && d > .5 && (y % 3 === 0)) t -= .12;
+      return { t, h, ramp, r: m.rough };
+    };
+  };
+  // Woven reed or basketwork
+  P.weave = (f, m) => (x, y) => { const c = m.strand ?? 3, i = Math.floor(x / c), j = y >> 1, over = (i + j) & 1, q = x % c, k = over ? .16 - Math.abs(q - (c - 1) / 2) * .05 : -.08; return { t: m.base + k + (y & 1 ? -.1 : .05) + (hash2(i, j, f.seed) - .5) * .16 + (over ? 0 : (q === 0 || q === c - 1 ? -.16 : 0)), h: over ? .6 : -.5, r: m.rough }; };
+  // Fur, feathers, moss, thatch: ragged strands hanging down
+  P.fur = (f, m) => { const s = f.seed, L = m.tuft ?? 5; return (x, y) => { const o = Math.floor(hash2(x, 0, s) * L), k = ((y + o) % L) / L, n = hash2(x, Math.floor((y + o) / L), s + 3); return { t: m.base + (n - .5) * m.noise * 2.4 + (.5 - k) * .34 + (y === 0 ? .1 : 0), h: .5 - k + (n - .5), r: m.rough }; }; };
+  // Bronze that has gone green: metal shows on edges and worn spots, `crust` ramp grows everywhere else (`growth` 0..1)
+  P.patina = (f, m) => { const g = P.gilt(f, m), s = f.seed; return (x, y) => { const c = g(x, y), e = edge(f, x, y), L = m.patch ?? .2, q = vnoise(x * L, y * L * .8, s + 31) * .72 + vnoise(x * .7, y * .6, s + 32) * .28 + (y / f.h - .3) * .3 - (e === 0 ? .32 : 0); if (q > 1 - (m.growth ?? .5)) { const k = clamp((q - 1 + (m.growth ?? .5)) * 3); return { t: .34 + k * .3 + (hash2(x, y, s) - .5) * .16, h: c.h + .3 + hash2(x, y, s + 2) * .3, ramp: m.crust, m: .12, r: .86 }; } return c; }; };
+
   // ------------------------------------------------------------------ build cubes, atlas, textures
   F.build = function () {
     const den = F.opt.density, A = F.opt.atlas, pad = F.opt.pad;
@@ -362,7 +391,7 @@
       // rivets
       if (o.rivets && o.rivets.faces.includes(f.k)) {
         const ins = o.rivets.inset ?? 2, st = o.rivets.step ?? 4;
-        for (let x = ins; x < w - ins + .01; x += st) { const c = at(x | 0, h - 1 - (o.rivets.y ?? 2)); if (c) { useMat(c, 'gold', .74, 1); const u = at(x | 0, h - (o.rivets.y ?? 2)); if (u) u.t -= .2; } }
+        for (let x = ins; x < w - ins + .01; x += st) { const c = at(x | 0, h - 1 - (o.rivets.y ?? 2)); if (c) { useMat(c, o.rivets.mat || 'gold', .74, 1); const u = at(x | 0, h - (o.rivets.y ?? 2)); if (u) u.t -= .2; } }
       }
       // glyph overlays (pixel bitmaps)
       (Array.isArray(o.glyph) ? o.glyph : o.glyph ? [o.glyph] : []).forEach(g => {

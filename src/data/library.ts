@@ -6,7 +6,8 @@ export type AssetCard = {
   id: string; category: string; name: string; title?: string; faction?: string; rarity: string; roles: string[]; style: string;
   tagline: string; tags: string[]; added: string; portrait: string | null; banner: string | null; detail: string;
 };
-export type Ability = { name: string; clip: string; kind: string; icon?: string[]; cooldown?: number; text: string };
+/** A passive has no clip: it is shown but cannot be played */
+export type Ability = { name: string; clip?: string; kind: string; icon?: string[]; cooldown?: number; text: string };
 export type Shot = { clip?: string; t?: number; az?: number; el?: number; dist?: number; y?: number; x?: number; fov?: number; stage?: string };
 export type VfxEvent = { t: number; type: string; dur?: number; bone?: string; [k: string]: any };
 export type VfxData = { always?: VfxEvent[]; clips: Record<string, VfxEvent[]> };

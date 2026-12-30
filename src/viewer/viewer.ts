@@ -16,21 +16,26 @@ export type Quality = 'high' | 'medium' | 'low';
 export type ViewerState = { clip: string; playing: boolean; speed: number; loop: boolean; vfx: boolean; spin: boolean; cinematic: boolean; quality: Quality; stage: string; ready: boolean };
 type Events = { state: ViewerState; time: { t: number; d: number }; error: Error };
 const Q: Record<Quality, { px: number; dpr: number; samples: number; ao: number; shadow: number }> = { high: { px: 4.2e6, dpr: 2, samples: 4, ao: .5, shadow: 2048 }, medium: { px: 2.1e6, dpr: 1.5, samples: 4, ao: .5, shadow: 2048 }, low: { px: 1.1e6, dpr: 1, samples: 0, ao: 0, shadow: 1024 } };
+/** Frame rates. A 180 Hz screen would otherwise draw three times the frames for no visible gain, and heat the room */
+const FULL = 60, CALM = 30, REST = 60e3;
 const rad = Math.PI / 180;
 
 export class Viewer {
+  static readonly Q = Q;
   readonly state: ViewerState = { clip: '', playing: true, speed: 1, loop: false, vfx: true, spin: false, cinematic: true, quality: 'high', stage: '', ready: false };
   readonly scene = new THREE.Scene(); readonly camera = new THREE.PerspectiveCamera(30, 1, .1, 200); readonly renderer: THREE.WebGPURenderer; readonly vfx = new VfxSystem(); model: AssetModel | null = null;
   private orbit = new THREE.PerspectiveCamera(30, 1, .1, 200); private controls: OrbitControls; private scenery!: Scenery; private pipeline!: THREE.RenderPipeline; private loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  private subs = new Map<string, Set<(v: any) => void>>(); private last = 0; private detail: AssetDetail | null = null; private inset = { l: 0, r: 0, t: 0, b: 0 }; private size = { w: 1, h: 1 }; private ro: ResizeObserver; private disposed = false; private free = 0; private revealT = -1; private wait = 0;
+  private subs = new Map<string, Set<(v: any) => void>>(); private last = 0; private detail: AssetDetail | null = null; private inset = { l: 0, r: 0, t: 0, b: 0 }; private size = { w: 1, h: 1 }; private ro: ResizeObserver; private disposed = false; private free = 0; private revealT = -1; private wait = 0; private turn = 0; private compiling: Promise<void> = Promise.resolve();
   private u = { exposure: uniform(1), bloom: uniform(.5), flash: uniform(0), flashCol: uniform(new THREE.Color('#fff')), vig: uniform(.4), sat: uniform(1.06), con: uniform(1.05) }; private bloomNode: any; private aoNode: any; private scenePass: any; private nodes: { dispose(): void }[] = [];
   private view: Shot = {}; private fly: null | { from: THREE.Vector3; ft: THREE.Vector3; to: THREE.Vector3; tt: THREE.Vector3; k: number; f0: number; f1: number } = null; private slow = 0; private frames = 0; private autoQ = true; private time0 = 0;
+  private raf = 0; private gaps: number[] = []; private hz = 60; private count = 0; private touched = 0; private seen = true; private io: IntersectionObserver; private poke = () => { this.touched = performance.now(); };
 
   constructor(private canvas: HTMLCanvasElement, opts: { forceWebGL?: boolean; quality?: Quality; fixed?: boolean } = {}) {
     this.renderer = new THREE.WebGPURenderer({ canvas, antialias: false, alpha: false, forceWebGL: opts.forceWebGL, powerPreference: 'high-performance' } as any); const r = this.renderer; r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
     if (opts.quality) { this.state.quality = opts.quality; this.autoQ = false; } if (opts.fixed) this.autoQ = false;
     const c = this.controls = new OrbitControls(this.orbit, canvas); c.enableDamping = true; c.dampingFactor = .07; c.rotateSpeed = .75; c.zoomSpeed = .8; c.minDistance = 1.1; c.maxDistance = 16; c.maxPolarAngle = 96 * rad; c.minPolarAngle = 8 * rad; c.enablePan = true; c.panSpeed = .7; c.zoomToCursor = true; c.addEventListener('start', () => { this.free = 1; this.fly = null; if (this.state.spin) this.set({ spin: false }); });
-    this.scene.add(this.vfx.scene); this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(canvas.parentElement!);
+    this.scene.add(this.vfx.scene); this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(canvas.parentElement!); this.io = new IntersectionObserver(e => { this.seen = e[e.length - 1].isIntersecting; }); this.io.observe(canvas);
+    for (const e of ['pointermove', 'pointerdown', 'wheel', 'keydown', 'focus']) addEventListener(e, this.poke, { passive: true });
   }
 
   on<K extends keyof Events>(k: K, f: (v: Events[K]) => void) { const s = this.subs.get(k) ?? new Set(); this.subs.set(k, s); s.add(f as any); return () => { s.delete(f as any); }; }
@@ -64,13 +69,15 @@ export class Viewer {
 
   // ---------------------------------------------------------------- asset
   async setAsset(d: AssetDetail, onProgress?: (f: number) => void, intro = true) {
-    performance.mark('viewer:model-start'); const m = await AssetModel.load(d.model, this.loader, onProgress); performance.mark('viewer:model'); if (this.disposed) { m.dispose(); return; }
-    if (this.model) { this.vfx.reset(); this.scene.remove(this.model.root); this.model.dispose(); } this.model = m; this.detail = d; this.scene.add(m.root); this.vfx.setAsset(d.vfx, m.bones); this.frame('full', 0);
-    const first = m.clips.has('idle') ? 'idle' : [...m.clips.keys()][0]; if (first) m.pose(first, 0); else m.root.updateMatrixWorld(true); const undo = this.vfx.warm(); m.reveal.value = 1; this.update(0); try { await this.compile(); performance.mark('viewer:compiled'); } finally { undo(); } if (this.disposed) return;
-    this.revealT = intro ? 0 : -1; m.reveal.value = intro ? 0 : 1; if (first) { this.vfx.enabled = !intro && this.state.vfx; this.play(first, 0); } this.last = 0; this.set({ ready: true }); if (!this.renderer.getAnimationLoop?.()) this.renderer.setAnimationLoop(t => this.tick(t));
+    // only the newest request may finish: with quick clicks an older, slower download would otherwise replace the newer champion
+    const turn = ++this.turn, stale = () => this.disposed || turn !== this.turn; this.set({ ready: false });
+    performance.mark('viewer:model-start'); const m = await AssetModel.load(d.model, this.loader, onProgress); performance.mark('viewer:model'); if (!stale()) await this.compiling; if (stale()) { m.dispose(); return; }
+    if (this.model) { this.vfx.reset(); this.scene.remove(this.model.root); this.model.dispose(); } this.model = m; this.detail = d; this.scene.add(m.root); this.vfx.setAsset(d.vfx, m.bones); this.revealT = -1; this.vfx.enabled = false; this.frame('full', 0);
+    const first = m.clips.has('idle') ? 'idle' : [...m.clips.keys()][0]; if (first) m.pose(first, 0); else m.root.updateMatrixWorld(true); const undo = this.vfx.warm(); m.reveal.value = intro ? 0 : 1; this.update(0); try { await (this.compiling = this.compile()); performance.mark('viewer:compiled'); } finally { undo(); } if (stale()) return; this.vfx.reset();
+    this.revealT = intro ? 0 : -1; m.reveal.value = intro ? 0 : 1; if (first) { this.vfx.enabled = !intro && this.state.vfx; this.play(first, 0); } this.last = 0; this.poke(); this.set({ ready: true }); if (!this.renderer.getAnimationLoop?.()) this.renderer.setAnimationLoop(t => this.tick(t));
   }
   // Everything compiles before the entrance. Compiling ability effects afterwards was tried: he appeared 0.3 s sooner, but effects then took 6 s more
-  private async compile() { try { await this.scenePass.compileAsync?.(this.renderer); } catch { /* first frame compiles instead */ } this.pipeline.render(); }
+  private async compile() { try { await this.scenePass.compileAsync?.(this.renderer); } catch { /* first frame compiles instead */ } this.draw(); }
 
   // ---------------------------------------------------------------- playback
   play(clip: string, fade = .22) { const m = this.model; if (!m?.clips.has(clip)) return; m.play(clip, fade); this.time0 = -1e-6; this.free = this.free === 1 ? 1 : 0; this.wait = 0; this.vfx.startClip(clip); this.set({ clip, playing: true }); }
@@ -125,19 +132,30 @@ export class Viewer {
     const m = this.model; if (m) { if (this.revealT >= 0) { this.revealT += Math.min(.2, real); const k = this.revealT / 1.5; m.reveal.value = Math.min(1, k * k * (3 - 2 * Math.min(k, 1))); if (!this.vfx.enabled && this.state.vfx && k > .72) { this.vfx.enabled = true; this.vfx.startClip(this.state.clip); } if (k >= 1) { m.reveal.value = 1; this.revealT = -1; } } this.advance(dt); const s = this.vfx.state; m.glow.value = s.glow; this.u.flash.value = s.flash; this.u.flashCol.value.copy(s.flashColor); if (this.scenery.def) this.scenery.dim(s.dim); }
     this.scenery.update(dt); this.cam(dt); this.vfx.face(this.camera);
   }
-  private tick(now: number) {
-    const dt = this.last ? Math.min(.05, (now - this.last) / 1000) : 0; const raw = this.last ? now - this.last : 0; this.last = now; if (this.disposed || document.hidden) return; this.update(dt, raw / 1000); this.pipeline.render();
-    // step quality down once if this device clearly cannot hold 40 fps
-    if (this.autoQ && this.state.ready && raw < 400) { this.frames++; this.slow += raw; if (this.frames >= 90) { const avg = this.slow / this.frames; this.frames = this.slow = 0; if (avg > 26 && this.state.quality !== 'low') { this.state.quality = this.state.quality === 'high' ? 'medium' : 'low'; this.buildPost(); this.resize(); this.emit('state', { ...this.state }); } } }
+  /** Which screen refreshes get a new frame: an even divisor of the refresh rate, so motion stays regular */
+  private rate(now: number) { return !document.hasFocus() || (now - this.touched > REST && LOOP.has(this.state.clip)) ? CALM : FULL; }
+  private due(now: number) {
+    const gap = now - this.raf; this.raf = now; if (gap > 1 && gap < 60) this.gaps.push(gap); if (this.gaps.length >= 40) { this.hz = 1000 / this.gaps.sort((a, b) => a - b)[12]; this.gaps = []; }
+    return ++this.count % Math.max(1, Math.round(this.hz / this.rate(now))) === 0;
   }
+  private tick(now: number) {
+    if (this.disposed || document.hidden || !this.seen || !this.due(now)) return; const raw = this.last ? now - this.last : 0, dt = Math.min(.05, raw / 1000); this.last = now; this.update(dt, raw / 1000); this.draw();
+    // step quality down once if this device clearly cannot hold 40 fps
+    if (this.autoQ && this.state.ready && raw < 400 && this.rate(now) === FULL) { this.frames++; this.slow += raw; if (this.frames >= 90) { const avg = this.slow / this.frames; this.frames = this.slow = 0; if (avg > 26 && this.state.quality !== 'low') { this.state.quality = this.state.quality === 'high' ? 'medium' : 'low'; this.buildPost(); this.resize(); this.emit('state', { ...this.state }); } } }
+  }
+  private draw() { this.scenery.sky.bake(this.renderer); this.pipeline.render(); }
   /** One frame on demand, for captures */
-  renderOnce(dt = 0) { this.update(dt); this.pipeline.render(); }
+  renderOnce(dt = 0) { this.update(dt); this.draw(); }
   stop() { this.renderer.setAnimationLoop(null); }
+  /** GPU milliseconds per frame (lower quartile, so other programs disturb it less), for checking what a champion or a stage costs. Null where the browser offers no GPU timer */
+  async gpuMs(frames = 40) {
+    const t = new THREE.GPUTimer(this.renderer as any), r: number[] = []; for (let i = 0; i < frames; i++) { t.begin(); this.draw(); const x = await t.end(); if (!x) return null; r.push(x.delta); } return r.sort((a, b) => a - b)[r.length >> 2];
+  }
 
   private resize() {
     const el = this.canvas.parentElement; if (!el || !this.renderer) return; const w = Math.max(1, el.clientWidth), h = Math.max(1, el.clientHeight), q = Q[this.state.quality]; this.size = { w, h }; const pr = Math.min(q.dpr, window.devicePixelRatio || 1, Math.sqrt(q.px / (w * h))); this.renderer.setPixelRatio(pr); this.renderer.setSize(w, h, false);
     const i = this.inset; for (const c of [this.camera, this.orbit]) { c.aspect = w / h; c.setViewOffset(w, h, -(i.l - i.r) / 2, -(i.t - i.b) / 2, w, h); c.updateProjectionMatrix(); }
   }
-  dispose() { this.disposed = true; this.ro.disconnect(); this.controls.dispose(); this.renderer.setAnimationLoop(null); this.model?.dispose(); this.nodes.forEach(n => n.dispose?.()); try { this.pipeline?.dispose(); this.renderer.dispose(); } catch { /* backend may not have started */ } }
+  dispose() { this.disposed = true; this.ro.disconnect(); this.io.disconnect(); for (const e of ['pointermove', 'pointerdown', 'wheel', 'keydown', 'focus']) removeEventListener(e, this.poke); this.controls.dispose(); this.renderer.setAnimationLoop(null); this.model?.dispose(); this.scenery?.sky.dispose(); this.nodes.forEach(n => n.dispose?.()); try { this.pipeline?.dispose(); this.renderer.dispose(); } catch { /* backend may not have started */ } }
 }
 void output;
