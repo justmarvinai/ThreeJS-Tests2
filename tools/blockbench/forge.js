@@ -56,7 +56,7 @@
     return name;
   };
 
-  // box: from/to in un-rotated model space. opts: rot, origin, trim, glyph, glow, paint, skip, ao
+  // box: from/to in un-rotated model space. opts: rot, origin, trim, glyph, glow, paint, ao, skip: ['down', ...] leaves faces out, coarse: ['up', ...] gives faces half the texel density (big glows, faces almost nobody sees)
   F.box = function (bone, name, a, b, mat, opts = {}) {
     const from = [0, 1, 2].map(i => Math.min(a[i], b[i])), to = [0, 1, 2].map(i => Math.max(a[i], b[i]));
     const origin = (opts.origin || [0, 1, 2].map(i => (from[i] + to[i]) / 2)).slice(), up = F.up || 0;
@@ -66,6 +66,15 @@
   };
   // centre/size helper
   F.cbox = (bone, name, c, s, mat, opts) => F.box(bone, name, c.map((v, i) => v - s[i] / 2), c.map((v, i) => v + s[i] / 2), mat, opts);
+
+  // a box from point p to point q (ropes, twigs, legs, came). w = width, d = depth. In its own space it runs up +Y from p
+  F.beam = (bone, name, p, q, w, d, mat, o = {}) => {
+    const v = q.map((x, i) => x - p[i]), L = Math.hypot(...v), rx = Math.atan2(v[2], Math.hypot(v[0], v[1])), rz = Math.atan2(-v[0], v[1]);
+    return F.box(bone, name, [p[0] - w / 2, p[1] - (o.lap || 0), p[2] - d / 2], [p[0] + w / 2, p[1] + L + (o.lap || 0), p[2] + d / 2], mat, Object.assign({}, o, { rot: [rx / D2R, 0, rz / D2R], origin: p.slice() }));
+  };
+  // several ramps or materials in one call
+  F.palette = o => { for (const n in o) F.ramp(n, o[n].split(' ').map(c => '#' + c)); };
+  F.materials = o => { for (const n in o) F.mat(n, o[n]); };
 
   // Mirrored authoring: fn receives a builder where +X is "outward"; s=+1 right, -1 left
   F.side = function (s, fn) {
@@ -269,7 +278,7 @@
       FKEYS.forEach(k => {
         const fd = FACES[k];
         if (b.opts.skip && b.opts.skip.includes(k)) return;
-        const w = Math.max(1, Math.round(size[fd.w] * den)), h = Math.max(1, Math.round(size[fd.h] * den));
+        const dn = b.opts.coarse && b.opts.coarse.includes(k) ? den / 2 : den, w = Math.max(1, Math.round(size[fd.w] * dn)), h = Math.max(1, Math.round(size[fd.h] * dn));
         const f = { b, bi, k, w, h, n: fd.n, mat, seed: hashStr(b.name + k) % 100000 };
         f.pos = (x, y) => fd.p(b, (x + .5) / w, (y + .5) / h);
         faces.push(f);

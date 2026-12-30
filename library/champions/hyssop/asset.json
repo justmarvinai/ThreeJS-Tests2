@@ -1,0 +1,105 @@
+{
+  "name": "Hyssop",
+  "title": "The Beewife",
+  "rarity": "rare",
+  "faction": "sallow-fen",
+  "roles": ["vitality"],
+  "style": "fen-wicker",
+  "tagline": "Tells the bees everything. They tell nobody.",
+  "tags": ["bees", "hive", "honey", "healer", "vitality"],
+  "added": "2026-12-30",
+  "stage": "last-noon",
+  "quote": "Sit. Eat. The bees want to know how you are.",
+  "lore": [
+    "When somebody in the fen is born, or married, or gone, someone has to tell the bees, or they take offence and leave. It is a proper office with a proper apron. Hyssop has held it for as long as anyone remembers, and as long as their grandmothers did.",
+    "She knocks, she leans in, she says it quietly. In return the hive keeps the village: honey for the cough, wax for the dead, a warm hum outside the window of whoever cannot sleep. Nobody has ever seen her take off the disc. A child once asked what was behind it, and she said: company."
+  ],
+  "stats": { "Health": 20520, "Attack": 857, "Defense": 1068, "Speed": 94, "Accuracy": 48, "Resistance": 104 },
+  "abilities": [
+    {
+      "name": "A Spoonful",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "One enemy, one spoonful. Damage scales with HP, and 15% of it returns to the most wounded ally as health.",
+      "icon": [
+        "....###....",
+        "..#######..",
+        "....###....",
+        "..#######..",
+        "....###....",
+        "..#######..",
+        ".....#.....",
+        ".....#.....",
+        ".....#.....",
+        ".....#....."
+      ]
+    },
+    {
+      "name": "Telling the Bees",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Whispers the names, and the hive goes to look after them. Heals all allies by 20% of her Max HP and takes one harmful effect from each.",
+      "icon": [
+        "..##...##..",
+        ".#..#.#..#.",
+        "..##.#.##..",
+        "....###....",
+        "...#####...",
+        "...#.#.#...",
+        "...#####...",
+        "...#.#.#...",
+        "....###....",
+        ".....#....."
+      ]
+    },
+    {
+      "name": "The Table Is Laid",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 6,
+      "text": "Goes round once with the dipper and six cells of comb rise around her, filled to the brim. All allies recover 10% of their Max HP twice, and may be healed above their maximum for two turns.",
+      "icon": [
+        "...##.##...",
+        "..#..#..#..",
+        "..#..#..#..",
+        ".#.##.##.#.",
+        "#...#.#...#",
+        "#...#.#...#",
+        ".#.##.##.#.",
+        "..#..#..#..",
+        "..#..#..#..",
+        "...##.##..."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 32, "el": 6, "dist": 17.5, "y": 2.1, "fov": 28 },
+    "close": { "az": 22, "el": 3, "dist": 8.4, "y": 2.75, "fov": 27 },
+    "back": { "az": 205, "el": 9, "dist": 17.5, "y": 2.1, "fov": 28 }
+  },
+  "portrait": { "clip": "idle", "t": 2.75, "az": 20, "el": 2, "dist": 9.6, "y": 2.7, "fov": 27 },
+  "banner": { "clip": "ability2", "t": 3.06, "az": 26, "el": 13, "dist": 14.5, "y": 1.7, "x": -0.9, "fov": 30 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Skep straw", "hex": "#d4a23e" },
+      { "name": "Hyssop violet", "hex": "#46368e" },
+      { "name": "Linen", "hex": "#eae0c6" },
+      { "name": "Gauntlet leather", "hex": "#643c20" },
+      { "name": "Brass", "hex": "#e2ae3c" },
+      { "name": "Honey light", "hex": "#ffb52e" }
+    ],
+    "proportions": "A hive with arms: 2.1 m across, 4.3 m to the tuft, on very short legs. Two thirds of her are straw.",
+    "techniques": [
+      "258 cubes at 2 texels per unit on one 512 px atlas, in one draw call",
+      "Nine coils of straw with painted bramble stitching; the back is worn through and shows the comb",
+      "The face is a disc in front of a dark hollow, with two lights behind it that only the death shows",
+      "Three bees with flight paths of their own: they land, fold their wings and walk about",
+      "A closed skirt of eight strips; the quilted apron is woven into the two in front",
+      "Six cells of comb that rise in the order in which the dipper passes over them"
+    ],
+    "feedback": []
+  }
+}

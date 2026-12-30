@@ -1,0 +1,105 @@
+{
+  "name": "Quern",
+  "title": "The Standing Mill",
+  "rarity": "rare",
+  "faction": "hearthless",
+  "roles": ["defense"],
+  "style": "hearth-timber",
+  "tagline": "They told him to leave the mill. He took it with him.",
+  "tags": ["miller", "windmill", "millstone", "tank", "defense"],
+  "added": "2026-12-30",
+  "stage": "first-light",
+  "quote": "Sit down. Eat something. I will be in the way.",
+  "lore": [
+    "The order was to leave everything behind that could not walk. The miller of Upper Mallow thought about this for one night. In the morning the mill was gone from its hill, and so was the hill path, which had never been built for something that size.",
+    "He grinds what people bring him, wherever they stop, and has never asked for more than a story in return. The sails turn whether there is wind or not. If you ask him why, he says that they are hungry too."
+  ],
+  "stats": { "Health": 20160, "Attack": 846, "Defense": 1288, "Speed": 90, "Accuracy": 45, "Resistance": 104 },
+  "abilities": [
+    {
+      "name": "The Daily Grind",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Half a ton of furrowed stone, once, from the top. Hits one enemy; damage scales with Defense. Has a 40% chance to provoke the target for one turn.",
+      "icon": [
+        "...#####...",
+        "..##.#.##..",
+        ".##..#..##.",
+        ".#.#.#.#.#.",
+        ".####.####.",
+        ".#.#.#.#.#.",
+        ".##..#..##.",
+        "..##.#.##..",
+        "...#####...",
+        ".....#....."
+      ]
+    },
+    {
+      "name": "Headwind",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Holds on to his hat and turns his back on everyone. Pushes the turn meters of all enemies back by 20% and slows them for two turns.",
+      "icon": [
+        "...........",
+        "######.....",
+        "......#..#.",
+        "#######..#.",
+        "........#..",
+        "#########..",
+        "...........",
+        "#######....",
+        ".......#...",
+        ".....##...."
+      ]
+    },
+    {
+      "name": "Enough for Everyone",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "Lays the stone down and grinds until there is enough, then opens the doors. Gives all allies a shield for two turns that scales with his Health, and heals the hungriest one by 25%.",
+      "icon": [
+        ".....#.....",
+        "....###....",
+        "..#.###.#..",
+        "..##.#.##..",
+        "..###.###..",
+        "...#####...",
+        "..#..#..#..",
+        "..##.#.##..",
+        "...#####...",
+        ".....#....."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": -20, "el": 5, "dist": 19, "y": 2.4, "fov": 28 },
+    "close": { "az": -12, "el": 2, "dist": 9, "y": 3.2, "fov": 27 },
+    "back": { "az": 196, "el": 5, "dist": 19, "y": 2.4, "fov": 28 }
+  },
+  "portrait": { "clip": "idle", "t": 0.7, "az": -12, "el": 1, "dist": 9.6, "y": 3.25, "fov": 27 },
+  "banner": { "clip": "ability2", "t": 3.24, "az": -14, "el": 6, "dist": 17, "y": 2.3, "x": -1.4, "fov": 29 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Weathered boards", "hex": "#a69b82" },
+      { "name": "Mill beams", "hex": "#8c602f" },
+      { "name": "Slate roof", "hex": "#507684" },
+      { "name": "Sailcloth", "hex": "#e8dab6" },
+      { "name": "Shirt green", "hex": "#4a6e38" },
+      { "name": "Window lamp", "hex": "#ffab38" }
+    ],
+    "proportions": "Five heads, 4.4 m to the ridge of his hat and 5 m to the weathercock. The sails span 4.9 m and make a large X behind a square body.",
+    "techniques": [
+      "177 cubes at 2 texels per unit on one 512 px atlas, in one draw call",
+      "The sails turn in every clip at their own speed; a full turn always fits the loop",
+      "The millstone sits on a real axle: it rolls ahead of him when he walks and lies flat when he grinds",
+      "Shutters over the lamp in his chest that flap when he runs and close for good at the end",
+      "A weathercock that turns into the wind he makes",
+      "The walking stone, the shaft and both hands are solved together, so the stone never leaves the ground"
+    ],
+    "feedback": []
+  }
+}

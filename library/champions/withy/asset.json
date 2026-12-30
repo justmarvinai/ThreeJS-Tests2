@@ -1,0 +1,105 @@
+{
+  "name": "Withy",
+  "title": "The Hollow Hart",
+  "rarity": "rare",
+  "faction": "sallow-fen",
+  "roles": ["control"],
+  "style": "fen-wicker",
+  "tagline": "Woven to be hunted. Has been leading the hunt ever since.",
+  "tags": ["stag", "wicker", "wisp", "antlers", "control"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "…this way. No, a little further.",
+  "lore": [
+    "Every autumn the fen folk wove a stag out of willow, set it on the bank and let the gentlemen of the hunt ride it down. It saved the real ones. One year a wisp looking for somewhere dry to sleep moved in between the ribs, and in the morning, when the horns began, the stag stood up and trotted off.",
+    "They followed it, of course. They have been following it for some time. The horn in his antlers is theirs, and so are the cap and the boot; he keeps them in case somebody comes to ask. The collar with the broken chain was meant as an honour. The willow has taken root in the meantime, and in spring he is in leaf."
+  ],
+  "stats": { "Health": 16350, "Attack": 1024, "Defense": 1002, "Speed": 106, "Accuracy": 138, "Resistance": 72 },
+  "abilities": [
+    {
+      "name": "Point Taken",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Lowers eleven points and lifts. Hits one enemy, with a 35% chance to decrease their Turn Meter by 15%.",
+      "icon": [
+        "#...#.#...#",
+        "#.#.#.#.#.#",
+        ".##.#.#.##.",
+        "..###.###..",
+        "...##.##...",
+        "....#.#....",
+        "....###....",
+        "....#.#....",
+        "....###....",
+        ".....#....."
+      ]
+    },
+    {
+      "name": "This Way, This Way",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "His light climbs into the antlers and wanders off in all directions. All enemies follow the wrong one: decreases their Accuracy and Speed for two turns.",
+      "icon": [
+        "..#.....#..",
+        ".###...###.",
+        "..#..#..#..",
+        "....###....",
+        ".....#.....",
+        "..#.....#..",
+        ".###.#.###.",
+        "..#.###.#..",
+        ".....#.....",
+        "..........."
+      ]
+    },
+    {
+      "name": "The Willow Keeps You",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 6,
+      "text": "Sends the wisp out as bait, then stamps, and a basket grows around whoever came to look. Stuns one enemy for one turn and squeezes twice, ignoring 30% of their Defense.",
+      "icon": [
+        "....###....",
+        "..#######..",
+        ".##.#.#.##.",
+        ".#..#.#..#.",
+        "###########",
+        "#...#.#...#",
+        "#...#.#...#",
+        "###########",
+        "#...#.#...#",
+        "#...#.#...#"
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 56, "el": 6, "dist": 19, "y": 2.35, "fov": 28 },
+    "close": { "az": 28, "el": 2, "dist": 8.6, "y": 3.3, "fov": 27 },
+    "back": { "az": 236, "el": 9, "dist": 19, "y": 2.35, "fov": 28 }
+  },
+  "portrait": { "clip": "idle", "t": 0.4, "az": 22, "el": 0, "dist": 10.6, "y": 3.45, "fov": 27 },
+  "banner": { "clip": "ability2", "t": 3.02, "az": 44, "el": 7, "dist": 15, "y": 1.9, "x": -0.6, "fov": 30 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Willow", "hex": "#ac8240" },
+      { "name": "Peeled willow", "hex": "#e2d6b4" },
+      { "name": "Leaf", "hex": "#4a8a2c" },
+      { "name": "Hunting red", "hex": "#942a30" },
+      { "name": "Collar gold", "hex": "#e4aa3e" },
+      { "name": "Wisp", "hex": "#58e6d9" }
+    ],
+    "proportions": "On four legs, 2.3 m at the withers and 5.1 m to the tips; the antlers are half of his height. Woven tight at both ends, open in the middle.",
+    "techniques": [
+      "290 cubes at 2 texels per unit on one 512 px atlas, in one draw call",
+      "A real quadruped: four solved limbs with a cannon and hoof each, a four-beat walk and a gallop with a floating phase",
+      "You can look through his ribs, and something looks back",
+      "Eleven tines with a light each, lit one after the other",
+      "Horn, boot, ribbon, broken chain, cloth and sapling swing on their own",
+      "The basket of the last ability is eight jointed rods that shoot up, lean in and get woven"
+    ],
+    "feedback": []
+  }
+}

@@ -57,6 +57,7 @@
     "cinder-habit": { "label": "Cinder Habit", "about": "Black wool, starched linen and soot. What the Ashen Meridian wears when nobody is looking: the gold has been washed off." },
     "salt-stave": { "label": "Salt and Stave", "about": "Swollen oak, rusty hoops, sailcloth and barnacles. Things that floated when the ship did not." },
     "threadbare": { "label": "Threadbare", "about": "Worn velvet, paper patterns, basting stitches and pins. Clothes that are not finished yet, and neither is the wearer." },
+    "leadlight": { "label": "Leadlight", "about": "Stained glass in lead and antique gold, lit from inside. A cathedral window that got up." },
     "moonsilk": { "label": "Moonsilk", "about": "Pale silver, fur and patterned wings. Soft shapes with needle-sharp ends, lit by glowing eyespots." }
   }
 }

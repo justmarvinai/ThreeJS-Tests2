@@ -25,7 +25,7 @@
   // ------------------------------------------------------------------ rig config (per humanoid; override through F.rig({...}))
   const DEF = {
     hips: 'hips', chest: 'chest', arms: { r: ['upperarm_r', 'forearm_r', 'hand_r'], l: ['upperarm_l', 'forearm_l', 'hand_l'] }, legs: { r: ['thigh_r', 'shin_r', 'foot_r'], l: ['thigh_l', 'shin_l', 'foot_l'] },
-    weapon: 'weapon', grip2: [0, -6, 0] /* where the left hand holds the weapon */, grip2Bone: null /* the moving part it holds, e.g. the second half of a pair of shears */, grip: 4 /* left wrist to grip centre: 3.2 * k for F.fist */, pauldrons: { r: 'pauldron_r', l: 'pauldron_l' }, pauldronFollow: .42, wrist: 58, edged: false /* true for axes and hammers: the weapon's +Z is its striking side and must never flip */, chains: [], lag: [], colliders: [],
+    weapon: 'weapon', grip2: [0, -6, 0] /* where the left hand holds the weapon */, grip2Bone: null /* the moving part it holds, e.g. the second half of a pair of shears */, grip: 4 /* left wrist to grip centre: 3.2 * k for F.fist */, limbs: {} /* any number of extra legs: { name: { bones: [upper, lower, footBone or [x, y, z] tip], pole: [x, y, z] } }. Author them bent; that bend is the default pole. on: 'chest' makes a claw or tentacle follow that bone instead of standing in the world */, pauldrons: { r: 'pauldron_r', l: 'pauldron_l' }, pauldronFollow: .42, wrist: 58, edged: false /* true for axes and hammers: the weapon's +Z is its striking side and must never flip */, chains: [], lag: [], colliders: [],
     fists: { l: { fingers_l: [0, 0, 82], fingertips_l: [0, 0, 78], thumb_l: [-20, 0, 40] } },
   };
   F.rig = function (cfg = {}) {
@@ -35,6 +35,7 @@
     const roots = Object.values(B).filter(b => !b.parent);
     const upd = () => roots.forEach(b => b.o.updateMatrixWorld(true));
     upd(); Object.values(B).forEach(b => { b.restW = b.o.matrixWorld.clone(); b.restWQ = b.o.getWorldQuaternion(Q()); b.restWP = b.o.getWorldPosition(new T.Vector3()); });
+    for (const n in C.limbs) { const L = C.limbs[n], [a, b] = L.bones.map(x => B[x]), tip = Array.isArray(L.bones[2]), eA = V(tip ? L.bones[2] : B[L.bones[2]].pivot), end = tip ? eA.clone().sub(V(b.pivot)).applyMatrix4(b.restW) : B[L.bones[2]].restWP.clone(), S = a.restWP, d = end.clone().sub(S).normalize(), k = b.restWP.clone().sub(S), dA = eA.clone().sub(V(a.pivot)).normalize(), kA = V(b.pivot).sub(V(a.pivot)); kA.addScaledVector(dA, -kA.dot(dA)); k.addScaledVector(d, -k.dot(d)); if (k.lengthSq() < .04) k.copy(V(L.pole || [0, 0, -1])).addScaledVector(d, -V(L.pole || [0, 0, -1]).dot(d)); k.normalize(); L.end = end; L.rest = L.pole ? V(L.pole) : k; L.hinge = (kA.lengthSq() < .04 ? d.clone().cross(k) : dA.clone().cross(kA)).normalize().multiplyScalar(-1); /* in the frame the bones were authored in */ }
     F.R = { C, B, upd, roots }; return F.R;
   };
 
@@ -43,7 +44,7 @@
 
   // analytic two-bone IK with explicit hinge so armour never twists unexpectedly
   const limb = (names, target, pole, bendSign) => {
-    const { B } = F.R, a = B[names[0]], b = B[names[1]], c = B[names[2]];
+    const { B } = F.R, a = B[names[0]], b = B[names[1]], c = Array.isArray(names[2]) ? { pivot: names[2] } : B[names[2]];
     const u1 = V(b.pivot).sub(V(a.pivot)), u2 = V(c.pivot).sub(V(b.pivot)), L1 = u1.length(), L2 = u2.length();
     const S = wp(a.o); let d = target.clone().sub(S), D = clamp(d.length(), Math.abs(L1 - L2) + .5, (L1 + L2) * .9985); d.normalize();
     const W = S.clone().addScaledVector(d, D);
@@ -54,7 +55,7 @@
     // hinge: perpendicular to limb plane. rest hinge is +X for arms (flex forward), -X for legs (flex back)
     const h = d.clone().cross(p).normalize().multiplyScalar(-1); // f1 x bendDir where bendDir = -p
     const fr = (pr, hh) => { const y = pr.clone().normalize(), x = hh.clone().addScaledVector(y, -hh.dot(y)).normalize(), z = x.clone().cross(y); return basis(x, y, z); };
-    const h0 = new T.Vector3(bendSign, 0, 0);
+    const h0 = bendSign.isVector3 ? bendSign : new T.Vector3(bendSign, 0, 0);
     const q1 = fr(f1, h).multiply(fr(u1, h0).invert()), q2 = fr(f2, h).multiply(fr(u2, h0).invert());
     setWQ(a, q1); setWQ(b, q2);
     return { E, W, q1, q2, u2 };
@@ -66,6 +67,7 @@
   class Clip {
     constructor(name, o) { this.name = name; Object.assign(this, { length: 1, loop: false, fps: 24 }, o); this.ch = {}; this.layers = []; this.wind = o.wind || {}; }
     key(c, t, v, e = 'io2') { (this.ch[c] = this.ch[c] || []).push({ t, v, e }); return this; }
+    // x:{limb:[offset of its foot]}, xr:{limb:[foot turn]}, xw:{limb: 1 planted .. 0 free, then r: turns its bones}, xg:{limb with `on`: 0 follows that bone .. 1 stays put in the world}
     // pose(t, {...}, ease): hips:{p,r}, spine/chest/neck/head:[x,y,z], rh:{p,d,e}, lh:{p,f,n}, lg, rw, lw, fr/fl:{p,r}, er/el:[pole], kr/kl:deg, r:{bone:[..]}, p:{bone:[..]}, s:{bone:[..]|n}
     pose(t, o, e) {
       const k = (c, v, q) => { this.key(c, t, v, (o.e && o.e[c.split(':')[0]]) || e || 'io2'); };
@@ -76,6 +78,7 @@
         else if (n === 'lh') { if (v.p) k('lh.p', v.p); if (v.f) k('lh.q', F.handQ(v.f, v.n, -1)); }
         else if (n === 'fr' || n === 'fl') { if (v.p) k(n + '.p', v.p); if (v.r) k(n + '.r', v.r); }
         else if (n === 'hips') { if (v.p) k('hips.p', v.p); if (v.r) k('hips.r', v.r); }
+        else if (n === 'x' || n === 'xr' || n === 'xw' || n === 'xg') for (const b in v) k(n + ':' + b, v[b]);
         else if (n === 'r' || n === 'p' || n === 's') for (const b in v) k(n + ':' + b, typeof v[b] === 'number' ? [v[b], v[b], v[b]] : v[b]);
         else k(['lg', 'rw', 'lw', 'kr', 'kl', 'er', 'el', 'cloth'].includes(n) ? n : 'r:' + n, v);
       }
@@ -112,6 +115,10 @@
       limb(L, tgt, fwd, -1);
       setWQ(foot, Q().setFromEuler(new T.Euler(fr[0] * D2R, fr[1] * D2R, fr[2] * D2R, 'YXZ')).multiply(foot.restWQ));
     });
+    // extra limbs
+    for (const n in C.limbs) { const L = C.limbs[n], w = g('xw:' + n, 1); if (w <= 0) continue; const a = B[L.bones[0]], b = B[L.bones[1]], ft = Array.isArray(L.bones[2]) ? null : B[L.bones[2]], pb = B[a.parent], turn = wq(pb.o).multiply(pb.restWQ.clone().invert()), fa = a.o.quaternion.clone(), fb = b.o.quaternion.clone(), ff = ft && ft.o.quaternion.clone(), fr = g('xr:' + n, [0, 0, 0]), whole = g('whole', null), on = L.on && B[L.on], gw = on ? g('xg:' + n, 0) : 1, tv = L.end.clone().add(V(g('x:' + n, [0, 0, 0]))), oq = Q(); if (on && gw < 1) { tv.lerpVectors(tv.clone().applyMatrix4(on.o.matrixWorld.clone().multiply(on.restW.clone().invert())), tv, gw); oq.copy(slerpU(wq(on.o).multiply(on.restWQ.clone().invert()), Q(), gw)); }
+      limb(L.bones, tv, L.rest.clone().applyQuaternion(turn), L.hinge); if (ft) { const q = Q().setFromEuler(new T.Euler(fr[0] * D2R, fr[1] * D2R, fr[2] * D2R, 'YXZ')); if (on) q.premultiply(oq); else if (whole) q.premultiply(whole); setWQ(ft, q.multiply(ft.restWQ)); }
+      if (w < 1) { a.o.quaternion.copy(fa.slerp(a.o.quaternion, w)); b.o.quaternion.copy(fb.slerp(b.o.quaternion, w)); if (ft) ft.o.quaternion.copy(ff.slerp(ft.o.quaternion, w)); a.o.updateMatrixWorld(true); } }
     // arms
     const chest = B[C.chest]; const Dm = chest.o.matrixWorld.clone().multiply(chest.restW.clone().invert()), Dq = wq(chest.o).multiply(chest.restWQ.clone().invert());
     const toWorld = (p, w) => { const v = V(p); const a = v.clone().applyMatrix4(Dm); return a.lerp(v, w); }, toWorldQ = (q, w) => slerpU(Dq.clone().multiply(q), q, w);
@@ -217,6 +224,10 @@
     st.add('r:spine', [0, -Math.cos(w) * o.hipYaw * .7, -Math.sin(w + .3) * o.hipRoll * .6]); st.add('r:chest', [Math.sin(2 * w + 1) * o.nod, -Math.cos(w - .25) * o.hipYaw * 1.1, 0]); st.add('r:head', [-Math.sin(2 * w + .6) * o.nod, Math.cos(w - .3) * o.hipYaw * .75, 0]);
     st.add('lh.p', [Math.cos(w) * o.arm * -.12, Math.abs(Math.cos(w)) * o.arm * .12, Math.cos(w - .2) * o.arm]); st.add('rh.p', [0, Math.sin(2 * w) * o.arm * .09, -Math.cos(w - .3) * o.arm * o.swordArm]);
   };
+  // walks on any number of limbs. o.legs = { name: phase 0..1 }, dir = [x, z] travel direction (default forward), duty, stride and lift as in F.gait
+  F.scuttle = (L, o) => (t, st) => {
+    const [dx, dz] = o.dir || [0, -1]; for (const n in o.legs) { let u = (t / L * (o.times || 1) + o.legs[n]) % 1; if (u < 0) u += 1; let k, y = 0; if (u < o.duty) k = 1 - 2 * u / o.duty; else { const e = (u - o.duty) / (1 - o.duty), s = e * e * (3 - 2 * e); k = -1 + 2 * s; y = o.lift * Math.sin(Math.PI * e); } st.add('x:' + n, [dx * o.stride * k, y, dz * o.stride * k]); if (o.roll) st.add('xr:' + n, [u < o.duty ? 0 : -o.roll * Math.sin(Math.PI * Math.min(1, (u - o.duty) / (1 - o.duty) * 1.5)), 0, 0]); }
+  };
   // slow idle breathing through hips, spine, head and hands. L = clip length, k = amount
   F.breathe = (L, k = 1) => (t, st) => {
     const n = Math.max(1, Math.round(L / 4)), w = Math.PI * 2 * n / L, b = Math.sin(t * w - .4), b2 = Math.sin(t * w - 1.1);
@@ -238,6 +249,7 @@
     const rel = (rest, off) => at(rest.clone().add(V(off))).sub(rest).toArray(), turn = (r, order) => { const e = new T.Euler().setFromQuaternion(q.clone().multiply(Q().setFromEuler(new T.Euler(r[0] * D2R, r[1] * D2R, r[2] * D2R, order))), order); return [e.x * R2D, e.y * R2D, e.z * R2D]; };
     st.set('hips.p', rel(B[C.hips].restWP, st.get('hips.p', [0, 0, 0]))); st.set('hips.r', turn(st.get('hips.r', [0, 0, 0]), 'ZYX')); st.set('whole', q);
     for (const s of ['r', 'l']) { const L = C.legs[s]; if (!L) continue; st.set('f' + s + '.p', rel(B[L[2]].restWP, st.get('f' + s + '.p', [0, 0, 0]))); st.set('f' + s + '.r', turn(st.get('f' + s + '.r', [0, 0, 0]), 'YXZ')); }
+    for (const n in C.limbs) if (!C.limbs[n].on) st.set('x:' + n, rel(C.limbs[n].end, st.get('x:' + n, [0, 0, 0])));
     for (const [h, w] of [['rh', 'rw'], ['lh', 'lw']]) if (st.get(w, 0) > .999 && st.get(h + '.p')) { st.set(h + '.p', at(V(st.get(h + '.p'))).toArray()); const k = st.get(h + '.q'); if (k) st.set(h + '.q', q.clone().multiply(k)); }
   };
   const axisTurn = (keys, axis, pivot) => { const f = Array.isArray(keys) ? F.track(keys) : keys, ax = V(axis).normalize(); return F.carry(t => { const d = f(t); return Math.abs(d) < 1e-3 ? null : { q: Q().setFromAxisAngle(ax, d * D2R), pivot }; }); };

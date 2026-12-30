@@ -1,0 +1,105 @@
+{
+  "name": "Olibane",
+  "title": "The Thurifer",
+  "rarity": "rare",
+  "faction": "ashen-meridian",
+  "roles": ["support"],
+  "style": "cinder-habit",
+  "tagline": "The prayer is optional. Ducking is not.",
+  "tags": ["censer", "chain", "smoke", "crescent", "support"],
+  "added": "2026-12-30",
+  "stage": "last-noon",
+  "quote": "Hold still. This is good for you.",
+  "lore": [
+    "The great censer hung from the cathedral roof on ninety metres of chain, and it took eight men to swing it. When the roof came down, the chain was eleven links long and there was one woman left who knew the rhythm. She has not put it down since. She says it is easier to keep a thing moving than to start it again.",
+    "Olibane keeps the time of day: smoke at dawn, smoke at noon, smoke for the dead, although nobody can see any more which is which. The crescent on her head is a promise. If the sun will not come back, she will begin with something smaller."
+  ],
+  "stats": { "Health": 16110, "Attack": 1015, "Defense": 893, "Speed": 103, "Accuracy": 80, "Resistance": 95 },
+  "abilities": [
+    {
+      "name": "Heavy Swinger",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Once around her head and down on one enemy. Has a 40% chance to put a Burn on them for two turns.",
+      "icon": [
+        "......##...",
+        "....#...#..",
+        "...#.....#.",
+        "...#.......",
+        "....#......",
+        ".....#.....",
+        "....###....",
+        "...#.#.#...",
+        "...##.##...",
+        "....###...."
+      ]
+    },
+    {
+      "name": "Breathe In",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Three great swings through the ranks of her own team. Raises the Attack of all allies for two turns and makes them immune to new debuffs for one.",
+      "icon": [
+        "..#...#....",
+        "...#...#...",
+        "..#...#....",
+        ".#...#...#.",
+        "..#...#...#",
+        "...#...#...",
+        ".#########.",
+        "..#.#.#.#..",
+        "...#####...",
+        "....###...."
+      ]
+    },
+    {
+      "name": "Full Circle",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "Turns three times with the censer at arm’s length, then lets it land. Hits all enemies and extends every buff on her allies by one turn.",
+      "icon": [
+        "...#####...",
+        "..#.....#..",
+        ".#...##..#.",
+        "#...####..#",
+        "#...####..#",
+        "#....##...#",
+        ".#.......#.",
+        "..#.....##.",
+        "...####.##.",
+        "........##."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": -18, "el": 4, "dist": 17, "y": 2.15, "fov": 27 },
+    "close": { "az": -10, "el": 1, "dist": 8.4, "y": 2.95, "fov": 27 },
+    "back": { "az": 200, "el": 8, "dist": 17, "y": 2.15, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 4.2, "az": 2, "el": -1, "dist": 7.2, "y": 3.2, "fov": 27 },
+  "banner": { "clip": "ability1", "t": 1.42, "az": -14, "el": 2, "dist": 12.6, "y": 2.2, "x": -1.5, "fov": 27 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Ash linen", "hex": "#dcd2c4" },
+      { "name": "Copper", "hex": "#cf7434" },
+      { "name": "Smoke veil", "hex": "#6c4c90" },
+      { "name": "Soot", "hex": "#272132" },
+      { "name": "Live coal", "hex": "#ff6a1e" },
+      { "name": "Harness leather", "hex": "#4e2b19" }
+    ],
+    "proportions": "Six and a half heads and broad in the shoulder. 3.4 m to the cap, 4.4 m to the tips of the crescent. The ball is 80 cm across, wider than her waist, on 60 cm of chain.",
+    "techniques": [
+      "152 cubes at 2 texels per unit on one 512 px atlas",
+      "Lozenges are cut into the copper by the texture and show a burning core behind the cage",
+      "The chain is simulated: it follows the fist with a delay, so the ball always arrives last",
+      "Every pose leans away from the ball; the walk cycle starts in the ball and ends in the feet",
+      "The hem darkens with real distance to the floor, as if she had been standing in ash",
+      "A crescent of thirteen tapered beams"
+    ],
+    "feedback": []
+  }
+}

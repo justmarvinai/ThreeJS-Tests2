@@ -78,7 +78,7 @@ Clips named idle, walk, run, loop, fly or stun repeat. death and victory hold th
 | `spikes` | Shards rising from the ground | `count`, `arc`, `radius`, `height`, `wave` |
 | `flash` | Point light, and screen flash with `screen` | `intensity`, `distance`, `screen` |
 | `world`, `emissive`, `time` | Darken the stage, brighten the body, slow time | `dim`, `to`, `scale` |
-| `camera`, `shake` | Ability shot, camera shake | `az`, `el`, `dist`, `at`, `fov`, `roll`; `amp` |
+| `camera`, `shake` | Ability shot, camera shake | `az`, `el`, `dist`, `at` `[x, y, z]` (or just `y` and `x`, as in `views`; left out it is 1.7 m), `fov`, `roll`; `amp` |
 
 Easy to get wrong:
 
@@ -86,7 +86,11 @@ Easy to get wrong:
 - With `flat: true` the champion's right hand is at **negative** `x`. On a bone, offsets follow the bone.
 - A `ring` lies flat. `rot: [0, 0, 0]` with `ground: false` stands it up facing forward, and `move` pushes it on.
 - Orbs, streams and lights shrink with the scale of their bone, so a flame scaled to nothing takes its light with it.
-- Point lights stay low: intensity 2 to 4 for lights that never stop, 10 to 38 for hits.
+- Point lights stay low: intensity .5 to 2 for lights that never stop, 3 to 10 for hits, more only for ultimates. A light that never stops, close to a pale plate, burns a hole into it. Put hit lights 2.5 to 3 m in front of the champion.
+- Smoke is `burst` or `stream` with `debris: true`. Without it, glow 0 turns the puffs black.
+- `beam` ends at `toPos`. Dark `spikes` on a dark stage look like dead branches; a `burst` with a narrow cone upwards reads better.
+- Trails across a thrown object look like a second object. For something flying, use a `stream` on its bone.
+- Champions are up to 5.5 m tall. Set the height of the ability camera (`y` or `at`), and look at the ability through its own camera.
 
 ## Blockbench toolkit notes
 
@@ -95,12 +99,19 @@ Easy to get wrong:
 - `forge.js` painters: flat, plate, gilt, cloth, scale, carved, glow, leather, wrap, wood, quilt, weave, fur, patina. For a pattern that runs across many boxes (a wing), use the `paint` option and work from `p.pos`. See Velisande's recipe.
 - The atlas may have any size. Blockbench pads textures to a power of two on export; `asset:build` undoes that.
 - Modelling helpers: `F.local(bone, [x, y, z])` authors a weapon around its own origin. `F.fist(box, bone, wrist, mat, k)` makes a closed hand; whatever it holds runs through the wrist point minus 3.2 k. `F.raise(n)` stands everything after it n units higher (stilts, riders), `F.raise(0)` ends that.
+- Shortcuts for `model.js`: `F.palette({ name: 'dark … light' })` with 6 to 8 hex colours without `#`, `F.materials({ … })`, `F.beam(bone, name, from, to, w, d, mat)` for a box between two points (its length runs along the box's own Y).
+- Atlas full? Mark hidden faces with `skip` and large plain boxes with `coarse` before making anything smaller.
+- `paint` runs after emblems are drawn. Leave their pixels alone with `if (p.c.ramp !== 'base') return;`. The `glow` painter draws a plus on tiny faces; for eyes use `paint: p => { p.c.t = .5; }`.
 - `quilt` needs `patches`, `cell` and `shared` on the material.
 - `ao: 'none'` on a bone keeps scarves, lanterns and upper arms free of baked shadow.
 - `F.rig({ edged: true })`: the weapon's +Z is the striking side and never turns round. `rw: 1` in a pose keeps a weapon where it is while the body leans; use it for staffs and long weapons.
 - Rig options: `grip` is the distance from the left wrist to the middle of the grip (3.2 k for `F.fist`). `grip2Bone` lets the left hand hold a moving part of the weapon, such as the second half of a pair of shears.
 - Cloth: chains with the same `sheet` hold together. `closed: true` joins the last strip to the first (a skirt), `stretch` is how far neighbours may spread (1.24 for a wide skirt). `F.legCaps(x, hip, knee, ankle, r1, r2)` makes the leg colliders it hangs on.
 - Motion helpers: `F.mix(pose, change)` for small variations, `F.track([[t, v], …])` for one value over time, `F.spin(keys)` to turn on the spot, `F.topple(keys, axis, pivot)` to fall or roll as one stiff body, `F.carry(fn)` for anything in between. All three take the planted feet along.
+- More or fewer legs than two: give `F.rig` `limbs: { name: { bones: [upper, lower, end], pole } }` and set where each foot stands with `x: { name: [x, y, z] }` in a pose. `xr` turns the foot. `xw` is 1 while the foot is planted and 0 when the limb hangs free and `r` turns its bones. `on: 'chest'` makes a limb follow a bone (a third arm); `xg: 1` keeps it in place in the world instead. `F.scuttle(length, { legs, duty, stride, lift, dir })` walks them, also sideways. `legs: {}` and `arms: {}` switch the standard ones off. Examples: Ambry, Carronade, Ottavo, Withy, Tarantelle.
+- Limbs around a ring (skirt, sleeves, spider legs): rotate the bones at rest and use `F.mix` with a function of the angle, not eight written poses.
+- Things that change places (a tambourine that is dropped, a cocoon, a wall) are separate bones scaled to .001. Key `.001` right before they appear, and `1` again right before they go, or they grow and shrink the whole time.
+- A prop that turns with the body (Pipette's stool) needs `F.carry` around the same pivot, or it stays behind.
 - Hide a part with `s: { bone: [.001, .001, .001] }`. Such parts still show in a plain preview and count towards `stats.height`, so judge them with `POSE`.
 - A channel runs from its last key to its next key, however far apart. Repeat a value (a hold key) right before it is meant to change, or hands and doors drift.
 - `kr` and `kl` are the directions the knees point: 0 forward, positive outward, 180 backward (birds, crickets).
@@ -132,7 +143,7 @@ Measured on that PC at 3440 pixels wide, 180 Hz screen (share of the graphics ca
 | Now, resting | 8 to 10 % at 30 fps | 44 to 55 W |
 | Off screen | 0 % | 48 W |
 
-Per champion, measured 2026-12-30 with `load.mjs`: Vorhelion 20 %, Ottilie 19 %, Bobbin 18 %, Kilder 17 %, Hernshaw 15 % (the last four during their ability). The uncommons, during their ability: Tallis 19 %, Aldous 18 %, Constance 17 %, Oona, Posy and Crispin 16 %, Paddock 15 %. The frame rate in this test moves between 52 and 60 with whatever else the PC is doing, so always measure an older champion next to a new one.
+Per champion, measured 2026-12-30 with `load.mjs`: Vorhelion 20 %, Ottilie 19 %, Bobbin 18 %, Kilder 17 %, Hernshaw 15 % (the last four during their ability). The uncommons, during their ability: Tallis 19 %, Aldous 18 %, Constance 17 %, Oona, Posy and Crispin 16 %, Paddock 15 %. The new rares, during an ability: Olibane 19 %, Ambry 19 %, Lancet and Hyssop 19 %, Dodman, Mawkin, Quern and Carronade 18 %, Rackett, Lucan and Tarantelle 17 %, Ottavo 17 %, Withy 16 %, Pipette 15 % (Vorhelion in the same session: 21 %). The frame rate in this test moves between 52 and 60 with whatever else the PC is doing, so always measure an older champion next to a new one. If the frame rate drops below 50 and the shares look too good, another program has the card: check `nvidia-smi` and measure again.
 
 Other programs were running, so compare the shares rather than the watts.
 

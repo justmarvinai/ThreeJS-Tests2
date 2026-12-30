@@ -25,7 +25,7 @@ export class AssetModel {
     // the emissive map is only used inside a node, so the material does not know it: keep a list for dispose()
     for (const t of [s.map, s.normalMap, s.roughnessMap, s.metalnessMap, s.emissiveMap, s.aoMap]) if (t) this.maps.add(t);
     // summon: a front of blocky cells climbs the body, burning at its edge
-    const cell = floor(positionWorld.mul(14)), n = hash(cell.x.mul(17).add(cell.y.mul(59)).add(cell.z.mul(113)).add(5000)).mul(.55).add(mx_noise_float(cell.mul(.21)).mul(.35)), front = this.reveal.mul(top + 1.6).sub(.8), d = front.sub(positionWorld.y).add(n.sub(.3).mul(.9));
+    const cell = floor(positionWorld.mul(14)), n = hash(cell.x.mul(17).add(cell.y.mul(59)).add(cell.z.mul(113)).add(5000)).mul(.55).add(mx_noise_float(cell.mul(.21)).mul(.35)), /* once it is over nothing may be cut off, however high a champion jumps */ front = this.reveal.mul(top + 1.6).sub(.8).add(step(.999, this.reveal).mul(1000)), d = front.sub(positionWorld.y).add(n.sub(.3).mul(.9));
     m.maskNode = d.greaterThan(0); const burn = smoothstep(.32, 0, d).mul(step(this.reveal, .999));
     const fres = pow(float(1).sub(clamp(abs(dot(normalize(positionView.negate()), normalView)), 0, 1)), 3);
     // the optimiser drops single-colour textures and keeps their value as a factor, so any map can be missing (a prop without glow has no emissive map)

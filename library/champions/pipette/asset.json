@@ -1,0 +1,105 @@
+{
+  "name": "Pipette",
+  "title": "The Court Physician",
+  "rarity": "rare",
+  "faction": "moth-court",
+  "roles": ["vitality"],
+  "style": "moonsilk",
+  "tagline": "The doctor will see you now. The doctor has seen you for some time.",
+  "tags": ["mosquito", "doctor", "syringe", "blood", "healer"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "You will feel a small scratch. I shall feel wonderful.",
+  "lore": [
+    "Nobody at the Moth Court falls ill. They are a little pale now and then, and a little tired, and then they send for Pipette. She arrives sitting down, looks at the chart, and prescribes something red.",
+    "She has only ever had one remedy, and she makes it herself, out of other people. What she takes from one patient she carries to the next in the lamp under her coat. She keeps very little of it. Business has been excellent for three hundred years."
+  ],
+  "stats": { "Health": 20490, "Attack": 806, "Defense": 936, "Speed": 100, "Accuracy": 44, "Resistance": 62 },
+  "abilities": [
+    {
+      "name": "This Won't Hurt",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Rolls up to one enemy and takes a sample. Heals her for 25% of the damage dealt. It does hurt.",
+      "icon": [
+        ".........#.",
+        "........#..",
+        ".......#...",
+        "....###....",
+        "...####....",
+        "..#####....",
+        "..####.....",
+        ".#.##......",
+        "#.#........",
+        ".#........."
+      ]
+    },
+    {
+      "name": "A Small Scratch",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 3,
+      "text": "Crosses the room, puts her nose into one enemy and drinks. The healthier the enemy, the harder it hits. Half of what she took goes to the ally with the least Health.",
+      "icon": [
+        "..###......",
+        ".#####.....",
+        ".#####.....",
+        "..#####....",
+        ".....###...",
+        "......##...",
+        ".......##..",
+        "........#..",
+        ".........#.",
+        "..........#"
+      ]
+    },
+    {
+      "name": "Take Twice Nightly",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "Gets up, which is rare, and doses the whole team. Heals all allies by 15% of her max Health now and again on their next turn, and removes one bad effect from each.",
+      "icon": [
+        ".....#.....",
+        "....###....",
+        "....###....",
+        "...#####...",
+        "..#######..",
+        "..#.#####..",
+        ".##.######.",
+        ".##..#####.",
+        "..##.####..",
+        "...#####..."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 30, "el": 6, "dist": 21, "y": 2.55, "fov": 29 },
+    "close": { "az": 22, "el": 3, "dist": 10.8, "y": 3.4, "fov": 28 },
+    "back": { "az": 206, "el": 11, "dist": 21, "y": 2.5, "fov": 29 }
+  },
+  "portrait": { "clip": "idle", "t": 3.3, "az": 26, "el": 2, "dist": 12.4, "y": 3.5, "fov": 27 },
+  "banner": { "clip": "ability2", "t": 2.75, "az": 22, "el": 3, "dist": 22, "y": 4.1, "x": -2, "fov": 34 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Doctor's white", "hex": "#cac6de" },
+      { "name": "Tiger black", "hex": "#1a1626" },
+      { "name": "Ash lilac skin", "hex": "#d2bcd2" },
+      { "name": "Garnet eye", "hex": "#9a1634" },
+      { "name": "Moon silver", "hex": "#b4b4cc" },
+      { "name": "Lamp red", "hex": "#ff3355" }
+    ],
+    "proportions": "5.1 m to the tips of the feelers, 3.4 m of it sitting down. The knees are higher than the seat and wider than the shoulders.",
+    "techniques": [
+      "188 cubes at 2 texels per unit on one 512 px atlas, in one draw call",
+      "The belly is a glass lamp that beats like a heart and fills up while she drinks",
+      "The syringe has a plunger and a level that move together",
+      "Two long legs are planted limbs, so the stool rolls while the feet stay put",
+      "Spins with everything she has: stool, coat, feelers and syringe turn as one",
+      "Bands on legs and arms are painted across the joints like the markings of a tiger mosquito"
+    ],
+    "feedback": []
+  }
+}

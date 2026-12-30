@@ -1,0 +1,105 @@
+{
+  "name": "Lancet",
+  "title": "The Broken Window",
+  "rarity": "rare",
+  "faction": "ashen-meridian",
+  "roles": ["attack"],
+  "style": "leadlight",
+  "tagline": "There is nobody in the armour. There is only light.",
+  "tags": ["stained glass", "knight", "greatsword", "cathedral", "hollow"],
+  "added": "2026-12-30",
+  "stage": "last-noon",
+  "quote": "Do not look at me. Look through.",
+  "lore": [
+    "The great east window of the cathedral took ninety years to make and one evening to break. The light that was passing through it at that moment had nowhere to go, so it stayed. It got up out of the pieces, put them on, and took the tallest lancet with it as a sword.",
+    "He has never been whole. A pane is missing from his chest, most of his left arm is only the frame, and half of his face looked at the sun when it went out. He checks every evening whether the glass has grown back. It has not, but it is a good arm to look through."
+  ],
+  "stats": { "Health": 14520, "Attack": 1342, "Defense": 780, "Speed": 104, "Crit rate": 20, "Crit damage": 65 },
+  "abilities": [
+    {
+      "name": "Tracery",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Cuts one enemy twice. If the first cut is critical, the second ignores 30% of their Defense.",
+      "icon": [
+        ".....#.....",
+        "....###....",
+        "...#.#.#...",
+        "...#.#.#...",
+        "...#####...",
+        "...#.#.#...",
+        "...#.#.#...",
+        "...#####...",
+        "...#.#.#...",
+        "...#####..."
+      ]
+    },
+    {
+      "name": "Refraction",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Holds the blade into the light and lets it fall apart into colours. Hits all enemies; each of them catches one: blue decreases Speed, rose decreases Defense, amber leaves a Burn. All for two turns.",
+      "icon": [
+        ".....#.....",
+        ".....#.....",
+        "....###....",
+        "...#...#...",
+        "..#.....#..",
+        ".#########.",
+        "..#..#..#..",
+        ".#...#...#.",
+        "#....#....#",
+        "#....#....#"
+      ]
+    },
+    {
+      "name": "Every Piece of Me",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "Breaks on purpose, passes through everything in the way and is whole again above one enemy. A very heavy hit that cannot be blocked or shielded. If it defeats them, Lancet cannot be targeted until his next turn.",
+      "icon": [
+        "#...#...#..",
+        ".#..#..#...",
+        "..#...#....",
+        "....#......",
+        "##.###.###.",
+        "....#......",
+        "..#...#....",
+        ".#..#..#...",
+        "#...#...#..",
+        "..........."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": -16, "el": 4, "dist": 18.4, "y": 2.75, "fov": 27 },
+    "close": { "az": -8, "el": 1, "dist": 8, "y": 3, "fov": 27 },
+    "back": { "az": 198, "el": 8, "dist": 18.4, "y": 2.75, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 0.2, "az": -10, "el": 0, "dist": 7.6, "y": 3.25, "fov": 27 },
+  "banner": { "clip": "ability1", "t": 1.5, "az": -36, "el": 2, "dist": 12.5, "y": 2.5, "x": -0.6, "fov": 27 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Cobalt glass", "hex": "#3857e0" },
+      { "name": "Violet glass", "hex": "#7b4bd0" },
+      { "name": "Rose glass", "hex": "#da3d69" },
+      { "name": "Amber glass", "hex": "#eba231" },
+      { "name": "Lead", "hex": "#3a4354" },
+      { "name": "Antique gold", "hex": "#a97c30" }
+    ],
+    "proportions": "Seven heads, lean and square: 3.9 m to the finial, 5.4 m to the tip of the blade. A pointed arch for a head, half a rose window on one shoulder and splinters on the other.",
+    "techniques": [
+      "201 cubes at 2 texels per unit on one 512 px atlas",
+      "Leaded glass is painted as one lattice that runs on across neighbouring cubes, with polished glass between matt lead",
+      "The rose window on chest and shoulder is computed from the angle and distance of each pixel",
+      "The waist, one forearm and one side of the chest are open, so you see the light inside him",
+      "The sword runs from night at the hilt to dawn at the tip",
+      "He moves like glass: still, sudden, still, with a short ringing after every stop"
+    ],
+    "feedback": []
+  }
+}

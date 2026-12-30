@@ -1,0 +1,105 @@
+{
+  "name": "Ottavo",
+  "title": "The Choirmaster",
+  "rarity": "rare",
+  "faction": "drowned-choir",
+  "roles": ["support"],
+  "style": "tidebound",
+  "tagline": "Eight sleeves. The tailor charged for four.",
+  "tags": ["octopus", "conductor", "choir", "music", "support"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "Again. From the shipwreck.",
+  "lore": [
+    "A choir needs somebody who can point at everyone at once. The Drowned Choir held auditions and Ottavo, who has eight arms and three hearts and no patience, was the only candidate who corrected the examiners.",
+    "He keeps the beat with a tuning fork taller than most sailors, wears a wig because the office requires it, and has never explained why it does not fit. He knows what becomes of conductors who strike the floor too hard. He is very careful with his feet, of which he has six."
+  ],
+  "stats": { "Health": 16680, "Attack": 925, "Defense": 1090, "Speed": 103, "Accuracy": 44, "Resistance": 72 },
+  "abilities": [
+    {
+      "name": "On the Beat",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "One strike with the foot of the staff. Damages one enemy; the ally with the emptiest turn meter comes in on the beat and gains 10%.",
+      "icon": [
+        ".##.....##.",
+        ".##.....##.",
+        ".##.....##.",
+        ".##.....##.",
+        ".#########.",
+        "..#######..",
+        ".....#.....",
+        ".....#.....",
+        ".....#.....",
+        ".....#....."
+      ]
+    },
+    {
+      "name": "In Four Parts",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Four clams come up and sing, one voice for each ally: attack, defense, speed and accuracy, dealt out to whoever needs which. Each lasts two turns.",
+      "icon": [
+        "...########",
+        "...########",
+        "...#......#",
+        "...#......#",
+        "...#......#",
+        "...#......#",
+        ".###....###",
+        "####...####",
+        "####...####",
+        ".##.....##."
+      ]
+    },
+    {
+      "name": "Fermata",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 6,
+      "text": "Holds the note for as long as he likes. All strengthening effects on allies last one turn longer, and enemies lose 20% of their turn meter waiting for it to end.",
+      "icon": [
+        "...#####...",
+        "..#######..",
+        ".###...###.",
+        ".##.....##.",
+        "##.......##",
+        "##.......##",
+        "##..###..##",
+        "##..###..##",
+        "....###....",
+        "..........."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 30, "el": 7, "dist": 18.4, "y": 2.2, "fov": 28 },
+    "close": { "az": 22, "el": 3, "dist": 8.8, "y": 2.95, "fov": 28 },
+    "back": { "az": 208, "el": 12, "dist": 18.4, "y": 2.1, "fov": 28 }
+  },
+  "portrait": { "clip": "idle", "t": 4.6, "az": 20, "el": 2, "dist": 11, "y": 2.75, "fov": 27 },
+  "banner": { "clip": "ability2", "t": 2.7, "az": 18, "el": 5, "dist": 16, "y": 2.4, "x": -1.1, "fov": 31 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Ochre skin", "hex": "#bc802c" },
+      { "name": "Mulberry velvet", "hex": "#802650" },
+      { "name": "Lace", "hex": "#eeedf4" },
+      { "name": "Brass", "hex": "#e2ae3c" },
+      { "name": "Powdered wig", "hex": "#f2f1f5" },
+      { "name": "Ring blue", "hex": "#1c5cff" }
+    ],
+    "proportions": "A bell of eight sleeves, 4 m across the floor, with an egg of a head on top that takes up almost half of his height.",
+    "techniques": [
+      "222 cubes at 2 texels per unit on one 512 px atlas, in one draw call",
+      "The rings of a blue-ringed octopus are his light: they swell when a note is held",
+      "Every arm has a sleeve, braid and a lace cuff; the floor arms are authored once and turned round the body",
+      "The mantle breathes, tenses and, at the end, deflates",
+      "Heavy lids and white brows do the acting",
+      "Four clams with a pearl that sings, each with its own colour and pitch"
+    ],
+    "feedback": []
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "always": [
+      {"t":0,"type":"flash","bone":"shell","pos":[1,1.1,0.4],"color":"#7affae","intensity":1.8,"distance":3,"not":["death"]}
+  ],
+  "clips": {
+    "idle": [
+      {"t":0,"dur":6.4,"type":"stream","bone":"seg4","pos":[0,0,0.4],"rate":3,"shape":"ring","radius":0.34,"speed":[0,0.05],"up":[0,0.04],"size":[0.03,0.075],"life":[0.7,1.5],"colors":["#8affb0","#d8ffe4","#4ae08c","#b8ffd0"],"glow":0.7,"gravity":0,"drag":2}
+    ],
+    "walk": [
+      {"t":0,"dur":2,"type":"stream","bone":"seg4","pos":[0,0,0.4],"rate":14,"shape":"ring","radius":0.34,"speed":[0,0.05],"up":[0,0.04],"size":[0.03,0.075],"life":[0.7,1.5],"colors":["#8affb0","#d8ffe4","#4ae08c","#b8ffd0"],"glow":0.7,"gravity":0,"drag":2}
+    ],
+    "run": [
+      {"t":0,"dur":1,"type":"stream","bone":"seg4","pos":[0,0,0.4],"rate":46,"shape":"ring","radius":0.34,"speed":[0,0.05],"up":[0,0.04],"size":[0.03,0.075],"life":[0.6,1.2],"colors":["#8affb0","#d8ffe4","#4ae08c","#b8ffd0"],"glow":0.7,"gravity":0,"drag":2},
+      {"t":0,"dur":1,"type":"stream","bone":"seg0","pos":[0,0.05,-0.7],"rate":24,"shape":"cone","angle":60,"dir":[0,0.5,1],"radius":0.3,"speed":[0.6,1.6],"size":[0.02,0.06],"life":[0.3,0.6],"colors":["#c8e8dc","#8ac0ac","#e8fff4"],"glow":0.3,"gravity":4,"drag":1}
+    ],
+    "attack": [
+      {"t":0.1,"dur":1.1,"type":"stream","bone":"seg4","pos":[0,0,0.4],"rate":40,"shape":"ring","radius":0.34,"speed":[0,0.05],"up":[0,0.04],"size":[0.03,0.075],"life":[0.7,1.5],"colors":["#8affb0","#d8ffe4","#4ae08c","#b8ffd0"],"glow":0.7,"gravity":0,"drag":2},
+      {"t":0.92,"type":"burst","flat":true,"pos":[0,0.04,0.4],"count":18,"shape":"ring","radius":0.5,"speed":[0.4,1.6],"up":[0.1,0.5],"size":[0.025,0.075],"life":[0.5,1.1],"colors":["#5a6a58","#3e4c40","#7a8a70"],"debris":true,"gravity":3,"drag":2.2},
+      {"t":0.86,"dur":0.16,"type":"trail","from":"ltip","bone":"ltip","a":[-0.16,0.1,0],"b":[0.16,0.1,0],"life":0.2,"color":"#1f9a5c","hot":"#f0fff6","glow":0.9},
+      {"t":0.98,"type":"burst","flat":true,"pos":[-0.1,1.9,3.3],"count":30,"shape":"cone","angle":50,"dir":[0,0.2,1],"speed":[2,6],"size":[0.025,0.07],"life":[0.2,0.6],"colors":["#ffffff","#e4fff0","#a8ffc8"],"glow":1.7,"gravity":3,"drag":1.4},
+      {"t":0.98,"type":"burst","flat":true,"pos":[-0.1,1.9,3.2],"count":18,"shape":"ball","radius":0.15,"speed":[1.4,4],"up":[0.4,2],"size":[0.03,0.1],"life":[0.5,1],"colors":["#eee6c4","#34866a","#fbf7e2"],"glow":0,"debris":true,"gravity":7,"drag":0.8},
+      {"t":0.98,"type":"ring","flat":true,"pos":[-0.1,1.9,3.1],"r0":0.15,"r1":0.9,"dur":0.34,"width":0.24,"color":"#1f9a5c","hot":"#e8fff0","glow":1,"ground":false,"rot":[0,0,0]},
+      {"t":1.04,"type":"ring","flat":true,"pos":[-0.1,1.9,3.4],"r0":0.15,"r1":1.3,"dur":0.34,"width":0.24,"color":"#1f9a5c","hot":"#e8fff0","glow":1,"ground":false,"rot":[0,0,0]},
+      {"t":1.1,"type":"ring","flat":true,"pos":[-0.1,1.9,3.7],"r0":0.15,"r1":1.7000000000000002,"dur":0.34,"width":0.24,"color":"#1f9a5c","hot":"#e8fff0","glow":1,"ground":false,"rot":[0,0,0]},
+      {"t":0.98,"type":"flash","flat":true,"pos":[-0.1,2,2.9],"dur":0.2,"color":"#c8ffe0","intensity":6,"distance":6},
+      {"t":0.98,"type":"time","scale":0.08,"dur":0.08,"in":0.005,"out":0.06},
+      {"t":0.98,"type":"shake","dur":0.25,"amp":0.34}
+    ],
+    "ability1": [
+      {"t":0.15,"type":"camera","az":32,"el":7,"dist":14.5,"y":1.7,"fov":29,"dur":3.5,"in":0.5,"out":0.55},
+      {"t":0.3,"type":"world","dim":0.42,"dur":3,"in":0.5,"out":0.6},
+      {"t":0.42,"type":"burst","flat":true,"pos":[-1.19,0.04,0.63],"count":14,"shape":"ring","radius":0.15,"speed":[0.4,1.6],"up":[0.1,0.7],"size":[0.025,0.075],"life":[0.5,1.1],"colors":["#5a6a58","#3e4c40","#7a8a70"],"debris":true,"gravity":3,"drag":2.2},
+      {"t":0.42,"type":"shake","dur":0.25,"amp":0.12},
+      {"t":0.72,"type":"burst","flat":true,"pos":[0,1.1,0.8],"count":14,"shape":"ball","radius":0.3,"speed":[0.4,1.4],"size":[0.03,0.08],"life":[0.4,0.8],"colors":["#c8e8dc","#8ac0ac","#e8fff4"],"glow":0.4,"gravity":2,"drag":1.4},
+      {"t":0.86,"type":"shake","dur":0.25,"amp":0.28},
+      {"t":0.86,"type":"burst","flat":true,"pos":[0,0.04,0.3],"count":30,"shape":"ring","radius":0.9,"speed":[0.6,2.4],"up":[0.1,0.7],"size":[0.025,0.075],"life":[0.5,1.1],"colors":["#5a6a58","#3e4c40","#7a8a70"],"debris":true,"gravity":3,"drag":2.2},
+      {"t":0.86,"type":"ring","flat":true,"pos":[0,0.05,0.1],"r0":0.8,"r1":3.4,"dur":0.7,"width":0.35,"color":"#1f9a5c","hot":"#e0fff0","glow":0.9},
+      {"t":0.86,"type":"burst","flat":true,"pos":[0,1,0.85],"count":24,"shape":"ring","radius":0.5,"speed":[0.6,2],"size":[0.02,0.06],"life":[0.3,0.7],"colors":["#8affb0","#d8ffe4","#4ae08c","#b8ffd0"],"glow":1.4,"gravity":1,"drag":1.4},
+      {"t":0.86,"dur":1.9,"type":"sigil","flat":true,"pos":[0,0.02,0.1],"radius":2.5,"sweep":0.4,"spin":-0.4,"color":"#1f9a5c","hot":"#b8ffd0","glow":0.8,"in":0.15,"out":0.5},
+      {"t":0.8,"type":"emissive","to":3,"dur":2.1,"in":0.15,"out":0.5},
+      {"t":0.86,"dur":1.9,"type":"stream","flat":true,"pos":[0,0.2,0],"rate":40,"shape":"ring","radius":2,"speed":[0,0.1],"up":[0.5,1.3],"size":[0.02,0.06],"life":[0.8,1.6],"colors":["#8affb0","#d8ffe4","#4ae08c","#b8ffd0"],"glow":1,"orbit":-0.8,"drag":0.4},
+      {"t":1.35,"type":"burst","flat":true,"pos":[0.5,1.6,1.25],"count":16,"shape":"cone","angle":60,"dir":[0.3,0.4,1],"speed":[1.4,4.4],"size":[0.02,0.055],"life":[0.2,0.55],"colors":["#ffffff","#e4fff0","#a8ffc8"],"glow":1.6,"gravity":4,"drag":1.2},
+      {"t":1.35,"type":"ring","flat":true,"pos":[0.25,1.6,1.2],"r0":0.3,"r1":1.2000000000000002,"dur":0.4,"width":0.16,"color":"#1f9a5c","hot":"#e0fff0","glow":0.9,"ground":false,"rot":[0,0,0]},
+      {"t":1.35,"type":"ring","flat":true,"pos":[0,0.05,0],"r0":1,"r1":2.08,"dur":0.5,"width":0.35,"color":"#1f9a5c","hot":"#d8ffe4","glow":0.7},
+      {"t":1.35,"type":"flash","flat":true,"pos":[0.5,1.8,2.6],"dur":0.16,"color":"#b8ffd8","intensity":3.2,"distance":5},
+      {"t":1.35,"type":"shake","dur":0.25,"amp":0.096},
+      {"t":1.35,"type":"burst","flat":true,"pos":[0,0.04,0],"count":10,"shape":"ring","radius":0.8,"speed":[0.3,1.2],"up":[0.1,0.4],"size":[0.025,0.075],"life":[0.5,1.1],"colors":["#5a6a58","#3e4c40","#7a8a70"],"debris":true,"gravity":3,"drag":2.2},
+      {"t":1.7,"type":"burst","flat":true,"pos":[-0.5,1.6,1.25],"count":20,"shape":"cone","angle":60,"dir":[-0.3,0.4,1],"speed":[1.4,4.4],"size":[0.02,0.055],"life":[0.2,0.55],"colors":["#ffffff","#e4fff0","#a8ffc8"],"glow":1.6,"gravity":4,"drag":1.2},
+      {"t":1.7,"type":"ring","flat":true,"pos":[-0.25,1.6,1.2],"r0":0.3,"r1":1.5,"dur":0.4,"width":0.16,"color":"#1f9a5c","hot":"#e0fff0","glow":0.9,"ground":false,"rot":[0,0,0]},
+      {"t":1.7,"type":"ring","flat":true,"pos":[0,0.05,0],"r0":1,"r1":2.6,"dur":0.5,"width":0.35,"color":"#1f9a5c","hot":"#d8ffe4","glow":0.7},
+      {"t":1.7,"type":"flash","flat":true,"pos":[-0.5,1.8,2.6],"dur":0.16,"color":"#b8ffd8","intensity":4,"distance":5},
+      {"t":1.7,"type":"shake","dur":0.25,"amp":0.12},
+      {"t":1.7,"type":"burst","flat":true,"pos":[0,0.04,0],"count":10,"shape":"ring","radius":0.8,"speed":[0.3,1.2],"up":[0.1,0.4],"size":[0.025,0.075],"life":[0.5,1.1],"colors":["#5a6a58","#3e4c40","#7a8a70"],"debris":true,"gravity":3,"drag":2.2},
+      {"t":2.05,"type":"burst","flat":true,"pos":[0.4,1.6,1.25],"count":28,"shape":"cone","angle":60,"dir":[0.24,0.4,1],"speed":[1.4,4.4],"size":[0.02,0.055],"life":[0.2,0.55],"colors":["#ffffff","#e4fff0","#a8ffc8"],"glow":1.6,"gravity":4,"drag":1.2},
+      {"t":2.05,"type":"ring","flat":true,"pos":[0.2,1.6,1.2],"r0":0.3,"r1":2.0999999999999996,"dur":0.4,"width":0.16,"color":"#1f9a5c","hot":"#e0fff0","glow":0.9,"ground":false,"rot":[0,0,0]},
+      {"t":2.05,"type":"ring","flat":true,"pos":[0,0.05,0],"r0":1,"r1":3.6399999999999997,"dur":0.5,"width":0.35,"color":"#1f9a5c","hot":"#d8ffe4","glow":0.7},
+      {"t":2.05,"type":"flash","flat":true,"pos":[0.4,1.8,2.6],"dur":0.16,"color":"#b8ffd8","intensity":5.6,"distance":5},
+      {"t":2.05,"type":"shake","dur":0.25,"amp":0.16799999999999998},
+      {"t":2.05,"type":"burst","flat":true,"pos":[0,0.04,0],"count":10,"shape":"ring","radius":0.8,"speed":[0.3,1.2],"up":[0.1,0.4],"size":[0.025,0.075],"life":[0.5,1.1],"colors":["#5a6a58","#3e4c40","#7a8a70"],"debris":true,"gravity":3,"drag":2.2},
+      {"t":3.02,"type":"burst","flat":true,"pos":[0.4,1.3,1],"count":20,"shape":"ball","radius":0.4,"speed":[0.4,1.8],"size":[0.02,0.07],"life":[0.3,0.8],"colors":["#8affb0","#d8ffe4","#4ae08c","#b8ffd0"],"glow":1.2,"drag":1.4},
+      {"t":3.1,"type":"ring","flat":true,"pos":[0,0.05,0.3],"r0":0.5,"r1":3,"dur":0.6,"width":0.35,"color":"#1f9a5c","hot":"#e0fff0","glow":0.6}
+    ],
+    "ability2": [
+      {"t":0.15,"type":"camera","az":26,"el":16,"dist":19,"y":1.5,"fov":32,"dur":3.7,"in":0.6,"out":0.55},
+      {"t":0.4,"type":"world","dim":0.24,"dur":3.5,"in":0.8,"out":0.6},
+      {"t":0.5,"dur":2,"type":"stream","bone":"seg4","pos":[0,0,0.4],"rate":60,"shape":"ring","radius":0.34,"speed":[0,0.05],"up":[0,0.04],"size":[0.03,0.075],"life":[1,2.2],"colors":["#8affb0","#d8ffe4","#4ae08c","#b8ffd0"],"glow":0.7,"gravity":0,"drag":2},
+      {"t":0.5,"dur":2,"type":"stream","bone":"ltip","pos":[0,0.02,0],"rate":190,"shape":"ball","radius":0.05,"speed":[0,0.04],"up":[0,0.03],"size":[0.05,0.1],"life":[2.1,3.1],"colors":["#8affb0","#d8ffe4","#4ae08c","#b8ffd0"],"glow":1.3,"gravity":0,"drag":3},
+      {"t":0.5,"dur":2,"type":"stream","bone":"ltip","pos":[0,0.02,0],"rate":60,"shape":"ball","radius":0.05,"speed":[0.5,1.8],"up":[0.5,2],"size":[0.02,0.045],"life":[0.2,0.5],"colors":["#ffffff","#e4fff0","#a8ffc8"],"glow":1.7,"gravity":6,"drag":0.8},
+      {"t":1,"type":"emissive","to":2.6,"dur":2.7,"in":1.2,"out":0.6},
+      {"t":2.84,"type":"sigil","flat":true,"pos":[0,0.03,0],"radius":3.9,"dur":1.2,"sweep":0.3,"spin":0.15,"color":"#1f9a5c","hot":"#c8ffdc","glow":1,"in":0.1,"out":0.5},
+      {"t":2.84,"type":"ring","flat":true,"pos":[0,0.06,0],"r0":0.8,"r1":7,"dur":1.3,"width":0.35,"color":"#1f9a5c","hot":"#e8fff2","glow":1},
+      {"t":2.92,"type":"ring","flat":true,"pos":[0,0.8,0],"r0":1,"r1":5,"dur":1.3,"width":0.06,"color":"#1f9a5c","hot":"#e8fff2","glow":0.5,"ground":false,"rot":[-90,0,0]},
+      {"t":2.84,"type":"burst","flat":true,"pos":[0,0.1,0],"count":110,"shape":"ring","radius":3.6,"speed":[0.1,0.6],"up":[1.4,4],"size":[0.03,0.09],"life":[1,2],"colors":["#8affb0","#d8ffe4","#4ae08c","#b8ffd0"],"glow":1.2,"gravity":0.6,"drag":1.3},
+      {"t":2.84,"type":"flash","flat":true,"pos":[0,2.6,3],"dur":0.7,"color":"#7affae","intensity":7,"distance":8},
+      {"t":2.86,"type":"time","scale":0.3,"dur":0.55,"in":0.05,"out":0.35},
+      {"t":2.84,"type":"shake","dur":0.25,"amp":0.2}
+    ],
+    "hit": [
+      {"t":0.03,"type":"burst","flat":true,"pos":[0,1.7,1.4],"count":14,"shape":"cone","angle":60,"dir":[0,0.3,1],"speed":[1,3],"size":[0.02,0.05],"life":[0.2,0.5],"colors":["#ffffff","#e4fff0","#a8ffc8"],"glow":1.4,"gravity":4},
+      {"t":0.02,"type":"flash","flat":true,"pos":[0,2,2.8],"dur":0.12,"color":"#d8ffe8","intensity":3,"distance":4}
+    ],
+    "death": [
+      {"t":0,"type":"flash","bone":"shell","pos":[1,1.1,0.4],"dur":4,"in":0.01,"out":1.4,"color":"#7affae","intensity":1.5,"distance":2.6},
+      {"t":1.55,"type":"burst","flat":true,"pos":[-2.6,0.04,-0.4],"count":22,"shape":"ring","radius":0.5,"speed":[0.4,1.6],"up":[0.1,0.5],"size":[0.025,0.075],"life":[0.5,1.1],"colors":["#5a6a58","#3e4c40","#7a8a70"],"debris":true,"gravity":3,"drag":2.2},
+      {"t":1.55,"type":"shake","dur":0.25,"amp":0.14},
+      {"t":3.3,"type":"burst","flat":true,"pos":[0,0.04,0.3],"count":10,"shape":"ring","radius":0.5,"speed":[0.3,1],"up":[0.1,0.3],"size":[0.025,0.075],"life":[0.5,1.1],"colors":["#5a6a58","#3e4c40","#7a8a70"],"debris":true,"gravity":3,"drag":2.2},
+      {"t":4.16,"type":"burst","flat":true,"pos":[0.3,0.05,-0.6],"count":50,"shape":"ring","radius":1.1,"speed":[0.7,2.8],"up":[0.1,0.9],"size":[0.025,0.075],"life":[0.5,1.1],"colors":["#5a6a58","#3e4c40","#7a8a70"],"debris":true,"gravity":3,"drag":2.2},
+      {"t":4.16,"type":"shake","dur":0.25,"amp":0.4},
+      {"t":4.44,"type":"shake","dur":0.25,"amp":0.12},
+      {"t":4.16,"type":"burst","flat":true,"pos":[0.2,0.8,-0.6],"count":18,"shape":"ball","radius":0.7,"speed":[0.1,0.5],"up":[0.2,0.9],"size":[0.02,0.06],"life":[0.8,1.6],"colors":["#8affb0","#d8ffe4","#4ae08c","#b8ffd0"],"glow":1,"gravity":-0.2,"drag":1},
+      {"t":3.5,"dur":1.49,"type":"emissive","to":0.1,"in":0.9,"out":0.01}
+    ],
+    "victory": [
+      {"t":0.8,"type":"burst","bone":"ltip","pos":[0,0,0],"count":40,"shape":"ball","radius":0.1,"speed":[0.8,3],"up":[0.4,2],"size":[0.02,0.07],"life":[0.7,1.6],"colors":["#8affb0","#d8ffe4","#4ae08c","#b8ffd0"],"glow":1.4,"gravity":1.2,"drag":1.2},
+      {"t":0.8,"type":"ring","flat":true,"pos":[0,0.05,0.1],"r0":0.6,"r1":3.8,"dur":0.8,"width":0.35,"color":"#1f9a5c","hot":"#e0fff0","glow":0.8},
+      {"t":1.58,"type":"burst","bone":"head","pos":[0,1.55,-0.1],"count":12,"shape":"ball","radius":0.05,"speed":[0.6,1.8],"size":[0.02,0.05],"life":[0.3,0.7],"colors":["#ffffff","#e4fff0","#a8ffc8"],"glow":1.6,"gravity":2,"drag":1.4},
+      {"t":1.94,"type":"burst","bone":"head","pos":[0,1.55,-0.1],"count":12,"shape":"ball","radius":0.05,"speed":[0.6,1.8],"size":[0.02,0.05],"life":[0.3,0.7],"colors":["#ffffff","#e4fff0","#a8ffc8"],"glow":1.6,"gravity":2,"drag":1.4},
+      {"t":0.8,"type":"emissive","to":1.9,"dur":1.8,"in":0.2,"out":0.6},
+      {"t":0,"dur":4,"type":"stream","bone":"seg4","pos":[0,0,0.4],"rate":5,"shape":"ring","radius":0.34,"speed":[0,0.05],"up":[0,0.04],"size":[0.03,0.075],"life":[0.7,1.5],"colors":["#8affb0","#d8ffe4","#4ae08c","#b8ffd0"],"glow":0.7,"gravity":0,"drag":2}
+    ]
+  }
+}

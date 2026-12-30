@@ -1,0 +1,51 @@
+{
+  "stats": {
+    "triangles": 2084,
+    "vertices": 4168,
+    "cubes": 194,
+    "bones": 47,
+    "drawCalls": 1,
+    "texture": "512x512",
+    "bytes": 452768,
+    "textureBytes": 118132,
+    "height": 3.988
+  },
+  "clips": [
+    {
+      "name": "idle",
+      "duration": 6.4
+    },
+    {
+      "name": "walk",
+      "duration": 2
+    },
+    {
+      "name": "run",
+      "duration": 1
+    },
+    {
+      "name": "attack",
+      "duration": 2.2
+    },
+    {
+      "name": "ability1",
+      "duration": 4.2
+    },
+    {
+      "name": "ability2",
+      "duration": 4.4
+    },
+    {
+      "name": "hit",
+      "duration": 0.9
+    },
+    {
+      "name": "death",
+      "duration": 5
+    },
+    {
+      "name": "victory",
+      "duration": 4.2
+    }
+  ]
+}

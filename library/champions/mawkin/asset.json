@@ -1,0 +1,105 @@
+{
+  "name": "Mawkin",
+  "title": "The Fieldwarden",
+  "rarity": "rare",
+  "faction": "hearthless",
+  "roles": ["control"],
+  "style": "hearth-timber",
+  "tagline": "Hired to scare crows. Made friends instead.",
+  "tags": ["scarecrow", "turnip", "lantern", "crows", "control"],
+  "added": "2026-12-30",
+  "stage": "last-noon",
+  "quote": "This is a field. That makes you a trespasser.",
+  "lore": [
+    "When a village empties, somebody has to stay and look after the last field. They made him in an afternoon: one pole, one tailcoat, one boot nobody could find the pair of. They hollowed out a turnip, put a light in it, pinned the warden’s badge on his sash and told him to stand there until they came back.",
+    "The field has been fallow for nine years, and nothing has ever been stolen from it. In the third year he took up hopping. The crows he was meant to frighten found that out first, and they have been riding on him ever since."
+  ],
+  "stats": { "Health": 16020, "Attack": 1048, "Defense": 942, "Speed": 101, "Accuracy": 128, "Resistance": 62 },
+  "abilities": [
+    {
+      "name": "Shoo",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Once round with everything he has: sickle first, frying pan second. Hits one enemy twice; the second hit has a 30% chance to slow the target for two turns.",
+      "icon": [
+        "...........",
+        ".....##....",
+        ".....##....",
+        ".....#.....",
+        "##########.",
+        "##########.",
+        "#....#...#.",
+        "##...#..###",
+        ".##..#..###",
+        "..##.#...#."
+      ]
+    },
+    {
+      "name": "Three Counts of Murder",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "The crows get to work. Three dives on random enemies, each of which tears off one buff and lowers Accuracy for two turns.",
+      "icon": [
+        "...........",
+        "##.......##",
+        ".##.....##.",
+        "..##...##..",
+        "..#######..",
+        "...#####...",
+        "....###....",
+        "...#####...",
+        "....#.#....",
+        "..........."
+      ]
+    },
+    {
+      "name": "Nobody Crosses the Field",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 6,
+      "text": "Plants himself and turns his head all the way round. Six lanterns come up to help him stare. Frightens all enemies for one turn; whoever is already slowed is frightened for two.",
+      "icon": [
+        "....#.#....",
+        ".....#.....",
+        ".#########.",
+        "###########",
+        "##.##.##.##",
+        "##..#.#..##",
+        "###########",
+        "#.#######.#",
+        "##..#.#..##",
+        ".#########."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": -20, "el": 5, "dist": 16.5, "y": 2.15, "fov": 27 },
+    "close": { "az": -12, "el": 2, "dist": 7.2, "y": 2.95, "fov": 27 },
+    "back": { "az": 196, "el": 5, "dist": 16.5, "y": 2.15, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 0.3, "az": -14, "el": 0, "dist": 7.6, "y": 3.05, "fov": 27 },
+  "banner": { "clip": "ability2", "t": 2.42, "az": -20, "el": 9, "dist": 15.4, "y": 1.8, "x": -1.2, "fov": 29 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Rain-green tailcoat", "hex": "#46604a" },
+      { "name": "Straw", "hex": "#dcb850" },
+      { "name": "Turnip crown", "hex": "#b04a86" },
+      { "name": "Turnip root", "hex": "#e6dcc2" },
+      { "name": "Lantern fire", "hex": "#ffe36b" },
+      { "name": "Crow", "hex": "#161a28" }
+    ],
+    "proportions": "A capital T, 3.1 m wide and 4.3 m to the leaf tips, standing on one boot. No arms and no legs: a crossbar and a pole.",
+    "techniques": [
+      "207 cubes at 2 texels per unit on one 512 px atlas, in one draw call",
+      "First champion that turns about a single point on the ground: the coat slides down the pole when he lands",
+      "Three crows with folding wings that ride, fly, dive and land on their own channels",
+      "Eight sleeve rags, six coat tails and a string of kitchenware with their own weight",
+      "Six buried lanterns that only exist while the last ability runs",
+      "The lantern has carved vents on the sides and the back, so it is lit from everywhere"
+    ],
+    "feedback": []
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "name": "Tarantelle",
+  "title": "The Uninvited",
+  "rarity": "rare",
+  "faction": "moth-court",
+  "roles": ["attack"],
+  "style": "moonsilk",
+  "tagline": "Never on the guest list. Never leaves alone.",
+  "tags": ["spider", "dance", "tambourine", "silk", "attack"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "You have a free dance left. I have counted.",
+  "lore": [
+    "The invitation said moon silver. Tarantelle came in yellow, which was how the Court learned that she had read the invitation, and that it had not been hers.",
+    "She has been at every ball since. She is charming, she leads, and whoever she dances with is not seen at supper. Nobody has asked her to leave. Somebody would have to walk up to her to do it, and she would only take it for a request."
+  ],
+  "stats": { "Health": 14850, "Attack": 1421, "Defense": 838, "Speed": 103, "Accuracy": 38, "Resistance": 22 },
+  "abilities": [
+    {
+      "name": "May I?",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Sends the tambourine out on its thread and catches it again. Hits one enemy. A critical hit sends it out a second time, at half strength.",
+      "icon": [
+        "......####.",
+        ".....#.##.#",
+        ".....######",
+        ".....#.##.#",
+        "......####.",
+        ".....#.....",
+        "....#......",
+        "...#.......",
+        "..#........",
+        ".#........."
+      ]
+    },
+    {
+      "name": "Tarantella",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Plays faster and faster until everybody has to dance. Hits all enemies 3 times. An enemy hit by all three has a 50% chance to lose its place in the turn order: -30% turn meter.",
+      "icon": [
+        "..#..#..#..",
+        "#..#.#.#..#",
+        ".#..###..#.",
+        "..#######..",
+        "...#####...",
+        "..#######..",
+        ".#..###..#.",
+        "#..#.#.#..#",
+        "..#..#..#..",
+        "..........."
+      ]
+    },
+    {
+      "name": "The Last Dance",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 6,
+      "text": "Asks one enemy to dance, turns with them twice and hands them back wrapped. Hits very hard. If they fall, she keeps them under her skirt and takes another turn.",
+      "icon": [
+        ".....#.....",
+        "....###....",
+        "...#####...",
+        "..#.###.#..",
+        "..##.#.##..",
+        "..#.###.#..",
+        "..##.#.##..",
+        "..#.###.#..",
+        "...#####...",
+        "....###...."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 28, "el": 8, "dist": 21.5, "y": 2.6, "fov": 29 },
+    "close": { "az": 18, "el": 3, "dist": 10.6, "y": 3.7, "fov": 28 },
+    "back": { "az": 212, "el": 13, "dist": 21.5, "y": 2.5, "fov": 29 }
+  },
+  "portrait": { "clip": "idle", "t": 5.9, "az": 14, "el": 1, "dist": 10.8, "y": 3.75, "fov": 27 },
+  "banner": { "clip": "ability1", "t": 2.66, "az": 24, "el": 8, "dist": 21, "y": 2.9, "x": -1.8, "fov": 33 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Saffron silk", "hex": "#dea22a" },
+      { "name": "Night velvet", "hex": "#181526" },
+      { "name": "Web", "hex": "#d8d8e8" },
+      { "name": "Powdered lilac", "hex": "#d2c8dc" },
+      { "name": "Moon silver", "hex": "#b4b4cc" },
+      { "name": "Dew", "hex": "#dff0ff" }
+    ],
+    "proportions": "5.4 m to the tip of the feather. A waist of half a metre on a skirt more than three metres wide, and half of that skirt is legs.",
+    "techniques": [
+      "241 cubes at 2 texels per unit on one 512 px atlas, in one draw call",
+      "The skirt is made of her legs: each thigh carries a panel of silk and a curtain of web",
+      "Eight planted limbs that can stamp in two halves, fold in the air and slide away on the floor",
+      "The bustle is the back half of a golden orb weaver",
+      "The tambourine flies out on a thread that stretches with it",
+      "Three earlier partners hang under the hoop and swing along"
+    ],
+    "feedback": []
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "name": "Lucan",
+  "title": "The Castellan",
+  "rarity": "rare",
+  "faction": "moth-court",
+  "roles": ["defense"],
+  "style": "moonsilk",
+  "tagline": "Holds every key to the Court. Has yet to lend one.",
+  "tags": ["beetle", "keys", "castle", "shield", "defense"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "The way out is where you came in. I shall help you find it.",
+  "lore": [
+    "The palace of the Moth Court has four hundred and six doors, and no one but Lucan knows what is behind all of them. Three hundred are for show. One of them is never opened, and he checks it twice.",
+    "He was made castellan because he could not be flattered, bribed or lifted. He counts the keys every hour. Every hour there is one too many, and he has never mentioned it to the Queen, because he is fairly sure whose it is."
+  ],
+  "stats": { "Health": 19410, "Attack": 896, "Defense": 1321, "Speed": 91, "Accuracy": 52, "Resistance": 88 },
+  "abilities": [
+    {
+      "name": "Who Goes There?",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Brings the key down on one enemy, then turns it. The turn opens their guard: 35% chance to lower Defense for 2 turns.",
+      "icon": [
+        "..###......",
+        ".#...#.....",
+        ".#...#.....",
+        "..###......",
+        "...#.......",
+        "...#.......",
+        "...#.......",
+        "...####....",
+        "...#.......",
+        "...####...."
+      ]
+    },
+    {
+      "name": "Lock and Key",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Sets down the padlock and turns the key three times. Walls come up around the team: every ally gets a shield worth 20% of his max Health for 2 turns, and nobody's turn order can be changed while it lasts.",
+      "icon": [
+        "...#####...",
+        "..##...##..",
+        "..#.....#..",
+        "..#.....#..",
+        ".#########.",
+        ".####.####.",
+        ".###...###.",
+        ".####.####.",
+        ".####.####.",
+        ".#########."
+      ]
+    },
+    {
+      "name": "Show Them Out",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "Opens his wing cases, takes one enemy by the middle and throws them over his shoulder. Removes one good effect and sets their turn meter to zero. The more Defense he has, the further they go.",
+      "icon": [
+        ".##.....##.",
+        "##.......##",
+        "##.......##",
+        "##.#...#.##",
+        ".####.####.",
+        "..##...##..",
+        "...##.##...",
+        "...#####...",
+        "....###....",
+        "....###...."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 30, "el": 7, "dist": 22.4, "y": 2.7, "fov": 29 },
+    "close": { "az": 18, "el": 4, "dist": 11.4, "y": 3.5, "fov": 28 },
+    "back": { "az": 208, "el": 12, "dist": 22.4, "y": 2.6, "fov": 29 }
+  },
+  "portrait": { "clip": "idle", "t": 5.8, "az": 16, "el": 3, "dist": 13.4, "y": 3.5, "fov": 27 },
+  "banner": { "clip": "ability1", "t": 3.5, "az": 20, "el": 5, "dist": 18.5, "y": 2.7, "x": -1.4, "fov": 32 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Chestnut shell", "hex": "#9e5430" },
+      { "name": "Night shell", "hex": "#241c38" },
+      { "name": "Court steel", "hex": "#68687e" },
+      { "name": "Moon silver", "hex": "#b4b4cc" },
+      { "name": "Moustache", "hex": "#ebdfc8" },
+      { "name": "Lock light", "hex": "#a86bff" }
+    ],
+    "proportions": "5.3 m to the tips of the mandibles, 3.3 m to the top of the plate. A barrel on two short legs, and a crown that takes up a third of him.",
+    "techniques": [
+      "238 cubes at 2 texels per unit on one 512 px atlas, in one draw call",
+      "The halberd is a key: wards cut into the blade, a bow for a pommel",
+      "The shield is a padlock with a shackle that slides and swings",
+      "Second pair of arms follows the chest and keeps the keys, which hang on simulated chains",
+      "Wing cases open in front of soft wings that buzz at 14 Hz",
+      "Seven pieces of wall wait under the floor for Lock and Key"
+    ],
+    "feedback": []
+  }
+}

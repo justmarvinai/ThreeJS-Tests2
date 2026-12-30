@@ -1,0 +1,105 @@
+{
+  "name": "Rackett",
+  "title": "The Whole Band",
+  "rarity": "rare",
+  "faction": "hearthless",
+  "roles": ["support"],
+  "style": "hearth-timber",
+  "tagline": "Used to turn the pages. Now he plays them.",
+  "tags": ["music", "drum", "squeezebox", "band", "support"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "From the top. All of us.",
+  "lore": [
+    "The brass band of Lower Mallow had six players and one old man who turned the pages. When the village was given up, the six went down different roads and left their instruments with him, just until they were settled. He could not carry seven things in two hands, so he learned to wear them.",
+    "He has not missed a rehearsal. On the skin of the big drum he painted the others, and he keeps a lamp inside so that they are never in the dark. The bird in the horn came with the horn. It has opinions about tempo."
+  ],
+  "stats": { "Health": 17340, "Attack": 912, "Defense": 968, "Speed": 106, "Accuracy": 75, "Resistance": 90 },
+  "abilities": [
+    {
+      "name": "Oom-Pah",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "One step, one belly, all instruments. Hits one enemy and fills the turn meter of a random ally by 10%.",
+      "icon": [
+        "..........#",
+        "..##....###",
+        ".#..#.####.",
+        "#....#####.",
+        "#....#####.",
+        "#....#####.",
+        ".#..#.####.",
+        "..##....###",
+        "..........#",
+        "..........."
+      ]
+    },
+    {
+      "name": "Everybody Now",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Six bars nobody can stand still to. Raises the Speed of all allies for two turns and fills their turn meters by 15%.",
+      "icon": [
+        "....#######",
+        "....#######",
+        "....#.....#",
+        "....#.....#",
+        "....#.....#",
+        "....#.....#",
+        "..###...###",
+        ".####..####",
+        ".####..####",
+        "..##....##."
+      ]
+    },
+    {
+      "name": "The Old Band",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 6,
+      "text": "Turns up the lamp, and for one song they are all there again. Resets the cooldowns of one ally, who immediately takes another turn; everyone else gets a shield for two turns.",
+      "icon": [
+        "...........",
+        "..#..#..#..",
+        ".###.#.###.",
+        "..#.###.#..",
+        ".##..#..##.",
+        "..#.###.#..",
+        "..#..#..#..",
+        ".#.##.##.#.",
+        "...........",
+        "###########"
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": -20, "el": 5, "dist": 15, "y": 1.95, "fov": 27 },
+    "close": { "az": -12, "el": 2, "dist": 7.6, "y": 2.75, "fov": 27 },
+    "back": { "az": 196, "el": 5, "dist": 15, "y": 1.95, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 2.95, "az": -10, "el": 1, "dist": 7.8, "y": 2.85, "fov": 27 },
+  "banner": { "clip": "ability2", "t": 2.62, "az": -8, "el": 4, "dist": 14, "y": 1.9, "x": -1.1, "fov": 27 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Parade red", "hex": "#bd3a2c" },
+      { "name": "Cap navy", "hex": "#1c2e50" },
+      { "name": "Brass", "hex": "#dca63e" },
+      { "name": "Mustard trousers", "hex": "#9c6d20" },
+      { "name": "Lamplit drumskin", "hex": "#ffc866" },
+      { "name": "Horn tenant", "hex": "#94b6d0" }
+    ],
+    "proportions": "Four and a half heads and as deep as he is wide: 2.9 m to the brass bells on his cap, 4.2 m to the rim of the horn. The drum is 1.7 m across, so there is always a circle behind the man.",
+    "techniques": [
+      "274 cubes at 2 texels per unit on one 512 px atlas, in one draw call",
+      "Drum, cymbals and horn are octagons made of crossed boxes with one painted picture across them",
+      "The five musicians on the drumskin and the five who rise in the last ability are the same pixel drawings",
+      "All instruments are driven by one beat: every hit of the mallet is a step, every knee is a cymbal",
+      "Squeezebox with five folds that stay glued to both hands",
+      "A bird lives in the horn and leaves it whenever it gets loud"
+    ],
+    "feedback": []
+  }
+}

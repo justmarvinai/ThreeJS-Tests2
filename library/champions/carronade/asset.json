@@ -1,0 +1,105 @@
+{
+  "name": "Carronade",
+  "title": "The Broadside",
+  "rarity": "rare",
+  "faction": "drowned-choir",
+  "roles": ["attack"],
+  "style": "salt-stave",
+  "tagline": "Outgrew the shell. Moved into the gun deck.",
+  "tags": ["crab", "cannon", "ship", "gunpowder", "attack"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "I have three small opinions and one large one.",
+  "lore": [
+    "The ship went down with her guns loaded. Most of her has since become other things: a reef, a rumour, a good supply of nails. The gun deck became Carronade, who had been looking for somewhere bigger.",
+    "He appointed himself master gunner the same afternoon, there being no other applicants. He keeps the powder dry, which at that depth is a considerable achievement, and he salutes every ship that passes overhead. Not all of them take it as a salute."
+  ],
+  "stats": { "Health": 15690, "Attack": 1377, "Defense": 881, "Speed": 93, "Accuracy": 32, "Resistance": 24 },
+  "abilities": [
+    {
+      "name": "Knock, Knock",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Knocks twice with the big claw. The second knock ignores 30% of the target's Defense if the first one was a critical hit.",
+      "icon": [
+        "..##...##..",
+        ".####.####.",
+        ".###...###.",
+        ".##.....##.",
+        ".###...###.",
+        "..#######..",
+        "...#####...",
+        "....###....",
+        "....###....",
+        "...#####..."
+      ]
+    },
+    {
+      "name": "Broadside",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Turns his better side to the enemy and fires three guns, one after another. Each shot hits a random enemy and the one next to it.",
+      "icon": [
+        "...........",
+        "#####......",
+        "######..##.",
+        "#####......",
+        "#####......",
+        "######..##.",
+        "#####......",
+        "#####......",
+        "######..##.",
+        "#####......"
+      ]
+    },
+    {
+      "name": "The Last Word",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 6,
+      "text": "Loads the big gun with something red hot, lights it and ducks. Hits one enemy very hard. If it falls, whatever damage was left over goes to the enemy behind it.",
+      "icon": [
+        "....#.#....",
+        "...#.#.....",
+        "....#.#....",
+        "...#####...",
+        "..#######..",
+        ".#########.",
+        ".#########.",
+        ".#########.",
+        "..#######..",
+        "...#####..."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": -36, "el": 9, "dist": 20.5, "y": 1.75, "fov": 29 },
+    "close": { "az": -26, "el": 5, "dist": 11, "y": 2.15, "fov": 28 },
+    "back": { "az": -214, "el": 14, "dist": 20.5, "y": 1.75, "fov": 29 }
+  },
+  "portrait": { "clip": "idle", "t": 2.9, "az": -24, "el": 5, "dist": 12.6, "y": 2.05, "fov": 27 },
+  "banner": { "clip": "ability2", "t": 2.8, "az": -46, "el": 7, "dist": 19, "y": 2.2, "x": -1.2, "fov": 32 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Coral shell", "hex": "#ba3420" },
+      { "name": "Hull ochre", "hex": "#dcac4e" },
+      { "name": "Hull black", "hex": "#243642" },
+      { "name": "Gun iron", "hex": "#4a525c" },
+      { "name": "Brass", "hex": "#e2ae3c" },
+      { "name": "Powder", "hex": "#ff7038" }
+    ],
+    "proportions": "Wider than tall: 4.4 m from foot to foot, 2.9 m to the top of the gun. Two thirds ship, one third crab, and the crab does all the acting.",
+    "techniques": [
+      "239 cubes at 2 texels per unit on one 512 px atlas, in one draw call",
+      "The mouth of the gun is painted as a mouth: teeth around the bore",
+      "One eye is a real one on a stalk, the other a telescope that slides out in two steps",
+      "Walks sideways: the whole crab is turned while gun and eyes stay on the target",
+      "Three ports with lids and guns that run out and recoil one by one",
+      "Six planted legs, two claws that follow the body"
+    ],
+    "feedback": []
+  }
+}
