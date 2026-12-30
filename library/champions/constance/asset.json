@@ -1,0 +1,86 @@
+{
+  "name": "Constance",
+  "title": "The Figurehead",
+  "rarity": "uncommon",
+  "faction": "drowned-choir",
+  "roles": ["defense"],
+  "style": "salt-stave",
+  "tagline": "The ship went down. She did not take it personally.",
+  "tags": ["figurehead", "ship", "nameboard", "lantern", "wave"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "I have been under worse. I was carved under worse.",
+  "lore": [
+    "The Constance sank in calm weather with all hands and a cargo of church bells. Three days later her figurehead came back up, still nailed to a piece of the bow, and carried on along the course the ship had been keeping.",
+    "She was carved to look ahead and to be brave where everyone could see it, and nobody ever came to tell her to stop. She holds the lamp for whoever is behind her. There is always someone behind her."
+  ],
+  "stats": { "Health": 17460, "Attack": 716, "Defense": 1112, "Speed": 93, "Crit rate": 15, "Crit damage": 50 },
+  "abilities": [
+    {
+      "name": "Bow Wave",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Rams one enemy, nameboard first. The damage grows with her Defense. Has a 25% chance to push their Turn Meter back by 15%.",
+      "icon": [
+        "........##.",
+        "......####.",
+        "....######.",
+        "..#######..",
+        ".########..",
+        ".#######...",
+        "..#####....",
+        "#..###..#.#",
+        ".##.#.##.#.",
+        "..........."
+      ]
+    },
+    {
+      "name": "Hold Fast",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Raises the lamp, and the sea stands up behind her. Increases the Defense of all allies for two turns. Constance strikes back at anyone who attacks an ally until her next turn.",
+      "icon": [
+        "...#####...",
+        "..#.....#..",
+        "..#.....#..",
+        "...#####...",
+        "..#######..",
+        "..#.###.#..",
+        "..#.###.#..",
+        "..#.###.#..",
+        "..#######..",
+        "...#####..."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 18, "el": 5, "dist": 11.4, "y": 1.5, "fov": 27 },
+    "close": { "az": 14, "el": 1, "dist": 5.8, "y": 2.1, "fov": 27 },
+    "back": { "az": 205, "el": 9, "dist": 11.4, "y": 1.5, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 0.3, "az": 10, "el": 0, "dist": 7.4, "y": 1.85, "fov": 27 },
+  "banner": { "clip": "ability1", "t": 2.2, "az": 12, "el": 2, "dist": 11.4, "y": 1.6, "x": -1.05, "fov": 27 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Painted crimson", "hex": "#973634" },
+      { "name": "Hull blue", "hex": "#305072" },
+      { "name": "Old gilding", "hex": "#e0b85c" },
+      { "name": "White lead", "hex": "#eedcc0" },
+      { "name": "Copper sheathing", "hex": "#c97a38" },
+      { "name": "Ship light", "hex": "#5dffc8" }
+    ],
+    "proportions": "Half lady, half ship. 2.7 m tall and nearly as wide with the board. The keel is where other people have feet.",
+    "techniques": [
+      "264 cubes at 2 texels per unit on one 448 px atlas, about 60 of them only exist as water",
+      "One light only: the ship lantern, hung on a simulated bail",
+      "No legs in the rig. The hips turn around the keel, so everything is pitch, roll and heave",
+      "Every painted part uses the same painter: colour over oak, worn through at the edges",
+      "Her name is real pixel lettering on the board, and the ability holds it up to be read",
+      "Nothing carved moves. Only the lantern and the anchor hang free"
+    ],
+    "feedback": []
+  }
+}

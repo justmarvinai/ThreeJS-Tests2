@@ -1,0 +1,86 @@
+{
+  "name": "Paddock",
+  "title": "The Lamp-Swallower",
+  "rarity": "uncommon",
+  "faction": "sallow-fen",
+  "roles": ["vitality"],
+  "style": "fen-wicker",
+  "tagline": "It was looking at him first.",
+  "tags": ["frog", "wisp", "parasol", "tongue", "gentleman"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "A gentleman never chews. He also never apologises to furniture.",
+  "lore": [
+    "Somebody left a lantern on a post at the edge of the fen, with a wisp in it to show the way. Paddock mistook it for supper. He has kept the lantern on his belt ever since, in case the owner should ask.",
+    "The wisp seems to like it in there. It is warm, it is dry, and he takes it for walks. When travellers are lost he simply sits by the path with his mouth shut and glows at them until they feel better."
+  ],
+  "stats": { "Health": 20460, "Attack": 768, "Defense": 837, "Speed": 95, "Crit rate": 15, "Crit damage": 50 },
+  "abilities": [
+    {
+      "name": "Tongue-Lashing",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Three metres of it, on one enemy, at speed. Has a 35% chance to remove one of their buffs. He does not say where it goes.",
+      "icon": [
+        "...........",
+        "#####......",
+        "######.....",
+        "#.#####....",
+        "#######....",
+        "...########",
+        "#######..##",
+        "######.....",
+        "#####......",
+        "..........."
+      ]
+    },
+    {
+      "name": "Big Gulp",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Takes in as much light as he can hold, and then slightly more. Heals all allies by 20% of Paddock's maximum Health and removes one debuff from each. Pardon.",
+      "icon": [
+        "..##...##..",
+        "..##...##..",
+        ".#########.",
+        "###########",
+        "...........",
+        "..#######..",
+        ".####.####.",
+        ".###...###.",
+        ".####.####.",
+        "..#######.."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 18, "el": 6, "dist": 11, "y": 1.4, "fov": 27 },
+    "close": { "az": 14, "el": 2, "dist": 5.8, "y": 1.6, "fov": 27 },
+    "back": { "az": 205, "el": 12, "dist": 11, "y": 1.4, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 0.1, "az": 12, "el": 1, "dist": 7.2, "y": 1.62, "fov": 27 },
+  "banner": { "clip": "idle", "t": 0.1, "az": 16, "el": 1, "dist": 9.2, "y": 1.45, "x": -0.95, "fov": 27 },
+  "render": { "emissiveStrength": 0.65 },
+  "design": {
+    "palette": [
+      { "name": "Pond green", "hex": "#467c37" },
+      { "name": "Belly cream", "hex": "#e8e0b0" },
+      { "name": "Waistcoat plum", "hex": "#73353c" },
+      { "name": "Lily pad", "hex": "#3a7f55" },
+      { "name": "Copper", "hex": "#b45a31" },
+      { "name": "Wisp", "hex": "#c8ff5a" }
+    ],
+    "proportions": "Wider than he is tall when seated: 1.4 m to the eyes, 2.6 m to the rim of the lily pad. The head is a third of the body, and the legs are longer than all of it when he jumps.",
+    "techniques": [
+      "175 cubes at 2 texels per unit on one 416 px atlas",
+      "One light only: a wisp seen through the skin of his throat. The glow is painted in model space, so it runs across all five boxes of the throat",
+      "The rest pose stands on straight legs. Every clip seats him with inverse kinematics and knees turned out",
+      "Walk and run are leaps. The lily pad lags behind and catches air on the way down",
+      "Eyelids are one scaled bone. He shuts his eyes to swallow, as frogs do",
+      "Tongue and tongue tip are separate bones at zero size, so the tip never stretches"
+    ],
+    "feedback": []
+  }
+}

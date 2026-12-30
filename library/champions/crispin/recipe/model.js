@@ -1,0 +1,88 @@
+/*
+ * CRISPIN, THE SECOND FIDDLE - geometry and texture recipe. Runs inside Blockbench on top of tools/blockbench/forge.js.
+ * Uncommon: one small light (a firefly on the scroll), one accent metal (moon silver). A cricket in evening dress.
+ * The legs are authored folded, the way a grasshopper stands: knees behind him and above the hip. His tailcoat is his wing cases.
+ */
+(function () {
+  const F = Forge, B = F.bone, D = 180 / Math.PI;
+  F.begin('crispin', { atlas: 352, density: 2, pad: 1, aoRays: 32, aoDist: 6, aoStrength: .54, aoSees: { body: ['body'], head: ['head'], none: [] } });
+
+  // ---------------------------------------------------------------- palette (dark -> light, hue shifted)
+  F.ramp('chitin', ['#1c2a26', '#33483a', '#54704d', '#7f9b66', '#aebf87', '#d5dfb2', '#f4f6dc']);
+  F.ramp('plum', ['#0d0612', '#1f0e27', '#391a43', '#592c5f', '#80467f', '#ab6ca2', '#d6a5c9']);
+  F.ramp('night', ['#07060c', '#110f1a', '#1e1a2b', '#312b43', '#4b4461', '#706986', '#a9a3ba']);
+  F.ramp('moon', ['#191627', '#343049', '#5c5877', '#8b89a8', '#b7b8cf', '#dde0eb', '#fcfdff']);
+  F.ramp('cream', ['#4c3b41', '#7f6a69', '#b19c8f', '#d8c6b0', '#efe2cb', '#fbf5e6', '#ffffff']);
+  F.ramp('rose', ['#2c0e1e', '#531b34', '#7f304a', '#a65268', '#c98490', '#e8bfba']);
+  F.ramp('wing', ['#3a3348', '#6a6080', '#a197b0', '#cfc6d2', '#efe6ea']);
+  F.ramp('varnish', ['#260b05', '#54190a', '#8c3410', '#bf5c1c', '#e08a37', '#f6bd70', '#ffe6b8']);
+  F.ramp('firefly', ['#7a1240', '#d8386f', '#ff8f9f', '#ffd0b8', '#fff4e6']);
+  F.ramp('black', ['#020104', '#08060c', '#120e19', '#221b2c']);
+
+  F.mat('chitin', { ramp: 'chitin', painter: 'carved', rough: .42, base: .58, noise: .06 }); F.mat('pale', { ramp: 'chitin', painter: 'carved', rough: .5, base: .8, noise: .05 });
+  F.mat('elytra', { ramp: 'plum', painter: 'flat', metal: .3, rough: .26, base: .36, noise: .04 }); F.mat('coat', { ramp: 'plum', painter: 'cloth', rough: .6, base: .4, noise: .04 }); F.mat('lining', { ramp: 'rose', painter: 'cloth', rough: .6, base: .5, noise: .05 });
+  F.mat('vest', { ramp: 'cream', painter: 'cloth', rough: .7, base: .56, noise: .05 }); F.mat('linen', { ramp: 'cream', painter: 'cloth', rough: .85, base: .78, noise: .05 }); F.mat('hose', { ramp: 'night', painter: 'cloth', rough: .7, base: .5, noise: .08 }); F.mat('shoe', { ramp: 'night', painter: 'leather', rough: .3, base: .34 });
+  F.mat('silver', { ramp: 'moon', painter: 'gilt', metal: .9, rough: .28, base: .62, noise: .05 }); F.mat('gold', { ramp: 'moon', painter: 'gilt', metal: .9, rough: .28, base: .62, noise: .05 });
+  F.mat('fiddle', { ramp: 'varnish', painter: 'wood', rough: .24, base: .56, along: 'v', knots: 0 }); F.mat('ebony', { ramp: 'black', painter: 'flat', rough: .3, base: .5 }); F.mat('hair', { ramp: 'cream', painter: 'flat', rough: .8, base: .86 });
+  F.mat('black', { ramp: 'black', painter: 'flat', rough: .18, base: .3 }); F.mat('white', { ramp: 'cream', painter: 'flat', rough: .3, base: 1 }); F.mat('wing', { ramp: 'wing', painter: 'flat', rough: .4, base: .66, noise: .05 });
+  F.mat('fly', { ramp: 'firefly', painter: 'glow', base: .7, noise: .05, glow: 1 });
+
+  const K = { k: { mat: 'black', t: .3, h: -.4 }, w: { mat: 'white', t: 1, h: .1 }, b: { mat: 'plum', t: .25, h: 0 }, m: { mat: 'chitin', t: .16, h: -.4 }, c: { mat: 'lining', t: .62, h: .1 }, v: { mat: 'pale', t: .9, h: .1 } };
+  F.mat('plum', { ramp: 'plum', painter: 'flat', rough: .6, base: .3 });
+  F.glyph('face', ['.....vv.....', '.....vv.....', '.....vv.....', '....v..v....', '............', '.cc......cc.', '.ccm....mcc.', '....mmmm....'], K);
+  const beam = (bone, name, p, q, w, h, mat, o = {}) => { const d = q.map((v, i) => v - p[i]), L = Math.hypot(...d); return F.cbox(bone, name, p.map((v, i) => (v + q[i]) / 2), [w, h, L + (o.over ?? .5)], mat, Object.assign({ rot: [-Math.asin(d[1] / L) * D, Math.atan2(d[0], d[2]) * D, 0] }, o)); };
+  const lerp = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k), mir = (v, k) => [v[0] * k, v[1], v[2]];
+  const both = fn => [1, -1].forEach(k => fn(k, k > 0 ? 'r' : 'l'));
+
+  // ---------------------------------------------------------------- skeleton
+  B('root', null, [0, 0, 0]); B('hips', 'root', [0, 17, 0]); B('spine', 'hips', [0, 19.6, 0]); B('chest', 'spine', [0, 23.6, 0]); B('neck', 'chest', [0, 31, -.2]); B('head', 'neck', [0, 32.6, -.4], [0, 0, 0], { ao: 'head' });
+
+  // ================================================================ BODY: a wasp waist, a silk waistcoat, a high collar
+  F.box('hips', 'pelvis', [-3.6, 14.8, -2.4], [3.6, 19, 2.6], 'hose'); F.box('hips', 'abdomen', [-2.8, 13.4, -.6], [2.8, 18.4, 2.9], 'chitin', { tone: -.06, paint: p => { if (p.k !== 'up' && p.k !== 'down' && p.y % 3 === 2) p.c.t -= .2; } }); F.box('hips', 'abdomen_b', [-2.1, 11.2, .2], [2.1, 14.4, 3.1], 'chitin', { tone: -.12, paint: p => { if (p.k !== 'up' && p.k !== 'down' && p.y % 3 === 2) p.c.t -= .2; } });
+  const brocade = p => { if (p.k === 'north' || p.k === 'east' || p.k === 'west') { const u = (p.x + (Math.floor(p.y / 4) % 2) * 2) % 4, v = p.y % 4; if ((u === 1 && v !== 3) || (v === 1 && u !== 3)) p.c.t -= .2; } };
+  F.box('spine', 'waist', [-3, 18.4, -2.5], [3, 24.6, 2.2], 'vest', { paint: brocade }); F.box('spine', 'vest_pt_r', [.1, 16.8, -3], [3.2, 19.6, -1.6], 'vest', { rot: [0, 0, 20], paint: brocade }); F.box('spine', 'vest_pt_l', [-3.2, 16.8, -3], [-.1, 19.6, -1.6], 'vest', { rot: [0, 0, -20], paint: brocade });
+  F.box('chest', 'ribs', [-4.2, 23.6, -2.9], [4.2, 30.4, 2.6], 'coat'); F.box('chest', 'vest_t', [-2.2, 22.8, -3.4], [2.2, 29.6, -2.4], 'vest', { paint: brocade }); [19.8, 22.2, 24.6].forEach((y, i) => F.cbox(i < 1 ? 'spine' : 'chest', 'btn' + i, [0, y, i < 1 ? -2.8 : -3.6], [1, 1, .6], 'silver', { rot: [0, 0, 45] }));
+  F.box('chest', 'shoulders', [-5, 28.2, -2.4], [5, 31, 2.6], 'coat', { tone: .06 });
+  both((k, n) => { F.box('chest', 'lapel_' + n, k > 0 ? [1.6, 24, -3.9] : [-3.8, 24, -3.9], k > 0 ? [3.8, 30.6, -2.8] : [-1.6, 30.6, -2.8], 'lining', { rot: [0, 0, k * -14] }); F.box('chest', 'collar_' + n, k > 0 ? [1.2, 30, -1.8] : [-3.8, 30, -1.8], k > 0 ? [3.8, 34, 2.4] : [-1.2, 34, 2.4], 'coat', { rot: [0, 0, k * -16], tone: .08, paint: p => { if (p.k === (k > 0 ? 'west' : 'east')) p.useMat(p.c, 'lining', .6, 0); if (p.k !== 'down' && p.pos[1] > 33.3) p.useMat(p.c, 'silver', .66, .2); } }); });
+  F.box('chest', 'throat', [-1.4, 30, -1.5], [1.4, 33.4, 1.3], 'chitin', { tone: -.1 }); F.cbox('chest', 'jabot_a', [0, 30.6, -3.4], [3.8, 2.2, 1.8], 'linen'); F.cbox('chest', 'jabot_b', [0, 28.8, -4], [3, 2, 1.4], 'linen', { tone: .04 }); F.cbox('chest', 'jabot_c', [0, 27.2, -4.2], [2, 1.8, 1.1], 'linen', { tone: .08 }); F.cbox('chest', 'pin', [0, 30.4, -4.5], [1.2, 1.2, .6], 'silver', { rot: [0, 0, 45] });
+
+  // ================================================================ HEAD
+  const H = (n, a, b, m = 'chitin', o) => F.box('head', n, a, b, m, o);
+  H('skull', [-3.3, 32.6, -3.9], [3.3, 39, 2.6], 'chitin', { tone: .08, glyph: { name: 'face', faces: ['north'], dy: 1 }, paint: p => { if (p.k === 'south' || p.k === 'up') { const a = Math.abs(p.pos[0]); if (a < .6 || (a > 1.9 && a < 2.5)) p.c.t -= .3; else if (p.k === 'south' && p.pos[1] < 34) p.c.t -= .1; } if ((p.k === 'east' || p.k === 'west') && Math.abs(p.pos[1] - 36.4 - p.pos[2] * .1) < .5 && p.pos[2] > -1.6) p.c.t -= .3; } }); H('brow', [-2.7, 38.4, -3.4], [2.7, 40.2, 2], 'chitin', { tone: .02 }); H('crest', [-1.1, 39.6, -2.8], [1.1, 40.9, 1.6], 'chitin', { tone: -.08 }); H('chin', [-2.2, 31.6, -3.6], [2.2, 33, .6], 'chitin', { tone: .14 }); H('cheek_r', [2.4, 32.2, -3.4], [3.6, 34.6, -.4], 'chitin', { tone: .02 }); H('cheek_l', [-3.6, 32.2, -3.4], [-2.4, 34.6, -.4], 'chitin', { tone: .02 });
+  both((k, n) => { F.cbox('head', 'eye_' + n, [k * 2.7, 36.2, -3.1], [2, 3.4, 2.8], 'black', { rot: [0, 0, k * -10], paint: p => { if (p.k === 'north' || p.k === (k > 0 ? 'east' : 'west')) { if ((p.y === 1 || p.y === 2) && p.x === (p.k === 'north' ? 1 : 2)) p.useMat(p.c, 'white', p.y === 1 ? 1 : .8, 0); else if (p.y === 1 && p.k === 'north' && p.x === 2) p.useMat(p.c, 'white', .7, 0); else if (p.y === p.h - 2 && p.x > 0) p.useMat(p.c, 'plum', .3, 0); else if (p.y === p.h - 1) p.useMat(p.c, 'plum', .5, 0); } } }); F.cbox('head', 'eb_' + n, [k * 2.6, 38.5, -4.2], [2.9, .9, 1.4], 'chitin', { rot: [0, 0, k * 20], tone: -.36 }); F.cbox('head', 'palp_' + n, [k * 1.3, 31.8, -3.9], [.7, 1.9, .8], 'chitin', { rot: [-16, 0, k * 14], tone: .16 }); F.cbox('head', 'sock_' + n, [k * 1.5, 40, -2.9], [1.3, 1.5, 1.3], 'chitin', { tone: -.14 });
+    // antennae longer than he is tall
+    const A = [[1.5, 40.2, -3], [3.4, 47.6, -4.6], [7, 54.2, -1.8], [11.6, 57.2, 4.6], [15.4, 55.8, 11]].map(v => mir(v, k)); for (let i = 0; i < 4; i++) { const b = 'ant' + (i + 1) + '_' + n; B(b, i ? 'ant' + i + '_' + n : 'head', A[i], [0, 0, 0], { ao: 'none' }); const w = [.8, .65, .55, .5][i]; beam(b, b, A[i], A[i + 1], w, w, i % 2 ? 'chitin' : 'pale', { tone: i % 2 ? -.18 : -.1, paint: p => { if (p.x % 5 === 0 && p.k !== 'north' && p.k !== 'south') p.c.t -= .16; } }); } });
+
+  // ================================================================ WING CASES worn as a tailcoat, soft wings folded under them
+  both((k, n) => { const X = (b, nm, a, c, m, o) => F.box(b, nm + '_' + n, [Math.min(k * a[0], k * c[0]), a[1], a[2]], [Math.max(k * a[0], k * c[0]), c[1], c[2]], m, o);
+    B('case_' + n, 'chest', [k * 2.6, 30, 2.6], [0, 0, 0], { ao: 'none' }); B('caseb_' + n, 'case_' + n, [k * 2.2, 19.6, 4], [0, 0, 0], { ao: 'none' });
+    const vein = p => { const o = Math.abs(p.pos[0]), y = p.pos[1]; if (p.k === 'south') { const mid = 2.5 - (30 - y) * .035; if (Math.abs(o - mid) < .26) p.useMat(p.c, 'silver', .54, .15); else if (Math.abs(((y * 2 + (o - mid) * (o > mid ? 2.6 : -2.6)) % 9 + 9) % 9) < 1) p.c.t += .26; else p.c.t += (o - mid) * .02; if (o < .8) p.c.t -= .1; } if (p.k === 'north') p.useMat(p.c, 'lining', .5 + (p.y % 2) * .05, 0); if ((p.k === 'east' || p.k === 'west') && (p.k === 'east') === (k > 0)) p.useMat(p.c, 'silver', .56, .2); };
+    X('case_' + n, 'cs_a', [.2, 24, 2.7], [4.9, 31, 4.1], 'elytra', { tone: .08, paint: vein }); X('case_' + n, 'cs_b', [.2, 18.6, 3.2], [4.4, 25, 4.6], 'elytra', { tone: .04, paint: vein }); X('caseb_' + n, 'cs_c', [.2, 12.6, 3.5], [3.8, 19.4, 4.9], 'elytra', { paint: vein }); X('caseb_' + n, 'cs_d', [.3, 7.4, 3.6], [3.1, 13.2, 4.8], 'elytra', { tone: -.03, paint: vein }); X('caseb_' + n, 'cs_e', [.5, 3.6, 3.7], [2.2, 8, 4.6], 'elytra', { tone: -.06, paint: vein });
+    B('under_' + n, 'chest', [k * 2, 29, 2.4], [0, 0, 0], { ao: 'none' }); const net = p => { if (p.k === 'south' || p.k === 'north') { if (p.x % 3 === 0 || p.y % 5 === (p.x > 3 ? 1 : 0)) p.useMat(p.c, 'elytra', .7, .1); } }; X('under_' + n, 'un_a', [.3, 18, 2.3], [4.1, 29.4, 2.8], 'wing', { paint: net }); X('under_' + n, 'un_b', [.5, 9, 2.4], [3.4, 18.4, 2.9], 'wing', { tone: -.08, paint: net }); });
+
+  // ================================================================ ARMS: long, thin, lace at the wrist
+  F.both(({ bone, box, s }) => {
+    bone('upperarm', 'chest', [4.8, 29.6, 0], [0, 0, 36], { ao: 'none' }); bone('forearm', 'upperarm_$', [5, 22.6, 0]); bone('hand', 'forearm_$', [5, 15.8, 0]);
+    box('upperarm_$', 'puff', [3.4, 26.4, -1.9], [6.8, 30.8, 1.9], 'coat', { tone: .1 }); box('upperarm_$', 'sl_a', [3.8, 22.4, -1.4], [6.4, 27, 1.4], 'coat'); box('forearm_$', 'sl_b', [3.7, 18.6, -1.5], [6.4, 23.4, 1.5], 'coat', { tone: .04 }); box('forearm_$', 'sl_c', [3.3, 18, -1.9], [6.8, 20, 1.9], 'lining'); box('forearm_$', 'lace', [3.6, 16.6, -1.6], [6.5, 18.4, 1.6], 'linen', { paint: p => { if (p.k !== 'up' && p.y === p.h - 1 && p.x % 2) p.useMat(p.c, 'coat', .3, 0); } }); box('forearm_$', 'elb', [3.6, 21.8, .8], [6.5, 23.6, 2], 'silver'); F.fist(box, 'hand_$', [5, 15.8, 0], 'pale', .66);
+  });
+
+  // ================================================================ THE FIDDLE, neck through the left fist along Z, strings on the -Y side. The firefly sits on the scroll
+  const gk = .66 * 3.2, gy = 15.8 - gk, gx = -5; B('fiddle', 'hand_l', [gx, gy, 0], [0, 0, 0], { ao: 'none' }); const V = (n, a, b, m = 'fiddle', o) => F.box('fiddle', n, [gx + a[0], gy + a[1], a[2]], [gx + b[0], gy + b[1], b[2]], m, o);
+  const belly = p => { if (p.k !== 'down') return; const x = p.pos[0] - gx, z = p.pos[2], a = Math.abs(x); p.c.t += .1 - a * .05; if (a < .8 && Math.floor(a * 2) % 2 === 0 && z < 11.4) p.useMat(p.c, 'hair', .74, .1); if (a > 1.1 && a < 1.7 && z > 6.4 && z < 9.4) p.useMat(p.c, 'ebony', .3, -.3); if ((Math.abs(z - 6.6) < .3 || Math.abs(z - 9.2) < .3) && a > .9 && a < 2.1) p.useMat(p.c, 'ebony', .3, -.3); };
+  V('fd_neck', [-.6, -.5, -3.4], [.6, .5, 4], 'fiddle', { tone: -.12 }); V('fd_board', [-.75, -1, -3.2], [.75, -.4, 6.6], 'ebony', { paint: p => { if (p.k === 'down' && p.x % 2 === 0) p.useMat(p.c, 'hair', .6, .1); } }); V('fd_u', [-2.2, -.9, 3.6], [2.2, .8, 6.8], 'fiddle', { tone: .04, paint: belly }); V('fd_w', [-1.7, -.85, 6.4], [1.7, .75, 9.2], 'fiddle', { paint: belly }); V('fd_l', [-2.8, -.95, 8.8], [2.8, .85, 13], 'fiddle', { tone: .04, paint: belly }); V('fd_u2', [-1.5, -.85, 3], [1.5, .75, 4.2], 'fiddle', { tone: .1 }); V('fd_l2', [-2, -.9, 12.6], [2, .8, 13.8], 'fiddle', { tone: .1 }); V('fd_br', [-1, -1.9, 7.6], [1, -.8, 8.2], 'hair', { tone: -.2 }); V('fd_tp', [-.6, -1.3, 9.8], [.6, -.8, 12.8], 'ebony'); V('fd_ch', [-2.4, -1.4, 11.8], [-.8, -.7, 13.6], 'ebony');
+  V('fd_box', [-.65, -.6, -5.6], [.65, .7, -3.2], 'fiddle', { tone: -.06 }); V('fd_scr', [-.85, -.4, -7], [.85, 1.4, -5.2], 'fiddle', { tone: .1, paint: p => { if (p.k === 'east' || p.k === 'west') { const d = Math.max(Math.abs(p.x - p.w / 2 + .5), Math.abs(p.y - p.h / 2 + .5)); p.c.t += d > 1 ? .1 : -.24; } } }); [-3.7, -4.7].forEach((z, i) => V('fd_peg' + i, [-1.6, -.2, z - .3], [1.6, .3, z + .3], 'silver'));
+  B('fly', 'fiddle', [gx, gy + .5, -7.8], [0, 0, 0], { ao: 'none' }); const L = (n, a, b, m = 'fly', o) => F.box('fly', n, [gx + a[0], gy + .5 + a[1], -7.8 + a[2]], [gx + b[0], gy + .5 + b[1], -7.8 + b[2]], m, o); L('fl_a', [-.8, -.8, -1.6], [.8, .8, .6], 'fly', { noOcclude: true }); L('fl_b', [-.6, -.6, .2], [.6, .6, 1.2], 'elytra', { tone: .1 }); L('fl_w1', [.5, .3, -.6], [1.9, .6, .8], 'wing', { rot: [0, 0, 24] }); L('fl_w2', [-1.9, .3, -.6], [-.5, .6, .8], 'wing', { rot: [0, 0, -24] }); B('glow', 'fly', [gx, gy + .5, -8.4], [0, 0, 0], { ao: 'none' });
+
+  // ================================================================ THE BOW: stick, hair, frog. Hair on the +Z side
+  const wp = [5, 15.8 - gk, 0]; B('weapon', 'hand_r', wp, [-90, 0, 0], { ao: 'none' }); const W = F.local('weapon', wp); W('bw_grip', [-.55, -2.4, -.55], [.55, 2.4, .55], 'ebony'); W('bw_btn', [-.7, -3.2, -.7], [.7, -2.2, .7], 'silver'); W('bw_a', [-.45, 2, -.5], [.45, 13, .4], 'fiddle', { tone: -.06 }); W('bw_b', [-.4, 12.6, -.5], [.4, 24, .3], 'fiddle', { tone: .04, rot: [-2.5, 0, 0], origin: [0, 12.8, 0] }); W('bw_frog', [-.7, 2, .2], [.7, 4.2, 1.7], 'silver'); W('bw_hair', [-.35, 3.8, 1], [.35, 23.6, 1.4], 'hair'); W('bw_tip', [-.5, 23, -.8], [.5, 24.4, 1.6], 'silver', { tone: .1 }); W('bw_pt', [-.35, 24.2, -.5], [.35, 26.4, .3], 'silver', { tone: .2 });
+
+  B('tip', 'weapon', [wp[0], wp[1] + 26, wp[2]], [0, 0, 0], { ao: 'none' });
+
+  // ================================================================ LEGS, folded. Herringbone on the thighs like every grasshopper
+  both((k, n) => { const h = mir([3, 16.4, .6], k), kn = mir([7.4, 19.6, 11], k), an = mir([4.4, 2.2, 1], k); B('thigh_' + n, 'hips', h, [0, 0, 0], { ao: 'none' }); B('shin_' + n, 'thigh_' + n, kn, [0, 0, 0], { ao: 'none' }); B('foot_' + n, 'shin_' + n, an, [0, 0, 0], { ao: 'none' });
+    const bone = p => { if (p.k === 'east' || p.k === 'west') { const c = Math.abs(p.y - p.h / 2 + .5), v = (p.x + Math.floor(c)) % 4; if (v === 0) p.c.t -= .34; else if (v === 1) p.c.t += .12; } };
+    beam('thigh_' + n, 'th_a_' + n, lerp(h, kn, -.06), lerp(h, kn, .5), 3.4, 6, 'chitin', { paint: bone }); beam('thigh_' + n, 'th_b_' + n, lerp(h, kn, .4), lerp(h, kn, .82), 2.7, 4.6, 'chitin', { tone: .04, paint: bone }); beam('thigh_' + n, 'th_c_' + n, lerp(h, kn, .74), kn, 1.9, 2.8, 'chitin', { tone: .1 }); F.cbox('thigh_' + n, 'knee_' + n, kn, [2.4, 3, 2.8], 'chitin', { tone: -.2 }); beam('thigh_' + n, 'hip_' + n, lerp(h, kn, -.16), lerp(h, kn, .14), 3.9, 6.5, 'hose', { tone: .06, paint: p => { if (p.k === 'south' || p.x === p.w - 1) p.useMat(p.c, 'silver', .5, .1); } });
+    beam('shin_' + n, 'sh_a_' + n, kn, lerp(kn, an, .5), 1.5, 1.5, 'chitin', { tone: .1 }); beam('shin_' + n, 'sh_b_' + n, lerp(kn, an, .44), an, 1.9, 1.9, 'linen', { paint: p => { if (p.k !== 'north' && p.k !== 'south' && Math.floor(p.x / 3) % 2) p.useMat(p.c, 'lining', .52, .05); } }); beam('shin_' + n, 'garter_' + n, lerp(kn, an, .42), lerp(kn, an, .5), 2.4, 2.4, 'lining', { over: 0 }); [.12, .22, .32].forEach((t, i) => { const c = lerp(kn, an, t); F.cbox('shin_' + n, `spur_${n}${i}`, [c[0], c[1] + .5, c[2] + 1.1], [.5, .5, 1.6], 'chitin', { rot: [-34, 0, 0], tone: -.2 }); });
+    F.box('foot_' + n, 'shoe_a_' + n, [an[0] - 1.3, .3, -3.6], [an[0] + 1.3, 2.6, 2.2], 'shoe'); F.box('foot_' + n, 'shoe_b_' + n, [an[0] - .9, .2, -5.8], [an[0] + .9, 1.6, -3.2], 'shoe', { tone: .06 }); F.box('foot_' + n, 'shoe_c_' + n, [an[0] - .5, .5, -7], [an[0] + .5, 1.3, -5.4], 'shoe', { tone: .14, rot: [-14, 0, 0], origin: [an[0], .6, -5.6] }); F.box('foot_' + n, 'heel_' + n, [an[0] - 1, 0, .8], [an[0] + 1, 1, 2.4], 'lining', { tone: -.1 }); F.box('foot_' + n, 'bow_' + n, [an[0] - 1.7, 2, -2.6], [an[0] + 1.7, 3.2, -1.2], 'silver'); });
+  window.MODEL_BUILD = F.build();
+})();

@@ -56,9 +56,17 @@ If everything glows, nothing does.
 | Legendary | Reads from any side, parts beyond the body outline, about 400 to 600 | Full material set, story in the damage | Heart light, floating parts, ultimate with its own camera |
 | Mythic | Changes shape during abilities | One material nobody else has | Permanent aura that affects the stage |
 
+**Commons are the working people of their faction.** Rarity is social rank: a legendary is what the faction prays to, a common is whoever sweeps up afterwards. Give each one a job, the tool of that job as the oversized shape, and one joke that the face plays completely straight. They earn their place through silhouette and movement, never through glow. Effects are matt bits of their own material (dust, water, splinters, cloth) with small shakes.
+
+The five commons, so the next ones stay different: square and braced (Garrick), a wide white hat over a bell shape (Ottilie), 5 m tall and thin (Hernshaw), round (Kilder), low with a tail (Bobbin).
+
+**Uncommons have been trusted with one light.** Somebody handed them a stove, a candle, a lamp or a firefly, and looking after it is their whole personality. The light sits in the one distinctive piece, the ability is what that light does when it is let out, and it goes dark in the death clip. An uncommon may have a companion (cat, goose, firefly) as long as it belongs to the silhouette.
+
+The eight uncommons, so the next ones stay different: a roof hat over a small body (Sedge), a stove towering over a stout cook (Oona), one straight vertical candle (Tallis), wide and squatting under a parasol (Paddock), a rider on two bird's legs (Posy), a bust on a ship's bow without legs (Constance), thin with antennae and backward knees (Crispin), a wide flat triptych that folds into a box (Aldous).
+
 Only legendary and mythic have floating parts. Below epic, an effect that never stops is at most a small light and a few drops.
 
-Each champion so far has one light colour, and it gets rarer up the ladder: none (Garrick), wisp yellow-green (Sedge), deep cyan (Maren), rose (Velisande), solar orange (Vorhelion).
+Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). Above them deep cyan (Maren), rose (Velisande), solar orange (Vorhelion).
 
 ## Named styles
 
@@ -75,29 +83,32 @@ Status: **proposed** with Vorhelion, not yet approved by the user.
 
 ### Hearth and Timber (`hearth-timber`)
 
-Status: **proposed** with Garrick (common), not yet approved by the user.
+Status: **Approved** with Garrick (common), 2026-12-30: "Perfect".
 
 - **Idea**: household things pressed into service. A front door is a shield, a cooking pot is a helmet.
 - **Palette**: painted wood, quilt patches in worn colours, black iron, linen. No gold, no glow.
 - **Proportions**: stocky, about five heads, one oversized everyday object that makes the silhouette.
 - **Techniques**: `wood` with worn paint, `quilt` patches, forged iron with a few rivets.
+- **Uncommons** (Oona, Posy, 2026-12-30, not yet judged): one real fire or lantern is allowed, and one glazed or enamelled material (green stove tiles, blue enamel pan) next to the matt wood and wool. An animal of the household may help.
 - **Vary it with**: another trade, another object (cartwheel, church pew, washboard).
 - **Avoid**: anything polished, noble or magical.
 
 ### Fen Wicker (`fen-wicker`)
 
-Status: **proposed** with Sedge (uncommon), not yet approved by the user.
+Status: **Approved** with Sedge (uncommon), 2026-12-30: "Perfect".
 
 - **Idea**: grown and woven, not forged. Useful, damp and slightly suspicious.
 - **Palette**: reed yellow, moss, waxed brown, a little green copper, one wisp light.
 - **Proportions**: small and top-heavy, about four and a half heads, a hat wider than the shoulders.
 - **Techniques**: `weave`, `fur` as moss, small animals and tools as secondary motion.
-- **Vary it with**: another carrier for the light (jar, gourd, fish trap).
+- **Commons** (Hernshaw, 2026-12-30, not yet judged): no light. Plume-grey reed instead of yellow, waxed brown, one mustard cloth as the warm accent, everything lashed together with cord.
+- **Animals** (Paddock, 2026-12-30, not yet judged): the champion may be the animal itself. Clothes are woven and slightly too small, the light may be inside the body. Keep it dim enough that the clothes in front of it stay readable.
+- **Vary it with**: another carrier for the light (jar, gourd, fish trap), another animal to pretend to be.
 - **Avoid**: hiding the face under the brim, more than one light.
 
 ### Tidebound (`tidebound`)
 
-Status: **proposed** with Maren (rare), not yet approved by the user.
+Status: **Approved** with Maren (rare), 2026-12-30: "Perfect".
 
 - **Idea**: a diver's suit that somebody else is wearing now.
 - **Palette**: sea iron `#334557`, wet bronze `#c59348`, verdigris `#3d7672`, drowned blue `#223e5e`, coral `#c55a49` as the only warm accent, cyan light `#22c8e6`.
@@ -108,14 +119,50 @@ Status: **proposed** with Maren (rare), not yet approved by the user.
 
 ### Moonsilk (`moonsilk`)
 
-Status: **proposed** with Velisande (epic), not yet approved by the user.
+Status: **Approved** with Velisande (epic), 2026-12-30: "Perfect".
 
 - **Idea**: a nobility of insects. Soft shapes with needle-sharp ends.
 - **Palette**: moon silver `#b7b8cf`, blackened silver `#312b43`, moon silk `#9d95b2`, wing plum `#592c5f`, cream fur `#ebdfc8`, rose light `#ff3fa8`.
 - **Proportions**: slender, seven and a half heads, narrow waist between a wide ruff and a wide hem. Wings are a cloak when folded.
 - **Techniques**: patterns painted across many boxes, fur collar falling outward, simulated gown and thread, damage mended in silver.
+- **Uncommons** (Crispin, 2026-12-30, not yet judged): the staff of the court. Velvet and linen instead of silk and silver, wings stay folded as a tailcoat and only show in the ability. Wing colours stay dusty, bright pink turns to candy.
 - **Vary it with**: another insect (beetle, mantis, dragonfly), another wing pattern, another stolen light.
 - **Avoid**: round eyes with a frame (they read as spectacles), bright silver on large flat areas (it flares).
+
+### Cinder Habit (`cinder-habit`)
+
+Status: **proposed** with Ottilie (common), not yet approved by the user.
+
+- **Idea**: the staff of a burnt-down cathedral. The house of the sun after closing time.
+- **Palette**: soot-plum cloth, starched white, ash grey apron, burnt-red lining, plain wood and iron. A few embers in the hem, nothing brighter.
+- **Proportions**: a bell shape, about six heads, one huge starched headdress.
+- **Techniques**: the skirt is one closed ring of simulated cloth, burn holes and ash drawn into the hem, matt everywhere except the iron.
+- **Vary it with**: another church duty (bell ringer, candle snuffer, grave digger), another folded headdress.
+- **Uncommons** (Tallis, Aldous, 2026-12-30, not yet judged): what was saved from the fire. One flame, tarnished brass as the accent metal, and one precious material: beeswax, or a painted panel with starry blue and gold leaf.
+- **Avoid**: polished gold, a clean hem, a tool that crosses the headdress, crosses and other real religious signs (the faction prays to the sun).
+
+### Salt and Stave (`salt-stave`)
+
+Status: **proposed** with Kilder (common), not yet approved by the user.
+
+- **Idea**: what the sea did not want. The drowned crew, dressed in cargo.
+- **Palette**: wet oak, rust-red hoops, drowned blue-grey skin, navy knit, bone white stripes, one red crab.
+- **Proportions**: round, about three and a half heads, short legs under one big container.
+- **Techniques**: real staves with gaps in a ring, hoops as separate boxes, crusts of salt and barnacles only at the bottom, one small animal with a life of its own.
+- **Vary it with**: another container (crate, bell, lifeboat, net float), another animal.
+- **Uncommons** (Constance, 2026-12-30, not yet judged): painted ship's carving with chipped colour over grey wood, gilt only on carved edges, one glass lantern. Water is built from boxes with flat streaks and a foam cap; noise makes it look like ice.
+- **Avoid**: bronze and glowing helmets (that is Tidebound), barnacles that look like dice, green everywhere.
+
+### Threadbare (`threadbare`)
+
+Status: **proposed** with Bobbin (common), not yet approved by the user.
+
+- **Idea**: the workshop behind the ball. Everything at the Moth Court is still being made.
+- **Palette**: muslin `#c6bb9f`, worn velvet `#432448`, pattern paper `#b99a67`, caterpillar green `#a9bf7a`, pincushion red `#882740`, tape-measure yellow `#d8a93c`.
+- **Proportions**: under three heads, big black eyes without a frame, soft and low.
+- **Techniques**: one half finished and one half unfinished, split down the middle. Loose basting only at hems, wing patterns drawn as a cutting pattern with dashed lines.
+- **Vary it with**: another larva or another trade (milliner, lamplighter, shoemaker), another half-finished garment.
+- **Avoid**: stitches on every edge and woven texture on muslin (both turn into noise from a distance), silver and silk (that is Moonsilk).
 
 ## Interface
 

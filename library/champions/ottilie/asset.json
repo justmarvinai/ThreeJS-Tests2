@@ -1,0 +1,48 @@
+{
+  "name": "Ottilie",
+  "title": "The Ash-Sweeper",
+  "rarity": "common",
+  "faction": "ashen-meridian",
+  "roles": ["control"],
+  "style": "cinder-habit",
+  "tagline": "The sun is gone. The floor is still hers.",
+  "tags": ["broom", "nun", "ash", "cornette", "spin"],
+  "added": "2026-12-30",
+  "stage": "last-noon",
+  "quote": "Feet. Off. The. Floor.",
+  "lore": [
+    "When the sun went out it came down as ash, and somebody had to sweep the steps of the cathedral. Ottilie has done it every morning since. There has not been a morning for years, so she does it by habit.",
+    "The knights of the Meridian carry the last daylight in gold. She carries what is left of the rest in a pail, and she is rather more careful with it than they are."
+  ],
+  "stats": { "Health": 14115, "Attack": 760, "Defense": 980, "Speed": 98, "Crit rate": 10, "Crit damage": 50 },
+  "abilities": [
+    { "name": "Clean Sweep", "clip": "attack", "kind": "Basic", "text": "Swats one enemy with the full width of the broom. Has a 25% chance to push their turn meter back by 15%.",
+      "icon": ["........##.", ".......##..", "......##...", ".....##....", "....##.....", ".#.##......", ".####......", "..#####....", ".#.#.#.....", "#.#.#......"] },
+    { "name": "Dust to Dust", "clip": "ability1", "kind": "Ability", "cooldown": 4, "text": "Spins the broom twice around and fills the air with ash. All enemies hit for less and miss more often for two turns.",
+      "icon": ["...#####...", "..#.....#..", ".#..###..#.", "#..#...#..#", "#.#..#..#.#", "#..#.##.#.#", ".#..#..#..#", "..#...#..#.", "...###..#..", ".......#..."] }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": -20, "el": 6, "dist": 10.8, "y": 1.7, "fov": 27 },
+    "close": { "az": -18, "el": 2, "dist": 4.6, "y": 2.75, "fov": 27 },
+    "back": { "az": 204, "el": 8, "dist": 10.8, "y": 1.7, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 3.4, "az": -16, "el": 1, "dist": 5.6, "y": 2.55, "fov": 27 },
+  "banner": { "clip": "idle", "t": 3.4, "az": -18, "el": 1, "dist": 9, "y": 1.75, "x": -0.9, "fov": 27 },
+  "render": { "emissiveStrength": 1 },
+  "design": {
+    "palette": [
+      { "name": "Starched linen", "hex": "#e2d9ca" }, { "name": "Mourning wool", "hex": "#403843" }, { "name": "Ember lining", "hex": "#94472e" },
+      { "name": "Apron grey", "hex": "#a89c92" }, { "name": "Pail iron", "hex": "#676c77" }, { "name": "Broomstraw", "hex": "#7a6450" }
+    ],
+    "proportions": "About six and a half heads, 3.4 m to the tips of the cornette. A long black bell with a pair of white wings on top. The broom is as tall as she is.",
+    "techniques": [
+      "134 cubes at 2 texels per unit on one 368 px atlas",
+      "The habit is eight loose panels, black outside and ember red inside, so every turn shows the lining",
+      "Each wing of the cornette is its own bone. They flap at every impact and droop when she falls",
+      "The broom is posed by where its bristles are, so it stays on the floor while she moves around it",
+      "The order's gold sun is only stitched here, and half washed out"
+    ],
+    "feedback": []
+  }
+}

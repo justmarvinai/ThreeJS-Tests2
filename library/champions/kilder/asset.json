@@ -1,0 +1,48 @@
+{
+  "name": "Kilder",
+  "title": "The Caskaway",
+  "rarity": "common",
+  "faction": "drowned-choir",
+  "roles": ["vitality"],
+  "style": "salt-stave",
+  "tagline": "The ship went down. The barrel had other plans.",
+  "tags": ["barrel", "sailor", "crab", "oar", "roll"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "Forty years at sea. Two of 'em on top of it.",
+  "lore": [
+    "When the Choir's last ship sank, everyone on board sang. Kilder was in the hold looking for something to drink, and so he missed it. He found the barrel. The barrel found the surface. Neither has let go since.",
+    "It is still full. He says a man should carry a bit of home with him. The crab came with the water and pays no rent."
+  ],
+  "stats": { "Health": 19980, "Attack": 805, "Defense": 890, "Speed": 92, "Crit rate": 10, "Crit damage": 50 },
+  "abilities": [
+    { "name": "Oar Else", "clip": "attack", "kind": "Basic", "text": "Hits one enemy with what is left of an oar and heals himself for a fifth of the damage.",
+      "icon": ["........#.#", ".......####", "......####.", "......###..", ".....##....", "....##.....", "...##......", "..##.......", ".##........", "##........."] },
+    { "name": "Roll Out", "clip": "ability1", "kind": "Ability", "cooldown": 4, "text": "Pulls everything in and rolls over all enemies. For each enemy he hits, every ally is healed by 4% of Kilder's own Health.",
+      "icon": ["...#####...", "..#.#.#.#..", ".#########.", ".#..#.#..#.", ".#..#.#..#.", ".#..#.#..#.", ".#########.", "..#.#.#.#..", "...#####...", "...........", ".####.####."] }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": -18, "el": 7, "dist": 9.6, "y": 1.5, "fov": 27 },
+    "close": { "az": -14, "el": 2, "dist": 4.6, "y": 2.2, "fov": 27 },
+    "back": { "az": 204, "el": 8, "dist": 9.6, "y": 1.5, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 3.5, "az": -14, "el": 2, "dist": 5.4, "y": 2.15, "fov": 27 },
+  "banner": { "clip": "idle", "t": 3.5, "az": -16, "el": 2, "dist": 8.2, "y": 1.5, "x": -0.8, "fov": 27 },
+  "render": { "emissiveStrength": 1 },
+  "design": {
+    "palette": [
+      { "name": "Swollen oak", "hex": "#6d5a43" }, { "name": "Hoop rust", "hex": "#8c4b28" }, { "name": "Sailcloth", "hex": "#b8b09e" },
+      { "name": "Deck navy", "hex": "#20304a" }, { "name": "Drowned skin", "hex": "#89a69e" }, { "name": "Crab", "hex": "#b03c2e" }
+    ],
+    "proportions": "A barrel with legs: three heads high and almost as wide as he is tall with his arms out. 3 m to the tip of the cap.",
+    "techniques": [
+      "165 cubes at 2 texels per unit on one 320 px atlas",
+      "The barrel is ten real staves, each bent once at the belly, held by hoops made of ten segments. One stave is snapped off at the brim, and that is where the crab lives",
+      "His whole torso is the barrel, so hips, spine and chest rock as one stiff piece and only the head and arms are soft",
+      "For the roll, his head, arms, legs and oar really move inside. The barrel then rolls about its own axis and travels exactly as far as it turns, so it never slides",
+      "The barrel is full of water, and every step spills some"
+    ],
+    "feedback": []
+  }
+}

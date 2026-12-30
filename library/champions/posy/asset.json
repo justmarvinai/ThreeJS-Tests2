@@ -1,0 +1,86 @@
+{
+  "name": "Posy",
+  "title": "The Gooseback",
+  "rarity": "uncommon",
+  "faction": "hearthless",
+  "roles": ["attack"],
+  "style": "hearth-timber",
+  "tagline": "The Colonel outranks her. Ask him.",
+  "tags": ["goose", "rider", "saucepan", "lantern", "feathers"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "He is not angry. That is just his face. Now he is angry.",
+  "lore": [
+    "When the soldiers came to the village they counted eleven doors, forty people and one goose. They took the doors. Nobody has ever managed to take the goose.",
+    "Posy hangs a lantern in front of him on a stick, and he follows it, because he is sure that one day he will get it. Behind them, every night, walks everybody who has nowhere to be. She has never once told them that she does not know the way."
+  ],
+  "stats": { "Health": 14700, "Attack": 1045, "Defense": 804, "Speed": 104, "Crit rate": 15, "Crit damage": 50 },
+  "abilities": [
+    {
+      "name": "Honk",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "The Colonel makes his point to one enemy. Has a 30% chance to decrease their Defense for two turns. The bite is separate.",
+      "icon": [
+        "...###.....",
+        "..#####....",
+        "..##.####..",
+        "..#######..",
+        "..####.....",
+        "..####.....",
+        "...####....",
+        "...#####...",
+        "....#####..",
+        "....######."
+      ]
+    },
+    {
+      "name": "Wild Goose Chase",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "One full lap through all enemies, with wings. Hits everyone once, and once more for every enemy that is already running at decreased Defense.",
+      "icon": [
+        "....###....",
+        "..##...##..",
+        ".#.......#.",
+        ".#.......#.",
+        "#....#....#",
+        "#...###....",
+        "#....#...#.",
+        ".#.....###.",
+        "..##....##.",
+        "....###..#."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 24, "el": 5, "dist": 11.6, "y": 1.55, "fov": 27 },
+    "close": { "az": 20, "el": 1, "dist": 6, "y": 2.2, "fov": 27 },
+    "back": { "az": 210, "el": 9, "dist": 11.6, "y": 1.55, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 0.2, "az": 26, "el": 0, "dist": 7.2, "y": 2.05, "fov": 27 },
+  "banner": { "clip": "idle", "t": 0.2, "az": 28, "el": 1, "dist": 9.8, "y": 1.62, "x": -0.95, "fov": 27 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Goose white", "hex": "#f3f3ef" },
+      { "name": "Coat blue", "hex": "#41698a" },
+      { "name": "Scarf mustard", "hex": "#d0a44a" },
+      { "name": "Beak orange", "hex": "#ee8425" },
+      { "name": "Saucepan", "hex": "#434750" },
+      { "name": "Lantern", "hex": "#ffae4a" }
+    ],
+    "proportions": "Two characters in one: 1.4 m of goose, and a girl of the same height on top. 3.1 m to the saucepan. The goose head sits exactly below her face, so both look at you.",
+    "techniques": [
+      "179 cubes at 2 texels per unit on one 416 px atlas",
+      "One light only: a storm lantern on a string, simulated, always just out of reach",
+      "The hips and legs of the rig are the goose, the spine and arms are the girl. Knees bend backwards",
+      "Wings are three bones: shoulder, a blade that twists about its own length, and a tip. They grow by half when they open",
+      "The ability runs a real lap: the whole figure turns around a point 0.9 m to the left",
+      "A scarf in three links, braids and coat tails run in the same cloth simulation"
+    ],
+    "feedback": []
+  }
+}

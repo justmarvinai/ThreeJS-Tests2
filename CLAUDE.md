@@ -43,6 +43,6 @@ npm run build                                 library + typecheck + production b
 ## Map
 
 - `library/<category>/<id>/`: one folder per asset. `library/taxonomy.json`: categories, factions, rarities, roles, styles. `library/stages/*.json`: environments and lighting.
-- `tools/blockbench/`: toolkit that runs inside Blockbench (`forge.js` modelling, `forge-motion.js` animation, `build.js` one-call build).
+- `tools/blockbench/`: toolkit that runs inside Blockbench (`forge.js` modelling, `forge-motion.js` animation, `build.js` one-call build, `look.js` previews while you work).
 - `tools/pipeline/`: Node scripts for export, validation, portraits and screenshots.
 - `src/viewer/`: three.js viewer (WebGPU with WebGL 2 fallback, TSL shaders). `src/ui/`: React pages.

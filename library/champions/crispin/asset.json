@@ -1,0 +1,86 @@
+{
+  "name": "Crispin",
+  "title": "The Second Fiddle",
+  "rarity": "uncommon",
+  "faction": "moth-court",
+  "roles": ["control"],
+  "style": "moonsilk",
+  "tagline": "En garde, in B flat.",
+  "tags": ["cricket", "fiddle", "fencer", "firefly", "tailcoat"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "I was not asleep. I was the reason everyone else was.",
+  "lore": [
+    "The orchestra of the Moth Court has one first violin, and it has been the same one for two hundred years. Crispin has been the second violin for all of them. He has never missed a rehearsal, and he has never missed with the bow.",
+    "He cannot read the look on other faces, but he can hear a heartbeat from across the ballroom, and he plays a little slower than it does. By the third bar most hearts politely follow. By the fourth, their owners are on the floor."
+  ],
+  "stats": { "Health": 13860, "Attack": 958, "Defense": 836, "Speed": 108, "Crit rate": 15, "Crit damage": 50 },
+  "abilities": [
+    {
+      "name": "Sharp Note",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "A lunge at one enemy with the pointed end of the bow. Has a 25% chance to decrease their Speed for two turns. Does not wake sleepers.",
+      "icon": [
+        "#..........",
+        ".#.........",
+        "..#........",
+        "...#...#...",
+        "....#.#....",
+        ".....#.....",
+        "....#.#....",
+        "...##..#...",
+        "..##....#..",
+        ".##......#."
+      ]
+    },
+    {
+      "name": "Lullaby",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "Plays for everyone. Each enemy has a 40% chance to fall asleep for one turn, or 70% if their Speed is decreased.",
+      "icon": [
+        "....#####..",
+        "....#...#..",
+        "....#####..",
+        "....#...#..",
+        "....#...#..",
+        "....#...#..",
+        "..###.###..",
+        ".####.####.",
+        ".###..###..",
+        "..........."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 20, "el": 4, "dist": 13, "y": 1.72, "fov": 27 },
+    "close": { "az": 14, "el": 1, "dist": 5.8, "y": 2.2, "fov": 27 },
+    "back": { "az": 208, "el": 8, "dist": 13, "y": 1.72, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 0.2, "az": 14, "el": 1, "dist": 8.2, "y": 2.15, "fov": 27 },
+  "banner": { "clip": "attack", "t": 0.5, "az": 38, "el": 3, "dist": 12, "y": 1.55, "x": -0.9, "fov": 27 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Cricket green", "hex": "#aebf87" },
+      { "name": "Tailcoat plum", "hex": "#592c5f" },
+      { "name": "Dusty rose", "hex": "#a65268" },
+      { "name": "Fiddle varnish", "hex": "#bf5c1c" },
+      { "name": "Moon silver", "hex": "#b7b8cf" },
+      { "name": "Firefly", "hex": "#ff9ab4" }
+    ],
+    "proportions": "Tall and thin, 2.5 m to the brow and another metre of antenna. More leg than body, folded backwards like a spring.",
+    "techniques": [
+      "148 cubes at 2 texels per unit on one 352 px atlas",
+      "One light only: a firefly that sits on the scroll and conducts during the ability",
+      "Legs are authored folded, with the knee behind and above the hip",
+      "Wing cases are the coat tails. They open and vibrate whenever he plays or jumps, as crickets do",
+      "Antennae in four simulated links each",
+      "The bow really stays on the strings: it slides along its own length, and the chest turns with it"
+    ],
+    "feedback": []
+  }
+}

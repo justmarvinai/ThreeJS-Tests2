@@ -54,6 +54,9 @@
     "hearth-timber": { "label": "Hearth and Timber", "about": "Weathered wood, quilted cloth and hand-forged iron. Household things pressed into service. Nothing shines." },
     "fen-wicker": { "label": "Fen Wicker", "about": "Woven reed, moss and patched waxed cloth with a little green copper, and one small stray light." },
     "tidebound": { "label": "Tidebound", "about": "Diver's bronze gone green, riveted iron and barnacles, with cold light behind thick glass." },
+    "cinder-habit": { "label": "Cinder Habit", "about": "Black wool, starched linen and soot. What the Ashen Meridian wears when nobody is looking: the gold has been washed off." },
+    "salt-stave": { "label": "Salt and Stave", "about": "Swollen oak, rusty hoops, sailcloth and barnacles. Things that floated when the ship did not." },
+    "threadbare": { "label": "Threadbare", "about": "Worn velvet, paper patterns, basting stitches and pins. Clothes that are not finished yet, and neither is the wearer." },
     "moonsilk": { "label": "Moonsilk", "about": "Pale silver, fur and patterned wings. Soft shapes with needle-sharp ends, lit by glowing eyespots." }
   }
 }

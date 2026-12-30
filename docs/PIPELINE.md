@@ -26,7 +26,8 @@ Nothing in `/src` changes when an asset is added. The site reads whatever is in 
    node tools/pipeline/shots.mjs nerith attack@0.3,0.5,0.7 --views 25,155 --novfx --stage gallery
    node tools/pipeline/shots.mjs nerith ability1@0.4,1.2,1.8 --ability
    ```
-9. **Card art.** `npm run asset:portrait -- nerith` with the dev server running. Framing comes from `portrait` and `banner` in `asset.json`.
+   `--ability` uses the clip's own camera and ignores `--views`. For side and back shots leave it out.
+9. **Card art.** `npm run asset:portrait -- nerith` with the dev server running. One at a time, and not while anything else writes to `/library`: every change there reloads the page. Framing comes from `portrait` and `banner` in `asset.json`.
 10. `npm run asset:check`
 
 **Editing by hand.** A `.bbmodel` can be changed in Blockbench. Export it again with `Forge.saveProject`, `Forge.exportTextures` and `Forge.exportGLB` (see the end of `build.js`), then run step 5. Running the recipe again overwrites hand edits.
@@ -89,11 +90,23 @@ Easy to get wrong:
 
 ## Blockbench toolkit notes
 
+- `look.js` is for looking while you work. Load it once per Blockbench window, then: `PREVIEW(id, …)` builds the model and photographs it from several sides, `POSE(id, [[clip, time, [views]], …])` photographs any moment of any clip with the cloth settled, `BUILDW(id)` does the full build, `CLIP(…)` photographs the baked clip. The pictures land in `.shots/`. How to load it is in the head of the file.
+
 - `forge.js` painters: flat, plate, gilt, cloth, scale, carved, glow, leather, wrap, wood, quilt, weave, fur, patina. For a pattern that runs across many boxes (a wing), use the `paint` option and work from `p.pos`. See Velisande's recipe.
 - The atlas may have any size. Blockbench pads textures to a power of two on export; `asset:build` undoes that.
+- Modelling helpers: `F.local(bone, [x, y, z])` authors a weapon around its own origin. `F.fist(box, bone, wrist, mat, k)` makes a closed hand; whatever it holds runs through the wrist point minus 3.2 k. `F.raise(n)` stands everything after it n units higher (stilts, riders), `F.raise(0)` ends that.
+- `quilt` needs `patches`, `cell` and `shared` on the material.
 - `ao: 'none'` on a bone keeps scarves, lanterns and upper arms free of baked shadow.
 - `F.rig({ edged: true })`: the weapon's +Z is the striking side and never turns round. `rw: 1` in a pose keeps a weapon where it is while the body leans; use it for staffs and long weapons.
-- Hide a part with `s: { bone: [.001, .001, .001] }`.
+- Rig options: `grip` is the distance from the left wrist to the middle of the grip (3.2 k for `F.fist`). `grip2Bone` lets the left hand hold a moving part of the weapon, such as the second half of a pair of shears.
+- Cloth: chains with the same `sheet` hold together. `closed: true` joins the last strip to the first (a skirt), `stretch` is how far neighbours may spread (1.24 for a wide skirt). `F.legCaps(x, hip, knee, ankle, r1, r2)` makes the leg colliders it hangs on.
+- Motion helpers: `F.mix(pose, change)` for small variations, `F.track([[t, v], …])` for one value over time, `F.spin(keys)` to turn on the spot, `F.topple(keys, axis, pivot)` to fall or roll as one stiff body, `F.carry(fn)` for anything in between. All three take the planted feet along.
+- Hide a part with `s: { bone: [.001, .001, .001] }`. Such parts still show in a plain preview and count towards `stats.height`, so judge them with `POSE`.
+- A channel runs from its last key to its next key, however far apart. Repeat a value (a hold key) right before it is meant to change, or hands and doors drift.
+- `kr` and `kl` are the directions the knees point: 0 forward, positive outward, 180 backward (birds, crickets).
+- `wrist` in `F.rig` limits the left wrist. 88 suits most, 179 lets it turn over completely, for example to hold a fiddle.
+- In a lunge, where hips and chest turn far, use `rw: 1` with world coordinates. In chest space the weapon points wherever the chest does.
+- Lights near a face: about 3 at most, also during abilities. For more brightness put a second light behind the champion or 2 to 3 m in front.
 - When an elbow crosses the line of the weapon, the hand flips within one frame. `asset:build` repairs what happens between the frames (`tools/pipeline/flips.mjs`), but a pose that keeps the elbow on one side is better. `node tools/pipeline/flips.mjs <id>` lists what is left.
 - In Node scripts never put recipe code into the second argument of `String.replace`: `$'` has a special meaning there.
 
@@ -107,7 +120,7 @@ The user's PC got hot and loud, so the graphics load is a requirement, not a det
 
 - The viewer draws at most 60 frames per second, 30 when the window is not in focus or nobody has touched it for a minute, and none when it is off screen (`FULL`, `CALM` and `REST` in `src/viewer/viewer.ts`).
 - The sky's noise is baked once per stage (`src/viewer/sky.ts`). Do not put animated noise back into the sky shader.
-- Budget: at most 4 ms of graphics time per frame at 3440 x 1300 on the RTX 5060 Ti. `await __viewer.gpuMs()` in the browser console measures it.
+- Budget: at most 4 ms of graphics time per frame at 3440 x 1300 on the RTX 5060 Ti. At 60 fps that is a share of 24 %. Measure it with `node tools/pipeline/load.mjs vorhelion bobbin@ability1` (dev server running). `__viewer.gpuMs()` is only a rough hint: it reads far too low in a headless browser.
 - Anything a model loads must be freed in `AssetModel.dispose()`. After switching through all champions twice, `__viewer.renderer.info.memory.textures` must not keep growing.
 
 Measured on that PC at 3440 pixels wide, 180 Hz screen (share of the graphics card used by the site, power of the whole card):
@@ -118,6 +131,8 @@ Measured on that PC at 3440 pixels wide, 180 Hz screen (share of the graphics ca
 | Now, in use | 16 to 20 % at 60 fps | 56 to 79 W |
 | Now, resting | 8 to 10 % at 30 fps | 44 to 55 W |
 | Off screen | 0 % | 48 W |
+
+Per champion, measured 2026-12-30 with `load.mjs`: Vorhelion 20 %, Ottilie 19 %, Bobbin 18 %, Kilder 17 %, Hernshaw 15 % (the last four during their ability). The uncommons, during their ability: Tallis 19 %, Aldous 18 %, Constance 17 %, Oona, Posy and Crispin 16 %, Paddock 15 %. The frame rate in this test moves between 52 and 60 with whatever else the PC is doing, so always measure an older champion next to a new one.
 
 Other programs were running, so compare the shares rather than the watts.
 

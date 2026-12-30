@@ -25,7 +25,7 @@
   // ------------------------------------------------------------------ rig config (per humanoid; override through F.rig({...}))
   const DEF = {
     hips: 'hips', chest: 'chest', arms: { r: ['upperarm_r', 'forearm_r', 'hand_r'], l: ['upperarm_l', 'forearm_l', 'hand_l'] }, legs: { r: ['thigh_r', 'shin_r', 'foot_r'], l: ['thigh_l', 'shin_l', 'foot_l'] },
-    weapon: 'weapon', grip2: [0, -6, 0], pauldrons: { r: 'pauldron_r', l: 'pauldron_l' }, pauldronFollow: .42, wrist: 58, edged: false /* true for axes and hammers: the weapon's +Z is its striking side and must never flip */, chains: [], lag: [], colliders: [],
+    weapon: 'weapon', grip2: [0, -6, 0] /* where the left hand holds the weapon */, grip2Bone: null /* the moving part it holds, e.g. the second half of a pair of shears */, grip: 4 /* left wrist to grip centre: 3.2 * k for F.fist */, pauldrons: { r: 'pauldron_r', l: 'pauldron_l' }, pauldronFollow: .42, wrist: 58, edged: false /* true for axes and hammers: the weapon's +Z is its striking side and must never flip */, chains: [], lag: [], colliders: [],
     fists: { l: { fingers_l: [0, 0, 82], fingertips_l: [0, 0, 78], thumb_l: [-20, 0, 40] } },
   };
   F.rig = function (cfg = {}) {
@@ -108,7 +108,7 @@
     // legs
     ['r', 'l'].forEach(s => {
       const L = C.legs[s]; if (!L) return; const foot = B[L[2]], sg = s === 'r' ? 1 : -1; const off = g('f' + s + '.p', [0, 0, 0]), fr = g('f' + s + '.r', [0, 0, 0]), kp = g('k' + s, 0) * D2R;
-      const tgt = foot.restWP.clone().add(V(off)); const hipQ = wq(B[C.hips].o); const fwd = new T.Vector3(sg * (.12 + Math.sin(kp)), 0, -Math.cos(kp)); const yaw = new T.Euler().setFromQuaternion(hipQ, 'YXZ').y; fwd.applyAxisAngle(new T.Vector3(0, 1, 0), yaw * .7);
+      const tgt = foot.restWP.clone().add(V(off)); const whole = g('whole', null), hipQ = wq(B[C.hips].o); if (whole) hipQ.premultiply(whole.clone().invert()); const fwd = new T.Vector3(sg * (.12 + Math.sin(kp)), 0, -Math.cos(kp)); const yaw = new T.Euler().setFromQuaternion(hipQ, 'YXZ').y; fwd.applyAxisAngle(new T.Vector3(0, 1, 0), yaw * .7); if (whole) fwd.applyQuaternion(whole);
       limb(L, tgt, fwd, -1);
       setWQ(foot, Q().setFromEuler(new T.Euler(fr[0] * D2R, fr[1] * D2R, fr[2] * D2R, 'YXZ')).multiply(foot.restWQ));
     });
@@ -133,8 +133,8 @@
       const hand = B[C.arms.l[2]], w = g('lw', 0), pole = V(g('el', [-.75, -.45, .6])).applyQuaternion(Dq);
       const fp = clip.val('lh.p', 0) ? toWorld(g('lh.p'), w) : null, fq = clip.val('lh.q', 0) ? toWorldQ(g('lh.q'), w) : hand.restWQ;
       let gp = null, gq = null, bd2 = null;
-      if (lg > 0 && wpn) { gp = V(C.grip2).applyMatrix4(wpn.o.matrixWorld); bd2 = new T.Vector3(0, 1, 0).applyQuaternion(wq(wpn.o)); gq = E => gripQ(bd2, gp, E); }
-      const fist = new T.Vector3(0, -4, 0); const k = clamp(lg);
+      if (lg > 0 && wpn) { const gb = B[C.grip2Bone] || wpn; gb.o.updateWorldMatrix(true, false); gp = V(C.grip2).applyMatrix4(gb.o.matrixWorld); bd2 = new T.Vector3(0, 1, 0).applyQuaternion(wq(gb.o)); gq = E => gripQ(bd2, gp, E); }
+      const fist = new T.Vector3(0, -(C.grip ?? 4), 0); const k = clamp(lg);
       const hq = gq ? (fp && k < 1 ? E => slerpU(fq, gq(E), k) : gq) : fq; const wrist = q => { const a = fp, b = gp ? gp.clone().sub(fist.clone().applyQuaternion(q)) : null; return b ? (a ? a.clone().lerp(b, k) : b) : a.clone(); };
       handIK('l', wrist, hq, pole);
       if (k > 0) for (const n in C.fists.l) { const b = B[n]; if (!b) continue; const base = g('r:' + n, [0, 0, 0]), f = C.fists.l[n]; rot(b, base.map((v, i) => v + (f[i] - v) * k)); }
@@ -145,7 +145,7 @@
   // ------------------------------------------------------------------ cloth chains (verlet spring bones) + lagging floaters
   const makeSim = (clip) => {
     const { C, B } = F.R; const chains = C.chains.map(ch => ({ ...ch, seg: ch.bones.map((n, i) => { const b = B[n]; const tail = i < ch.bones.length - 1 ? V(B[ch.bones[i + 1]].pivot) : V(ch.end); const loc = tail.sub(V(b.pivot)); return { b, loc, len: loc.length(), dir: loc.clone().normalize(), p: null, pp: null }; }) }));
-    chains.filter(c => c.sheet).forEach(c => { const g = chains.filter(x => x.sheet === c.sheet), j = g.indexOf(c); c.seg.forEach((s, i) => { const tw = x => x.seg[i].loc.clone().applyMatrix4(x.seg[i].b.restW); const me = tw(c); s.gap = j < g.length - 1 ? tw(g[j + 1]).distanceTo(me) : 0; const lat = tw(g[Math.min(g.length - 1, j + 1)]).sub(tw(g[Math.max(0, j - 1)])); const y = me.clone().sub(s.b.restWP).normalize().multiplyScalar(-1), x = lat.addScaledVector(y, -lat.dot(y)).normalize(), z = x.clone().cross(y); s.sheetRest = basis(x, y, z).invert().multiply(s.b.restWQ); }); });
+    chains.filter(c => c.sheet).forEach(c => { const g = chains.filter(x => x.sheet === c.sheet), j = g.indexOf(c); c.seg.forEach((s, i) => { const tw = x => x.seg[i].loc.clone().applyMatrix4(x.seg[i].b.restW); const me = tw(c), n = g.length, nx = c.closed ? (j + 1) % n : Math.min(n - 1, j + 1), pv = c.closed ? (j + n - 1) % n : Math.max(0, j - 1); s.gap = nx !== j ? tw(g[nx]).distanceTo(me) : 0; const lat = tw(g[nx]).sub(tw(g[pv])); const y = me.clone().sub(s.b.restWP).normalize().multiplyScalar(-1), x = lat.addScaledVector(y, -lat.dot(y)).normalize(), z = x.clone().cross(y); s.sheetRest = basis(x, y, z).invert().multiply(s.b.restWQ); }); });
     const lags = C.lag.map(l => ({ ...l, b: B[l.bone], x: null, v: new T.Vector3(), q: null }));
     const cols = C.colliders.map(c => ({ ...c, b: B[c.bone] }));
     // Pushes a cloth joint out of body capsules. Sheets are also tested halfway along the segment, so knees and heels cannot poke through between joints
@@ -184,18 +184,18 @@
       chains.forEach((ch, ci) => {
         if (!ch.sheet) { ch.seg.forEach((s, i) => commit(s, solve(ch, ci, s, i))); return; }
         if (done.has(ch.sheet)) return; done.add(ch.sheet);
-        const g = chains.filter(c => c.sheet === ch.sheet), rows = g[0].seg.length;
+        const g = chains.filter(c => c.sheet === ch.sheet), rows = g[0].seg.length, ring = !!g[0].closed; // closed: a skirt, the last strip is joined to the first
         // loose strips worn under this sheet (rig: `under: '<sheet>'`) push it outwards, so their tips never show through
         const own = caps.length; chains.filter(c => c.under === ch.sheet).forEach(c => c.seg.forEach(q => caps.push({ a: wp(q.b.o), b: q.p.clone(), r: .9, wide: 3.4, tag: g[0].hits ? g[0].hits[0] : undefined })));
         for (let i = 0; i < rows; i++) {
           const o = g.map((c, j) => solve(c, j, c.seg[i], i));
           for (let it = 0; it < 6; it++) {
-            for (let j = 0; j < g.length - 1; j++) { const a = o[j].n, b = o[j + 1].n, d = b.clone().sub(a), L = d.length() || 1e-4, R = g[j].seg[i].gap; const mn = R * .82, mx = R * 1.04; const e = L > mx ? L - mx : L < mn ? L - mn : 0; if (e) { d.multiplyScalar(e / L * .5); a.add(d); b.sub(d); } }
-            for (let j = 1; j < g.length - 1; j++) { const m = o[j - 1].n.clone().add(o[j + 1].n).multiplyScalar(.5); o[j].n.lerp(m, .12); } // resist creasing
+            for (let j = 0; j < g.length - (ring ? 0 : 1); j++) { const a = o[j].n, b = o[(j + 1) % g.length].n, d = b.clone().sub(a), L = d.length() || 1e-4, R = g[j].seg[i].gap; const mn = R * .82, mx = R * (g[j].stretch ?? 1.04); const e = L > mx ? L - mx : L < mn ? L - mn : 0; if (e) { d.multiplyScalar(e / L * .5); a.add(d); b.sub(d); } }
+            if (!ring) for (let j = 1; j < g.length - 1; j++) { const m = o[j - 1].n.clone().add(o[j + 1].n).multiplyScalar(.5); o[j].n.lerp(m, .12); } // resist creasing
             if (it > 2) o.forEach((q, j) => collide(g[j], caps, q.n, q.head));
             o.forEach((q, j) => { const d = q.n.clone().sub(q.head).normalize(); q.n.copy(q.head).addScaledVector(d, g[j].seg[i].len); });
           }
-          o.forEach((q, j) => { const a = o[Math.max(0, j - 1)].n, b = o[Math.min(g.length - 1, j + 1)].n; commit(g[j].seg[i], q, b.clone().sub(a)); });
+          o.forEach((q, j) => { const N = g.length, a = o[ring ? (j + N - 1) % N : Math.max(0, j - 1)].n, b = o[ring ? (j + 1) % N : Math.min(N - 1, j + 1)].n; commit(g[j].seg[i], q, b.clone().sub(a)); });
         }
         caps.length = own;
       });
@@ -224,6 +224,26 @@
     st.add('rh.p', [b2 * .25 * k, b2 * .6 * k, 0]); st.add('lh.p', [0, Math.sin(t * w - 1.7) * .9 * k, Math.sin(t * w) * .4 * k]);
     st.add('r:fingers_l', [0, 0, Math.sin(t * w * 2 + 1) * 5 * k]); st.add('r:fingertips_l', [0, 0, Math.sin(t * w * 2 + .4) * 6 * k]);
   };
+
+  // pose helpers for recipes: F.mix(base, change) merges one level deep, F.legCaps makes the leg colliders cloth hangs on
+  F.mix = (a, b) => { const o = Object.assign({}, a), obj = x => x && typeof x === 'object' && !Array.isArray(x); for (const k in b) o[k] = obj(b[k]) && obj(a[k]) ? Object.assign({}, a[k], b[k]) : b[k]; return o; };
+  F.legCaps = (x, hip, knee, ankle, r1, r2 = r1) => ['r', 'l'].flatMap(s => { const k = s === 'r' ? 1 : -1, mk = (bone, a, b, r) => ({ bone: bone + '_' + s, a: [k * x, a, 0], b2: [k * x, b, 0], r, tag: 'leg' }); return [mk('thigh', hip, knee, r1), mk('shin', knee, ankle, r2)]; });
+  F.smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+  // value along [[t, v], ...] with smooth steps in between
+  F.track = keys => t => { let v = keys[0][1]; for (let j = 1; j < keys.length; j++) if (t >= keys[j - 1][0]) v = keys[j - 1][1] + (keys[j][1] - keys[j - 1][1]) * F.smooth((t - keys[j - 1][0]) / Math.max(1e-4, keys[j][0] - keys[j - 1][0])); return v; };
+  // moves the whole figure as one rigid body, planted feet included. fn(t) returns { q: Quaternion, pivot: [x, y, z], move: [x, y, z] } or nothing.
+  // Hands must be in chest space (rw / lw 0) or fully in world space (1) meanwhile
+  F.carry = fn => (t, st) => {
+    const g = fn(t); if (!g) return; const { B, C } = F.R, q = g.q || Q(), pv = V(g.pivot || [0, 0, 0]), mv = V(g.move || [0, 0, 0]), at = v => v.clone().sub(pv).applyQuaternion(q).add(pv).add(mv);
+    const rel = (rest, off) => at(rest.clone().add(V(off))).sub(rest).toArray(), turn = (r, order) => { const e = new T.Euler().setFromQuaternion(q.clone().multiply(Q().setFromEuler(new T.Euler(r[0] * D2R, r[1] * D2R, r[2] * D2R, order))), order); return [e.x * R2D, e.y * R2D, e.z * R2D]; };
+    st.set('hips.p', rel(B[C.hips].restWP, st.get('hips.p', [0, 0, 0]))); st.set('hips.r', turn(st.get('hips.r', [0, 0, 0]), 'ZYX')); st.set('whole', q);
+    for (const s of ['r', 'l']) { const L = C.legs[s]; if (!L) continue; st.set('f' + s + '.p', rel(B[L[2]].restWP, st.get('f' + s + '.p', [0, 0, 0]))); st.set('f' + s + '.r', turn(st.get('f' + s + '.r', [0, 0, 0]), 'YXZ')); }
+    for (const [h, w] of [['rh', 'rw'], ['lh', 'lw']]) if (st.get(w, 0) > .999 && st.get(h + '.p')) { st.set(h + '.p', at(V(st.get(h + '.p'))).toArray()); const k = st.get(h + '.q'); if (k) st.set(h + '.q', q.clone().multiply(k)); }
+  };
+  const axisTurn = (keys, axis, pivot) => { const f = Array.isArray(keys) ? F.track(keys) : keys, ax = V(axis).normalize(); return F.carry(t => { const d = f(t); return Math.abs(d) < 1e-3 ? null : { q: Q().setFromAxisAngle(ax, d * D2R), pivot }; }); };
+  // c.layer(F.spin([[.6, 0], [1.4, 360]])) turns on the spot. c.layer(F.topple(t => deg, [1, 0, 0], [0, 0, 4])) falls over like a tree (+ about X = onto the back)
+  F.spin = keys => axisTurn(keys, [0, 1, 0]);
+  F.topple = (keys, axis = [1, 0, 0], pivot = [0, 0, 0]) => axisTurn(keys, axis, pivot);
 
   // ------------------------------------------------------------------ bake
   F.clips = {};

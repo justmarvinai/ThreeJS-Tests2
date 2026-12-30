@@ -1,0 +1,86 @@
+{
+  "name": "Tallis",
+  "title": "The Long Vigil",
+  "rarity": "uncommon",
+  "faction": "ashen-meridian",
+  "roles": ["support"],
+  "style": "cinder-habit",
+  "tagline": "Eight hours tall. Please do not open the window.",
+  "tags": ["candle", "wax", "acolyte", "snuffer", "fire"],
+  "added": "2026-12-30",
+  "stage": "last-noon",
+  "quote": "I am quite all right. I was taller this morning, that is all.",
+  "lore": [
+    "The Ashen Meridian burns a candle for every hour of the night. One winter the wax was poor and the prayers were very good, and the candle on the high altar opened her eyes and asked whether anybody needed anything.",
+    "Tallis lights the others and puts them out again. She wears a brass pan so that nothing of her is wasted. In the evening the sisters pour her back on, a little straighter each time. She does not talk about moths."
+  ],
+  "stats": { "Health": 15360, "Attack": 706, "Defense": 925, "Speed": 106, "Crit rate": 15, "Crit damage": 50 },
+  "abilities": [
+    {
+      "name": "Snuffed",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Puts the bell over one enemy and turns it, to be sure. Has a 40% chance to decrease their Attack for one turn.",
+      "icon": [
+        ".....#.....",
+        ".....#.....",
+        "....###....",
+        "...#####...",
+        "...#####...",
+        "..#######..",
+        "..#######..",
+        ".#########.",
+        ".#########.",
+        "###########"
+      ]
+    },
+    {
+      "name": "Burn Brighter",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Lights the round and burns down a night of herself. Loses 10% of her Health. All allies gain increased Attack for two turns and 15% turn meter.",
+      "icon": [
+        ".....#.....",
+        "....##.....",
+        "....###....",
+        "...#####...",
+        "...##.##...",
+        "...##.##...",
+        "....###....",
+        "...........",
+        "..#######..",
+        "..#######..",
+        "..#######.."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 18, "el": 5, "dist": 11.2, "y": 1.62, "fov": 27 },
+    "close": { "az": 14, "el": 1, "dist": 5.6, "y": 2.3, "fov": 27 },
+    "back": { "az": 205, "el": 9, "dist": 11.2, "y": 1.62, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 0.4, "az": 14, "el": 1, "dist": 6.4, "y": 2.42, "fov": 27 },
+  "banner": { "clip": "idle", "t": 0.4, "az": 17, "el": 1, "dist": 9.6, "y": 1.75, "x": -0.9, "fov": 27 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Beeswax", "hex": "#ebcb92" },
+      { "name": "Surplice", "hex": "#cbc7c8" },
+      { "name": "Cassock wine", "hex": "#6d283a" },
+      { "name": "Altar brass", "hex": "#d8ab4c" },
+      { "name": "Flame", "hex": "#ff9d22" }
+    ],
+    "proportions": "A small body under a very tall head: 2.7 m to the rim of the candle, 3.2 m with the flame. The brass pan makes a collar wider than her shoulders, and the drips on it are her hair.",
+    "techniques": [
+      "186 cubes at 2 texels per unit on one 352 px atlas",
+      "One light only: her own flame. The wax is painted lighter towards it",
+      "The top of the candle is a separate bone. Burn Brighter and her death scale it down, and the flame stays seated on the wick",
+      "Eight cassock panels simulated as one closed ring under a short lace surplice",
+      "Six votive candles live at zero size in every clip except the ability",
+      "The flame leans with the wind of each clip and hides behind her hand in idle"
+    ],
+    "feedback": []
+  }
+}

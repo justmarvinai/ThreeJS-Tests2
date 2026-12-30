@@ -1,0 +1,86 @@
+{
+  "name": "Oona",
+  "title": "The Last Stove",
+  "rarity": "uncommon",
+  "faction": "hearthless",
+  "roles": ["vitality"],
+  "style": "hearth-timber",
+  "tagline": "She saved the stove. The cat was already on it.",
+  "tags": ["cook", "stove", "ladle", "soup", "cat"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "You'll eat something first. Then you can be brave.",
+  "lore": [
+    "When the village burned, people ran out with money, icons and children. Oona went back in for the stove. It had been lit since her grandmother's wedding and she was not going to be the one who let it go out.",
+    "She has carried it for four hundred miles. The soup has never quite run out either, and nobody asks what is in it, because it is good."
+  ],
+  "stats": { "Health": 19830, "Attack": 742, "Defense": 870, "Speed": 92, "Crit rate": 15, "Crit damage": 50 },
+  "abilities": [
+    {
+      "name": "Ladle",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Both hands, over the top, on one enemy. Heals Oona by 10% of the damage. It is also the serving spoon.",
+      "icon": [
+        ".......###.",
+        "......#...#",
+        "......#...#",
+        "......#...#",
+        ".....#.###.",
+        "....#......",
+        "...#.......",
+        "..#........",
+        ".#.........",
+        "#.........."
+      ]
+    },
+    {
+      "name": "Second Helpings",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Opens the fire door and serves everyone. Heals all allies by 18% of Oona's maximum Health, and keeps warming them for two more turns.",
+      "icon": [
+        "...#...#...",
+        "..#...#....",
+        "...#...#...",
+        "...........",
+        ".#########.",
+        "###########",
+        ".#########.",
+        ".#########.",
+        "..#######..",
+        "...#####..."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 18, "el": 5, "dist": 12.2, "y": 1.95, "fov": 27 },
+    "close": { "az": 14, "el": 1, "dist": 6.4, "y": 2.45, "fov": 27 },
+    "back": { "az": 205, "el": 9, "dist": 12.2, "y": 1.95, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 0.4, "az": 14, "el": 1, "dist": 7.4, "y": 2.5, "fov": 27 },
+  "banner": { "clip": "idle", "t": 0.4, "az": 17, "el": 1, "dist": 11, "y": 1.95, "x": -1.1, "fov": 27 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Glazed tile", "hex": "#2c6e5f" },
+      { "name": "Rust wool", "hex": "#8f3d2b" },
+      { "name": "Mustard quilt", "hex": "#ba944b" },
+      { "name": "Cast iron", "hex": "#2b2d35" },
+      { "name": "Brass", "hex": "#d8ab4c" },
+      { "name": "Firelight", "hex": "#ff9440" }
+    ],
+    "proportions": "About four and a half heads, 2.5 m to the knot of her scarf and 4.2 m to the chimney hat. The stove is as wide as she is and taller, so the silhouette is a small house with legs.",
+    "techniques": [
+      "190 cubes at 2 texels per unit on one 416 px atlas",
+      "One light only: the fire door, placed above her head so it faces the viewer and shines on her scarf",
+      "Glazed tiles are painted in model space, so the pattern runs across every box of the stove, with cracks and soot near the top",
+      "The stove lags behind her body, and lid, pot and chimney hat rattle after every step",
+      "The soup in the ladle is its own bone and only exists between the pot and the guests",
+      "The cat breathes in every clip and is animated in only one"
+    ],
+    "feedback": []
+  }
+}

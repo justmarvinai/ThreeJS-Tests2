@@ -41,12 +41,15 @@
     F.project = Project; Project.__forge = true;
     Project.name = name; Project.geometry_name = name;
     Project.texture_width = Project.texture_height = F.opt.atlas;
-    F.bones = {}; F.boxes = []; F.locators = [];
+    F.bones = {}; F.boxes = []; F.locators = []; F.up = 0;
     F.name = name;
     return F;
   };
 
+  // F.raise(8): everything after it is authored on the ground but stands 8 units higher (stilts, plinths, riders). F.raise(0) ends it. paint's p.pos stays un-raised
+  F.raise = n => { F.up = n; };
   F.bone = function (name, parent, pivot, rot = [0, 0, 0], extra = {}) {
+    if (F.up) pivot = [pivot[0], pivot[1] + F.up, pivot[2]];
     const g = new Group({ name, origin: pivot.slice(), rotation: rot.slice() });
     g.addTo(parent ? F.bones[parent].group : undefined).init();
     F.bones[name] = Object.assign({ name, parent, pivot, rot, group: g }, extra);
@@ -56,8 +59,9 @@
   // box: from/to in un-rotated model space. opts: rot, origin, trim, glyph, glow, paint, skip, ao
   F.box = function (bone, name, a, b, mat, opts = {}) {
     const from = [0, 1, 2].map(i => Math.min(a[i], b[i])), to = [0, 1, 2].map(i => Math.max(a[i], b[i]));
-    const origin = opts.origin || [0, 1, 2].map(i => (from[i] + to[i]) / 2);
-    F.boxes.push({ bone, name, from, to, mat, rot: opts.rot || [0, 0, 0], origin, opts });
+    const origin = (opts.origin || [0, 1, 2].map(i => (from[i] + to[i]) / 2)).slice(), up = F.up || 0;
+    from[1] += up; to[1] += up; origin[1] += up;
+    F.boxes.push({ bone, name, from, to, mat, rot: opts.rot || [0, 0, 0], origin, opts: up ? Object.assign({}, opts, { up }) : opts });
     return F.boxes[F.boxes.length - 1];
   };
   // centre/size helper
@@ -79,6 +83,14 @@
     });
   };
   F.both = fn => { F.side(1, fn); F.side(-1, fn); };
+  // author a weapon or prop around its own origin: const W = F.local('weapon', [x, y, z]); W('shaft', [-1, -8, -1], [1, 20, 1], 'wood')
+  F.local = (bone, o) => { const at = v => v.map((x, i) => x + o[i]); return (n, a, b, m, q = {}) => F.box(bone, n, at(a), at(b), m, q.origin ? Object.assign({}, q, { origin: at(q.origin) }) : q); };
+  // closed fist hanging from the wrist pivot [x, y, z]; whatever it holds runs along Z through [x, y - 3.2 k, z]. Use inside F.both / F.side: F.fist(box, 'hand_$', [8.6, 14.4, .2], 'skin')
+  F.fist = (box, bone, [X, Y, Z], mat, k = 1) => {
+    const b = (n, a, c, tone = 0) => box(bone, n, [X + a[0] * k, Y + a[1] * k, Z + a[2] * k], [X + c[0] * k, Y + c[1] * k, Z + c[2] * k], mat, { tone });
+    b('palm', [-1.9, -3, -2.1], [1.8, .4, 2.1]); b('thumb', [-2.4, -3.6, -2.9], [-.8, -.8, -1.6]);
+    for (let i = 0; i < 4; i++) { const z = -2.1 + i * 1.05; b('finger' + i, [.2, -4.5, z], [2.2, -2.4, z + .95], .04); b('tip' + i, [-2, -4.7, z + .05], [.6, -3.4, z + .9], -.04); }
+  };
 
   // ------------------------------------------------------------------ materials
   F.ramp = (n, colors) => { F.ramps[n] = colors.map(hex); };
@@ -404,7 +416,7 @@
           if (k.e != null) c.e = k.e;
         }
       });
-      if (o.paint) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) o.paint({ f, x, y, w, h, c: at(x, y), at, k: f.k, pos: f.pos(x, y), useMat, hash: (q = 0) => hash2(x, y, f.seed + q), noise: (s, q = 0) => vnoise(x * s, y * s, f.seed + q) });
+      if (o.paint) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) o.paint({ f, x, y, w, h, c: at(x, y), at, k: f.k, pos: f.pos(x, y).map((v, i) => i === 1 ? v - (o.up || 0) : v), useMat, hash: (q = 0) => hash2(x, y, f.seed + q), noise: (s, q = 0) => vnoise(x * s, y * s, f.seed + q) });
 
       // resolve
       const HS = F.opt.normalStrength ?? .55;

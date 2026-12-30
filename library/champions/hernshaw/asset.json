@@ -1,0 +1,48 @@
+{
+  "name": "Hernshaw",
+  "title": "The Stiltwalker",
+  "rarity": "common",
+  "faction": "sallow-fen",
+  "roles": ["attack"],
+  "style": "fen-wicker",
+  "tagline": "Stand still long enough and the marsh forgets you are not a bird.",
+  "tags": ["stilts", "heron", "spear", "fisherman", "water"],
+  "added": "2026-12-30",
+  "stage": "first-light",
+  "quote": "Shh. It thinks I'm furniture.",
+  "lore": [
+    "The deep fen has no floor, so Hernshaw brought his own legs. He carved the heron himself. Eels fear herons, herons trust herons, and nobody has ever looked at a heron and thought of the rent.",
+    "He has been known to stand on one leg for nine hours. People ask him what he thinks about. He says it is mostly the leg."
+  ],
+  "stats": { "Health": 11895, "Attack": 1210, "Defense": 740, "Speed": 101, "Crit rate": 15, "Crit damage": 63 },
+  "abilities": [
+    { "name": "Eel Fork", "clip": "attack", "kind": "Basic", "text": "Steps in and stabs one enemy from a great height. Has a 20% chance to ignore a third of their Defense.",
+      "icon": ["#..#..#..#.", "#..#..#..#.", "#..#..#..#.", "##########.", "....##.....", "....##.....", "....##.....", "....##.....", "....##.....", "....##....."] },
+    { "name": "Still Water", "clip": "ability1", "kind": "Ability", "cooldown": 3, "text": "Stands perfectly still, then does not. One very heavy hit on the enemy with the lowest Health. If it defeats them, he takes another turn.",
+      "icon": ["..###......", ".#.#####...", "..##....##.", "...#.......", "..#........", "..#..####..", "..#######..", "...#####...", ".....#.....", ".....#.....", "..#######.."] }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": -20, "el": 5, "dist": 14.2, "y": 2.45, "fov": 27 },
+    "close": { "az": -20, "el": 1, "dist": 5.8, "y": 4.05, "fov": 27 },
+    "back": { "az": 204, "el": 7, "dist": 14.2, "y": 2.45, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 3.2, "az": -24, "el": 0, "dist": 6.9, "y": 3.95, "fov": 27 },
+  "banner": { "clip": "idle", "t": 3.2, "az": -20, "el": 1, "dist": 11.6, "y": 2.6, "x": -1.1, "fov": 27 },
+  "render": { "emissiveStrength": 1 },
+  "design": {
+    "palette": [
+      { "name": "Old reed", "hex": "#6a7674" }, { "name": "Heron slate", "hex": "#35444f" }, { "name": "Waxed cloth", "hex": "#60452e" },
+      { "name": "Beak ochre", "hex": "#ad7220" }, { "name": "Straw", "hex": "#8c703d" }, { "name": "Pole wood", "hex": "#6f5239" }
+    ],
+    "proportions": "Seven thin heads standing on another metre of wood, with a carved heron on top. 4.5 m from toe to beak, and hardly half a metre wide.",
+    "techniques": [
+      "168 cubes at 2 texels per unit on one 320 px atlas",
+      "The stilts are his real lower legs in the rig: one long shin with the shoe strapped halfway up, and a wooden bird foot as the ankle",
+      "The decoy's neck has three springy bones. When he walks its head stays where it is and then catches up, the way birds do",
+      "He balances on one leg in the idle, the ability and the victory. The other leg is only for walking",
+      "His death turns the whole posed figure around his heels, so he falls as stiffly as a tree"
+    ],
+    "feedback": []
+  }
+}
