@@ -1,0 +1,50 @@
+{
+  "name": "Moonwake",
+  "order": 3,
+  "about": "Cold moonlight and deep shadow",
+  "swatch": ["#0b1a33", "#8fd0ff"],
+  "exposure": 1.05,
+  "sky": {
+    "top": "#03060f",
+    "mid": "#0b1c38",
+    "horizon": "#2f6688",
+    "ground": "#04070d",
+    "stars": 1.4,
+    "sun": { "dir": [0.42, 0.42, -1], "size": 0.07, "color": "#d8ecff", "eclipse": false, "power": 1.7 },
+    "clouds": { "color": "#0a1a30", "amount": 0.5, "scale": 1.6 }
+  },
+  "fog": { "color": "#1b3f5c", "density": 0.034 },
+  "hemi": { "sky": "#4a78b0", "ground": "#141c2c", "intensity": 0.8 },
+  "key": { "color": "#cfe4ff", "intensity": 3.4, "pos": [4.5, 6.8, 5.2] },
+  "lights": [
+    { "color": "#6fc0ff", "intensity": 4.5, "pos": [4, 5, -6] },
+    { "color": "#3a5cff", "intensity": 2.4, "pos": [-6, 2.4, -4] },
+    { "color": "#ffb070", "intensity": 1.2, "pos": [-5, 1.5, 6] }
+  ],
+  "points": [
+    { "color": "#ffb070", "intensity": 10, "pos": [-3.6, 1.7, 3.4], "distance": 8 }
+  ],
+  "env": [
+    { "color": "#dcecff", "intensity": 6, "pos": [6, 7, 6], "size": [4, 6] },
+    { "color": "#5fb4ff", "intensity": 4, "pos": [6, 4, -8], "size": [5, 7] },
+    { "color": "#2f4cff", "intensity": 3, "pos": [-9, 3, -3], "size": [4, 8] },
+    { "color": "#88b8ff", "intensity": 0.8, "pos": [0, 11, 0], "size": [10, 10] }
+  ],
+  "envAmbient": "#0c1830",
+  "envIntensity": 0.85,
+  "stone": "#8aa4c0",
+  "floor": 6,
+  "set": [
+    { "piece": "sunring", "pos": [-5.6, -9.6], "rot": 24, "scale": 1.15 },
+    { "piece": "column_broken", "pos": [-5.2, -4.4] },
+    { "piece": "column_broken", "pos": [6.4, -3.4], "rot": 90 },
+    { "piece": "column", "pos": [4.6, -8.4] },
+    { "piece": "column", "pos": [8.8, -8.8] },
+    { "piece": "rubble", "pos": [4.8, -5.2], "scale": 1.3 },
+    { "piece": "rubble", "pos": [-6.6, 1.2], "rot": 90 }
+  ],
+  "motes": { "count": 90, "colors": ["#bfe4ff", "#ffffff"], "size": [0.01, 0.026], "rise": -0.16, "glow": 1.6 },
+  "dais": 1.12,
+  "bloom": { "strength": 0.5, "radius": 0.6, "threshold": 1.1 },
+  "stoneGain": 1.2
+}

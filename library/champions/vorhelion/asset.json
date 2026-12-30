@@ -1,0 +1,52 @@
+{
+  "name": "Vorhelion",
+  "title": "The Swallowed Sun",
+  "rarity": "legendary",
+  "faction": "ashen-meridian",
+  "roles": ["attack"],
+  "style": "gilded-relic",
+  "tagline": "He drank the last daylight so that no one else could spend it.",
+  "tags": ["greatsword", "eclipse", "sovereign", "fire", "relic"],
+  "added": "2026-12-30",
+  "stage": "last-noon",
+  "quote": "Noon was a debt. I am where it is kept.",
+  "lore": [
+    "When the sun over the Ashen Meridian began to gutter, its king climbed the highest tower, opened his ribs and swallowed what was left. The light has never forgiven him. It burns behind a cage of bone and gold, and the crown it blew off his head still circles him in pieces.",
+    "Half of his mask is the calm face his people remember. The other half is what the noon looked like from the inside."
+  ],
+  "stats": { "Health": 16845, "Attack": 1497, "Defense": 1002, "Speed": 98, "Crit rate": 15, "Crit damage": 70 },
+  "abilities": [
+    { "name": "Corona Cleave", "clip": "attack", "kind": "Basic", "text": "Sweeps Nocturne's Edge through one enemy. Critical hits leave a Burn for two turns.",
+      "icon": [".......##..", "......###..", ".....###..#", "....###..##", "...###..##.", "..###..##..", ".###..##...", "###..##....", "##..##.....", "...##......"] },
+    { "name": "Meridian's Verdict", "clip": "ability1", "kind": "Ability", "cooldown": 3, "text": "Leaps and drives the blade into the ground. Hits all enemies and breaks Defense; the ground erupts under any target already burning.",
+      "icon": ["....###....", "....###....", "....###....", "....###....", "....###....", "..#######..", "...#####...", "#...###...#", "##...#...##", ".####.####."] },
+    { "name": "Devouring Dusk", "clip": "ability2", "kind": "Ability", "cooldown": 4, "text": "Opens the reliquary and drinks the light around him. Steals every buff on the enemy team, then returns it as a nova.",
+      "icon": ["#....#....#", ".#...#...#.", "...#####...", "..#.....#..", "##.......##", "..#.....#..", "...#####...", ".#...#...#.", "#....#....#"] },
+    { "name": "Totality", "clip": "ultimate", "kind": "Ultimate", "cooldown": 6, "text": "The eclipse becomes complete. Strikes all enemies for damage that rises with every Burn on the field, and takes an extra turn if any of them fall.",
+      "icon": ["...#####...", "..#######..", ".####..###.", "####....###", "###......##", "###......##", "####....###", ".####..###.", "..#######..", "...#####..."] }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 22, "el": 5, "dist": 12.4, "y": 2.12, "fov": 27 },
+    "close": { "az": 16, "el": 3, "dist": 5.4, "y": 2.72, "fov": 27 },
+    "back": { "az": 204, "el": 8, "dist": 12.6, "y": 2.1, "fov": 27 }
+  },
+  "portrait": { "clip": "idle", "t": 1.1, "az": 20, "el": 2, "dist": 6.6, "y": 2.62, "fov": 27 },
+  "banner": { "clip": "idle", "t": 1.1, "az": 24, "el": 1, "dist": 10.2, "y": 2.0, "x": -0.95, "fov": 27 },
+  "render": { "emissiveStrength": 2.6 },
+  "design": {
+    "palette": [
+      { "name": "Obsidian indigo", "hex": "#241f38" }, { "name": "Antique gold", "hex": "#c9973f" }, { "name": "Relic ivory", "hex": "#e6d6b4" },
+      { "name": "Amethyst cloth", "hex": "#4b2a5e" }, { "name": "Ember lining", "hex": "#a33a1c" }, { "name": "Swallowed light", "hex": "#ff8a1e" }
+    ],
+    "proportions": "Heroic, about 7 heads. Body 3.2 m, 4.6 m with halo and blade. Wide asymmetric shoulders over a narrow waist, large hands and greaves, and a halo wider than the shoulders so the silhouette reads from any side.",
+    "techniques": [
+      "543 cubes at 2 texels per unit on one 512 px atlas, merged to a single draw call",
+      "Hand-placed ramp shading and ambient occlusion baked per texel, plus normal, metal and roughness maps",
+      "Three tiers of glow: heart, ember eye and blade burn, halo and spike tips smoulder, gems are amber glass that barely lights up",
+      "Floating parts (halo, crown shards, blade fragments) have their own bones and lag behind the body",
+      "Cape is five simulated cloth chains baked to keyframes; it collides with the legs and drapes over the sashes underneath"
+    ],
+    "feedback": []
+  }
+}

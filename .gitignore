@@ -1,0 +1,10 @@
+node_modules
+dist
+.vercel
+.DS_Store
+*.log
+# generated from /library by tools/pipeline/build-library.mjs
+public/library
+# raw Blockbench export, intermediate only
+*.raw.glb
+.shots

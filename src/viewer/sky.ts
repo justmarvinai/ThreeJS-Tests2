@@ -1,0 +1,53 @@
+/** Procedural sky: banded gradient, blocky stars and clouds, and a sun, moon or eclipse drawn on a pixel grid so it matches the voxel art. */
+import * as THREE from 'three/webgpu';
+import type { StageDef } from '../data/library';
+import { Fn, abs, asin, atan, clamp, dot, exp, float, floor, fract, hash, length, max, mix, mx_fractal_noise_float, normalize, positionLocal, pow, smoothstep, step, time, uniform, vec2, vec3 } from './tsl';
+
+const C = (h = '#000') => new THREE.Color(h);
+export class Sky {
+  readonly mesh: THREE.Mesh;
+  /** 1 = normal, 0 = black. Driven by "world" VFX. */
+  readonly dim = uniform(1);
+  private u = { top: uniform(C()), mid: uniform(C()), hor: uniform(C()), fog: uniform(C()), stars: uniform(0), sunDir: uniform(new THREE.Vector3(0, 0, -1)), sunSize: uniform(.1), sunCol: uniform(C()), sunPow: uniform(0), eclipse: uniform(0), cloudCol: uniform(C()), cloudAmt: uniform(0), cloudScale: uniform(1) };
+
+  constructor() {
+    const u = this.u, m = new THREE.MeshBasicNodeMaterial({ side: THREE.BackSide, depthWrite: false, fog: false });
+    m.colorNode = Fn(() => {
+      const d = normalize(positionLocal).toVar(), y = d.y.toVar();
+      // smooth gradient with a trace of cell noise; the clouds carry the blocky texture
+      const az = atan(d.x, d.z), el = asin(clamp(y, -1, 1)), cell = floor(vec2(az, el).mul(150)), dith = hash(cell.x.mul(17.3).add(cell.y.mul(311.7))).sub(.5);
+      const q = y.add(dith.mul(.006));
+      const col = mix(u.hor, u.mid, smoothstep(0, .3, q)).toVar(); col.assign(mix(col, u.top, smoothstep(.22, .85, q)));
+
+      // stars
+      const sc = vec2(az.mul(170), el.mul(170)), si = floor(sc), h = hash(si.x.mul(127.1).add(si.y.mul(311.7)).add(4000)), tw = hash(si.x.add(si.y.mul(57)).add(900)).mul(6.28).add(time.mul(1.3)).sin().mul(.35).add(.65);
+      col.addAssign(vec3(1, .95, .88).mul(step(.9965, h)).mul(fract(h.mul(9173)).mul(1.6).add(.2)).mul(tw).mul(u.stars).mul(smoothstep(.02, .35, y)));
+
+      // sun plane, quantised to a pixel grid
+      const sd = normalize(u.sunDir), right = normalize(vec3(sd.z.negate(), 0, sd.x)), up = normalize(vec3(sd.y.mul(sd.x).negate(), sd.x.mul(sd.x).add(sd.z.mul(sd.z)), sd.y.mul(sd.z).negate())), facing = dot(d, sd);
+      const raw = vec2(dot(d, right), dot(d, up)).div(max(facing, .001)).div(u.sunSize), P = 11, p = floor(raw.mul(P)).add(.5).div(P).toVar(), r = length(p).toVar(), ang = atan(p.y, p.x);
+      const front = step(.2, facing), n1 = mx_fractal_noise_float(vec3(ang.cos().mul(2.4), ang.sin().mul(2.4), time.mul(.09)), 3), n2 = mx_fractal_noise_float(vec3(ang.cos().mul(7), ang.sin().mul(7), time.mul(.16).add(8)), 2);
+      const ray = clamp(n1.mul(.9).add(n2.mul(.55)).add(.55), 0, 2), disc = float(1).sub(step(1, r)), away = max(r.sub(1), 0);
+      const corona = exp(away.mul(-2.6).div(ray.mul(1.1).add(.25))).mul(1.15).add(exp(away.mul(-14)).mul(2.6)).add(exp(away.mul(-.55)).mul(.16)), glow = exp(away.mul(-1.5)).mul(.55).add(exp(away.mul(-.42)).mul(.18));
+      const crater = smoothstep(.05, .5, mx_fractal_noise_float(vec3(p.mul(2.1), 3), 3)).mul(.35), body = u.sunCol.mul(u.sunPow).mul(disc).mul(float(1).sub(crater.mul(step(u.sunPow, 2.5))));
+      const sunN = body.add(u.sunCol.mul(glow).mul(u.sunPow).mul(float(1).sub(disc)).mul(.55)), sunE = u.sunCol.mul(corona).mul(u.sunPow).mul(float(1).sub(disc));
+      col.assign(mix(col, col.mul(.02), disc.mul(u.eclipse).mul(front))); col.addAssign(mix(sunN, sunE, u.eclipse).mul(front).mul(step(.0001, u.sunPow)));
+
+      // stepped clouds
+      const cq = floor(d.mul(70)).add(.5).div(70), cp = cq.xz.div(max(cq.y, 0).add(.24)).mul(u.cloudScale), n = mx_fractal_noise_float(vec3(cp.x, cp.y, time.mul(.012)), 4).add(u.cloudAmt.sub(.5)), lv = floor(clamp(n.mul(2.4), 0, .999).mul(5)).div(5);
+      const lit = mix(u.cloudCol, u.cloudCol.add(u.sunCol.mul(u.sunPow).mul(.12)), clamp(facing, 0, 1).pow(6)); col.assign(mix(col, lit, lv.mul(step(.001, u.cloudAmt)).mul(smoothstep(.0, .16, y)).mul(float(1).sub(smoothstep(.62, .95, y)))));
+
+      // ground side melts into the fog so the floor has no visible edge
+      col.assign(mix(u.fog, col, smoothstep(-.02, .045, y)));
+      return col.mul(this.dim.mul(.985).add(.015));
+    })();
+    this.mesh = new THREE.Mesh(new THREE.SphereGeometry(80, 48, 32), m); this.mesh.frustumCulled = false; this.mesh.renderOrder = -10;
+  }
+
+  set(s: StageDef) {
+    const u = this.u, k = s.sky; (u.top.value as THREE.Color).set(k.top); u.mid.value.set(k.mid); u.hor.value.set(k.horizon); u.fog.value.set(s.fog.color); u.stars.value = k.stars;
+    if (k.sun) { u.sunDir.value.set(...k.sun.dir).normalize(); u.sunSize.value = k.sun.size; u.sunCol.value.set(k.sun.color); u.sunPow.value = k.sun.power; u.eclipse.value = k.sun.eclipse ? 1 : 0; } else u.sunPow.value = 0;
+    u.cloudAmt.value = k.clouds?.amount ?? 0; if (k.clouds) { u.cloudCol.value.set(k.clouds.color); u.cloudScale.value = k.clouds.scale; }
+  }
+}
+void abs; void pow;

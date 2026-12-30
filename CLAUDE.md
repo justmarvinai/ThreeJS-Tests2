@@ -1,0 +1,47 @@
+# Champion Library
+
+Asset library and 3D test site for a voxel champion-collector RPG. Raid: Shadow Legends is a reference for genre and polish only; every design here is original.
+
+## At the start of every session
+
+Read these two files before doing anything with assets. They hold what the user likes:
+
+1. `docs/FEEDBACK.md`: everything the user has said about style, newest first. It overrides the style guide.
+2. `docs/STYLE_GUIDE.md`: the look, by rule and by named style.
+
+Before building or changing an asset also read `docs/PIPELINE.md`.
+
+## When the user gives feedback
+
+- Record it the same turn: a dated line in `docs/FEEDBACK.md` with their words, plus what it means for later work.
+- About one asset: also add `{ "date", "note" }` to `design.feedback` in that asset's `asset.json`.
+- They like a style: mark that style **Approved** in `docs/STYLE_GUIDE.md` and reuse it for later assets. They dislike something: add it to that style's "Avoid" list.
+
+## Rules
+
+- Models are made in Blockbench through the Blockbench MCP. If the MCP is not connected, say so; do not build models in code instead.
+- The `.bbmodel` is the editable source and is always kept next to the exported `.glb`. `recipe/*.js` documents how it was built. Running a recipe replaces the `.bbmodel`, so if someone edited it by hand, ask before rebuilding.
+- One Blockbench build at a time. Wait until `window.BUILD_DONE` is a number before starting the next. Never close or overwrite Blockbench tabs that this toolkit did not create.
+- Every champion needs: idle, walk, run, attack, its abilities, hit, death, victory.
+- Adding an asset must not need changes in `/src`. If it does, improve the site so the next asset will not.
+- Before showing the user anything, look at it: several angles in Blockbench, then on the site during every clip (`tools/pipeline/shots.mjs`), front, side and back, with and without effects. Fix clipping, pivots, texture errors, weak silhouettes and flat light first. If it is merely okay, keep going.
+- Budgets: 2.5 MB per GLB, one draw call per champion, 255 bones. The site must fit Vercel's free Hobby plan (limits in `docs/PIPELINE.md`).
+- Do not commit or push unless the user asks.
+
+## Commands
+
+```
+npm run dev                                   site on http://localhost:5180, reloads when /library changes
+npm run asset:new -- champions <id> "<Name>"  scaffold an asset
+npm run asset:build -- <id>                   raw Blockbench export -> game-ready GLB
+npm run asset:portrait -- <id>                card and banner art (dev server must be running)
+npm run asset:check                           validate all metadata, clips and effects
+npm run build                                 library + typecheck + production build
+```
+
+## Map
+
+- `library/<category>/<id>/`: one folder per asset. `library/taxonomy.json`: categories, factions, rarities, roles, styles. `library/stages/*.json`: environments and lighting.
+- `tools/blockbench/`: toolkit that runs inside Blockbench (`forge.js` modelling, `forge-motion.js` animation, `build.js` one-call build).
+- `tools/pipeline/`: Node scripts for export, validation, portraits and screenshots.
+- `src/viewer/`: three.js viewer (WebGPU with WebGL 2 fallback, TSL shaders). `src/ui/`: React pages.

@@ -1,0 +1,59 @@
+{
+  "name": "Last Noon",
+  "order": 1,
+  "about": "Ruined sanctum under a permanent eclipse",
+  "swatch": ["#1a0d24", "#ff8a2e"],
+  "exposure": 0.95,
+  "sky": {
+    "top": "#080614",
+    "mid": "#21134a",
+    "horizon": "#74293a",
+    "ground": "#0c0710",
+    "stars": 1,
+    "clouds": { "color": "#140b26", "amount": 0.5, "scale": 1.5 },
+    "sun": { "dir": [0, 0.27, -1], "size": 0.072, "color": "#ff9a48", "eclipse": true, "power": 1.9 }
+  },
+  "fog": { "color": "#3d1c3c", "density": 0.03 },
+  "hemi": { "sky": "#5a4a86", "ground": "#2c1a26", "intensity": 0.75 },
+  "key": { "color": "#fff0dc", "intensity": 3.9, "pos": [-3.6, 6.4, 6.2] },
+  "lights": [
+    { "color": "#ffa050", "intensity": 4.6, "pos": [3.2, 4.4, -6] },
+    { "color": "#7a6cff", "intensity": 3.4, "pos": [-6.5, 3.2, -3.5] },
+    { "color": "#8fa2ff", "intensity": 1.1, "pos": [6, 2.5, 5] }
+  ],
+  "points": [
+    { "color": "#ff8a35", "intensity": 18, "pos": [-3.9, 1.7, 0.4], "distance": 9, "flicker": 0.25 },
+    { "color": "#ff8a35", "intensity": 18, "pos": [3.9, 1.7, 0.4], "distance": 9, "flicker": 0.25 }
+  ],
+  "env": [
+    { "color": "#fff0d8", "intensity": 6, "pos": [-6, 6, 7], "size": [5, 6] },
+    { "color": "#ffc48a", "intensity": 5, "pos": [6, 3, -8], "size": [5, 7] },
+    { "color": "#6f63ff", "intensity": 5, "pos": [-9, 3, -4], "size": [4, 8] },
+    { "color": "#c9b8ff", "intensity": 1.4, "pos": [0, 11, 0], "size": [9, 9] },
+    { "color": "#8a4a5a", "intensity": 0.9, "pos": [0, -6, 4], "size": [10, 6] }
+  ],
+  "envAmbient": "#1d1530",
+  "envIntensity": 0.85,
+  "stone": "#a79ab5",
+  "floor": 6,
+  "set": [
+    { "piece": "sunring", "pos": [0, -8.4], "scale": 1.5 },
+    { "piece": "column", "pos": [-6.6, -4.6] },
+    { "piece": "column", "pos": [6.6, -4.6], "rot": 90 },
+    { "piece": "column", "pos": [-8.6, -9.4], "rot": 180 },
+    { "piece": "column_broken", "pos": [8.8, -9.6] },
+    { "piece": "column_broken", "pos": [-7.2, 1.6], "rot": 90 },
+    { "piece": "column", "pos": [8.2, 1.2] },
+    { "piece": "brazier", "pos": [-3.9, 0.4] },
+    { "piece": "brazier", "pos": [3.9, 0.4], "rot": 45 },
+    { "piece": "banner", "pos": [-4.7, -5.4], "rot": 14 },
+    { "piece": "banner", "pos": [4.7, -5.4], "rot": -14 },
+    { "piece": "rubble", "pos": [-5.2, -2.2], "rot": 40 },
+    { "piece": "rubble", "pos": [7.2, -7], "rot": 200, "scale": 1.5 },
+    { "piece": "rubble", "pos": [5.6, 3.2], "rot": 130, "scale": 0.8 }
+  ],
+  "motes": { "count": 130, "colors": ["#ff7d12", "#ffa92e", "#c23a02"], "size": [0.012, 0.035], "rise": 0.32, "glow": 3 },
+  "dais": 1.12,
+  "bloom": { "strength": 0.5, "radius": 0.6, "threshold": 1.15 },
+  "stoneGain": 1.15
+}

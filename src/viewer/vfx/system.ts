@@ -1,0 +1,88 @@
+/**
+ * Plays an asset's vfx.json. Events fire when the clip's own time crosses `t`, so effects stay locked to the animation at any
+ * speed, and scrubbing re-simulates from the start of the clip with the same random seed: a paused frame shows the true effect.
+ */
+import * as THREE from 'three/webgpu';
+import type { VfxData, VfxEvent } from '../../data/library';
+import { CubePool, Emitter } from './cubes';
+import { Beam, Cracks, Orb, Pillar, Ring, ShapePool, Sigil, Spikes, Trail } from './shapes';
+import { envelope, sat, smooth, type Ctx, type Effect, type V3 } from './util';
+
+export type Shot = { w: number; az: number; el: number; dist: number; fov: number; target: THREE.Vector3; roll: number };
+export type WorldState = { dim: number; glow: number; shake: number; flash: number; flashColor: THREE.Color; timeScale: number; shots: Shot[] };
+const LIGHTS = 4, KIND: Record<string, string> = { ring: 'ring', sigil: 'sigil', cracks: 'cracks', pillars: 'pillar', beam: 'pillar', orb: 'orb', trail: 'trail', spikes: 'spikes' };
+
+/** Envelope-only events: lights, world dim, camera, shake, time, body glow */
+class Track implements Effect {
+  age = 0; dur: number; rel = Infinity; light: THREE.PointLight | null = null; p = new THREE.Vector3(); first = true;
+  constructor(public ev: VfxEvent) { this.dur = ev.while ? Infinity : ev.dur ?? .3; }
+  get w() { return envelope(this.age, Math.min(this.dur, this.rel), this.ev.in ?? .04, this.ev.out ?? this.dur * .8); }
+  update(dt: number, c: Ctx) { this.age += dt; if (this.age >= Math.min(this.dur, this.rel)) return false; if (this.first || this.ev.follow !== false) c.point(this.ev.bone, this.ev.pos as V3, this.p, this.ev.flat); this.first = false; return true; }
+  end() { if (this.light) { this.light.intensity = 0; this.light.userData.busy = false; } this.light = null; } release() { this.rel = this.age + (this.ev.out ?? .35); }
+}
+
+export class VfxSystem implements Ctx {
+  readonly scene = new THREE.Group(); ground = 0; bodyGlow = 1; enabled = true;
+  readonly state: WorldState = { dim: 1, glow: 1, shake: 0, flash: 0, flashColor: new THREE.Color('#fff'), timeScale: 1, shots: [] };
+  private glowCubes = new CubePool(1400, false); private debris = new CubePool(220, true); private shapes = new ShapePool(this.scene); private lights: THREE.PointLight[] = [];
+  private live: Effect[] = []; private data: VfxData | null = null; private bones = new Map<string, THREE.Object3D>(); private clip = ''; private seed = 1; private always: Effect[] = [];
+
+  constructor() { this.scene.add(this.glowCubes.mesh, this.debris.mesh); for (let i = 0; i < LIGHTS; i++) { const l = new THREE.PointLight('#fff', 0, 10, 1.7); this.lights.push(l); this.scene.add(l); } }
+
+  rnd = () => { this.seed = (this.seed + 0x6d2b79f5) | 0; let t = Math.imul(this.seed ^ (this.seed >>> 15), 1 | this.seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  range = (r: number | [number, number]) => typeof r === 'number' ? r : r[0] + (r[1] - r[0]) * this.rnd();
+  point(bone: string | undefined, off: V3 | undefined, out: THREE.Vector3, flat = false) {
+    const b = bone ? this.bones.get(bone) : undefined; if (!b) return out.set(...(off ?? [0, 0, 0]));
+    if (flat || !off) { out.setFromMatrixPosition(b.matrixWorld); if (off) out.add(new THREE.Vector3(...off)); return out; }
+    return out.set(-off[0], off[1], -off[2]).applyMatrix4(b.matrixWorld); // Blockbench bones face -Z; vfx.json always uses +Z = forward
+  }
+
+  setAsset(data: VfxData | null, bones: Map<string, THREE.Object3D>) { this.reset(); this.data = data; this.bones = bones; }
+  events(clip: string) { return this.data?.clips[clip] ?? []; }
+
+  private spawn(ev: VfxEvent) {
+    const add = (e: Effect) => { this.live.push(e); return e; }; const S = this.shapes;
+    switch (ev.type) {
+      case 'burst': case 'stream': case 'implode': return add(new Emitter(ev, ev.debris ? this.debris : this.glowCubes, !!ev.debris));
+      case 'ring': return add(new Ring(ev, S)); case 'sigil': return add(new Sigil(ev, S)); case 'cracks': return add(new Cracks(ev, S)); case 'beam': return add(new Beam(ev, S)); case 'orb': return add(new Orb(ev, S)); case 'trail': return add(new Trail(ev, S)); case 'spikes': return add(new Spikes(ev, S));
+      case 'pillars': { const n = ev.count ?? 1; let e!: Effect; for (let i = 0; i < n; i++) e = add(new Pillar(ev, S, i, n)); return e; }
+      case 'flash': { const t = new Track(ev); if (ev.light !== 0) { const l = this.lights.find(l => !l.userData.busy); if (l) { l.userData.busy = true; t.light = l; l.color.set(ev.color ?? '#ffa040'); l.distance = ev.distance ?? 10; } } return add(t); }
+      default: return add(new Track(ev));
+    }
+  }
+
+  startClip(clip: string) {
+    for (const e of this.live) if (e.ev.while && !this.always.includes(e)) e.release();
+    this.clip = clip; this.seed = 1234567; for (const e of this.always) (e as any).paused = (e.ev.not as string[] | undefined)?.includes(clip);
+    if (this.enabled) for (const ev of this.events(clip)) if (ev.while && !ev.t) this.spawn(ev);
+    if (this.enabled && !this.always.length) for (const ev of this.data?.always ?? []) { const e = this.spawn({ ...ev, while: true }); (e as any).paused = (ev.not as string[] | undefined)?.includes(clip); this.always.push(e); }
+  }
+  /** Fire everything in (from, to] of the current clip. The first frame includes t = 0. */
+  fire(from: number, to: number) { if (!this.enabled) return; for (const ev of this.events(this.clip)) if ((ev.while ? ev.t > 0 : true) && ev.t > from && ev.t <= to) this.spawn(ev); }
+
+  update(dt: number) {
+    const s = this.state; this.bodyGlow = s.glow; s.dim = 1; s.glow = 1; s.shake = 0; s.flash = 0; s.timeScale = 1; s.shots.length = 0;
+    let n = 0; for (const e of this.live) {
+      if ((e as any).paused) { this.live[n++] = e; continue; } if (!e.update(dt, this)) { e.end(); continue; } this.live[n++] = e;
+      if (e instanceof Track) {
+        const ev = e.ev, w = e.w;
+        if (ev.type === 'flash') { if (e.light) { e.light.position.copy(e.p); e.light.intensity = (ev.intensity ?? 40) * w * (ev.body ? Math.min(2, this.bodyGlow) : 1); } if (ev.screen) { const k = ev.screen * envelope(e.age, ev.screenDur ?? .14, .01, .13); if (k > s.flash) { s.flash = k; s.flashColor.set(ev.color ?? '#fff'); } } }
+        else if (ev.type === 'world') s.dim = Math.min(s.dim, 1 - (1 - (ev.dim ?? .3)) * w); else if (ev.type === 'emissive') s.glow *= 1 + ((ev.to ?? 2) - 1) * w; else if (ev.type === 'shake') s.shake = Math.max(s.shake, (ev.amp ?? .1) * w * (.55 + .45 * Math.sin(e.age * 60)));
+        else if (ev.type === 'time') s.timeScale = Math.min(s.timeScale, 1 - (1 - (ev.scale ?? .1)) * w);
+        else if (ev.type === 'camera') s.shots.push({ w: smooth(envelope(e.age, Math.min(e.dur, e.rel), ev.in ?? .5, ev.out ?? .6)), az: ev.az ?? 0, el: ev.el ?? 8, dist: ev.dist ?? 6, fov: ev.fov ?? 32, target: ev.bone ? e.p.clone() : new THREE.Vector3(...((ev.at ?? [0, 1.7, 0]) as V3)), roll: ev.roll ?? 0 });
+      }
+    }
+    this.live.length = n; this.glowCubes.update(dt, this); this.debris.update(dt, this);
+  }
+  face(cam: THREE.Camera) { for (const e of this.live) e.face?.(cam); }
+  reset() { for (const e of this.live) e.end(); this.live.length = 0; this.always.length = 0; this.glowCubes.clear(); this.debris.clear(); this.state.dim = this.state.glow = this.state.timeScale = 1; this.state.shake = this.state.flash = 0; this.state.shots.length = 0; }
+  get stats() { return { effects: this.live.length, cubes: this.glowCubes.count + this.debris.count }; }
+
+  /** Creates the most instances any clip needs at once and shows them so their shaders can be compiled. Returns an undo. */
+  warm() {
+    const need = new Map<string, number>(); const lists = [...Object.values(this.data?.clips ?? {}), this.data?.always ?? []];
+    for (const l of lists) { const c = new Map<string, number>(); for (const e of l) { const k = KIND[e.type]; if (k) c.set(k, (c.get(k) ?? 0) + (e.type === 'pillars' ? e.count ?? 1 : 1)); } for (const [k, v] of c) need.set(k, Math.max(need.get(k) ?? 0, v)); }
+    const undo = this.shapes.warm([...need].flatMap(([k, v]) => Array<string>(v).fill(k))), cubes = [this.glowCubes.mesh, this.debris.mesh].map(m => ({ m, v: m.visible, n: m.count })); cubes.forEach(({ m }) => { m.visible = true; m.count = Math.max(1, m.count); }); return () => { undo(); cubes.forEach(({ m, v, n }) => { m.visible = v; m.count = n; }); };
+  }
+}
+void sat;

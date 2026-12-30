@@ -1,0 +1,35 @@
+{
+  "categories": {
+    "champions": { "label": "Champions", "singular": "Champion" },
+    "monsters": { "label": "Monsters", "singular": "Monster" },
+    "bosses": { "label": "Bosses", "singular": "Boss" },
+    "weapons": { "label": "Weapons", "singular": "Weapon" },
+    "props": { "label": "Props", "singular": "Prop" },
+    "environments": { "label": "Environments", "singular": "Environment" }
+  },
+  "rarities": {
+    "common": { "label": "Common", "rank": 1, "color": "#9aa0a6" },
+    "uncommon": { "label": "Uncommon", "rank": 2, "color": "#7fb069" },
+    "rare": { "label": "Rare", "rank": 3, "color": "#5b9bd5" },
+    "epic": { "label": "Epic", "rank": 4, "color": "#b06adf" },
+    "legendary": { "label": "Legendary", "rank": 5, "color": "#f2b23e" },
+    "mythic": { "label": "Mythic", "rank": 6, "color": "#e8483f" }
+  },
+  "roles": {
+    "attack": { "label": "Attack" },
+    "defense": { "label": "Defense" },
+    "support": { "label": "Support" },
+    "control": { "label": "Control" },
+    "vitality": { "label": "Vitality" }
+  },
+  "factions": {
+    "ashen-meridian": {
+      "label": "Ashen Meridian",
+      "color": "#ff9a2e",
+      "about": "The last congregation of a sun that no longer rises. They wear mourning black, gild what is broken, and keep every remaining hour of daylight locked in reliquaries of bone and gold."
+    }
+  },
+  "styles": {
+    "gilded-relic": { "label": "Gilded Relic", "about": "Dark enamelled plate edged in antique gold, one hot emissive heart, sacred geometry behind the head. See docs/STYLE_GUIDE.md." }
+  }
+}

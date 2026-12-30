@@ -1,0 +1,513 @@
+/*
+ * FORGE - modelling, painting and inspection toolkit that runs INSIDE Blockbench.
+ *
+ * Load it through the Blockbench MCP (`risky_eval`):
+ *   window.__fs = require('fs'); (0,eval)(__fs.readFileSync('<repo>/tools/blockbench/forge.js','utf8')); Forge.version
+ *
+ * It creates ordinary Blockbench groups, cubes, textures and PBR texture groups, so the
+ * resulting .bbmodel is a normal, hand-editable Blockbench project.
+ *
+ * Conventions
+ *   - Model faces north (-Z). Character's right side is +X.
+ *   - 1 unit = 1 Blockbench unit (exported at 1/16 m). Texel density is `density` px per unit.
+ *   - Bones may carry a rest rotation; boxes are authored in un-rotated model space.
+ */
+(function () {
+  const fs = window.__fs; // set by the loader: window.__fs = require('fs')
+  const T = THREE;
+  const F = { version: '1.0', bones: {}, boxes: [], ramps: {}, mats: {}, glyphs: {}, painters: {} };
+  window.Forge = F;
+
+  // ------------------------------------------------------------------ maths / noise
+  const D2R = Math.PI / 180;
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const hashStr = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const hash2 = (x, y, s) => { let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 1274126177); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const vnoise = (x, y, s) => { const xi = Math.floor(x), yi = Math.floor(y); let fx = x - xi, fy = y - yi; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); return lerp(lerp(hash2(xi, yi, s), hash2(xi + 1, yi, s), fx), lerp(hash2(xi, yi + 1, s), hash2(xi + 1, yi + 1, s), fx), fy); };
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  F.util = { clamp, lerp, smooth, hash2, vnoise, rng, hashStr, D2R };
+  const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+
+  // ------------------------------------------------------------------ project
+  F.begin = function (name, opt = {}) {
+    F.opt = Object.assign({ atlas: 1024, density: 2, pad: 1 }, opt);
+    // Rebuilding replaces the open tab, but only one this toolkit made: never discard someone's unsaved manual work
+    const p = ModelProject.all.find(p => p.name === name);
+    if (p && !p.__forge && !p.saved) throw new Error('"' + name + '" is open in Blockbench with unsaved changes. Save or close that tab first.');
+    if (p) p.close(true);
+    newProject(Formats.free);
+    F.project = Project; Project.__forge = true;
+    Project.name = name; Project.geometry_name = name;
+    Project.texture_width = Project.texture_height = F.opt.atlas;
+    F.bones = {}; F.boxes = []; F.locators = [];
+    F.name = name;
+    return F;
+  };
+
+  F.bone = function (name, parent, pivot, rot = [0, 0, 0], extra = {}) {
+    const g = new Group({ name, origin: pivot.slice(), rotation: rot.slice() });
+    g.addTo(parent ? F.bones[parent].group : undefined).init();
+    F.bones[name] = Object.assign({ name, parent, pivot, rot, group: g }, extra);
+    return name;
+  };
+
+  // box: from/to in un-rotated model space. opts: rot, origin, trim, glyph, glow, paint, skip, ao
+  F.box = function (bone, name, a, b, mat, opts = {}) {
+    const from = [0, 1, 2].map(i => Math.min(a[i], b[i])), to = [0, 1, 2].map(i => Math.max(a[i], b[i]));
+    const origin = opts.origin || [0, 1, 2].map(i => (from[i] + to[i]) / 2);
+    F.boxes.push({ bone, name, from, to, mat, rot: opts.rot || [0, 0, 0], origin, opts });
+    return F.boxes[F.boxes.length - 1];
+  };
+  // centre/size helper
+  F.cbox = (bone, name, c, s, mat, opts) => F.box(bone, name, c.map((v, i) => v - s[i] / 2), c.map((v, i) => v + s[i] / 2), mat, opts);
+
+  // Mirrored authoring: fn receives a builder where +X is "outward"; s=+1 right, -1 left
+  F.side = function (s, fn) {
+    const sx = s > 0 ? 'r' : 'l';
+    const mv = v => [v[0] * s, v[1], v[2]], mr = r => [r[0], r[1] * s, r[2] * s];
+    fn({
+      s, sx,
+      bone: (n, p, piv, rot = [0, 0, 0], ex) => F.bone(n + '_' + sx, p.replace('$', sx), mv(piv), mr(rot), ex),
+      box: (bn, n, a, b, m, o = {}) => {
+        const o2 = Object.assign({}, o);
+        if (o.rot) o2.rot = mr(o.rot);
+        if (o.origin) o2.origin = mv(o.origin);
+        return F.box(bn.replace('$', sx), n + '_' + sx, mv(a), mv(b), m, o2);
+      }
+    });
+  };
+  F.both = fn => { F.side(1, fn); F.side(-1, fn); };
+
+  // ------------------------------------------------------------------ materials
+  F.ramp = (n, colors) => { F.ramps[n] = colors.map(hex); };
+  F.mat = (n, def) => { F.mats[n] = Object.assign({ metal: 0, rough: .8, painter: 'flat', base: .45, noise: .1, bevel: 1 }, def); };
+  F.glyph = (n, rows, key) => { F.glyphs[n] = { rows, key, w: Math.max(...rows.map(r => r.length)), h: rows.length }; };
+
+  // ------------------------------------------------------------------ face frames
+  // For every face: size axes and a function mapping (u,v in 0..1, v down) to model-space point + normal
+  const FACES = {
+    north: { n: [0, 0, -1], w: 0, h: 1, p: (b, u, v) => [lerp(b.to[0], b.from[0], u), lerp(b.to[1], b.from[1], v), b.from[2]] },
+    south: { n: [0, 0, 1], w: 0, h: 1, p: (b, u, v) => [lerp(b.from[0], b.to[0], u), lerp(b.to[1], b.from[1], v), b.to[2]] },
+    east: { n: [1, 0, 0], w: 2, h: 1, p: (b, u, v) => [b.to[0], lerp(b.to[1], b.from[1], v), lerp(b.to[2], b.from[2], u)] },
+    west: { n: [-1, 0, 0], w: 2, h: 1, p: (b, u, v) => [b.from[0], lerp(b.to[1], b.from[1], v), lerp(b.from[2], b.to[2], u)] },
+    up: { n: [0, 1, 0], w: 0, h: 2, p: (b, u, v) => [lerp(b.from[0], b.to[0], u), b.to[1], lerp(b.from[2], b.to[2], v)] },
+    down: { n: [0, -1, 0], w: 0, h: 2, p: (b, u, v) => [lerp(b.from[0], b.to[0], u), b.from[1], lerp(b.to[2], b.from[2], v)] },
+  };
+  F.FACES = FACES;
+  const FKEYS = Object.keys(FACES);
+
+  F.restMatrices = function () {
+    const M = {};
+    const get = n => {
+      if (M[n]) return M[n];
+      const b = F.bones[n], par = b.parent ? F.bones[b.parent] : null;
+      const pp = par ? par.pivot : [0, 0, 0];
+      const m = new T.Matrix4().makeRotationFromEuler(new T.Euler(b.rot[0] * D2R, b.rot[1] * D2R, b.rot[2] * D2R, 'ZYX'));
+      m.setPosition(b.pivot[0] - pp[0], b.pivot[1] - pp[1], b.pivot[2] - pp[2]);
+      if (par) m.premultiply(get(b.parent));
+      return M[n] = m;
+    };
+    Object.keys(F.bones).forEach(get);
+    return M;
+  };
+  const boxMatrix = (b, M) => {
+    const piv = F.bones[b.bone].pivot;
+    const r = new T.Matrix4().makeRotationFromEuler(new T.Euler(b.rot[0] * D2R, b.rot[1] * D2R, b.rot[2] * D2R, 'ZYX'));
+    const m = new T.Matrix4().makeTranslation(b.origin[0] - piv[0], b.origin[1] - piv[1], b.origin[2] - piv[2]).multiply(r)
+      .multiply(new T.Matrix4().makeTranslation(-b.origin[0], -b.origin[1], -b.origin[2]));
+    return m.premultiply(M[b.bone]);
+  };
+
+  // ------------------------------------------------------------------ base painters -> per texel {t, ramp?, h, m, r, e}
+  const P = F.painters;
+  const edge = (f, x, y) => Math.min(x, y, f.w - 1 - x, f.h - 1 - y);
+  P.flat = (f, m) => (x, y) => ({ t: m.base, h: 0 });
+
+  // Hard metal plate: bevelled rim, top-lit gradient, cool scratches, chipped edges
+  P.plate = (f, m) => {
+    const big = f.w >= 9 && f.h >= 9, s = f.seed;
+    const scr = []; const R = rng(s);
+    const n = Math.floor(f.w * f.h / 90 * (m.scratch ?? 1));
+    for (let i = 0; i < n; i++) scr.push([R() * f.w | 0, R() * f.h | 0, 1 + (R() * 3 | 0), R() < .5 ? 1 : -1, R() < .6 ? .16 : -.14]);
+    return (x, y) => {
+      const v = y / Math.max(1, f.h - 1), e = edge(f, x, y);
+      let t = m.base + .12 * (.5 - v) + (vnoise(x * .28, y * .28, s) - .5) * m.noise * 2.2 + (hash2(x, y, s) - .5) * m.noise * .5, h = 0;
+      if (e === 0 && f.w > 2 && f.h > 2) {
+        h = -1;
+        const chip = hash2(x, y, s + 9) < .14;
+        if (y === 0) t += chip ? .32 : .22; else if (y === f.h - 1) t -= .16; else if (x === 0) t += .12; else t -= .02;
+      } else if (big && e === 2) { t -= .1; h = -.55; }
+      else if (big && e === 3 && y === 3) t += .07;
+      for (const [sx, sy, l, d, k] of scr) { const q = x - sx; if (q >= 0 && q < l && y === sy + q * d && e > 0) t += k; }
+      return { t, h, r: m.rough + (hash2(x, y, s + 3) - .5) * .12 - (e === 0 ? .1 : 0) };
+    };
+  };
+  // Ornamental metal (gold): strong banded sheen, bright rim, tarnish in recesses
+  P.gilt = (f, m) => {
+    const s = f.seed;
+    return (x, y) => {
+      const v = y / Math.max(1, f.h - 1), u = x / Math.max(1, f.w - 1), e = edge(f, x, y);
+      let t = m.base + .1 * (.5 - v) + .07 * Math.cos((u * .8 + v * .6) * 4.2 + (s % 7)) + (vnoise(x * .4, y * .4, s) - .5) * m.noise * 1.6, h = 0;
+      if (f.w > 2 && f.h > 2 && e === 0) { h = -1; if (y === 0) t += .24; else if (y === f.h - 1) t -= .22; else if (x === 0) t += .1; else t -= .08; }
+      else if (f.h <= 2 && y === 0) t += .14; else if (f.h === 2 && y === 1) t -= .12;
+      if (hash2(x, y, s + 5) < .025) t -= .14;
+      return { t, h, r: m.rough + (vnoise(x * .6, y * .6, s + 1) - .5) * .25 };
+    };
+  };
+  // Woven cloth: long soft folds along v, weave, darker toward hem
+  P.cloth = (f, m) => {
+    const s = m.shared ? hashStr(m.shared) : f.seed; const ph = (s % 100) / 10;
+    return (x, y) => {
+      const p = f.pos(x, y); const k = (Math.abs(f.n[2]) > .5 ? p[0] : p[2]) * .95 + ph;
+      const fold = Math.sin(k * 1.35 + Math.sin(p[1] * .16) * .9) * .5 + Math.sin(k * 2.9 + 1.7 + p[1] * .07) * .28;
+      let t = m.base + fold * .17 + (((x + y) & 1) ? .025 : -.025) + (vnoise(x * .35, y * .18, s) - .5) * m.noise * 1.6;
+      if (m.fade) t += m.fade * smooth(m.fadeFrom ?? 24, m.fadeTo ?? 4, p[1]);
+      return { t, h: fold * .7 + (((x + y) & 1) ? .12 : 0), r: m.rough };
+    };
+  };
+  // Overlapping scale / lamellar mail
+  P.scale = (f, m) => {
+    const s = f.seed;
+    return (x, y) => {
+      const row = Math.floor(y / 3), ox = (row & 1) ? 2 : 0, cx = ((x + ox) % 4 + 4) % 4, cy = y % 3;
+      let t = m.base, h = 0;
+      if (cy === 0) { t += (cx === 0 ? -.25 : .16); h = cx === 0 ? -1 : .2; }
+      else if (cy === 1) { t += (cx === 0 ? -.2 : cx === 1 ? .1 : 0); h = cx === 0 ? -.8 : .3; }
+      else { t += (cx === 2 || cx === 1 ? -.02 : -.22); h = (cx === 2 || cx === 1) ? .1 : -1; }
+      t += (hash2(x - cx, row, s) - .5) * .16 + .08 * (.5 - y / f.h);
+      return { t, h, r: m.rough };
+    };
+  };
+  // Smooth carved material (ivory, bone, porcelain) with faint veins
+  P.carved = (f, m) => {
+    const s = f.seed;
+    return (x, y) => {
+      const v = y / Math.max(1, f.h - 1), e = edge(f, x, y);
+      let t = m.base + .1 * (.5 - v) + (vnoise(x * .3, y * .3, s) - .5) * m.noise * 1.6, h = 0;
+      if (e === 0 && f.w > 3 && f.h > 3) { h = -.6; t += y === 0 ? .1 : y === f.h - 1 ? -.13 : -.02; }
+      const vein = Math.abs(vnoise(x * .33, y * .23, s + 21) - .5);
+      if (vein < .03 && e > 0) { t -= .1; h -= .3; }
+      return { t, h, r: m.rough };
+    };
+  };
+  // Emissive energy: hot centre, cooler rim, flicker cells
+  P.glow = (f, m) => {
+    const s = f.seed;
+    return (x, y) => {
+      const u = (x + .5) / f.w * 2 - 1, v = (y + .5) / f.h * 2 - 1;
+      const d = Math.max(Math.abs(u) * (f.w > 2 ? 1 : 0), Math.abs(v) * (f.h > 2 ? 1 : 0));
+      const t = m.base + .3 * (1 - d) - .12 + (vnoise(x * .6, y * .6, s) - .5) * m.noise * 2;
+      return { t, h: 0, r: .6, e: (m.glow ?? 1) * clamp(.55 + t * .5) };
+    };
+  };
+  P.leather = (f, m) => {
+    const s = f.seed;
+    return (x, y) => {
+      const e = edge(f, x, y);
+      let t = m.base + (vnoise(x * .4, y * .4, s) - .5) * .3 + (hash2(x, y, s) - .5) * .12, h = (hash2(x, y, s) - .5) * .5;
+      if (e === 0) { t += y === 0 ? .1 : -.12; h = -.8; }
+      return { t, h, r: m.rough };
+    };
+  };
+  // Wrapped grip
+  P.wrap = (f, m) => (x, y) => { const k = (x + y * 2) % 6; return { t: m.base + (k < 1 ? -.28 : k < 3 ? .12 : 0) + (hash2(x, y, f.seed) - .5) * .08, h: k < 1 ? -1 : k < 3 ? .4 : 0, r: m.rough }; };
+
+  // ------------------------------------------------------------------ build cubes, atlas, textures
+  F.build = function () {
+    const den = F.opt.density, A = F.opt.atlas, pad = F.opt.pad;
+    const M = F.restMatrices();
+    F.boxes.forEach(b => { b.M = boxMatrix(b, M); b.inv = b.M.clone().invert(); b.R = new T.Matrix3().setFromMatrix4(b.M); });
+
+    // --- faces
+    const faces = [];
+    F.boxes.forEach((b, bi) => {
+      const mat = F.mats[b.mat]; if (!mat) throw new Error('Unknown material ' + b.mat + ' on ' + b.name);
+      const size = [0, 1, 2].map(i => b.to[i] - b.from[i]);
+      FKEYS.forEach(k => {
+        const fd = FACES[k];
+        if (b.opts.skip && b.opts.skip.includes(k)) return;
+        const w = Math.max(1, Math.round(size[fd.w] * den)), h = Math.max(1, Math.round(size[fd.h] * den));
+        const f = { b, bi, k, w, h, n: fd.n, mat, seed: hashStr(b.name + k) % 100000 };
+        f.pos = (x, y) => fd.p(b, (x + .5) / w, (y + .5) / h);
+        faces.push(f);
+      });
+    });
+
+    // --- hidden face culling: face fully inside other boxes of the same bone
+    const byBone = {};
+    F.boxes.forEach(b => (byBone[b.bone] = byBone[b.bone] || []).push(b));
+    const v = new T.Vector3();
+    const inside = (bx, p, eps) => { v.copy(p).applyMatrix4(bx.inv); return v.x > bx.from[0] - eps && v.x < bx.to[0] + eps && v.y > bx.from[1] - eps && v.y < bx.to[1] + eps && v.z > bx.from[2] - eps && v.z < bx.to[2] + eps; };
+    let culled = 0;
+    const live = faces.filter(f => {
+      const nW = new T.Vector3(...f.n).applyMatrix3(f.b.R).multiplyScalar(.03);
+      const others = byBone[f.b.bone].filter(o => o !== f.b && !o.opts.open);
+      const nx = Math.min(5, f.w), ny = Math.min(5, f.h);
+      for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) {
+        const lp = FACES[f.k].p(f.b, lerp(.02, .98, i / nx), lerp(.02, .98, j / ny));
+        const p = new T.Vector3(...lp).applyMatrix4(f.b.M).add(nW);
+        if (!others.some(o => inside(o, p, -.001))) return true;
+      }
+      culled++; return false;
+    });
+
+    // --- skyline packing
+    live.sort((a, b) => b.h - a.h || b.w - a.w);
+    const sky = [{ x: 0, y: 0, w: A }];
+    const place = (w, h) => {
+      let best = null;
+      for (let i = 0; i < sky.length; i++) {
+        let x = sky[i].x; if (x + w > A) break;
+        let y = 0, rem = w, j = i, waste = 0;
+        while (rem > 0) { y = Math.max(y, sky[j].y); rem -= sky[j].w; j++; if (rem > 0 && j >= sky.length) { y = Infinity; break; } }
+        if (y + h > A) continue;
+        for (let q = i, r2 = w; r2 > 0; q++) { waste += (y - sky[q].y) * Math.min(r2, sky[q].w); r2 -= sky[q].w; }
+        const score = y * 4 + waste * .05;
+        if (!best || score < best.score) best = { score, x, y, i };
+      }
+      if (!best) return null;
+      const { x, y } = best; const nn = { x, y: y + h, w }; const out = [];
+      sky.forEach(s => {
+        const a = s.x, b = s.x + s.w;
+        if (b <= x || a >= x + w) out.push(s);
+        else { if (a < x) out.push({ x: a, y: s.y, w: x - a }); if (b > x + w) out.push({ x: x + w, y: s.y, w: b - x - w }); }
+      });
+      out.push(nn); out.sort((p, q) => p.x - q.x); sky.length = 0; sky.push(...out);
+      return { x, y };
+    };
+    let area = 0, maxY = 0;
+    live.forEach(f => {
+      const p = place(f.w + pad * 2, f.h + pad * 2);
+      if (!p) throw new Error('Atlas overflow at ' + f.b.name + '. area so far ' + area + ' of ' + A * A);
+      f.ax = p.x + pad; f.ay = p.y + pad; area += (f.w + 2 * pad) * (f.h + 2 * pad); maxY = Math.max(maxY, p.y + f.h + 2 * pad);
+    });
+
+    // --- ambient occlusion ray set
+    const dirs = []; const N = F.opt.aoRays || 36; const ga = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N; i++) { const r = Math.sqrt((i + .5) / N), th = i * ga; dirs.push([r * Math.cos(th), r * Math.sin(th), Math.sqrt(1 - r * r)]); }
+    const maxD = F.opt.aoDist || 7;
+    F.boxes.forEach(b => {
+      b.c = new T.Vector3(...[0, 1, 2].map(i => (b.from[i] + b.to[i]) / 2)).applyMatrix4(b.M);
+      b.rad = Math.hypot(...[0, 1, 2].map(i => b.to[i] - b.from[i])) / 2;
+      b.ao = F.bones[b.bone].ao || 'body';
+      b.ie = b.inv.elements;
+    });
+    const aoSees = F.opt.aoSees || {};
+    const aoOf = f => {
+      const n = new T.Vector3(...f.n).applyMatrix3(f.b.R).normalize();
+      const tx = Math.abs(n.y) < .9 ? new T.Vector3(0, 1, 0).cross(n).normalize() : new T.Vector3(1, 0, 0).cross(n).normalize();
+      const ty = n.clone().cross(tx);
+      const wd = dirs.map(d => [tx.x * d[0] + ty.x * d[1] + n.x * d[2], tx.y * d[0] + ty.y * d[1] + n.y * d[2], tx.z * d[0] + ty.z * d[1] + n.z * d[2]]);
+      const sees = aoSees[f.b.ao] || [f.b.ao];
+      const fc = new T.Vector3(...FACES[f.k].p(f.b, .5, .5)).applyMatrix4(f.b.M), frad = Math.hypot(f.w, f.h) / den / 2;
+      const occ = F.boxes.filter(o => o !== f.b && !o.opts.noOcclude && sees.includes(o.ao) && o.c.distanceTo(fc) < o.rad + frad + maxD);
+      const pr = occ.map(o => { const e = o.ie; return { o, d: wd.map(w => [e[0] * w[0] + e[4] * w[1] + e[8] * w[2], e[1] * w[0] + e[5] * w[1] + e[9] * w[2], e[2] * w[0] + e[6] * w[1] + e[10] * w[2]]) }; });
+      const p = new T.Vector3();
+      return (x, y) => {
+        p.set(...f.pos(x, y)).applyMatrix4(f.b.M); p.x += n.x * .05; p.y += n.y * .05; p.z += n.z * .05;
+        const hit = new Float32Array(N).fill(maxD);
+        for (const { o, d } of pr) {
+          const e = o.ie, a = o.from, b = o.to;
+          const lx = e[0] * p.x + e[4] * p.y + e[8] * p.z + e[12], ly = e[1] * p.x + e[5] * p.y + e[9] * p.z + e[13], lz = e[2] * p.x + e[6] * p.y + e[10] * p.z + e[14];
+          for (let i = 0; i < N; i++) {
+            const q = d[i]; let t0 = 0, t1 = hit[i];
+            let i1 = 1 / q[0], u0 = (a[0] - lx) * i1, u1 = (b[0] - lx) * i1; if (u0 > u1) { const z = u0; u0 = u1; u1 = z; } if (u0 > t0) t0 = u0; if (u1 < t1) t1 = u1; if (t0 > t1) continue;
+            i1 = 1 / q[1]; u0 = (a[1] - ly) * i1; u1 = (b[1] - ly) * i1; if (u0 > u1) { const z = u0; u0 = u1; u1 = z; } if (u0 > t0) t0 = u0; if (u1 < t1) t1 = u1; if (t0 > t1) continue;
+            i1 = 1 / q[2]; u0 = (a[2] - lz) * i1; u1 = (b[2] - lz) * i1; if (u0 > u1) { const z = u0; u0 = u1; u1 = z; } if (u0 > t0) t0 = u0; if (u1 < t1) t1 = u1; if (t0 > t1) continue;
+            hit[i] = t0;
+          }
+        }
+        let s = 0; for (let i = 0; i < N; i++) s += 1 - hit[i] / maxD;
+        return s / N;
+      };
+    };
+
+    // --- paint
+    const col = new ImageData(A, A), nor = new ImageData(A, A), mer = new ImageData(A, A);
+    for (let i = 0; i < A * A; i++) { nor.data[i * 4] = nor.data[i * 4 + 1] = 128; nor.data[i * 4 + 2] = 255; nor.data[i * 4 + 3] = 255; mer.data[i * 4 + 2] = 200; mer.data[i * 4 + 3] = 255; }
+    const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+    const aoK = F.opt.aoStrength ?? .62;
+
+    live.forEach(f => {
+      const { w, h, mat, b } = f, o = b.opts;
+      const fn = P[mat.painter](f, mat), ao = aoOf(f);
+      const cell = [];
+      const ny = new T.Vector3(...f.n).applyMatrix3(b.R).y;
+      const bias = (F.opt.dirBias ?? .12) * ny;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const c = Object.assign({ ramp: mat.ramp, m: mat.metal, r: mat.rough, e: 0, h: 0, lit: 1 }, fn(x, y));
+        c.t += bias + (o.tone || 0);
+        cell.push(c);
+      }
+      const at = (x, y) => (x >= 0 && y >= 0 && x < w && y < h) ? cell[y * w + x] : null;
+      const vert = f.k !== 'up' && f.k !== 'down';
+      const useMat = (c, name, t, hh) => { const m2 = F.mats[name]; c.ramp = m2.ramp; c.m = m2.metal; c.r = m2.rough; c.t = t; c.h = hh ?? 0; c.e = m2.painter === 'glow' ? (m2.glow ?? 1) : 0; };
+      // trims
+      if (o.trim) {
+        const tr = typeof o.trim === 'number' ? { t: o.trim, b: o.trim, l: o.trim, r: o.trim, cap: o.trim } : o.trim, tm = tr.mat || 'gold';
+        const only = tr.faces;
+        if (!only || only.includes(f.k)) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const c = at(x, y); let d = -1, th = 0;
+          const chk = (dist, thick) => { if (thick && dist <= thick && (d < 0 || dist < d)) { d = dist; th = thick; } };
+          if (vert) { chk(y, tr.t); chk(h - 1 - y, tr.b); chk(x, tr.l); chk(w - 1 - x, tr.r); }
+          else if (tr.cap) chk(edge(f, x, y), tr.cap);
+          if (d >= 0 && d < th) {
+            const lit = (y === 0 || (d === 0 && x === 0)) ? .22 : (d === th - 1 && th > 1 ? -.14 : .02);
+            useMat(c, tm, .5 + lit + .05 * Math.cos((x + y) * .35 + f.seed) + (hash2(x, y, f.seed + 77) - .5) * .08 + bias, .6);
+          } else if (d >= 0 && d === th) { c.t -= .2; c.h -= .8; }
+        }
+      }
+      // rivets
+      if (o.rivets && o.rivets.faces.includes(f.k)) {
+        const ins = o.rivets.inset ?? 2, st = o.rivets.step ?? 4;
+        for (let x = ins; x < w - ins + .01; x += st) { const c = at(x | 0, h - 1 - (o.rivets.y ?? 2)); if (c) { useMat(c, 'gold', .74, 1); const u = at(x | 0, h - (o.rivets.y ?? 2)); if (u) u.t -= .2; } }
+      }
+      // glyph overlays (pixel bitmaps)
+      (Array.isArray(o.glyph) ? o.glyph : o.glyph ? [o.glyph] : []).forEach(g => {
+        if (!g.faces.includes(f.k)) return;
+        const G = F.glyphs[g.name]; const gx = Math.round((w - G.w) / 2 + (g.dx || 0)), gy = Math.round((h - G.h) / 2 + (g.dy || 0));
+        for (let y = 0; y < G.h; y++) for (let x = 0; x < G.w; x++) {
+          const ch = G.rows[y][g.flip ? G.w - 1 - x : x]; if (!ch || ch === '.' || ch === ' ') continue;
+          const c = at(gx + x, gy + y); if (!c) continue; const k = G.key[ch];
+          if (k.mat) useMat(c, k.mat, (k.t ?? .55) + (hash2(x, y, 5) - .5) * .06, k.h ?? .5); else c.t += k.dt || 0;
+          if (k.e != null) c.e = k.e;
+        }
+      });
+      if (o.paint) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) o.paint({ f, x, y, w, h, c: at(x, y), at, k: f.k, pos: f.pos(x, y), useMat, hash: (q = 0) => hash2(x, y, f.seed + q), noise: (s, q = 0) => vnoise(x * s, y * s, f.seed + q) });
+
+      // resolve
+      const HS = F.opt.normalStrength ?? .55;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const c = at(x, y), R = F.ramps[c.ramp];
+        const a = ao(x, y); f.aoMax = Math.max(f.aoMax || 0, a);
+        let t = c.t;
+        if (c.e < .5) t -= Math.pow(a, .85) * aoK;
+        const q = t * (R.length - 1) + (bayer[(y & 3) * 4 + (x & 3)] / 16 - .5) * (mat.dither ?? .3);
+        const i = clamp(Math.round(q), 0, R.length - 1), C = R[i];
+        // tiny AO multiply on top so deep recesses really go dark
+        const k = c.e >= .5 ? 1 : 1 - .45 * smooth(.35, .95, a);
+        const l = at(x - 1, y) || c, r = at(x + 1, y) || c, u = at(x, y - 1) || c, d = at(x, y + 1) || c;
+        let nx = -(r.h - l.h) * HS, nyy = (d.h - u.h) * HS;
+        if (F.opt.edgeNormals !== false && w > 2 && h > 2 && c.h <= -.99) { if (x === 0) nx -= .5; if (x === w - 1) nx += .5; if (y === 0) nyy += .5; if (y === h - 1) nyy -= .5; }
+        const L = Math.hypot(nx, nyy, 1);
+        const px = [Math.round(C[0] * k), Math.round(C[1] * k), Math.round(C[2] * k)];
+        const nn = [Math.round((nx / L * .5 + .5) * 255), Math.round((nyy / L * .5 + .5) * 255), Math.round((1 / L * .5 + .5) * 255)];
+        const mm = [Math.round(clamp(c.m) * 255), Math.round(clamp(c.e) * 255), Math.round(clamp(c.r + a * .2, .05, 1) * 255)];
+        const put = (X, Y) => { const j = (Y * A + X) * 4; if (X < 0 || Y < 0 || X >= A || Y >= A) return; for (let z = 0; z < 3; z++) { col.data[j + z] = px[z]; nor.data[j + z] = nn[z]; mer.data[j + z] = mm[z]; } col.data[j + 3] = nor.data[j + 3] = mer.data[j + 3] = 255; };
+        put(f.ax + x, f.ay + y);
+        for (let p = 1; p <= pad; p++) {
+          const X = f.ax + x, Y = f.ay + y;
+          if (x === 0) put(X - p, Y); if (x === w - 1) put(X + p, Y); if (y === 0) put(X, Y - p); if (y === h - 1) put(X, Y + p);
+          if (x === 0 && y === 0) put(X - p, Y - p); if (x === w - 1 && y === 0) put(X + p, Y - p); if (x === 0 && y === h - 1) put(X - p, Y + p); if (x === w - 1 && y === h - 1) put(X + p, Y + p);
+        }
+      }
+    });
+
+    // --- textures in Blockbench as one PBR material
+    const usedH = maxY; F.usedH = usedH;
+    const tg = new TextureGroup({ name: F.name }); tg.is_material = true; tg.add(false);
+    const mk = (nm, img, ch) => {
+      const cv = document.createElement('canvas'); cv.width = cv.height = A; cv.getContext('2d').putImageData(img, 0, 0);
+      const t = new Texture({ name: F.name + '_' + nm + '.png', group: tg.uuid, pbr_channel: ch, width: A, height: A, uv_width: A, uv_height: A });
+      t.fromDataURL(cv.toDataURL('image/png')); t.add(false); t.group = tg.uuid; t.pbr_channel = ch; t.uv_width = t.uv_height = A;
+      return { t, cv };
+    };
+    const tex = { color: mk('color', col, 'color'), normal: mk('normal', nor, 'normal'), mer: mk('mer', mer, 'mer') };
+    F.tex = tex; F.canvases = { color: tex.color.cv, normal: tex.normal.cv, mer: tex.mer.cv };
+
+    // --- cubes
+    const uv = new Map(); live.forEach(f => uv.set(f.bi + f.k, [f.ax, f.ay, f.ax + f.w, f.ay + f.h]));
+    F.boxes.forEach((b, bi) => {
+      const c = new Cube({ name: b.name, from: b.from, to: b.to, origin: b.origin, rotation: b.rot, box_uv: false, autouv: 0 });
+      FKEYS.forEach(k => { const q = uv.get(bi + k); if (q) { c.faces[k].uv = q; c.faces[k].texture = tex.color.t.uuid; } else { c.faces[k].texture = null; c.faces[k].uv = [0, 0, 0, 0]; } });
+      c.addTo(F.bones[b.bone].group).init(); b.cube = c;
+    });
+    Canvas.updateAll();
+    return { boxes: F.boxes.length, bones: Object.keys(F.bones).length, faces: live.length, culled, atlasUse: +(area / (A * A)).toFixed(3), usedH };
+  };
+
+  // ------------------------------------------------------------------ inspection renders (own renderer, does not disturb the UI)
+  const VIEWS = { front: [0, 6, -1], back: [180, 6], right: [90, 6], left: [-90, 6], q1: [35, 10], q2: [-35, 10], b1: [145, 12], b2: [-145, 12], top: [20, 55], low: [25, -12] };
+  let R3 = null;
+  const litSetup = () => {
+    if (R3) return R3;
+    const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false });
+    r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = .82;
+    r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+    const env = new T.Scene(); env.background = new T.Color('#15141f');
+    const card = (c, i, p, s) => { const m = new T.Mesh(new T.PlaneGeometry(s[0], s[1]), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: 2 })); m.position.set(...p); m.lookAt(0, 0, 0); env.add(m); };
+    card('#fff1dd', 5, [-6, 7, -8], [6, 6]); card('#9fb4ff', 2.2, [9, 4, 3], [4, 9]); card('#ffb070', 3, [-7, 2, 9], [5, 8]); card('#ffffff', 1.2, [0, 12, 0], [10, 10]);
+    const pm = new T.PMREMGenerator(r); const envMap = pm.fromScene(env, .03).texture;
+    return R3 = { r, envMap };
+  };
+  const mkMat = (mode, envMap) => {
+    const t = (cv, srgb) => { const x = new T.CanvasTexture(cv); x.magFilter = T.NearestFilter; x.minFilter = T.NearestFilter; x.flipY = true; if (srgb) x.encoding = T.sRGBEncoding; return x; };
+    if (mode === 'clay') return new T.MeshStandardMaterial({ color: '#b9b4ac', roughness: .8, envMap });
+    if (mode === 'silhouette') return new T.MeshBasicMaterial({ color: '#000' });
+    const src = F.canvases || (() => { const g = {}; Texture.all.forEach(x => g[x.pbr_channel] = x.canvas); return g; })();
+    if (mode === 'flat') return new T.MeshBasicMaterial({ map: t(src.color, true) });
+    const orm = document.createElement('canvas'), em = document.createElement('canvas'); const A = src.color.width; orm.width = orm.height = em.width = em.height = A;
+    const a = src.mer.getContext('2d').getImageData(0, 0, A, A), c = src.color.getContext('2d').getImageData(0, 0, A, A), o = new ImageData(A, A), e = new ImageData(A, A);
+    for (let i = 0; i < A * A * 4; i += 4) { o.data[i] = 255; o.data[i + 1] = a.data[i + 2]; o.data[i + 2] = a.data[i]; o.data[i + 3] = 255; const k = a.data[i + 1] / 255; e.data[i] = c.data[i] * k; e.data[i + 1] = c.data[i + 1] * k; e.data[i + 2] = c.data[i + 2] * k; e.data[i + 3] = 255; }
+    orm.getContext('2d').putImageData(o, 0, 0); em.getContext('2d').putImageData(e, 0, 0);
+    return new T.MeshStandardMaterial({ map: t(src.color, true), normalMap: t(src.normal), roughnessMap: t(orm), metalnessMap: t(orm), roughness: 1, metalness: 1, emissiveMap: t(em, true), emissive: '#fff', emissiveIntensity: .9, envMap, envMapIntensity: 1 });
+  };
+  // F.sheet({views, file, mode, size:[w,h], target:[x,y,z], dist, cols, pre:fn})
+  F.sheet = function (o = {}) {
+    const S = litSetup(), [w, h] = o.size || [420, 620], views = o.views || ['front', 'q1', 'right', 'back'], cols = o.cols || views.length, rows = Math.ceil(views.length / cols);
+    const out = document.createElement('canvas'); out.width = w * cols; out.height = h * rows; const g = out.getContext('2d');
+    const mode = o.mode || 'lit', mat = mkMat(mode, S.envMap); if (mode !== 'silhouette') mat.side = T.FrontSide;
+    const scene = new T.Scene(); scene.background = new T.Color(mode === 'silhouette' ? '#d8d4cc' : (o.bg || '#262430'));
+    const key = new T.DirectionalLight('#fff0dc', 1.7); key.position.set(-30, 70, -55); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -45, right: 45, top: 70, bottom: -45, near: 1, far: 220 }); key.shadow.bias = -.0008; key.shadow.normalBias = .15;
+    const rim = new T.DirectionalLight('#ffab66', 1.5); rim.position.set(40, 45, 60); const fill = new T.DirectionalLight('#8aa0ff', .7); fill.position.set(55, 20, -30);
+    scene.add(key, rim, fill, new T.HemisphereLight('#8f90b8', '#2a2028', .5));
+    const gp = new T.Mesh(new T.PlaneGeometry(400, 400), new T.MeshStandardMaterial({ color: '#15131b', roughness: .95 })); gp.rotation.x = -Math.PI / 2; gp.receiveShadow = true; if (mode !== 'silhouette' && o.ground !== false) scene.add(gp);
+    const model = Project.model_3d, oldParent = model.parent; const saved = [];
+    const cam = new T.PerspectiveCamera(o.fov || 24, w / h, 1, 2000); const tg = o.target || [0, 30, 0], dist = o.dist || 175;
+    S.r.setPixelRatio(1); S.r.setSize(w, h, false);
+    try {
+      scene.add(model);
+      Cube.all.forEach(c => { const m = c.mesh; saved.push([m, m.material, m.castShadow, m.receiveShadow]); m.material = mat; m.castShadow = m.receiveShadow = true; m.children.forEach(ch => { saved.push([ch, null, ch.visible]); ch.visible = false; }); });
+      const markers = []; model.traverse(x => { if (x.isLine || x.isLineSegments || x.isSprite) { markers.push([x, x.visible]); x.visible = false; } });
+      views.forEach((vw, i) => {
+        if (typeof vw === 'object' && !Array.isArray(vw) && vw.pre) vw.pre();
+        if (o.pre) o.pre(i);
+        const v = typeof vw === 'string' ? VIEWS[vw] : (vw.view ? (typeof vw.view === 'string' ? VIEWS[vw.view] : vw.view) : vw);
+        const t = (vw.target || tg), d = vw.dist || dist;
+        const az = v[0] * D2R, el = v[1] * D2R;
+        cam.position.set(t[0] + Math.sin(az) * Math.cos(el) * d, t[1] + Math.sin(el) * d, t[2] - Math.cos(az) * Math.cos(el) * d); cam.lookAt(...t);
+        scene.updateMatrixWorld(true);
+        S.r.render(scene, cam); g.drawImage(S.r.domElement, (i % cols) * w, Math.floor(i / cols) * h);
+        if (vw.label) { g.fillStyle = '#fff'; g.font = '14px sans-serif'; g.fillText(vw.label, (i % cols) * w + 8, Math.floor(i / cols) * h + 18); }
+      });
+      markers.forEach(([x, vis]) => x.visible = vis);
+    } finally {
+      saved.forEach(s => { if (s[1] === null) s[0].visible = s[2]; else { s[0].material = s[1]; s[0].castShadow = s[2]; s[0].receiveShadow = s[3]; } });
+      (oldParent || Canvas.scene).add(model);
+    }
+    fs.writeFileSync(o.file, Buffer.from(out.toDataURL('image/jpeg', .92).split(',')[1], 'base64'));
+    return o.file;
+  };
+
+  // ------------------------------------------------------------------ save / export
+  /** Saving is async and Blockbench may switch tabs meanwhile, so every save step first returns to the project that was built */
+  F.pin = function () { if (!F.project || !ModelProject.all.includes(F.project)) throw new Error('The built project is no longer open'); if (Project !== F.project) F.project.select(); if (F.boxes.length && Cube.all.length !== F.boxes.length) throw new Error('Wrong project: ' + Cube.all.length + ' cubes, expected ' + F.boxes.length); };
+  F.saveProject = function (dir, name) {
+    if (name !== F.name) throw new Error('Refusing to save "' + F.name + '" as "' + name + '"');
+    F.pin();
+    Project.name = name; Project.save_path = dir + '/' + name + '.bbmodel'; Project.export_path = '';
+    const json = Codecs.project.compile({ raw: false });
+    fs.writeFileSync(dir + '/' + name + '.bbmodel', json); Project.saved = true;
+    return json.length;
+  };
+  F.whenTexturesReady = async function () { for (let i = 0; i < 300; i++) { F.pin(); if (Texture.all.length && Texture.all.every(t => t.canvas.width === t.uv_width && t.img.complete && t.img.naturalWidth === t.uv_width)) return true; await new Promise(r => setTimeout(r, 50)); } throw new Error('Textures never finished loading: ' + Texture.all.map(t => t.name + ' ' + t.canvas.width)); };
+  F.exportGLB = async function (file, opt = {}) {
+    F.pin();
+    settings.animation_sample_rate.value = opt.fps || 30;
+    const r = await Codecs.gltf.compile({ encoding: 'binary', scale: 16, embed_textures: true, armature: false, animations: true });
+    if (Project !== F.project) throw new Error('Tab changed during export, run it again'); fs.writeFileSync(file, Buffer.from(r)); return r.byteLength;
+  };
+  F.exportTextures = function (dir) { F.pin(); return Texture.all.filter(t => t.pbr_channel).map(t => { const f = dir + '/' + t.pbr_channel + '.png'; fs.writeFileSync(f, Buffer.from(t.canvas.toDataURL('image/png').split(',')[1], 'base64')); return f; }); };
+})();
