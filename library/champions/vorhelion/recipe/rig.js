@@ -1,19 +1,10 @@
-/* Motion rig for Vorhelion: cloth chains, colliders and floating parts. Loaded after forge-motion.js. */
+/* Motion rig for Vorhelion: heavy plate, a heavy cape and a sword that is longer than he is. The halo, the crown and the shards of his face are only near him by habit, so they arrive a little late. */
 (function () {
-  const F = Forge; const xs = [-10, -5.1, 0, 5.1, 10].map(x => x * .8), ends = [4.4, 4, 2.2, 3.4, 4.8];
-  const capeCol = c => ({ bones: [0, 1, 2, 3, 4].map(r => `cape_${c}_${r}`), end: [xs[c], ends[c], 6 + (c % 2 ? .45 : 0)], sheet: 'cape', stiff: [520, 230, 140, 100, 80], grav: 215, drag: .15, lateral: .45, vmax: 170, push: [0, 0, 1], radius: 1.1, hits: ['leg', 'torso'], max: [66, 46, 42, 38, 36] });
-  const tasset = (s, k) => ({ bones: ['tasset_' + s], end: [k * 8, 14.6, 0], stiff: 900, grav: 60, drag: .22, push: [k, 0, -.15], radius: .4, hits: ['leg' + s], windK: .1, max: 60 });
-  F.rig({
-    grip2: [0, -6.4, 0],
-    chains: [
-      { bones: ['tabard_1', 'tabard_2', 'tabard_3'], end: [0, 4, -5], stiff: [300, 170, 120], grav: 150, drag: .13, lateral: .3, push: [0, 0, -1], radius: .9, hits: ['leg'], windK: .6, max: [100, 60, 50] },
-      { bones: ['sash1_r', 'sash2_r'], end: [5.6, 6.6, 2.8], stiff: [300, 140], grav: 140, drag: .13, push: [.5, 0, 1], radius: .4, hits: ['legr'], windK: .6, under: 'cape' },
-      { bones: ['sash1_l', 'sash2_l'], end: [-5.6, 6.6, 2.8], stiff: [300, 140], grav: 140, drag: .13, push: [-.5, 0, 1], radius: .4, hits: ['legl'], windK: .6, under: 'cape' },
-      tasset('r', 1), tasset('l', -1),
-      ...[0, 1, 2, 3, 4].map(capeCol), // last: it drapes over the sashes
-    ],
-    colliders: ['r', 'l'].flatMap(s => { const k = s === 'r' ? 1 : -1; const mk = (bone, a, b2, r, z = [0, 0]) => ['leg', 'leg' + s].map(tag => ({ bone: bone + '_' + s, a: [k * 4.3, a, z[0]], b2: [k * 4.3, b2, z[1]], r, tag })); return [...mk('thigh', 22, 13, 3.9), ...mk('shin', 13, 4, 4.7), ...mk('foot', 2.4, 2.4, 2.9, [-4, 2.4])]; })
-      .concat([{ bone: 'chest', a: [-4, 40, 1], b2: [4, 40, 1], r: 4.4, tag: 'torso' }, { bone: 'chest', a: [-4, 33, 0], b2: [4, 33, 0], r: 4.6, tag: 'torso' }, { bone: 'hips', a: [-3, 24, 0], b2: [3, 24, 0], r: 4.6, tag: 'torso' }]),
-    lag: [{ bone: 'halo', freq: 2, damp: .5, max: 3.2, rot: 9 }],
-  });
+  const F = Forge, chains = [];
+  for (let c = 0; c < 5; c++) { const u = c - 2, y = [9, 4, 2.4, 5.4, 7.4][c]; chains.push({ bones: [0, 1, 2, 3, 4].map(j => 'cp' + c + j), end: [u * (4.7 + (76 - y) * .082), y, 9.4 + (76 - y) * .085 - Math.abs(u) * .5], stiff: [120, 80, 56, 44, 40], grav: 170, drag: .1, radius: 1, hits: ['leg', 'back'], push: [0, 0, 1], windK: .6, max: 66, vmax: 340, sheet: 'cape', stretch: 1.1, floor: 1 }); }
+  chains.push({ bones: ['tba', 'tbb', 'tbc', 'tbd'], end: [0, 6, -6.2], stiff: [80, 60, 50, 44], grav: 180, drag: .1, radius: .8, hits: ['leg'], push: [0, 0, -1], windK: .5, max: 66, vmax: 340, floor: 1 });
+  [[9, -2.8, 1, 12, 0], [8.4, 4.8, 1, 7, 1], [-9, -2.8, -1, 12, 0], [-8.4, 4.8, -1, 7, 1]].forEach(([x, z, k, y, b], i) => chains.push({ bones: ['a', 'b', 'c'].map(q => 'sd' + i + q), end: [x + k * 3.3, y, z + (b ? 2.7 : -.9)], stiff: [80, 60, 46], grav: 240, drag: .34, radius: .6, hits: ['leg'], push: [k, 0, b ? .7 : -.4], windK: .5, max: 64, vmax: 340, floor: 1 }));
+  [['ts_r', 10.6, 0, 1, 0], ['ts_l', -10.6, 0, -1, 0]].forEach(([b, x, z, k]) => chains.push({ bones: [b], end: [x, 32, z], stiff: 340, grav: 120, drag: .14, radius: 1.6, hits: ['leg'], push: [k, 0, 0], windK: .1, max: 40, vmax: 240 }));
+  [['tf_r', 5.8, 1], ['tf_l', -5.8, -1]].forEach(([b, x, k]) => chains.push({ bones: [b], end: [x, 35.4, -6.8], stiff: 300, grav: 120, drag: .14, radius: 1.4, hits: ['leg'], push: [k * .2, 0, -1], windK: .1, max: 60, vmax: 260 }));
+  F.rig({ weapon: 'weapon', edged: true, wrist: 84, grip: 4, grip2: [0, -8, 0], pauldronFollow: .34, chains, colliders: F.legCaps(6, 46, 26, 6, 4.4, 3.8).concat([{ bone: 'chest', a: [-6, 66, 2], b2: [6, 66, 2], r: 5.4, tag: 'back' }, { bone: 'hips', a: [-3, 48, 1], b2: [3, 48, 1], r: 5, tag: 'back' }, ...[6, -6].map(x => ({ bone: x > 0 ? 'foot_r' : 'foot_l', a: [x, 4, 3], b2: [x, 3, -9], r: 4, tag: 'leg' }))]), lag: [{ bone: 'halo', freq: 2.2, damp: .36, max: 4, rot: 6 }, { bone: 'crown', freq: 1.9, damp: .3, max: 2.4, rot: 6 }, { bone: 'mask_shards', freq: 1.7, damp: .3, max: 1.8, rot: 7 }, { bone: 'palm', freq: 1.6, damp: .4, max: 2.4, rot: 4 }] });
 })();

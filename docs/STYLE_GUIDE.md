@@ -54,7 +54,7 @@ If everything glows, nothing does.
 | Uncommon | A person or a small creature, 90 to 150 cubes, up to 3.2 m. One distinctive piece (hat, shield, pack) | One accent metal | One small light |
 | Rare | Two arms, two legs, 140 to 200 cubes, up to 3.8 m. Layered armour and a signature weapon, **or** one unusual body part. Not both | Trim and an emblem | Accent glow, light cloth motion |
 | Epic | A person who has taken something, and it shows on one side. Cape, wings or a load, 5.5 to 8 m, 240 to 450 cubes | Two metals, patterned cloth | A second glow tier, simulated cloth, one quiet effect that never stops |
-| Legendary | Reads from any side, parts beyond the body outline, 450 to 650 cubes, 7 to 9 m (Vorhelion is older and only 4.6 m) | Full material set, story in the damage | Heart light, floating parts, ultimate with its own camera, kinds of effect nobody else has, its own stage |
+| Legendary | Reads from any side, parts beyond the body outline, 450 to 650 cubes, 7 to 9 m | Full material set, story in the damage | Heart light, floating parts, ultimate with its own camera, kinds of effect nobody else has, its own stage |
 | Mythic | Changes shape during abilities | One material nobody else has | Permanent aura that affects the stage |
 
 **Keep the lower tiers simple** (user, 2026-12-30: "Some of the Rares already look like massive Champions which could easily be Epic or even Legendaries"). Everything made up to that day is above these budgets and is no example for size, only for ideas and finish.
@@ -118,7 +118,7 @@ The five legendaries, so the next ones stay different:
 
 | Legendary | What they hold | Silhouette | How they move | What the ultimate does to the stage |
 | --- | --- | --- | --- | --- |
-| Vorhelion | Noon | Broken halo, cracked greatsword, cape | Weight, wide swings | An eclipse |
+| Vorhelion | Noon | A halo of thirteen hours, an eclipse on one shoulder, a sword in six pieces as tall as he is | Weight. The sword stands in the ground, and he looks at a small sun in his hand | He takes the sun out of his chest, throws it into the sky, lets it go dark and brings it down |
 | Perigee | The moon | Tall and slim beside a crescent as big as she is, eight moons around her | Floats, never lands (once, in High Tide) | The full moon comes down behind her and is shot to pieces |
 | Diapason | The tide | Organ pipes for wings, a cage of ribs with water in it | Slow, the chest never rises | A wave taller than the stage |
 | Ostiary | Home | Three snowed-up gables, five doors in a fan, a red door in front | Heavy steps, everything hangs and rattles | A street of lit doors grows out of the snow |
@@ -140,7 +140,7 @@ Each champion so far has one light colour, and it gets rarer up the ladder: none
 
 ### Gilded Relic (`gilded-relic`)
 
-Status: **proposed** with Vorhelion, not yet approved by the user.
+Status: **proposed** with Vorhelion, not yet approved by the user ("Awesome" was said about the first version and the site together). Vorhelion was rebuilt at legendary size on 2026-12-31, not yet judged.
 
 - **Idea**: sacred objects worn as armour. Something holy is locked inside, and it is leaking.
 - **Palette**: obsidian indigo `#241f38`, antique gold `#c9973f`, relic ivory `#e6d6b4`, amethyst cloth `#4b2a5e`, ember lining `#a33a1c`, one light colour (Vorhelion: `#ff8a1e`). Roughly 60 % dark, 25 % gold, 10 % cloth and ivory, 5 % light.
@@ -149,7 +149,8 @@ Status: **proposed** with Vorhelion, not yet approved by the user.
 - **Vary it with**: another light colour, another sacred shape (arch, wheel, censer, bell), another thing locked inside.
 - **Rares** (Ambry, 2026-12-30, not yet judged): the relic itself, carried around. Bone and velvet carry the colour, gilt only on carved work and rays, the light stays shut in the ribs until the ability opens them.
 - **Epics** (Armilla, 2026-12-30, not yet judged): a brass instrument instead of armour, split down the middle into day and night. Two light colours are allowed when they are the subject.
-- **Avoid**: gold on large flat areas, more than one light colour (unless the two are the idea), glow on every edge.
+- **Legendary** (Vorhelion rebuilt, 2026-12-31, not yet judged): the damage tells the story. Every crack starts at the heart and gets worse towards the hand he used, the breastplate is bent outwards because it was opened from inside, the hems burn. Things that belong to him come apart and return: crown, halo, sword, half of the face.
+- **Avoid**: gold on large flat areas, more than one light colour (unless the two are the idea), glow on every edge. Many small gilded edges glitter quickly: keep the body's light at about 1.15 (`emissiveStrength`) and the sky behind the head calm and dark.
 
 ### Leadlight (`leadlight`)
 

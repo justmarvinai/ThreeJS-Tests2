@@ -170,7 +170,7 @@
         const par = s.b.o.parent; const pq = wq(par), rest = s.b.restQ; const head = wp(s.b.o); const rd = s.dir.clone().applyQuaternion(rest).applyQuaternion(pq);
         if (!s.p) { s.p = head.clone().addScaledVector(rd, s.len); s.pp = s.p.clone(); }
         const st = (Array.isArray(ch.stiff) ? ch.stiff[i] : ch.stiff), w = 2 * Math.PI / clip.length;
-        const wind = clip.wind, wa = (wind.amp ?? 1.6) * (.4 + i * .3) * (ch.windK ?? 1), h1 = Math.max(1, Math.round(clip.length / 2.4)), h2 = Math.max(2, Math.round(clip.length / 1.1));
+        const wind = clip.wind.at ? Object.assign({}, clip.wind, clip.wind.at(t)) /* wind: { at: t => ({ amp, dir }) } changes during the clip */ : clip.wind, wa = (wind.amp ?? 1.6) * (.4 + i * .3) * (ch.windK ?? 1), h1 = Math.max(1, Math.round(clip.length / 2.4)), h2 = Math.max(2, Math.round(clip.length / 1.1));
         const ph = ci * .7 - i * .55; const wz = Math.sin(t * w * h1 + ph) * wa + Math.sin(t * w * h2 + ph * 1.7) * wa * .45, wxx = Math.sin(t * w * h1 + ph + 1.3) * wa * .35;
         const acc = new T.Vector3(0, -(ch.grav ?? 60), 0).addScaledVector(rd, st).add(new T.Vector3((wind.dir ? wind.dir[0] : 0) + wxx * 14, wind.dir ? wind.dir[1] : 0, (wind.dir ? wind.dir[2] : 0) + wz * 14));
         const vel = s.p.clone().sub(s.pp).multiplyScalar(Math.pow(1 - (ch.drag ?? .1), dt * 60)); const vm = (ch.vmax ?? 150) * dt; if (vel.length() > vm) vel.setLength(vm); s.pp.copy(s.p); const n = s.p.clone().add(vel).addScaledVector(acc, dt * dt);

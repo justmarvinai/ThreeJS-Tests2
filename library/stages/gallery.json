@@ -1,6 +1,6 @@
 {
   "name": "Gallery",
-  "order": 8,
+  "order": 9,
   "about": "Neutral studio light for judging form and texture",
   "swatch": ["#4a4a4e", "#e8e6e0"],
   "exposure": 0.85,

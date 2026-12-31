@@ -114,7 +114,7 @@ export class ShapePool {
 export const setCol = (u: U, ev: VfxEvent, def = '#ff8a22') => { const g = ev.glow ?? 3; (u.c.value as THREE.Color).copy(hex(ev.color ?? def)).multiplyScalar(g); (u.hot.value as THREE.Color).copy(hex(ev.hot ?? '#fff0c0')).multiplyScalar(g * 1.2); };
 export abstract class Shape implements Effect {
   age = 0; dur: number; protected it: Item; protected o = new THREE.Vector3(); private rel = Infinity; protected first = true;
-  constructor(public ev: VfxEvent, protected pool: ShapePool, kind: string, d = 1) { this.it = pool.take(kind); this.dur = ev.while ? Infinity : ev.dur ?? d; if (this.it.u.hot) setCol(this.it.u, ev); }
+  constructor(public ev: VfxEvent, protected pool: ShapePool, kind: string, d = 1) { this.it = pool.take(kind); this.dur = ev.while ? Infinity : ev.dur ?? d; if (this.it.u.hot && this.it.u.c) setCol(this.it.u, ev); }
   update(dt: number, c: Ctx) { this.age += dt; if (this.age >= Math.min(this.dur, this.rel)) return false; this.step(dt, c); this.first = false; return true; }
   protected env(i: number, o: number) { return envelope(this.age, Math.min(this.dur, this.rel), this.ev.in ?? i, this.ev.out ?? o); }
   protected abstract step(dt: number, c: Ctx): void; end() { this.pool.free(this.it); } release() { this.rel = this.age + (this.ev.out ?? .35); if (!isFinite(this.dur)) this.dur = this.rel; }

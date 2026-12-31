@@ -76,7 +76,7 @@ export class Viewer {
     // only the newest request may finish: with quick clicks an older, slower download would otherwise replace the newer champion
     const turn = ++this.turn, stale = () => this.disposed || turn !== this.turn; this.set({ ready: false });
     performance.mark('viewer:model-start'); const m = await AssetModel.load(d.model, this.loader, onProgress); performance.mark('viewer:model'); if (!stale()) await this.compiling; if (stale()) { m.dispose(); return; }
-    if (this.model) { this.vfx.reset(); this.scene.remove(this.model.root); this.model.dispose(); } this.model = m; this.detail = d; this.scene.add(m.root); this.vfx.setAsset(d.vfx, m.bones, m.skin); this.revealT = -1; this.vfx.enabled = false; this.frame('full', 0);
+    if (this.model) { this.vfx.reset(); this.scene.remove(this.model.root); this.model.dispose(); } this.model = m; this.detail = d; this.controls.maxDistance = Math.max(16, m.bounds.max.y * 2.55); this.scene.add(m.root); this.vfx.setAsset(d.vfx, m.bones, m.skin); this.revealT = -1; this.vfx.enabled = false; this.frame('full', 0);
     const first = m.clips.has('idle') ? 'idle' : [...m.clips.keys()][0]; if (first) m.pose(first, 0); else m.root.updateMatrixWorld(true); const undo = this.vfx.warm(); m.reveal.value = intro ? 0 : 1; this.update(0); try { await (this.compiling = this.compile()); performance.mark('viewer:compiled'); } finally { undo(); } if (stale()) return; this.vfx.reset();
     this.revealT = intro ? 0 : -1; m.reveal.value = intro ? 0 : 1; if (first) { this.vfx.enabled = !intro && this.state.vfx; this.play(first, 0); } this.last = 0; this.poke(); this.set({ ready: true }); if (!this.renderer.getAnimationLoop?.()) this.renderer.setAnimationLoop(t => this.tick(t));
   }
@@ -133,7 +133,7 @@ export class Viewer {
 
   // ---------------------------------------------------------------- frame
   private update(dt: number, real = dt) {
-    const m = this.model; if (m) { if (this.revealT >= 0) { this.revealT += Math.min(.2, real); const k = this.revealT / 1.5; m.reveal.value = Math.min(1, k * k * (3 - 2 * Math.min(k, 1))); if (!this.vfx.enabled && this.state.vfx && k > .72) { this.vfx.enabled = true; this.vfx.startClip(this.state.clip); } if (k >= 1) { m.reveal.value = 1; this.revealT = -1; } } this.advance(dt); const s = this.vfx.state; m.glow.value = s.glow; this.u.flash.value = s.flash; this.u.flashCol.value.copy(s.flashColor); if (this.scenery.def) this.scenery.dim(s.dim); this.u.tint.value = s.tint; this.u.tintCol.value.copy(s.tintColor); this.u.ink.value = s.ink; this.u.inkA.value.copy(s.inkA); this.u.inkB.value.copy(s.inkB); }
+    const m = this.model; if (m) { if (this.revealT >= 0) { this.revealT += Math.min(.2, real); const k = this.revealT / 1.5; m.reveal.value = Math.min(1, k * k * (3 - 2 * Math.min(k, 1))); if (!this.vfx.enabled && this.state.vfx && k > .72) { this.vfx.enabled = true; this.vfx.startClip(this.state.clip); } if (k >= 1) { m.reveal.value = 1; this.revealT = -1; } } this.advance(dt); const s = this.vfx.state; m.glow.value = s.glow; this.u.flash.value = s.flash; this.u.flashCol.value.copy(s.flashColor); if (this.scenery.def) this.scenery.dim(s.dim, s.day, s.dayTo); this.u.tint.value = s.tint; this.u.tintCol.value.copy(s.tintColor); this.u.ink.value = s.ink; this.u.inkA.value.copy(s.inkA); this.u.inkB.value.copy(s.inkB); }
     this.scenery.update(dt); this.cam(dt); this.vfx.face(this.camera); this.lens();
   }
   /** Where the lens waves of the effects are on the screen */

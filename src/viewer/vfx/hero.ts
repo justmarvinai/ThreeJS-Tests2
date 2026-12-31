@@ -8,26 +8,10 @@ import type { VfxEvent } from '../../data/library';
 import { Fn, If, abs, asin, atan, attribute, cameraPosition, clamp, cos, cross, dot, exp, float, floor, fract, hash, instancedBufferAttribute, length, max, min, mix, mod, mx_noise_float, normalWorld, normalize, positionGeometry, positionLocal, positionWorld, select, sin, smoothstep, sqrt, step, texture, time, uniform, uv, varying, vec2, vec3, vec4 } from '../tsl';
 import T from '../tsl';
 import { CELL, Shape, ShapePool, TAU, additive, col, makers, mat, merge, premult, type Item } from './shapes';
+import { backOut, bell, boxes, inst, many, ringOf, seeded, setC, sq, whole, yawed, type B9 } from './kit';
+import { Blades, Loops, Scar, Sun } from './solar';
 import { envelope, hex, outCubic, outExpo, place, sat, smooth, type Ctx, type V3 } from './util';
 
-const seeded = (n: number, k: number, seed = 7) => { const a = new Float32Array(n * k); let s = seed; for (let i = 0; i < a.length; i++) { s = (s * 16807) % 2147483647; a[i] = s / 2147483647; } return a; };
-const inst = (a: Float32Array, k: number) => instancedBufferAttribute(new THREE.InstancedBufferAttribute(a, k));
-const many = (g: THREE.BufferGeometry, n: number) => { const ig = new THREE.InstancedBufferGeometry(); ig.index = g.index; for (const k in g.attributes) ig.setAttribute(k, g.attributes[k]); ig.instanceCount = n; return ig; };
-const setC = (u: any, c: string, g = 1) => (u.value as THREE.Color).copy(hex(c)).multiplyScalar(g);
-/** Squares without pow(), which gives garbage for negative numbers on the graphics card */
-const sq = (x: any) => x.mul(x), bell = (x: any) => sq(x).negate().exp();
-/** A box's part number, back to a whole number after the card has interpolated it */
-const whole = (x: any) => floor(x.add(.5));
-const backOut = (x: any) => { const y = clamp(x, 0, 1).sub(1); return y.mul(y).mul(y.mul(2.2).add(1.2)).add(1); };
-const yawed = (p: any, a: any) => { const c = cos(a), s = sin(a); return vec3(p.x.mul(c).add(p.z.mul(s)), p.y, p.z.mul(c).sub(p.x.mul(s))); };
-
-/** Box list to one geometry. Each entry: [x, y, z, w, h, d, part, turn about Y, turn about Z]. `part` says what the shader does with it */
-type B9 = [number, number, number, number, number, number, number, number?, number?];
-const boxes = (list: B9[]) => {
-  const g = merge(list.map(([x, y, z, w, h, d, , ry = 0, rz = 0]) => { const b = new THREE.BoxGeometry(w, h, d); b.translate(x, y, z); if (rz) b.rotateZ(rz * Math.PI / 180); if (ry) b.rotateY(ry * Math.PI / 180); return b; }));
-  const n = g.attributes.position.count, p = new Float32Array(n); for (let i = 0; i < n; i++) p[i] = list[Math.floor(i / 24)][6]; g.setAttribute('part', new THREE.Float32BufferAttribute(p, 1)); return g;
-};
-const ringOf = (n: number, f: (i: number, a: number) => B9[]) => Array.from({ length: n }, (_, i) => f(i, i / n * 360)).flat();
 
 // ---------------------------------------------------------------- plants. part 0 stem, 1 outer petals, 2 heart, 3 leaf, 4 inner petals. One unit tall, opened by the shader
 const PLANTS: Record<string, { g: () => B9[]; head: number }> = {
@@ -339,7 +323,7 @@ export class Seal extends Shape {
 /** Drawings are made before the champion appears, not in the middle of an ability */
 export const prepare = (list: VfxEvent[]) => list.forEach(e => { if (e.type === 'seal' && e.art) seal(e.art); });
 
-export const HERO: Record<string, new (ev: VfxEvent, p: ShapePool, i?: number, n?: number) => Shape> = { garden: Garden, sea: Sea, swarm: Swarm, doors: Doors, moon: Moon, ghost: Ghost, shaft: Shaft, dome: Dome, lines: Lines, ribbon: Ribbon, seal: Seal };
+export const HERO: Record<string, new (ev: VfxEvent, p: ShapePool, i?: number, n?: number) => Shape> = { garden: Garden, sea: Sea, swarm: Swarm, doors: Doors, moon: Moon, ghost: Ghost, shaft: Shaft, dome: Dome, lines: Lines, ribbon: Ribbon, seal: Seal, sun: Sun, blades: Blades, loops: Loops, scar: Scar };
 /** The pool an event draws from, for warming up */
 export const poolOf = (e: VfxEvent) => e.type === 'garden' ? 'garden-' + (e.kind ?? 'anemone') : e.type === 'swarm' ? 'swarm-' + (e.kind ?? 'moth') : e.type;
 void If;

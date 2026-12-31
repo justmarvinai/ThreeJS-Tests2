@@ -5,12 +5,14 @@ import type { StageDef } from '../data/library';
 import { Fn, abs, asin, atan, clamp, dot, exp, float, floor, fract, hash, length, max, mix, mx_fractal_noise_float, normalize, positionLocal, pow, smoothstep, step, texture, time, uniform, uv, vec2, vec3, vec4 } from './tsl';
 
 const CELLS = 11, SUN = 264, CLOUD = 512, REACH = 4.4; // grid cells per sun radius, sun texture size, cloud texture size, cloud plane half width
-const C = (h = '#000') => new THREE.Color(h);
+const C = (h = '#000') => new THREE.Color(h), tmp = new THREE.Color();
+/** Another time of day, for effects that change the whole stage (`world` events, field `sky`). Colours of the sky, how bright the set and its lights get, and what is left of the stage's own sun */
+export type Daylight = { top: string; mid: string; horizon: string; fog?: string; cloud?: string; stars?: number; sun?: number; /** brightness of floor and set */ gain?: number; /** main light on the champion */ key?: number; /** lights from behind and the sides */ rim?: number; ambient?: number; density?: number };
 export class Sky {
   readonly mesh: THREE.Mesh;
   /** 1 = normal, 0 = black. Driven by "world" VFX. */
   readonly dim = uniform(1);
-  private u = { top: uniform(C()), mid: uniform(C()), hor: uniform(C()), fog: uniform(C()), stars: uniform(0), sunDir: uniform(new THREE.Vector3(0, 0, -1)), sunSize: uniform(.1), sunCol: uniform(C()), sunPow: uniform(0), eclipse: uniform(0), cloudCol: uniform(C()), cloudAmt: uniform(0), cloudScale: uniform(1) };
+  private u = { top: uniform(C()), mid: uniform(C()), hor: uniform(C()), fog: uniform(C()), stars: uniform(0), sunDir: uniform(new THREE.Vector3(0, 0, -1)), sunSize: uniform(.1), sunCol: uniform(C()), sunPow: uniform(0), eclipse: uniform(0), own: uniform(1), cloudCol: uniform(C()), cloudAmt: uniform(0), cloudScale: uniform(1) };
 
   private sunRT = new THREE.RenderTarget(SUN, SUN, { type: THREE.HalfFloatType, depthBuffer: false, magFilter: THREE.NearestFilter, minFilter: THREE.NearestFilter }); private cloudRT = new THREE.RenderTarget(CLOUD, CLOUD, { type: THREE.HalfFloatType, depthBuffer: false });
   private sunQuad = new THREE.QuadMesh(new THREE.NodeMaterial()); private cloudQuad = new THREE.QuadMesh(new THREE.NodeMaterial()); private cloudAge = 1e9;
@@ -31,11 +33,11 @@ export class Sky {
       // sun plane, quantised to a pixel grid
       const sd = normalize(u.sunDir), right = normalize(vec3(sd.z.negate(), 0, sd.x)), up = normalize(vec3(sd.y.mul(sd.x).negate(), sd.x.mul(sd.x).add(sd.z.mul(sd.z)), sd.y.mul(sd.z).negate())), facing = dot(d, sd);
       const raw = vec2(dot(d, right), dot(d, up)).div(max(facing, .001)).div(u.sunSize), front = step(.2, facing), sun = texture(this.sunRT.texture, floor(raw.mul(CELLS)).add(SUN / 2 + .5).div(SUN)).toVar();
-      col.assign(mix(col, col.mul(.02), sun.a.mul(u.eclipse).mul(front))); col.addAssign(sun.rgb.mul(front));
+      col.assign(mix(col, col.mul(.02), sun.a.mul(u.eclipse).mul(front).mul(u.own))); col.addAssign(sun.rgb.mul(front).mul(u.own));
 
       // stepped clouds
       const cq = floor(d.mul(70)).add(.5).div(70), cp = cq.xz.div(max(cq.y, 0).add(.24)).mul(u.cloudScale), n = texture(this.cloudRT.texture, cp.div(u.cloudScale).div(REACH * 2).add(.5)).r.add(u.cloudAmt.sub(.5)), lv = floor(clamp(n.mul(2.4), 0, .999).mul(5)).div(5);
-      const lit = mix(u.cloudCol, u.cloudCol.add(u.sunCol.mul(u.sunPow).mul(.12)), clamp(facing, 0, 1).pow(6)); col.assign(mix(col, lit, lv.mul(step(.001, u.cloudAmt)).mul(smoothstep(.0, .16, y)).mul(float(1).sub(smoothstep(.62, .95, y)))));
+      const lit = mix(u.cloudCol, u.cloudCol.add(u.sunCol.mul(u.sunPow).mul(u.own).mul(.12)), clamp(facing, 0, 1).pow(6)); col.assign(mix(col, lit, lv.mul(step(.001, u.cloudAmt)).mul(smoothstep(.0, .16, y)).mul(float(1).sub(smoothstep(.62, .95, y)))));
 
       // ground side melts into the fog so the floor has no visible edge
       col.assign(mix(u.fog, col, smoothstep(-.02, .045, y)));
@@ -62,10 +64,16 @@ export class Sky {
     const old = r.getRenderTarget(); if (this.u.sunPow.value > 0) { r.setRenderTarget(this.sunRT); this.sunQuad.render(r as any); }
     if (++this.cloudAge > 8 && this.u.cloudAmt.value > 0) { this.cloudAge = 0; r.setRenderTarget(this.cloudRT); this.cloudQuad.render(r as any); } r.setRenderTarget(old);
   }
+  private def: StageDef | null = null; private dayW = 0;
+  /** Fades from the stage's own sky (0) to another one (1) */
+  day(w: number, d: Daylight | null) {
+    const s = this.def, u = this.u; if (!s || (w === 0 && this.dayW === 0)) return; this.dayW = w; const k = s.sky, to = (c: any, a: string, b?: string) => { (c.value as THREE.Color).set(a); if (d && b && w > 0) c.value.lerp(tmp.set(b), w); }, n = (a: number, b: number) => a + (b - a) * w;
+    to(u.top, k.top, d?.top); to(u.mid, k.mid, d?.mid); to(u.hor, k.horizon, d?.horizon); to(u.fog, s.fog.color, d?.fog ?? d?.horizon); to(u.cloudCol, k.clouds?.color ?? '#000', d?.cloud ?? d?.mid); u.stars.value = n(k.stars, d?.stars ?? 0); u.own.value = n(1, d?.sun ?? 0);
+  }
   dispose() { this.sunRT.dispose(); this.cloudRT.dispose(); }
 
   set(s: StageDef) {
-    const u = this.u, k = s.sky; (u.top.value as THREE.Color).set(k.top); u.mid.value.set(k.mid); u.hor.value.set(k.horizon); u.fog.value.set(s.fog.color); u.stars.value = k.stars;
+    this.def = s; this.dayW = 0; this.u.own.value = 1; const u = this.u, k = s.sky; (u.top.value as THREE.Color).set(k.top); u.mid.value.set(k.mid); u.hor.value.set(k.horizon); u.fog.value.set(s.fog.color); u.stars.value = k.stars;
     if (k.sun) { u.sunDir.value.set(...k.sun.dir).normalize(); u.sunSize.value = k.sun.size; u.sunCol.value.set(k.sun.color); u.sunPow.value = k.sun.power; u.eclipse.value = k.sun.eclipse ? 1 : 0; } else u.sunPow.value = 0;
     u.cloudAmt.value = k.clouds?.amount ?? 0; if (k.clouds) { u.cloudCol.value.set(k.clouds.color); u.cloudScale.value = k.clouds.scale; } this.cloudAge = 1e9;
   }

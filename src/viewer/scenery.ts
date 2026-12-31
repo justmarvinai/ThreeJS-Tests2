@@ -1,7 +1,7 @@
 /** Lights, floor, props and drifting motes for one stage preset. Light counts never change, so switching stages does not recompile shaders. */
 import * as THREE from 'three/webgpu';
 import type { StageDef } from '../data/library';
-import { Sky } from './sky';
+import { Sky, type Daylight } from './sky';
 import { bool, densityFogFactor, dot, floor, positionWorld, step, fog, instancedBufferAttribute, mix, positionLocal, sin, smoothstep, time, uniform, vec3, length, mod, hash } from './tsl';
 
 const DIRS = 3, POINTS = 2;
@@ -10,7 +10,7 @@ export class Scenery {
   readonly exposure = { value: 1 }; def: StageDef | null = null;
   private hemi = new THREE.HemisphereLight(); private dirs: THREE.DirectionalLight[] = []; private points: THREE.PointLight[] = [];
   private set = new THREE.Group(); private kit = new Map<string, THREE.Mesh>(); private fogCol = uniform(new THREE.Color()); private fogDen = uniform(.02); private stone = uniform(new THREE.Color('#fff')); private kitGlow = uniform(1); private setDim = uniform(1); private eye = uniform(new THREE.Vector3(0, 2, 12)); private eyeTo = uniform(new THREE.Vector3(0, 2, 0));
-  private envs = new Map<string, THREE.RenderTarget>(); private motes: THREE.Object3D | null = null; private t = 0; private dimV = 1;
+  private envs = new Map<string, THREE.RenderTarget>(); private motes: THREE.Object3D | null = null; private t = 0; private dimV = 1; private dayV = 0; private tmp = new THREE.Color();
 
   constructor(private scene: THREE.Scene, private renderer: THREE.WebGPURenderer) {
     const k = this.key; k.castShadow = true; k.shadow.mapSize.set(2048, 2048); k.shadow.bias = -.0004; k.shadow.normalBias = .025; k.shadow.radius = 2.4;
@@ -47,9 +47,15 @@ export class Scenery {
   }
 
   /** Darkens scenery, sky and haze while the lights on the champion mostly stay up, so the world falls away around them */
-  dim(v: number) {
+  dim(v: number, day = 0, to: Daylight | null = null) {
     const d = this.def; this.dimV = v; if (!d) return; const s = v * .94 + .06, lit = v * .3 + .7; this.sky.dim.value = v; this.setDim.value = v * .8 + .2; this.hemi.intensity = d.hemi.intensity * (v * .5 + .5); this.key.intensity = d.key.intensity * lit; this.scene.environmentIntensity = d.envIntensity * (v * .35 + .65);
     this.dirs.forEach(l => l.intensity = l.userData.i * (1.25 - v * .25)); this.fogCol.value.set(d.fog.color).multiplyScalar(s); this.kitGlow.value = v * .7 + .3;
+    if (day > 0 || this.dayV > 0) this.day(day, to, s, v); this.dayV = day;
+  }
+  /** Another time of day on top of that: sky, haze, and how much light lies on the set and on the champion */
+  private day(w: number, to: Daylight | null, s: number, v: number) {
+    const d = this.def!; this.sky.day(w, to); this.hemi.color.set(d.hemi.sky); this.fogDen.value = d.fog.density; if (!to || w <= 0) return; const g = (x = 1) => 1 + (x - 1) * w, c = (h: string) => this.tmp.set(h);
+    this.hemi.color.lerp(c(to.mid), w * .8); this.hemi.intensity *= g(to.ambient ?? to.gain); this.setDim.value = (v * .8 + .2) * g(to.gain); this.key.intensity *= g(to.key); this.scene.environmentIntensity *= g(to.ambient); this.dirs.forEach(l => l.intensity *= g(to.rim)); this.fogCol.value.set(d.fog.color).lerp(c(to.fog ?? to.horizon), w).multiplyScalar(s); this.fogDen.value = d.fog.density * g(to.density);
   }
   look(eye: THREE.Vector3, target: THREE.Vector3) { this.eye.value.copy(eye); this.eyeTo.value.copy(target); }
   update(dt: number) { this.t += dt; this.points.forEach((l, i) => { const f = l.userData.f as number; l.intensity = l.userData.i * (this.dimV * .8 + .2) * (1 - f * .5 + f * .5 * (Math.sin(this.t * 11 + i * 4) * .5 + Math.sin(this.t * 23.7 + i) * .3 + Math.sin(this.t * 5.1 + i * 2) * .4)); }); }

@@ -52,7 +52,7 @@ Required: `name`, `rarity`, `style`, `tagline`, `added`. Champions also need `fa
 
 - `stage`: the environment shown first.
 - `abilities[]`: `name`, `clip`, `kind`, `cooldown`, `text`, `icon` (rows of `#` and `.`). `kind` is Basic, Ability, Ultimate or Passive. A passive has no `clip` and no `cooldown`. How many each rarity needs is in `library/taxonomy.json` under `rarities`, and `asset:check` enforces it.
-- `views`: camera presets `full`, `close`, `back` as `{ az, el, dist, y, x, fov }`. `az` 0 is the front. Left out, they are worked out from the model's size.
+- `views`: camera presets `full`, `close`, `back` as `{ az, el, dist, y, x, fov }`. `az` 0 is the front. Left out, they are worked out from the model's size. The free camera goes no further than 16 m, or 2.55 times the champion's height if that is more; a larger `dist` is cut to that.
 - `render.emissiveStrength`: how strongly glow textures shine. Needs `asset:build` again after a change.
 - `design`: `palette`, `proportions`, `techniques`, `feedback`.
 
@@ -87,13 +87,21 @@ Clips named idle, walk, run, loop, fly or stun repeat. death and victory hold th
 | `lines` | Lightning, threads, constellations | `toPos`, or `pts` with `links`; `jag`, `forks`, `draw`, `node` |
 | `ribbon` | Bands winding around a body or a path | `count`, `turns`, `r0`, `r1`, `height`, `width`, `draw`, `tail` |
 | `seal` | Drawn sign on the ground or in the air, made of layers | `art` (list of layers), `radius`, `sweep`, `spin`, `air`, `rot` |
+| `sun` | Boiling sun with loops of light at its edge, which a black disc can cover | `size`, `cover`, `loops`, `corona`, `burst` (each a number or `[[second, value], …]`), `side`, `boil`, `reach`, `cell`, `path`, `body`, `cool`, `mid`, `hot`, `halo` |
+| `blades` | Up to 24 solid swords that fly from one formation to the next | `count`, `size`, `moves` (list of `{ at, form, pos, r, turn, tilt, lean, dur, stagger, ease, rise }`, form `dial`, `down` or `row`), `tick`, `start`, `out`, `lamp`, `gold`, `dark` |
+| `loops` | Arcs of plasma that rise from the ground and come back to it | `count`, `r` (also over time), `arc`, `height`, `span`, `lean`, `draw`, `size`, `out` |
+| `scar` | Cut in the ground that cools from white to black | `arc: [radius, from, to]`, or a line with `dir` or `toPos`; `width`, `draw`, `cool`, `flow` (the ground runs past under a tip that is dragged) |
 | `warp`, `ink` | A lens wave through the picture; a hard two-colour frame at the moment of impact | `pos`, `r1`, `amp`; `dark`, `color` (`dur` .1 is enough) |
 | `flash` | Point light, and screen flash with `screen` | `intensity`, `distance`, `screen` |
-| `world`, `emissive`, `time` | Darken or tint the stage, brighten the body, slow time | `dim`, `tint` with `amount`; `to`; `scale` |
+| `world`, `emissive`, `time` | Darken or tint the stage, turn it to another time of day, brighten the body, slow time | `dim`, `tint` with `amount`, `sky: { top, mid, horizon, fog, cloud, stars, sun, gain, key, rim, ambient, density }`; `to`; `scale` |
 | `camera`, `shake` | Ability shot, camera shake | `az`, `el`, `dist`, `at` `[x, y, z]` (or just `y` and `x`, as in `views`; left out it is 1.7 m), `fov`, `roll`; `amp` |
 
 Easy to get wrong:
 
+- In a `world` event with `sky`, `gain` lights the set, `key`, `rim` and `ambient` light the champion. A low `key` in front of a bright sky makes a silhouette. `sun: 0` takes the stage's own sun away.
+- On a bright sky everything that glows turns white. Keep `glow` near 1 there, against 1.5 at night.
+- Effects at the enemies (z 10 to 12) are close to the free camera. End them before the ability camera goes home, or they fly through the lens.
+- `ink`: `dark` is the colour of the dark parts, `color` of the bright ones.
 - `world.dim` is the brightness that is **left**, not the amount removed. 0.15 is nearly black.
 - With `flat: true` the champion's right hand is at **negative** `x`. On a bone, offsets follow the bone.
 - A `ring` lies flat. `rot: [0, 0, 0]` with `ground: false` stands it up facing forward, and `move` pushes it on.
@@ -137,7 +145,7 @@ Easy to get wrong:
 - A prop that turns with the body (Pipette's stool) needs `F.carry` around the same pivot, or it stays behind.
 - Made something too large? `const m = F.mark()` before the part and `F.resize(m, .8, [x, y, z], [dx, dy, dz])` after it shrinks everything in between around a point and moves it, bones included. Points for the rig and the clips have to be converted the same way (`A()` in Turbary's `anims.js`).
 - Below the ground: `F.carry(t => ({ move: [0, y, 0] }))` takes the whole figure down, and its cloth stays with it. Hands must be in chest space meanwhile. Examples: Tymbal, Turbary.
-- A quick run with a long cape: let a steady wind carry it (`wind: { amp: .12, dir: [0, -60, 330] }`). With little wind the bounce of the body throws the cloth over.
+- A quick run with a long cape: let a steady wind carry it (`wind: { amp: .12, dir: [0, -60, 330] }`). With little wind the bounce of the body throws the cloth over. Wind that changes during a clip: `wind: { at: t => ({ amp, dir }) }`.
 - An open right hand: `rh: { p, f, n }`, as on the left. Whatever hand a clip uses must also be in the base pose, or it starts from nowhere.
 - A line between two moving things (fishing line, rope) is a limb with `on: 'bone'`: it is solved like an arm.
 - Not a person with two legs? `design.body: "creature"` in `asset.json`. `asset:check` counts them, three are allowed and taken (`maxCreatures` in the taxonomy).
@@ -172,13 +180,13 @@ Measured on that PC at 3440 pixels wide, 180 Hz screen (share of the graphics ca
 | Now, resting | 8 to 10 % at 30 fps | 44 to 55 W |
 | Off screen | 0 % | 48 W |
 
-Per champion, measured 2026-12-30 with `load.mjs`: Vorhelion 20 %, Ottilie 19 %, Bobbin 18 %, Kilder 17 %, Hernshaw 15 % (the last four during their ability). The uncommons, during their ability: Tallis 19 %, Aldous 18 %, Constance 17 %, Oona, Posy and Crispin 16 %, Paddock 15 %. The new rares, during an ability: Olibane 19 %, Ambry 19 %, Lancet and Hyssop 19 %, Dodman, Mawkin, Quern and Carronade 18 %, Rackett, Lucan and Tarantelle 17 %, Ottavo 17 %, Withy 16 %, Pipette 15 % (Vorhelion in the same session: 21 %). The epics, during an ability, measured after the rares: Skerry and Armilla 17 %, Tymbal, Amadou, Nan and Esca 16 %, Turbary, Fairlie and Corbel 15 %, Baleen and Orison 14 % (Vorhelion: 20 %). The legendaries of 2026-12-31, during the ultimate: Diapason 23 %, Perigee 21 % (peaks of 26 %), Ostiary 15 %, Anthesis 14 % (18 % in Close at Dusk); standing still 16 to 18 %. The frame rate in this test moves between 52 and 60 with whatever else the PC is doing, so always measure an older champion next to a new one. If the frame rate drops below 50 and the shares look too good, another program has the card: check `nvidia-smi` and measure again.
+Per champion, measured 2026-12-30 with `load.mjs`: Vorhelion 20 %, Ottilie 19 %, Bobbin 18 %, Kilder 17 %, Hernshaw 15 % (the last four during their ability). The uncommons, during their ability: Tallis 19 %, Aldous 18 %, Constance 17 %, Oona, Posy and Crispin 16 %, Paddock 15 %. The new rares, during an ability: Olibane 19 %, Ambry 19 %, Lancet and Hyssop 19 %, Dodman, Mawkin, Quern and Carronade 18 %, Rackett, Lucan and Tarantelle 17 %, Ottavo 17 %, Withy 16 %, Pipette 15 % (Vorhelion in the same session: 21 %). The epics, during an ability, measured after the rares: Skerry and Armilla 17 %, Tymbal, Amadou, Nan and Esca 16 %, Turbary, Fairlie and Corbel 15 %, Baleen and Orison 14 % (Vorhelion: 20 %). The legendaries of 2026-12-31, during the ultimate: Diapason 23 %, Perigee 21 % (peaks of 26 %), Ostiary 15 %, Anthesis 14 % (18 % in Close at Dusk); standing still 16 to 18 %. Vorhelion after his rebuild: 20 % standing still and in the basic attack, 19 % in the ultimate, 16 to 17 % in the other two (Ostiary standing still in the same session: 17 %). The frame rate in this test moves between 52 and 60 with whatever else the PC is doing, so always measure an older champion next to a new one. If the frame rate drops below 50 and the shares look too good, another program has the card: check `nvidia-smi` and measure again.
 
 Other programs were running, so compare the shares rather than the watts.
 
 ## Stages
 
-One JSON file per environment in `library/stages/`. Copy one, change it, and it shows up in the switcher (`order` sorts it, the neutral Gallery is last). Each legendary has a stage of its own: Last Noon, Moonless, Ebb, Whiteout, Thaw. `set` places pieces of the stage kit (`dais`, `column`, `column_broken`, `sunring`, `rubble`, `brazier`, `banner`, `slab_a`, `slab_b`). Limits: 3 `lights`, 2 `points`. More would cost every visitor frame rate.
+One JSON file per environment in `library/stages/`. Copy one, change it, and it shows up in the switcher (`order` sorts it, the neutral Gallery is last). Each legendary has a stage of its own: Zenith, Moonless, Ebb, Whiteout, Thaw. Last Noon was Vorhelion's first one and now belongs to everybody. `set` places pieces of the stage kit (`dais`, `column`, `column_broken`, `sunring`, `rubble`, `brazier`, `banner`, `slab_a`, `slab_b`). Limits: 3 `lights`, 2 `points`. More would cost every visitor frame rate.
 
 The kit is a Blockbench model too: `library/environments/_stage-kit/`. Folders that start with `_` are never listed on the site.
 
