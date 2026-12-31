@@ -74,7 +74,7 @@
       for (const n in o) {
         const v = o[n];
         if (n === 'e') continue;
-        if (n === 'rh') { if (v.p) k('rh.p', v.p); if (v.d) { const prev = (this.ch['rh.q'] || []).filter(x => x.t <= t).sort((a, b) => b.t - a.t)[0]; let q; if (prev && !v.e) { const od = new T.Vector3(0, 1, 0).applyQuaternion(prev.v); q = Q().setFromUnitVectors(od, V(v.d).normalize()).multiply(prev.v); } else { q = fromYZ(v.d, v.e || [0, 0, 1]); if (prev && !F.R.C.edged) { const q2 = fromYZ(v.d, v.e.map(x => -x)); if (Math.abs(q2.dot(prev.v)) > Math.abs(q.dot(prev.v))) q = q2; } } k('rh.q', q); } }
+        if (n === 'rh') { if (v.p) k('rh.p', v.p); if (v.f) k('rh.f', F.handQ(v.f, v.n, 1)); /* an open right hand, for champions without a weapon */ if (v.d) { const prev = (this.ch['rh.q'] || []).filter(x => x.t <= t).sort((a, b) => b.t - a.t)[0]; let q; if (prev && !v.e) { const od = new T.Vector3(0, 1, 0).applyQuaternion(prev.v); q = Q().setFromUnitVectors(od, V(v.d).normalize()).multiply(prev.v); } else { q = fromYZ(v.d, v.e || [0, 0, 1]); if (prev && !F.R.C.edged) { const q2 = fromYZ(v.d, v.e.map(x => -x)); if (Math.abs(q2.dot(prev.v)) > Math.abs(q.dot(prev.v))) q = q2; } } k('rh.q', q); } }
         else if (n === 'lh') { if (v.p) k('lh.p', v.p); if (v.f) k('lh.q', F.handQ(v.f, v.n, -1)); }
         else if (n === 'fr' || n === 'fl') { if (v.p) k(n + '.p', v.p); if (v.r) k(n + '.r', v.r); }
         else if (n === 'hips') { if (v.p) k('hips.p', v.p); if (v.r) k('hips.r', v.r); }
@@ -100,7 +100,7 @@
 
   // ------------------------------------------------------------------ evaluate body for time t (no cloth)
   const evalBody = (clip, t) => {
-    const { B, C, upd } = F.R; const P = {}; const g = (c, d) => (c in P ? P[c] : clip.val(c, t, d)); const st = { get: g, set: (c, v) => { P[c] = v; }, add: (c, v) => { const cur = g(c, v.map ? v.map(() => 0) : 0); P[c] = v.map ? cur.map((x, i) => x + v[i]) : cur + v; } };
+    const { B, C, upd } = F.R; F.R.sink = 0; const P = {}; const g = (c, d) => (c in P ? P[c] : clip.val(c, t, d)); const st = { get: g, set: (c, v) => { P[c] = v; }, add: (c, v) => { const cur = g(c, v.map ? v.map(() => 0) : 0); P[c] = v.map ? cur.map((x, i) => x + v[i]) : cur + v; } };
     clip.layers.forEach(f => f(t, st));
     Object.values(B).forEach(b => { b.o.position.set(...b.pos); b.o.quaternion.copy(b.restQ); b.o.scale.set(1, 1, 1); });
     const rot = (b, r) => b.o.rotation.set((b.rest[0] + r[0]) * D2R, (b.rest[1] + r[1]) * D2R, (b.rest[2] + r[2]) * D2R, 'ZYX');
@@ -130,7 +130,8 @@
     };
     const gripQ = (bd, G, E) => { const up = E.clone().sub(G); up.addScaledVector(bd, -up.dot(bd)); if (up.lengthSq() < 1e-4) up.set(0, 1, 0); up.normalize(); const z = bd.clone().multiplyScalar(-1), x = up.clone().cross(z).normalize(); return basis(x, up, z); };
     const wpn = B[C.weapon];
-    if (wpn && clip.val('rh.p', 0)) {
+    if (clip.val('rh.f', 0)) { const w = g('rw', 0), G = toWorld(g('rh.p'), w); handIK('r', () => G.clone(), toWorldQ(g('rh.f'), w), V(g('er', [.75, -.45, .6])).applyQuaternion(Dq)); }
+    else if (wpn && clip.val('rh.p', 0)) {
       const w = g('rw', 0), G = toWorld(g('rh.p'), w), Wq = toWorldQ(g('rh.q'), w); const hand = B[C.arms.r[2]]; const o = V(wpn.pivot).sub(V(hand.pivot));
       const bd = new T.Vector3(0, 1, 0).applyQuaternion(Wq); const Hq = E => gripQ(bd, G, E); const pole = V(g('er', [.75, -.45, .6])).applyQuaternion(Dq);
       handIK('r', q => G.clone().sub(o.clone().applyQuaternion(q)), Hq, pole); setWQ(wpn, Wq);
@@ -178,7 +179,7 @@
         if (ch.lateral != null) { const lx = new T.Vector3(1, 0, 0).applyQuaternion(pq); const e = n.clone().sub(head).sub(rd.clone().multiplyScalar(s.len)).dot(lx); n.addScaledVector(lx, -e * (1 - ch.lateral)); renorm(); }
         // hinge limits in parent space (degrees around local X; negative = away from body for back cloth)
         collide(ch, caps, n, head); renorm();
-        if (n.y < (ch.floor ?? .4)) { n.y = ch.floor ?? .4; }
+        const fl = (ch.floor ?? .4) + (F.R.sink || 0); /* F.carry took the figure under the ground: its cloth goes along */ if (n.y < fl) n.y = fl;
         const mxA = Array.isArray(ch.max) ? ch.max[i] : ch.max; if (mxA != null) { const a = rd.angleTo(n.clone().sub(head)) * R2D; if (a > mxA) { const d = rd.clone().lerp(n.clone().sub(head).normalize(), mxA / a).normalize(); n.copy(head).addScaledVector(d, s.len); } }
         return { n, head, rd, pq, rest };
       };
@@ -245,7 +246,7 @@
   // moves the whole figure as one rigid body, planted feet included. fn(t) returns { q: Quaternion, pivot: [x, y, z], move: [x, y, z] } or nothing.
   // Hands must be in chest space (rw / lw 0) or fully in world space (1) meanwhile
   F.carry = fn => (t, st) => {
-    const g = fn(t); if (!g) return; const { B, C } = F.R, q = g.q || Q(), pv = V(g.pivot || [0, 0, 0]), mv = V(g.move || [0, 0, 0]), at = v => v.clone().sub(pv).applyQuaternion(q).add(pv).add(mv);
+    const g = fn(t); if (!g) return; F.R.sink = Math.min(0, (g.move || [0, 0, 0])[1]); const { B, C } = F.R, q = g.q || Q(), pv = V(g.pivot || [0, 0, 0]), mv = V(g.move || [0, 0, 0]), at = v => v.clone().sub(pv).applyQuaternion(q).add(pv).add(mv);
     const rel = (rest, off) => at(rest.clone().add(V(off))).sub(rest).toArray(), turn = (r, order) => { const e = new T.Euler().setFromQuaternion(q.clone().multiply(Q().setFromEuler(new T.Euler(r[0] * D2R, r[1] * D2R, r[2] * D2R, order))), order); return [e.x * R2D, e.y * R2D, e.z * R2D]; };
     st.set('hips.p', rel(B[C.hips].restWP, st.get('hips.p', [0, 0, 0]))); st.set('hips.r', turn(st.get('hips.r', [0, 0, 0]), 'ZYX')); st.set('whole', q);
     for (const s of ['r', 'l']) { const L = C.legs[s]; if (!L) continue; st.set('f' + s + '.p', rel(B[L[2]].restWP, st.get('f' + s + '.p', [0, 0, 0]))); st.set('f' + s + '.r', turn(st.get('f' + s + '.r', [0, 0, 0]), 'YXZ')); }

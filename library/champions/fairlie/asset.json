@@ -1,0 +1,124 @@
+{
+  "name": "Fairlie",
+  "title": "The Last Fair",
+  "rarity": "epic",
+  "faction": "hearthless",
+  "roles": ["support"],
+  "style": "hearth-timber",
+  "tagline": "The fair is not over while someone is still carrying it.",
+  "tags": ["carousel", "fair", "horses", "lights", "support"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "Six horses, one ticket, no hurry. Hold on to the pole, love, not to me.",
+  "lore": [
+    "On the last night of the fair the town burned. Everyone ran and took what they could carry: a child, a clock, a goose. Fairlie worked the carousel, and so she took the carousel.",
+    "It has been turning on her back ever since. One side is burnt through and still glows when the wind is wrong, and she would rather you did not mention it. At night the Hearthless follow the lights for miles. For three minutes each, nobody is homeless."
+  ],
+  "stats": { "Health": 16260, "Attack": 1101, "Defense": 994, "Speed": 111, "Crit rate": 15, "Crit damage": 50, "Accuracy": 40 },
+  "abilities": [
+    {
+      "name": "Tickets, Please",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Hooks one enemy, holds them still, and lets the horses come round. Hits three times. The last hit has a 40% chance to take away 15% of their turn meter and give it to the ally with the least.",
+      "icon": [
+        "..#########",
+        "..#.......#",
+        "..#.#####.#",
+        "###.......#",
+        "#...###...#",
+        "###.......#",
+        "..#.#####.#",
+        "..#.......#",
+        "..#########",
+        "..........."
+      ]
+    },
+    {
+      "name": "All Aboard",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "The whole carousel takes off. All allies get Increased Speed for 2 turns and 15% turn meter.",
+      "icon": [
+        ".....#.....",
+        "...#####...",
+        ".#########.",
+        "###########",
+        "#.#..#..#.#",
+        "..#..#..#..",
+        ".###.#.###.",
+        ".#.#.#.#.#.",
+        ".....#.....",
+        "...#####..."
+      ]
+    },
+    {
+      "name": "The Brass Ring",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "Whoever catches it rides again for free. One ally takes an extra turn at once and their longest cooldown drops by 1. Cannot be used on herself.",
+      "icon": [
+        "...#####...",
+        "..##...##..",
+        ".##.....##.",
+        "##.......##",
+        "#.........#",
+        "#.........#",
+        "##.......##",
+        ".##.....##.",
+        "..##...##..",
+        "...#####..."
+      ]
+    },
+    {
+      "name": "The Last Ride",
+      "clip": "ability3",
+      "kind": "Ability",
+      "cooldown": 6,
+      "text": "For a moment it burns again. She drives the whole fair at the enemy, face first. Hits all enemies four times and heals all allies by 60% of the damage. Allies who are full get a Shield instead.",
+      "icon": [
+        "...#####...",
+        ".##..#..##.",
+        ".#.#.#.#.#.",
+        "#...###...#",
+        "#.#######.#",
+        "#...###...#",
+        ".#.#.#.#.#.",
+        ".##..#..##.",
+        "...#####...",
+        "..........."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 30, "el": 5, "dist": 27, "y": 3.35, "fov": 29 },
+    "close": { "az": 20, "el": 1, "dist": 11.4, "y": 3.7, "x": 0, "fov": 28 },
+    "back": { "az": 210, "el": 10, "dist": 27.5, "y": 3.3, "fov": 29 }
+  },
+  "portrait": { "clip": "idle", "t": 4.9, "az": 16, "el": 0, "dist": 14.4, "y": 4.35, "fov": 27 },
+  "banner": { "clip": "ability1", "t": 2, "az": 26, "el": -3, "dist": 22, "y": 5, "x": -1.4, "fov": 34 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Carriage red", "hex": "#b8323a" },
+      { "name": "Canopy blue", "hex": "#3e7ca6" },
+      { "name": "Canvas", "hex": "#e4d2aa" },
+      { "name": "Brass", "hex": "#dca03a" },
+      { "name": "Bulbs", "hex": "#ffd27a" },
+      { "name": "Still burning", "hex": "#f06018" }
+    ],
+    "proportions": "She is three and a half metres with the hat. The carousel makes it seven. Its rim ends just above her hat, so her face is always inside the light.",
+    "techniques": [
+      "420 cubes at 2 texels per unit on one 768 px atlas, in one draw call",
+      "One number drives the carousel: the angle. Height of the horses, their legs, the crank of the organ and how far the poles swing out all follow from it",
+      "Turning by 120 degrees looks like not turning at all, so every clip ends on a multiple of it and nothing jumps",
+      "The mast stays upright while she bends, and wobbles when she lands",
+      "Two rows of bulbs over the painted boards, embers along the burnt edge: two kinds of light",
+      "She throws the brass ring off her hook and it comes back 4.4 times as big"
+    ],
+    "feedback": []
+  }
+}

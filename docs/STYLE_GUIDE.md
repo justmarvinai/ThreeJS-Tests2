@@ -9,6 +9,7 @@ Dense voxel sculpture, not toy bricks. Bodies are built from many small overlapp
 ## Rules for every asset
 
 **Form**
+- **Champions are humanoid.** Upright on two legs, with a head, shoulders, two arms, a waist and hands that can be read in the black silhouette. Four-legged animals and creatures without a human body plan are the exception: two in the whole pool, no more. An animal idea becomes a person: its head or mask, its hide as armour, its wings as a cloak, its claw as a weapon. Monsters and bosses are free of this rule.
 - Design the silhouette first. It must be recognisable as a flat black shape from front, side and back.
 - One big idea per character, visible at thumbnail size. Vorhelion: a black sun in an open ribcage.
 - Layer: body, under-armour, plate, trim, then loose or floating parts. Overlap boxes by at least 0.3 units and offset faces so no two surfaces share a plane (flicker).
@@ -49,12 +50,18 @@ If everything glows, nothing does.
 
 | Rarity | Silhouette | Material | Glow and motion |
 | --- | --- | --- | --- |
-| Common | One clear shape, no floating parts, about 100 to 170 cubes | Cloth, leather, iron. No gold | None. Simple effects |
-| Uncommon | One distinctive piece (hat, shield, pack), up to about 250 | One accent metal | One small light |
-| Rare | Layered armour, a signature weapon, up to about 280 | Trim and an emblem | Accent glow, light cloth motion |
-| Epic | Broken symmetry, cape or wings, up to about 380 | Two metals, patterned cloth | A second glow tier, simulated cloth |
-| Legendary | Reads from any side, parts beyond the body outline, about 400 to 600 | Full material set, story in the damage | Heart light, floating parts, ultimate with its own camera |
+| Common | A person of normal build, 60 to 110 cubes, up to 3 m. One oversized everyday thing | Cloth, leather, iron. No gold | None. Simple effects |
+| Uncommon | A person or a small creature, 90 to 150 cubes, up to 3.2 m. One distinctive piece (hat, shield, pack) | One accent metal | One small light |
+| Rare | Two arms, two legs, 140 to 200 cubes, up to 3.8 m. Layered armour and a signature weapon, **or** one unusual body part. Not both | Trim and an emblem | Accent glow, light cloth motion |
+| Epic | A person who has taken something, and it shows on one side. Cape, wings or a load, 5.5 to 8 m, 240 to 450 cubes | Two metals, patterned cloth | A second glow tier, simulated cloth, one quiet effect that never stops |
+| Legendary | Reads from any side, parts beyond the body outline, 450 to 650 cubes | Full material set, story in the damage | Heart light, floating parts, ultimate with its own camera |
 | Mythic | Changes shape during abilities | One material nobody else has | Permanent aura that affects the stage |
+
+**Keep the lower tiers simple** (user, 2026-12-30: "Some of the Rares already look like massive Champions which could easily be Epic or even Legendaries"). Everything made up to that day is above these budgets and is no example for size, only for ideas and finish.
+- One unusual thing per champion below epic. A snail **or** a knight's harness **or** a lance as tall as a house.
+- No extra legs, no extra arms, no vehicles, no companions with their own animation below epic. An uncommon may carry one small animal that belongs to the outline.
+- Abilities below epic happen on and around the body. No walls, choirs, armies or things that grow out of the ground; that is what epics are for.
+- The test: put the thumbnail next to the tier above. If it could pass for it, take something away until it cannot.
 
 **Commons are the working people of their faction.** Rarity is social rank: a legendary is what the faction prays to, a common is whoever sweeps up afterwards. Give each one a job, the tool of that job as the oversized shape, and one joke that the face plays completely straight. They earn their place through silhouette and movement, never through glow. Effects are matt bits of their own material (dust, water, splinters, cloth) with small shakes.
 
@@ -86,9 +93,28 @@ The fifteen rares, so the next ones stay different:
 | Pipette | A mosquito on a wheeled stool, knees above the seat | Rolls with her heels, flies to run |
 | Tarantelle | A ball gown on eight needles | Waltz, stamps, whirls |
 
+**Epics have taken something that was not theirs, and it shows on one side of the body.** An hour, a fair, a ship, nine swords, seventeen years of clocks. The other side is still who they were before. They are not villains and they do not explain themselves. They stand on two legs like everyone else, even when they are a whale or a reef: the animal or the building is what they *wear*. Every one of them keeps something moving on its own (a lamp that turns, a carousel, a ticking clock), has three abilities with a camera of their own and more than one shot, and leaves an image behind when they die.
+
+The twelve epics, so the next ones stay different:
+
+| Epic | What they took | Silhouette | How they move |
+| --- | --- | --- | --- |
+| Velisande | The candles from a wake | Narrow waist between ruff and hem, needle | Glides, stitches the air |
+| Armilla | One hour | A small person inside a five metre ring | Walks inside the ring like in a wheel, runs as a cartwheel |
+| Nan | A house, and who lived in it | Deep stoop, chimney on the back, round belly | On tiptoe with a needle for a stick; runs with one hand on her supper |
+| Fairlie | The last fair | A carousel as an umbrella | Everything turns while she walks under it |
+| Turbary | Two thousand years of gifts | Tall gold hat in front of a sun of swords, one arm and one leg of peat | Limps, sleeps standing, goes through the ground |
+| Amadou | A dead knight's armour | A mushroom cap wider than he is tall | Arm and leg of the same side, pulled along by the hat |
+| Skerry | A ship | A bent giant with a lighthouse on his back and a bow as a fist | Slow, the lighthouse always upright |
+| Baleen | A lodger | A whale in a coat with a room in the ribs | One hand under the ribs, the room swings |
+| Corbel | The roof he sat on | Broad stone man, one wing of lead | Holds still for seconds, then moves in a tenth of one |
+| Esca | An audience | A ballerina with an opera house for a head | Ballet, always on her toes |
+| Orison | Nine husbands' neckties | A closed leaf, then a mantis | Rocks like a leaf, strikes in two frames |
+| Tymbal | Every clock in the house | A bell with two legs, a pillow | Sleepwalks |
+
 Only legendary and mythic have floating parts. Below epic, an effect that never stops is at most a small light and a few drops.
 
-Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). The rares: deep cyan (Maren), cobalt and coloured glass (Lancet), noon gold (Ambry), live coal (Olibane), lamplit skin (Rackett), lantern yellow (Mawkin), window lamp (Quern), shell green (Dodman), wisp turquoise (Withy), honey (Hyssop), powder flash (Carronade), ring blue (Ottavo), lock violet (Lucan), lamp red (Pipette), dew white (Tarantelle). Above them rose (Velisande) and solar orange (Vorhelion).
+Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). The rares: deep cyan (Maren), cobalt and coloured glass (Lancet), noon gold (Ambry), live coal (Olibane), lamplit skin (Rackett), lantern yellow (Mawkin), window lamp (Quern), shell green (Dodman), wisp turquoise (Withy), honey (Hyssop), powder flash (Carronade), ring blue (Ottavo), lock violet (Lucan), lamp red (Pipette), dew white (Tarantelle). The epics have two tiers of light, often from two owners: rose (Velisande), stolen noon and starlight (Armilla), hearth fire through a seam (Nan), warm bulbs over embers (Fairlie), marsh gas (Turbary), gill peach (Amadou), a turning lighthouse over a tide pool (Skerry), plankton blue in the skull and a lamp in the chest (Baleen), lead that is still hot (Corbel), footlights and a sea-green voice (Esca), mantis green (Orison), window teal (Tymbal). Above them solar orange (Vorhelion).
 
 ## Named styles
 
@@ -102,7 +128,8 @@ Status: **proposed** with Vorhelion, not yet approved by the user.
 - **Techniques**: dark enamel plate with gilt edge on every panel, ivory only for faces and bone, cracks filled with light, cloth dark outside and hot inside.
 - **Vary it with**: another light colour, another sacred shape (arch, wheel, censer, bell), another thing locked inside.
 - **Rares** (Ambry, 2026-12-30, not yet judged): the relic itself, carried around. Bone and velvet carry the colour, gilt only on carved work and rays, the light stays shut in the ribs until the ability opens them.
-- **Avoid**: gold on large flat areas, more than one light colour, glow on every edge.
+- **Epics** (Armilla, 2026-12-30, not yet judged): a brass instrument instead of armour, split down the middle into day and night. Two light colours are allowed when they are the subject.
+- **Avoid**: gold on large flat areas, more than one light colour (unless the two are the idea), glow on every edge.
 
 ### Leadlight (`leadlight`)
 
@@ -125,6 +152,7 @@ Status: **Approved** with Garrick (common), 2026-12-30: "Perfect".
 - **Techniques**: `wood` with worn paint, `quilt` patches, forged iron with a few rivets.
 - **Uncommons** (Oona, Posy, approved 2026-12-30): one real fire or lantern is allowed, and one glazed or enamelled material (green stove tiles, blue enamel pan) next to the matt wood and wool. An animal of the household may help.
 - **Rares** (Rackett, Mawkin, Quern, 2026-12-30, not yet judged): the household thing has taken over the person: a one-man band, a scarecrow, a windmill. Parade cloth, slate and sailcloth join the wood. Brass only on instruments.
+- **Epics** (Nan, Fairlie, 2026-12-30, not yet judged): whole buildings are carried now: a chimney, a merry-go-round. Fire is seen only through a gap. Brass, gilt boards and bulbs only on the fair.
 - **Vary it with**: another trade, another object (cartwheel, church pew, washboard).
 - **Avoid**: anything polished, noble or magical.
 
@@ -139,8 +167,20 @@ Status: **Approved** with Sedge (uncommon), 2026-12-30: "Perfect".
 - **Commons** (Hernshaw, 2026-12-30, not yet judged): no light. Plume-grey reed instead of yellow, waxed brown, one mustard cloth as the warm accent, everything lashed together with cord.
 - **Animals** (Paddock, approved 2026-12-30): the champion may be the animal itself. Clothes are woven and slightly too small, the light may be inside the body. Keep it dim enough that the clothes in front of it stay readable.
 - **Rares** (Dodman, Withy, Hyssop, 2026-12-30, not yet judged): the wickerwork is the body: a stag you can see through, a beehive with a face, a snail in a jousting harness. Pewter and brass as the one metal. A single saturated colour (caparison green, hunting red, hyssop violet) keeps straw and willow from turning into porridge.
+- **Epics** (Amadou, 2026-12-30, not yet judged): fungus in and on old steel. The armour is empty and shows it; caps and brackets are painted ring by ring.
 - **Vary it with**: another carrier for the light (jar, gourd, fish trap), another animal to pretend to be.
 - **Avoid**: hiding the face under the brim, more than one light.
+
+### Mirebronze (`mirebronze`)
+
+Status: **proposed** with Turbary (epic), 2026-12-30, not yet judged by the user.
+
+- **Idea**: what people gave to the bog, and who got up wearing it.
+- **Palette**: peat `#342318`, tanned skin `#984e2c`, bronze `#d89e3e`, green bronze `#2a7a68`, sheet gold `#fcd656`, moss, one light: marsh gas `#b6ff5a`.
+- **Proportions**: tall and narrow under something very tall and thin (a gold hat, a horn, a standard). One half of the body is earth and thicker than the other.
+- **Techniques**: `patina` for old bronze next to polished pieces, peat in layers with turf on top, bog oak in place of bones. Every ornament is a real kind of bronze age find: lunula, torc, bent sword, cauldron, sun disc.
+- **Vary it with**: another gift (wheel, boat, drum), another part of the body that is on loan.
+- **Avoid**: gas glow on more than a few cracks, peat without moss edges (it turns into brown boxes), a body that disappears in the hill.
 
 ### Tidebound (`tidebound`)
 
@@ -151,6 +191,7 @@ Status: **Approved** with Maren (rare), 2026-12-30: "Perfect".
 - **Proportions**: heavy and round, about five and a half heads, lead soles, one shoulder overgrown.
 - **Techniques**: `patina` that spares the edges, light behind thick glass, barnacles, kelp and hoses as loose parts. Every move ends in a heavy stop.
 - **Rares** (Ottavo, 2026-12-30, not yet judged): somebody the sea has always belonged to. Velvet and lace instead of a diving suit, brass kept dull, rings of light on the skin instead of a lamp.
+- **Epics** (Esca, 2026-12-30, not yet judged): the deep sea in evening dress. Satin, lipstick red and gold leaf against deep-water skin, and a stage lit from below.
 - **Vary it with**: another ship's part (anchor, wheel, figurehead), another growth.
 - **Avoid**: verdigris everywhere (bronze must stay readable), a blue stage behind blue armour.
 
@@ -164,7 +205,8 @@ Status: **Approved** with Velisande (epic), 2026-12-30: "Perfect".
 - **Techniques**: patterns painted across many boxes, fur collar falling outward, simulated gown and thread, damage mended in silver.
 - **Uncommons** (Crispin, approved 2026-12-30): the staff of the court. Velvet and linen instead of silk and silver, wings stay folded as a tailcoat and only show in the ability. Wing colours stay dusty, bright pink turns to candy.
 - **Rares** (Lucan, Pipette, Tarantelle, 2026-12-30, not yet judged): the officers of the court and one guest. One strong colour per champion on top of silver and night: chestnut shell, blood in glass, saffron silk. A pale face needs a dark ring around bright eyes, or they disappear.
-- **Vary it with**: another insect (mantis, dragonfly, wasp), another wing pattern, another stolen light.
+- **Epics after Velisande** (Orison, Tymbal, 2026-12-30, not yet judged): two more ladies who have nothing in common with her. A dead leaf that is a mantis, brown and night with one green; a cicada in pale pink, teal glass and copper. Large pale areas use the `flat` painter, `cloth` and `gilt` turn to noise on them. Painted eyes on wings or a mask do more than glowing ones.
+- **Vary it with**: another insect (dragonfly, wasp, moth larva), another wing pattern, another stolen light.
 - **Avoid**: round eyes with a frame (they read as spectacles), bright silver on large flat areas (it flares).
 
 ### Cinder Habit (`cinder-habit`)
@@ -178,6 +220,7 @@ Status: **Approved** with Tallis and Aldous (uncommon), 2026-12-30: "Perfect". F
 - **Vary it with**: another church duty (bell ringer, candle snuffer, grave digger), another folded headdress.
 - **Uncommons** (Tallis, Aldous, approved 2026-12-30): what was saved from the fire. One flame, tarnished brass as the accent metal, and one precious material: beeswax, or a painted panel with starry blue and gold leaf.
 - **Rares** (Olibane, 2026-12-30, not yet judged): copper instead of brass, real smoke (matt grey puffs, never glowing), a leather harness that shows the weight of the tool.
+- **Epics** (Corbel, 2026-12-30, not yet judged): the building itself, limestone under a coat of molten lead. Cracks are the borders of random cells in 3D, so they run on from box to box.
 - **Avoid**: polished gold, a clean hem, a tool that crosses the headdress, crosses and other real religious signs (the faction prays to the sun).
 
 ### Salt and Stave (`salt-stave`)
@@ -191,6 +234,7 @@ Status: **Approved** with Constance (uncommon), 2026-12-30: "Perfect". First use
 - **Vary it with**: another container (crate, bell, lifeboat, net float), another animal.
 - **Uncommons** (Constance, approved 2026-12-30): painted ship's carving with chipped colour over grey wood, gilt only on carved edges, one glass lantern. Water is built from boxes with flat streaks and a foam cap; noise makes it look like ice.
 - **Rares** (Carronade, 2026-12-30, not yet judged): the cargo has become the captain. Black and ochre hull stripes on a red crab, iron guns, one flag.
+- **Epics** (Skerry, Baleen, 2026-12-30, not yet judged): the coast itself. Six-sided basalt, whalebone, oilskin and shingles; a working lamp each, and an animal or a lodger who does not care about any of it.
 - **Avoid**: bronze and glowing helmets (that is Tidebound), barnacles that look like dice, green everywhere.
 
 ### Threadbare (`threadbare`)

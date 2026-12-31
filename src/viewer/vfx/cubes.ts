@@ -50,7 +50,8 @@ function emit(ev: VfxEvent, pool: CubePool, c: Ctx, lit: boolean) {
   // spawn volume
   if (sh === 'ring') { const a = r() * 6.2832, q = c.range(R || [0, 0]); o.x += Math.cos(a) * q; o.z += Math.sin(a) * q; o.y += c.range(ev.height ?? 0); dir.set(Math.cos(a), 0, Math.sin(a)); }
   else if (sh === 'line') { c.point(ev.end ?? ev.bone, ev.endPos as V3, t1); o.lerp(t1, r()); dir.set(r() - .5, r() - .5, r() - .5).normalize(); }
-  else { dir.set(r() * 2 - 1, r() * 2 - 1, r() * 2 - 1); while (dir.lengthSq() > 1 || dir.lengthSq() < .01) dir.set(r() * 2 - 1, r() * 2 - 1, r() * 2 - 1); const q = c.range(R); dir.normalize(); o.addScaledVector(dir, q); }
+  else { if (sh === 'box') { const h = (ev.box ?? [.5, .5, .5]) as V3; o.x += (r() * 2 - 1) * h[0]; o.y += (r() * 2 - 1) * h[1]; o.z += (r() * 2 - 1) * h[2]; } // half sizes, along the world axes
+    dir.set(r() * 2 - 1, r() * 2 - 1, r() * 2 - 1); while (dir.lengthSq() > 1 || dir.lengthSq() < .01) dir.set(r() * 2 - 1, r() * 2 - 1, r() * 2 - 1); const q = c.range(R); dir.normalize(); o.addScaledVector(dir, q); }
   if (ev.dir) { t2.set(...(ev.dir as V3)).normalize(); dir.lerp(t2, 1 - (ev.spread ?? .4)).normalize(); }
   const sp = c.range(ev.speed ?? 0), size = c.range(ev.size ?? .05), glow = lit ? 1 : (ev.glow ?? 3) * (.7 + r() * .6);
   pool.add({ x: o.x, y: o.y, z: o.z, vx: dir.x * sp, vy: dir.y * sp + (ev.up ? c.range(ev.up) : 0), vz: dir.z * sp, age: 0, life: c.range(ev.life ?? .6), size, long: ev.long ?? 1, g: ev.gravity ?? 0, drag: ev.drag ?? 0, spin: (r() - .5) * (ev.spin ?? 8), ax: new THREE.Vector3(r() - .5, r() - .5, r() - .5).normalize(), ang: r() * 6, c0: col, c1: end, glow, floor: ev.bounce || lit ? c.ground : null, home: ev.type === 'implode' || ev.to ? { ev, sx: o.x, sy: o.y, sz: o.z, swirl: c.range(ev.swirl ?? 0) } : null, turb: ev.turb ?? 0, seed: r() * 20 });

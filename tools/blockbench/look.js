@@ -28,6 +28,6 @@
   };
   window.BUILDW = async id => {
     window.ASSET_DIR = dirOf(id); const t = Date.now(); run(repo + 'tools/blockbench/build.js');
-    while (window.BUILD_DONE === false && Date.now() - t < 55000) await new Promise(r => setTimeout(r, 200)); return [window.BUILD_DONE, (Date.now() - t) / 1000, window.BUILD_REPORT && BUILD_REPORT.model];
+    while (window.BUILD_DONE === false && Date.now() - t < 55000) await Forge.wait(200); return [window.BUILD_DONE, (Date.now() - t) / 1000, window.BUILD_REPORT && BUILD_REPORT.model];
   };
 })();

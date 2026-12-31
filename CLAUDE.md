@@ -22,6 +22,8 @@ Before building or changing an asset also read `docs/PIPELINE.md`.
 - Models are made in Blockbench through the Blockbench MCP. If the MCP is not connected, say so; do not build models in code instead.
 - The `.bbmodel` is the editable source and is always kept next to the exported `.glb`. `recipe/*.js` documents how it was built. Running a recipe replaces the `.bbmodel`, so if someone edited it by hand, ask before rebuilding.
 - One Blockbench build at a time. Wait until `window.BUILD_DONE` is a number before starting the next. Never close or overwrite Blockbench tabs that this toolkit did not create.
+- Champions look humanoid: two legs, two arms, head, shoulders, waist. At most two creatures in the whole pool (`design.body: "creature"`, counted by `asset:check`).
+- Commons, uncommons and rares stay simple: cube and height budgets are in `library/taxonomy.json`, the reasons under "Rarity ladder" in the style guide.
 - Every champion needs: idle, walk, run, attack, its abilities, hit, death, victory.
 - Adding an asset must not need changes in `/src`. If it does, improve the site so the next asset will not.
 - Before showing the user anything, look at it: several angles in Blockbench, then on the site during every clip (`tools/pipeline/shots.mjs`), front, side and back, with and without effects. Fix clipping, pivots, texture errors, weak silhouettes and flat light first. If it is merely okay, keep going.

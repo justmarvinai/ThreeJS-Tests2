@@ -1,0 +1,126 @@
+{
+  "name": "Turbary",
+  "title": "The King Under the Moss",
+  "rarity": "epic",
+  "faction": "sallow-fen",
+  "roles": ["attack"],
+  "style": "mirebronze",
+  "tagline": "They gave him to the bog so that it would be good to them. It was. It was good to him too.",
+  "tags": ["king", "bog", "bronze", "swords", "gold", "attack"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "Drop something, did you? No. You gave it.",
+  "lore": [
+    "Three thousand years ago a bad harvest had to be paid for, and the people paid with the best thing they had, which was their king. They put him in the bog with his hat on.",
+    "After him they gave it swords. One for a wet spring, one for a sick calf, one because a grandfather had always done it. Nobody ever asked for them back, and nobody ever asked who was down there taking them. He has them all. He has slept badly on them for a very long time, and he would like to give them back.",
+    "When he got up, one arm and one leg stayed down there. The bog lent him two of its own, which are stronger, and which would rather be lying down."
+  ],
+  "stats": { "Health": 15870, "Attack": 1498, "Defense": 958, "Speed": 94, "Crit rate": 20, "Crit damage": 80 },
+  "abilities": [
+    {
+      "name": "Bronze, Then Peat",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "One cut with the sword and one blow with the other arm. Hits one enemy twice. The second hit has a 35% chance to set Decreased Speed for 2 turns.",
+      "icon": [
+        ".........##",
+        "........###",
+        ".......###.",
+        "..#...###..",
+        "..##.###...",
+        "...####....",
+        "...###.....",
+        "..#####....",
+        ".##..##....",
+        "##........."
+      ]
+    },
+    {
+      "name": "Two Thousand Years of Gifts",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Gives them all back at once. Nine swords fall on all enemies, each on one at random. Ignores 25% of their Defense, and all of it on an enemy already hit three times.",
+      "icon": [
+        ".#...#...#.",
+        ".#...#...#.",
+        ".#.#.#.#.#.",
+        ".#.#.#.#.#.",
+        ".#.#.#.#.#.",
+        "...#...#...",
+        ".#.#.#.#.#.",
+        "...........",
+        "###########",
+        ".#.#####.#."
+      ]
+    },
+    {
+      "name": "Come Down",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "Goes under and comes up beneath one enemy. If they fall below 25% Health the bog keeps them: they are defeated and cannot be revived this battle. Does not work on bosses.",
+      "icon": [
+        ".....#.....",
+        "....###....",
+        "...#####...",
+        "....###....",
+        ".#..###..#.",
+        ".##.###.##.",
+        "..#.....#..",
+        "###########",
+        ".#.#.#.#.#.",
+        "..#.#.#.#.."
+      ]
+    },
+    {
+      "name": "High King",
+      "clip": "ability3",
+      "kind": "Ability",
+      "cooldown": 6,
+      "text": "The hill he lay under gets up beneath his feet. He gains Increased Attack and Shield for 2 turns, then strikes all enemies once. Every enemy defeated by it gives him one more sword: 5% Attack until the end of the battle.",
+      "icon": [
+        ".....#.....",
+        "#...###...#",
+        ".#..###..#.",
+        "..#.###.#..",
+        "...#####...",
+        "###.###.###",
+        "...#####...",
+        "..#######..",
+        ".#########.",
+        "###########"
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 28, "el": 6, "dist": 27, "y": 3.4, "fov": 29 },
+    "close": { "az": 20, "el": 1, "dist": 12, "y": 4.7, "x": 0, "fov": 28 },
+    "back": { "az": 210, "el": 10, "dist": 28, "y": 3.4, "fov": 29 }
+  },
+  "portrait": { "clip": "idle", "t": 5.2, "az": 20, "el": 0, "dist": 14, "y": 5, "fov": 27 },
+  "banner": { "clip": "victory", "t": 4.3, "az": 26, "el": -1, "dist": 19, "y": 3.5, "x": -1.6, "fov": 33 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Peat", "hex": "#342318" },
+      { "name": "Tanned skin", "hex": "#984e2c" },
+      { "name": "Bronze", "hex": "#d89e3e" },
+      { "name": "Green bronze", "hex": "#2a7a68" },
+      { "name": "Sheet gold", "hex": "#fcd656" },
+      { "name": "Marsh gas", "hex": "#b6ff5a" }
+    ],
+    "proportions": "Seven metres to the tip of the hat, five of them king. He stands on two legs: the right one is his own, with a bronze greave, the left one is peat and bog oak, like his left arm.",
+    "techniques": [
+      "344 cubes at 2 texels per unit on one 768 px atlas, in one draw call",
+      "One arm and one leg are peat and bog oak: heavier, longer, mossy. He walks with a limp and uses his sword as a stick",
+      "The turf he lay under is his mantle, and everything people threw in still sticks to it",
+      "The hill is a part of him that comes when he calls it: under his feet in High King, as a throne in victory, as a grave in death",
+      "Nine swords leave his back, hang in the air over the enemy, fall one after another and stay stuck in the ground",
+      "Asleep on his feet whenever a clip allows it: the lids are bones",
+      "New style: bronze age gold, bent swords, cauldron, horn and shield, all things that people really gave to bogs"
+    ],
+    "feedback": []
+  }
+}

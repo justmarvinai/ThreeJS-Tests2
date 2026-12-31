@@ -1,0 +1,125 @@
+{
+  "name": "Skerry",
+  "title": "The Wrecker",
+  "rarity": "epic",
+  "faction": "drowned-choir",
+  "roles": ["defense"],
+  "style": "salt-stave",
+  "tagline": "He has tried to warn them. They keep coming to look at the light.",
+  "tags": ["reef", "giant", "lighthouse", "ship", "defense"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "I am over here. Please. I am always over here.",
+  "lore": [
+    "He was a reef, and ships ran into him. He heard every one of them, he learned the names off the bows, and there was nothing he could do about it, being a reef. So one night he got up, walked to the nearest harbour, and took the lighthouse. He took the lawn as well, so as not to break anything.",
+    "Now he carries it wherever he goes, so that everybody can see where not to be. They see the light and they steer for it. The last one was called Hope. He put his hand out to stop her, and he has not been able to get it off since. The keeper has given up asking. The seal was never consulted."
+  ],
+  "stats": { "Health": 18240, "Attack": 1098, "Defense": 1264, "Speed": 88, "Crit rate": 10, "Crit damage": 50, "Resistance": 56 },
+  "abilities": [
+    {
+      "name": "Hope, Meet Stone",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Rams one enemy with the front of a ship, then heaves. Damage is based on Defense. Has a 35% chance to take 20% of the target's turn meter, twice.",
+      "icon": [
+        "..........#",
+        "........##.",
+        "......##...",
+        "##..##.....",
+        "#########..",
+        ".########..",
+        ".#######...",
+        "..#####....",
+        "..####.....",
+        "..........."
+      ]
+    },
+    {
+      "name": "Keep Clear",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "The light goes round, and stops on somebody. Provokes all enemies for 1 turn and lowers their Accuracy by 50%. This champion takes 30% less damage while they are looking at him, which is all he ever wanted.",
+      "icon": [
+        "....###....",
+        "#...###...#",
+        ".##.###.##.",
+        "...#####...",
+        ".##.###.##.",
+        "#...###...#",
+        "....###....",
+        "...#####...",
+        "...#####...",
+        "..#######.."
+      ]
+    },
+    {
+      "name": "Breakwater",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "Puts the ship in the ground and the stones come up around it. All allies receive a Shield worth 30% of this champion's Health for 2 turns. The first hit on every Shield does nothing at all.",
+      "icon": [
+        "..#.....#..",
+        ".###...###.",
+        "#####.#####",
+        "...........",
+        ".#..#..#..#",
+        ".#.##.##.##",
+        "##.##.##.##",
+        "##.##.##.##",
+        "##.##.##.##",
+        "###########"
+      ]
+    },
+    {
+      "name": "Wreck",
+      "clip": "ability3",
+      "kind": "Ability",
+      "cooldown": 6,
+      "text": "The light goes out for a moment. It always does. Hits all enemies for heavy damage based on Defense and breaks 2 of their buffs. If a Shield is broken this way, that enemy also loses their next turn.",
+      "icon": [
+        "#.........#",
+        "##..#....##",
+        ".##.##..##.",
+        "..#######..",
+        "...#####...",
+        ".#..###..#.",
+        "..#..#..#..",
+        "#..#...#..#",
+        ".##..#..##.",
+        "#...###...#"
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": -30, "el": 3, "dist": 31, "y": 3.6, "fov": 29 },
+    "close": { "az": -20, "el": -2, "dist": 15, "y": 4.3, "x": -0.1, "fov": 28 },
+    "back": { "az": 160, "el": 10, "dist": 32, "y": 3.6, "fov": 29 }
+  },
+  "portrait": { "clip": "idle", "t": 4.6, "az": -20, "el": -3, "dist": 23, "y": 4.1, "x": 0.1, "fov": 27 },
+  "banner": { "clip": "ability1", "t": 3.5, "az": -24, "el": -3, "dist": 21, "y": 4.3, "x": -1.7, "fov": 35 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Basalt", "hex": "#66767c" },
+      { "name": "What birds leave", "hex": "#e8e8d8" },
+      { "name": "Lighthouse red", "hex": "#c83a2a" },
+      { "name": "The light", "hex": "#ffe07c" },
+      { "name": "Tide pool", "hex": "#1cb0a4" },
+      { "name": "Kelp", "hex": "#ae9030" },
+      { "name": "Ship's ochre", "hex": "#dca638" }
+    ],
+    "proportions": "Eight metres to the tip of the lighthouse, six without. His right arm is a third heavier than the left and ends in twelve tons of ship.",
+    "techniques": [
+      "345 cubes at 2 texels per unit on one 1024 px atlas, in one draw call",
+      "His body is a stack of real six-sided basalt columns, each made of three boxes",
+      "The lighthouse stays upright whatever he does: its bone cancels the tilt of his back, and the left hand follows it",
+      "The lamp turns in every clip and carries a real light with it, so his own shadow goes round him",
+      "The ship is his hand: bow, name board, anchor on a swinging chain and the figurehead who saw it coming",
+      "The seal has clips of its own on top of his and does not care about any of them"
+    ],
+    "feedback": []
+  }
+}

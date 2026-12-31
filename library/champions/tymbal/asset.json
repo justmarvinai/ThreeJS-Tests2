@@ -1,0 +1,125 @@
+{
+  "name": "Tymbal",
+  "title": "The Late Heiress",
+  "rarity": "epic",
+  "faction": "moth-court",
+  "roles": ["support"],
+  "style": "moonsilk",
+  "tagline": "Overslept. By seventeen years.",
+  "tags": ["cicada", "sleepwalker", "clocks", "pillow", "support"],
+  "added": "2026-12-30",
+  "stage": "first-light",
+  "quote": "Five more minutes.",
+  "lore": [
+    "Tymbal was to inherit the east wing at noon, so at eleven she lay down for a moment. When she came up out of the garden the house had a new roof, a new owner and new curtains. Everybody was very nice about it. She took the clocks. She also took the doorbell, the dinner bell and the cuckoo, and now nobody in the Moth Court can say for certain that she is late.",
+    "The eyes on the mask are embroidered, so that guests do not feel ignored. Most of them have had a long talk with it. Please do not wake her. She sings when she is woken, one note, and she has seventeen summers of it saved up."
+  ],
+  "stats": { "Health": 15690, "Attack": 1134, "Defense": 968, "Speed": 114, "Crit rate": 15, "Crit damage": 50, "Resistance": 48 },
+  "abilities": [
+    {
+      "name": "Pillow Talk",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Hits one enemy twice, once from the side and once from above, without waking up. The second hit has a 35% chance to put them to Sleep for 1 turn.",
+      "icon": [
+        "...........",
+        ".#.......#.",
+        "..#######..",
+        "..#######..",
+        "..#######..",
+        "..#######..",
+        "..#######..",
+        "..#######..",
+        ".#.......#.",
+        "..........."
+      ]
+    },
+    {
+      "name": "Rise and Shine",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "The alarm clock goes off. Fills the turn meter of all allies by 25% and wakes them from Sleep, Freeze and Stun. The ally who is furthest behind gets 40%.",
+      "icon": [
+        ".##.....##.",
+        "###.###.###",
+        "#..#...#..#",
+        "..#..#..#..",
+        ".#...#...#.",
+        ".#...###.#.",
+        ".#.......#.",
+        "..#.....#..",
+        "...#####...",
+        "..#.....#.."
+      ]
+    },
+    {
+      "name": "Seventeen Summers",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "She sings, and the bell tolls under her. Heals all allies by 17% of their Health and again by 7% a turn for 2 turns. Enemies who have to listen lose 20% Speed for 2 turns.",
+      "icon": [
+        ".....#.....",
+        "....###....",
+        "...#####...",
+        "...#####...",
+        "..#######..",
+        "..#######..",
+        "..#######..",
+        ".#########.",
+        "...........",
+        "....###...."
+      ]
+    },
+    {
+      "name": "Out of Bed",
+      "clip": "ability3",
+      "kind": "Ability",
+      "cooldown": 6,
+      "text": "She goes into the ground and leaves by the back of her old skin. Every ally puts on a piece of it: a Shield of 20% of her Health for 2 turns. She takes an extra turn, now that she is up.",
+      "icon": [
+        "..#.....#..",
+        "...#...#...",
+        "..##.#.##..",
+        ".###.#.###.",
+        ".####.####.",
+        ".###.#.###.",
+        ".####.####.",
+        "..##.#.##..",
+        "..##.#.##..",
+        "...#...#..."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 24, "el": 4, "dist": 28, "y": 3.5, "fov": 29 },
+    "close": { "az": 14, "el": 0, "dist": 12.6, "y": 5.1, "fov": 29 },
+    "back": { "az": 204, "el": 9, "dist": 29, "y": 3.5, "fov": 29 }
+  },
+  "portrait": { "clip": "idle", "t": 0.5, "az": 14, "el": -2, "dist": 15.4, "y": 5, "fov": 27 },
+  "banner": { "clip": "ability2", "t": 2.3, "az": 14, "el": -6, "dist": 18, "y": 4.3, "x": -2, "fov": 35 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Window glass", "hex": "#3cb4a8" },
+      { "name": "Dinner bell", "hex": "#cc7848" },
+      { "name": "Bed jacket", "hex": "#f6bcb0" },
+      { "name": "Sleep mask", "hex": "#40184c" },
+      { "name": "Goose down", "hex": "#ecdfce" },
+      { "name": "Pale cicada", "hex": "#b0e0c4" },
+      { "name": "Old skin", "hex": "#eaa840" }
+    ],
+    "proportions": "Six and a half metres with the nightcap. Broad head, small waist, a skirt that is a bell and two legs that are its clapper. One slipper.",
+    "techniques": [
+      "307 cubes at 2 texels per unit on one 1024 px atlas, in one draw call",
+      "The embroidered eyes, clock faces, lead lines and the T on the pillow are painted straight onto the cubes",
+      "All seven clocks keep the same wrong time: one bone turns the big hand by jumps",
+      "Nightcap, seventeen years of hair and six clocks swing by themselves, and the bell follows the hips a little late",
+      "Her old skin is part of the model: two halves that are folded to nothing until they climb out of the ground",
+      "She sleeps through every clip except one run, three abilities and half a victory"
+    ],
+    "feedback": []
+  }
+}

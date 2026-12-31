@@ -1,0 +1,125 @@
+{
+  "name": "Amadou",
+  "title": "Somebody's Knight",
+  "rarity": "epic",
+  "faction": "sallow-fen",
+  "roles": ["vitality"],
+  "style": "fen-wicker",
+  "tagline": "Nobody inside. Several nobodies, in fact, and they mean well.",
+  "tags": ["mushroom", "knight", "armour", "spores", "vitality"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "Halt. Who goes. That is how it went, isn't it? Halt, who goes.",
+  "lore": [
+    "A knight lay down in the fen one autumn and did not get up. By spring he was mushrooms, which happens to everybody. What does not happen to everybody is that the mushrooms stood up.",
+    "They had grown through all of it: the mail, the gauntlets, the last thing he was thinking. It was about somebody he had promised to look after. They do not know who that was. So they look after everyone, just in case, and hold the sword by the wrong end, and wear the helmet where one wears a hat."
+  ],
+  "stats": { "Health": 18480, "Attack": 980, "Defense": 1134, "Speed": 96, "Crit rate": 10, "Crit damage": 50, "Resistance": 44 },
+  "abilities": [
+    {
+      "name": "Wrong End",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Hits one enemy with the handle, and then with the shield, which is a mushroom. Each hit heals the ally with the lowest Health by 5% of this champion's own.",
+      "icon": [
+        "........##.",
+        ".......####",
+        "..#...####.",
+        "..##.###...",
+        "...####....",
+        "...###.....",
+        "..#####....",
+        ".###..##...",
+        "###........",
+        ".#........."
+      ]
+    },
+    {
+      "name": "Breathe Normally",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Three deep breaths out. All allies regain 6% Health for each, and get Continuous Heal for 2 turns. Enemies breathe too: 40% chance to set Poison for 2 turns, for each breath.",
+      "icon": [
+        "...#####...",
+        ".#########.",
+        "###########",
+        "#.#.#.#.#.#",
+        "....###....",
+        ".#..###..#.",
+        "#...###...#",
+        "..#.....#..",
+        ".#..#.#..#.",
+        "...#...#..."
+      ]
+    },
+    {
+      "name": "On Your Feet",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 7,
+      "text": "Threads go through the ground, and something stands up. Revives one ally with 50% Health and 30% turn meter. If nobody has fallen, one ally is fully healed instead.",
+      "icon": [
+        ".....#.....",
+        "....###....",
+        "...#####...",
+        ".....#.....",
+        "....###....",
+        ".....#.....",
+        "....#.#....",
+        "###########",
+        ".#..#.#..#.",
+        "#..#...#..#"
+      ]
+    },
+    {
+      "name": "Fairy Ring",
+      "clip": "ability3",
+      "kind": "Ability",
+      "cooldown": 6,
+      "text": "Three stamps, two turns, and a ring comes up. All allies get a Shield worth 20% of this champion's Health for 2 turns. An ally who falls inside the ring stays at 1 Health instead, once.",
+      "icon": [
+        "...##.##...",
+        "..####.....",
+        ".#.##..###.",
+        "###....###.",
+        ".#......#..",
+        "........#.#",
+        "###......##",
+        ".#..###....",
+        "....###....",
+        ".....#....."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 30, "el": 5, "dist": 23.5, "y": 2.75, "fov": 29 },
+    "close": { "az": 22, "el": -2, "dist": 10.8, "y": 3.9, "x": 0, "fov": 28 },
+    "back": { "az": 210, "el": 9, "dist": 24, "y": 2.7, "fov": 29 }
+  },
+  "portrait": { "clip": "idle", "t": 3, "az": 24, "el": -3, "dist": 12, "y": 4.05, "fov": 27 },
+  "banner": { "clip": "ability3", "t": 3.4, "az": 24, "el": 12, "dist": 18.5, "y": 2.6, "x": -1.3, "fov": 34 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Cap", "hex": "#cc9c64" },
+      { "name": "Stalk", "hex": "#ece2cc" },
+      { "name": "Gill light", "hex": "#ffb48c" },
+      { "name": "Old steel", "hex": "#46525e" },
+      { "name": "Surcoat", "hex": "#34604a" },
+      { "name": "Turkey tail", "hex": "#b86a2a" }
+    ],
+    "proportions": "Six metres with the helmet, which sits on top of the cap because that is where hats go. The cap is as wide as the knight was tall.",
+    "techniques": [
+      "317 cubes at 2 texels per unit on one 768 px atlas, in one draw call",
+      "Between the plates there is only a pale stalk, so you can see that nobody is home",
+      "The cap breathes: it swells, presses flat and lets the spores go",
+      "Bracket fungus painted ring by ring from the distance to its root, on the shoulder and as the shield",
+      "A veil net made of real bars, with real holes, in five strips",
+      "He walks with the arm and leg of the same side, and runs as if somebody pulled him by the hat",
+      "Eight mushrooms sleep under the ground: they become a ring, or a person"
+    ],
+    "feedback": []
+  }
+}

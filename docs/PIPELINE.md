@@ -68,7 +68,7 @@ Clips named idle, walk, run, loop, fly or stun repeat. death and victory hold th
 
 | Type | Does | Main fields |
 | --- | --- | --- |
-| `burst`, `stream`, `implode` | Cubes thrown out, flowing, or drawn in | `count` or `rate`, `shape` (ball, ring, line), `radius`, `speed`, `up`, `size`, `life`, `colors`, `fade`, `gravity`, `drag`, `swirl`, `turb`, `end`, `to`, `debris` |
+| `burst`, `stream`, `implode` | Cubes thrown out, flowing, or drawn in | `count` or `rate`, `shape` (ball, ring, line, box with half sizes in `box: [x, y, z]`), `radius`, `dir` with `spread` (0 = one line, 1 = all around), `speed`, `up`, `size`, `life`, `colors`, `fade`, `gravity`, `drag`, `swirl`, `turb`, `end`, `to`, `debris` |
 | `trail` | Ribbon behind a blade | `from`, `bone`, `a`, `b`, `life` |
 | `ring` | Shockwave, or a slash with `ground: false` | `r0`, `r1`, `width`, `wall`, `arc`, `rot`, `move` |
 | `sigil` | Drawn circle on the ground | `radius`, `sweep`, `spin`, `eclipse` |
@@ -88,9 +88,14 @@ Easy to get wrong:
 - Orbs, streams and lights shrink with the scale of their bone, so a flame scaled to nothing takes its light with it.
 - Point lights stay low: intensity .5 to 2 for lights that never stop, 3 to 10 for hits, more only for ultimates. A light that never stops, close to a pale plate, burns a hole into it. Put hit lights 2.5 to 3 m in front of the champion.
 - Smoke is `burst` or `stream` with `debris: true`. Without it, glow 0 turns the puffs black.
-- `beam` ends at `toPos`. Dark `spikes` on a dark stage look like dead branches; a `burst` with a narrow cone upwards reads better.
+- `beam` ends at `toPos`. Dark `spikes` on a dark stage look like dead branches; a `burst` with `dir: [0, 1, 0], spread: .2` reads better.
 - Trails across a thrown object look like a second object. For something flying, use a `stream` on its bone.
-- Champions are up to 5.5 m tall. Set the height of the ability camera (`y` or `at`), and look at the ability through its own camera.
+- `shape: 'cone'` and `angle` do nothing. Many older files contain them and are approved as they look; for a real cone use `dir` and `spread`.
+- A `trail` needs `from` **and** `bone`, or it stays invisible.
+- Water in moonlight: glow .5 to .7 without `debris`. With `debris` it turns black.
+- Several `camera` entries in one clip are several shots. End one with `out: .05` where the next begins, or the view swings home in between.
+- An ability that is filmed from the champion's right side needs a light there too (negative `x`), 6 to 9 m in front.
+- Champions are up to 8 m tall. Set the height of the ability camera (`y` or `at`), and look at the ability through its own camera.
 
 ## Blockbench toolkit notes
 
@@ -112,6 +117,12 @@ Easy to get wrong:
 - Limbs around a ring (skirt, sleeves, spider legs): rotate the bones at rest and use `F.mix` with a function of the angle, not eight written poses.
 - Things that change places (a tambourine that is dropped, a cocoon, a wall) are separate bones scaled to .001. Key `.001` right before they appear, and `1` again right before they go, or they grow and shrink the whole time.
 - A prop that turns with the body (Pipette's stool) needs `F.carry` around the same pivot, or it stays behind.
+- Made something too large? `const m = F.mark()` before the part and `F.resize(m, .8, [x, y, z], [dx, dy, dz])` after it shrinks everything in between around a point and moves it, bones included. Points for the rig and the clips have to be converted the same way (`A()` in Turbary's `anims.js`).
+- Below the ground: `F.carry(t => ({ move: [0, y, 0] }))` takes the whole figure down, and its cloth stays with it. Hands must be in chest space meanwhile. Examples: Tymbal, Turbary.
+- A quick run with a long cape: let a steady wind carry it (`wind: { amp: .12, dir: [0, -60, 330] }`). With little wind the bounce of the body throws the cloth over.
+- An open right hand: `rh: { p, f, n }`, as on the left. Whatever hand a clip uses must also be in the base pose, or it starts from nowhere.
+- A line between two moving things (fishing line, rope) is a limb with `on: 'bone'`: it is solved like an arm.
+- Not a person with two legs? `design.body: "creature"` in `asset.json`. `asset:check` counts them, two are allowed (`maxCreatures` in the taxonomy).
 - Hide a part with `s: { bone: [.001, .001, .001] }`. Such parts still show in a plain preview and count towards `stats.height`, so judge them with `POSE`.
 - A channel runs from its last key to its next key, however far apart. Repeat a value (a hold key) right before it is meant to change, or hands and doors drift.
 - `kr` and `kl` are the directions the knees point: 0 forward, positive outward, 180 backward (birds, crickets).
@@ -143,7 +154,7 @@ Measured on that PC at 3440 pixels wide, 180 Hz screen (share of the graphics ca
 | Now, resting | 8 to 10 % at 30 fps | 44 to 55 W |
 | Off screen | 0 % | 48 W |
 
-Per champion, measured 2026-12-30 with `load.mjs`: Vorhelion 20 %, Ottilie 19 %, Bobbin 18 %, Kilder 17 %, Hernshaw 15 % (the last four during their ability). The uncommons, during their ability: Tallis 19 %, Aldous 18 %, Constance 17 %, Oona, Posy and Crispin 16 %, Paddock 15 %. The new rares, during an ability: Olibane 19 %, Ambry 19 %, Lancet and Hyssop 19 %, Dodman, Mawkin, Quern and Carronade 18 %, Rackett, Lucan and Tarantelle 17 %, Ottavo 17 %, Withy 16 %, Pipette 15 % (Vorhelion in the same session: 21 %). The frame rate in this test moves between 52 and 60 with whatever else the PC is doing, so always measure an older champion next to a new one. If the frame rate drops below 50 and the shares look too good, another program has the card: check `nvidia-smi` and measure again.
+Per champion, measured 2026-12-30 with `load.mjs`: Vorhelion 20 %, Ottilie 19 %, Bobbin 18 %, Kilder 17 %, Hernshaw 15 % (the last four during their ability). The uncommons, during their ability: Tallis 19 %, Aldous 18 %, Constance 17 %, Oona, Posy and Crispin 16 %, Paddock 15 %. The new rares, during an ability: Olibane 19 %, Ambry 19 %, Lancet and Hyssop 19 %, Dodman, Mawkin, Quern and Carronade 18 %, Rackett, Lucan and Tarantelle 17 %, Ottavo 17 %, Withy 16 %, Pipette 15 % (Vorhelion in the same session: 21 %). The epics, during an ability, measured after the rares: Skerry and Armilla 17 %, Tymbal, Amadou, Nan and Esca 16 %, Turbary, Fairlie and Corbel 15 %, Baleen and Orison 14 % (Vorhelion: 20 %). The frame rate in this test moves between 52 and 60 with whatever else the PC is doing, so always measure an older champion next to a new one. If the frame rate drops below 50 and the shares look too good, another program has the card: check `nvidia-smi` and measure again.
 
 Other programs were running, so compare the shares rather than the watts.
 

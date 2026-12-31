@@ -83,6 +83,7 @@
   "banner": { "clip": "ability2", "t": 2.8, "az": -46, "el": 7, "dist": 19, "y": 2.2, "x": -1.2, "fov": 32 },
   "render": { "emissiveStrength": 1.5 },
   "design": {
+    "body": "creature",
     "palette": [
       { "name": "Coral shell", "hex": "#ba3420" },
       { "name": "Hull ochre", "hex": "#dcac4e" },

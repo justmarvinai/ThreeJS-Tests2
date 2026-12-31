@@ -56,6 +56,13 @@
     return name;
   };
 
+  // resize a finished part: const m = F.mark(); ...boxes and bones...; F.resize(m, .8, [x, y, z], [dx, dy, dz]) shrinks everything made since the mark around a point, then moves it
+  F.mark = () => ({ boxes: F.boxes.length, bones: Object.keys(F.bones).length });
+  F.resize = (m, k, O, by = [0, 0, 0]) => {
+    const f = v => v.map((x, i) => O[i] + (x - O[i]) * k + by[i]); F.boxes.slice(m.boxes).forEach(b => { b.from = f(b.from); b.to = f(b.to); b.origin = f(b.origin); });
+    Object.values(F.bones).slice(m.bones).forEach(b => { b.pivot = f(b.pivot); b.group.origin.splice(0, 3, ...b.pivot); }); Canvas.updateAllBones();
+  };
+
   // box: from/to in un-rotated model space. opts: rot, origin, trim, glyph, glow, paint, ao, skip: ['down', ...] leaves faces out, coarse: ['up', ...] gives faces half the texel density (big glows, faces almost nobody sees)
   F.box = function (bone, name, a, b, mat, opts = {}) {
     const from = [0, 1, 2].map(i => Math.min(a[i], b[i])), to = [0, 1, 2].map(i => Math.max(a[i], b[i]));
@@ -552,7 +559,9 @@
     fs.writeFileSync(dir + '/' + name + '.bbmodel', json); Project.saved = true;
     return json.length;
   };
-  F.whenTexturesReady = async function () { for (let i = 0; i < 300; i++) { F.pin(); if (Texture.all.length && Texture.all.every(t => t.canvas.width === t.uv_width && t.img.complete && t.img.naturalWidth === t.uv_width)) return true; await new Promise(r => setTimeout(r, 50)); } throw new Error('Textures never finished loading: ' + Texture.all.map(t => t.name + ' ' + t.canvas.width)); };
+  // a pause that also runs on time while the Blockbench window is minimised or covered: there the browser slows ordinary timers to one tick per minute, a worker keeps its own clock
+  F.wait = ms => new Promise(r => { const url = URL.createObjectURL(new Blob(['onmessage = e => setTimeout(() => postMessage(0), e.data)'], { type: 'text/javascript' })), w = new Worker(url), end = () => { w.terminate(); URL.revokeObjectURL(url); r(); }; w.onmessage = end; w.onerror = end; w.postMessage(ms); });
+  F.whenTexturesReady = async function () { for (let i = 0; i < 300; i++) { F.pin(); if (Texture.all.length && Texture.all.every(t => t.canvas.width === t.uv_width && t.img.complete && t.img.naturalWidth === t.uv_width)) return true; await F.wait(50); } throw new Error('Textures never finished loading: ' + Texture.all.map(t => t.name + ' ' + t.canvas.width)); };
   F.exportGLB = async function (file, opt = {}) {
     F.pin();
     settings.animation_sample_rate.value = opt.fps || 30;

@@ -64,6 +64,7 @@
   "banner": { "clip": "idle", "t": 0.1, "az": 16, "el": 1, "dist": 9.2, "y": 1.45, "x": -0.95, "fov": 27 },
   "render": { "emissiveStrength": 0.65 },
   "design": {
+    "body": "creature",
     "palette": [
       { "name": "Pond green", "hex": "#467c37" },
       { "name": "Belly cream", "hex": "#e8e0b0" },

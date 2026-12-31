@@ -1,0 +1,127 @@
+{
+  "name": "Esca",
+  "title": "The Pretty One",
+  "rarity": "epic",
+  "faction": "drowned-choir",
+  "roles": ["control"],
+  "style": "tidebound",
+  "tagline": "Please take your seats. Please take a seat a little closer.",
+  "tags": ["anglerfish", "opera", "ballet", "theatre", "singer", "control"],
+  "added": "2026-12-30",
+  "stage": "last-noon",
+  "quote": "You were a wonderful audience. I mean that. You were wonderful.",
+  "lore": [
+    "The opera house went under in the middle of the second act. The orchestra stopped at once. The soprano did not, because there was still an audience: something large, in the dark, at the back, that had never heard anything so beautiful in its life.",
+    "So it ate her. It was very sorry afterwards. It learned to stand up straight, took her tutu, her shoes and the house curtain, and moved the whole theatre in to make it up to her. The voice still works. It hangs on the line and sings every night, and people do come closer, to hear the high note. Two season tickets, one husband, one glove. The other glove got lost."
+  ],
+  "stats": { "Health": 16350, "Attack": 1212, "Defense": 930, "Speed": 106, "Crit rate": 15, "Crit damage": 60, "Accuracy": 66 },
+  "abilities": [
+    {
+      "name": "Dinner and a Show",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "One high note, then the jaws, in arabesque. Hits one enemy twice. The note has a 30% chance to steal 15% of their turn meter, the bite does the rest.",
+      "icon": [
+        "....#......",
+        "....###....",
+        "....#..#...",
+        "....#......",
+        "..###......",
+        ".####......",
+        "..##.......",
+        "#.#.#.#.#.#",
+        "###########",
+        ".#########."
+      ]
+    },
+    {
+      "name": "Aria",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "All enemies listen. 60% chance to Charm each of them for 1 turn: they do nothing but come closer. Those who resist lose 20% of their turn meter instead.",
+      "icon": [
+        "....#####..",
+        "....#####..",
+        "....#...#..",
+        "....#...#..",
+        "....#...#..",
+        "..###.###..",
+        ".####.###..",
+        "..##...#...",
+        "#..#..#..#.",
+        ".##.##.##.#"
+      ]
+    },
+    {
+      "name": "Backstage",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 6,
+      "text": "Swallows one enemy and draws the curtain. Something happens back there. They lose all their buffs, and are out of the fight for 1 turn before they are allowed to take a bow.",
+      "icon": [
+        "###########",
+        "##..###..##",
+        "##.#####.##",
+        "###.###.###",
+        "###.###.###",
+        "####.#.####",
+        "###.###.###",
+        "##..###..##",
+        "##.#####.##",
+        "#...###...#"
+      ]
+    },
+    {
+      "name": "Act Three, the Storm",
+      "clip": "ability3",
+      "kind": "Ability",
+      "cooldown": 6,
+      "text": "The stage machinery does what it can, and then she helps. Floods all enemies and shortens the duration of their buffs by 1 turn. Charmed enemies take 40% more. The ship is real.",
+      "icon": [
+        ".....#.....",
+        ".....###...",
+        "....##.....",
+        "...###.....",
+        "..####.....",
+        ".....#.....",
+        ".#########.",
+        "..#######..",
+        "#..#..#..#.",
+        ".##.##.##.#"
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 28, "el": 4, "dist": 31, "y": 3.6, "fov": 29 },
+    "close": { "az": 20, "el": -1, "dist": 13.4, "y": 4.4, "x": 0, "fov": 28 },
+    "back": { "az": 206, "el": 9, "dist": 32, "y": 3.6, "fov": 29 }
+  },
+  "portrait": { "clip": "ability1", "t": 2.3, "az": 22, "el": -1, "dist": 16.4, "y": 4.75, "fov": 27 },
+  "banner": { "clip": "victory", "t": 2.2, "az": 24, "el": -2, "dist": 22, "y": 4.1, "x": -1.7, "fov": 35 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Deep water", "hex": "#2a7480" },
+      { "name": "Lipstick", "hex": "#cc2c48" },
+      { "name": "House curtain", "hex": "#8a1020" },
+      { "name": "Gold leaf", "hex": "#f2c84e" },
+      { "name": "The voice", "hex": "#58e8cc" },
+      { "name": "Footlights", "hex": "#ffce60" },
+      { "name": "Satin", "hex": "#ecebf6" }
+    ],
+    "proportions": "A dancer with a narrow waist and long legs, five heads tall, and one of those heads is an opera house. She stands on the tips of her toes the whole time.",
+    "techniques": [
+      "442 cubes at 2 texels per unit on one 1024 px atlas, in one draw call",
+      "Jaws, curtains, two rows of waves and a ship on separate bones: the theatre really opens, closes and plays",
+      "The stage is squeezed flat when she bites, so nothing sticks out of the cheeks",
+      "The fishing line is solved like an arm: the singer can be placed anywhere, the line follows",
+      "Everything she does is a ballet step: she glides on her toes, leaps instead of running, bites in arabesque and dies like the swan",
+      "A lifted foot always points along its leg",
+      "The house curtain is her train, three strips of cloth that swing by themselves",
+      "An opera box with an audience on her left shoulder, a husband on the right one, and a stage door with a lamp at the back of her head"
+    ],
+    "feedback": []
+  }
+}

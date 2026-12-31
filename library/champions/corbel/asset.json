@@ -1,0 +1,124 @@
+{
+  "name": "Corbel",
+  "title": "What Ran Off the Roof",
+  "rarity": "epic",
+  "faction": "ashen-meridian",
+  "roles": ["defense"],
+  "style": "cinder-habit",
+  "tagline": "Forty tons of lead came down that night. He caught most of it.",
+  "tags": ["gargoyle", "stone", "molten lead", "wings", "bell", "defense"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "I was put up here to keep things off the walls.",
+  "lore": [
+    "He was carved to spit rainwater, and for four hundred years he did, without complaint and without being noticed. Then the cathedral burned, and what ran along his gutter was the roof.",
+    "The others let go. Corbel put up an arm, and then a wing, and held on until there was nothing left above him to fall. By morning the lead had set, with him inside it, and his other wing was in somebody's garden. Then he climbed down, which nobody had known he could do. He considers the roof to be his now, and the bell. He also has the weathercock, which has not been asked."
+  ],
+  "stats": { "Health": 17190, "Attack": 1156, "Defense": 1218, "Speed": 92, "Crit rate": 15, "Crit damage": 55, "Resistance": 58 },
+  "abilities": [
+    {
+      "name": "Leaden Hand",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Brings the heavy arm down. Hits one enemy for damage based on Defense, with a 40% chance to lower their Speed by 20% for 2 turns.",
+      "icon": [
+        "..##.##.##.",
+        "..##.##.##.",
+        "..##.##.##.",
+        "#.########.",
+        "##########.",
+        ".#########.",
+        "..########.",
+        "..#######..",
+        "...#####...",
+        "...#####..."
+      ]
+    },
+    {
+      "name": "Downspout",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Does what he was made for, with what is in the gutter now. Hits all enemies and sets 2 Burns on each for 2 turns. Shields are melted off first.",
+      "icon": [
+        "####.......",
+        "######.....",
+        "#######....",
+        "######.##..",
+        "####....##.",
+        ".........#.",
+        ".......#.#.",
+        "......#..#.",
+        "....#.#.#.#",
+        "...########"
+      ]
+    },
+    {
+      "name": "Perch",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "Goes back up, rings for attention and turns to stone. Provokes all enemies and takes 60% less damage until his next turn, and puts a Shield worth 25% of his Health on every ally.",
+      "icon": [
+        ".#.......#.",
+        ".##.#.#.##.",
+        ".#########.",
+        "..#######..",
+        "...#####...",
+        "..#######..",
+        "...........",
+        "..#######..",
+        "...#####...",
+        "...#####..."
+      ]
+    },
+    {
+      "name": "What Goes Up",
+      "clip": "ability3",
+      "kind": "Ability",
+      "cooldown": 6,
+      "text": "Takes off, which is a surprise to everybody, and comes down, which is not. Hits all enemies based on Defense and Stuns the one below him for 1 turn. Then a little of the roof arrives.",
+      "icon": [
+        ".....#.....",
+        "....###....",
+        "...#####...",
+        ".....#.....",
+        ".....#.....",
+        "..#.....#..",
+        "...#.#.#...",
+        ".#..###..#.",
+        "..#######..",
+        "###########"
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 24, "el": 4, "dist": 30, "y": 3.3, "x": -0.2, "fov": 29 },
+    "close": { "az": 16, "el": 1, "dist": 13, "y": 4.5, "fov": 28 },
+    "back": { "az": 206, "el": 9, "dist": 31, "y": 3.3, "fov": 29 }
+  },
+  "portrait": { "clip": "idle", "t": 0.5, "az": 20, "el": -1, "dist": 19, "y": 4.4, "x": 0.3, "fov": 27 },
+  "banner": { "clip": "ability2", "t": 2.4, "az": -26, "el": -5, "dist": 20, "y": 5, "x": -2.2, "fov": 34 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Limestone", "hex": "#cdbf9f" },
+      { "name": "Roof lead", "hex": "#555a64" },
+      { "name": "Still hot", "hex": "#ffb070" },
+      { "name": "Bell and weathercock", "hex": "#d69a34" },
+      { "name": "Vestry cloth", "hex": "#5c1a28" },
+      { "name": "Lichen", "hex": "#94884a" }
+    ],
+    "proportions": "Six metres of very broad man, and a wing of roof above that. The lead arm is a good deal longer than the one he was carved with.",
+    "techniques": [
+      "243 cubes at 2 texels per unit on one 1024 px atlas, in one draw call",
+      "The cracks in the lead are the borders between random cells in 3D, so they run on from box to box",
+      "One wing is five sheets of roof that fold like a fan, the other one is carved and broken off",
+      "He holds dead still for seconds and then moves in a tenth of one",
+      "The bell hangs from his fist on a rope and swings by itself; he only jerks the hand",
+      "A real column rises out of the floor when he wants to sit on something"
+    ],
+    "feedback": []
+  }
+}

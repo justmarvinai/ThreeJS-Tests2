@@ -1,0 +1,125 @@
+{
+  "name": "Orison",
+  "title": "The Patient",
+  "rarity": "epic",
+  "faction": "moth-court",
+  "roles": ["control"],
+  "style": "moonsilk",
+  "tagline": "Nine weddings. Nine very good dinners.",
+  "tags": ["mantis", "dead leaves", "bride", "blades", "control"],
+  "added": "2026-12-30",
+  "stage": "moonwake",
+  "quote": "I do. I always do.",
+  "lore": [
+    "Orison has never turned anybody down. She has walked up the aisle nine times, always in the same veil, and always very hungry by the evening. The Moth Court calls this a private matter. She keeps the rings on her left blade and the neckties on her left hip, because she was fond of all of them.",
+    "Between weddings she stands in the garden and is a leaf. She once did it for a whole autumn. People hung their coats on her. It has to be said for her that she does close her eyes and say grace first, every single time."
+  ],
+  "stats": { "Health": 14790, "Attack": 1342, "Defense": 884, "Speed": 108, "Crit rate": 20, "Crit damage": 65, "Accuracy": 64 },
+  "abilities": [
+    {
+      "name": "Grace",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Says it, then strikes with both blades at once. Hits one enemy. 40% chance to take away one of their buffs, or two if they have not had a turn yet.",
+      "icon": [
+        "..#.....#..",
+        "..##...##..",
+        "..##...##..",
+        "...#...#...",
+        "...##.##...",
+        "...##.##...",
+        "....#.#....",
+        "....###....",
+        ".....#.....",
+        ".....#....."
+      ]
+    },
+    {
+      "name": "Let Us Pray",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "She bows her head, and it goes very quiet. Then the cloak opens and looks at everybody. 65% chance to Freeze each enemy with fright for 1 turn. Leaves stop falling while it lasts.",
+      "icon": [
+        "...........",
+        "...#####...",
+        ".##.....##.",
+        "#...###...#",
+        "#..#####..#",
+        "#..#####..#",
+        "#...###...#",
+        ".##.....##.",
+        "...#####...",
+        "..........."
+      ]
+    },
+    {
+      "name": "Till Death",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "Two steps, one question, one embrace. Heavy damage to one enemy, and she keeps the ring: for 3 turns that enemy cannot be healed and loses 15% Speed. Frightened enemies say yes at once and take 50% more.",
+      "icon": [
+        "....###....",
+        "...#####...",
+        "....###....",
+        "...#...#...",
+        "..#.....#..",
+        ".#.......#.",
+        ".#.......#.",
+        "..#.....#..",
+        "...#...#...",
+        "....###...."
+      ]
+    },
+    {
+      "name": "Falling Leaves",
+      "clip": "ability3",
+      "kind": "Ability",
+      "cooldown": 6,
+      "text": "Where she stood there is now a heap of leaves. It attacks 4 times, each time a random enemy, and cannot be targeted until her next turn. Each hit pushes turn meters back by 10%.",
+      "icon": [
+        ".......###.",
+        ".....#####.",
+        "...######..",
+        "..###.###..",
+        ".###.####..",
+        ".##.####...",
+        ".#.####....",
+        ".#####.....",
+        "#..........",
+        "..........."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 24, "el": 4, "dist": 30, "y": 3.5, "fov": 29 },
+    "close": { "az": 16, "el": 0, "dist": 13, "y": 5, "fov": 28 },
+    "back": { "az": 204, "el": 9, "dist": 31, "y": 3.5, "fov": 29 }
+  },
+  "portrait": { "clip": "idle", "t": 0.4, "az": 14, "el": -2, "dist": 14.6, "y": 5.25, "fov": 27 },
+  "banner": { "clip": "ability1", "t": 2.6, "az": 14, "el": -6, "dist": 19, "y": 4.5, "x": -2, "fov": 35 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Dead leaf", "hex": "#a05a26" },
+      { "name": "Leaf vein", "hex": "#ecc084" },
+      { "name": "Night silk", "hex": "#3c344e" },
+      { "name": "Old veil", "hex": "#eee2c8" },
+      { "name": "Mantis green", "hex": "#1ed27c" },
+      { "name": "Nine rings", "hex": "#d49a34" },
+      { "name": "Wing lining", "hex": "#40184c" }
+    ],
+    "proportions": "Seven metres tall and hardly wider than a door while the cloak is shut. Long legs, a waist you could close two hands around, a small wide head in front of a leaf as big as a table.",
+    "techniques": [
+      "288 cubes at 2 texels per unit on one 768 px atlas, in one draw call",
+      "The wrists fold back by 170 degrees, which is all it takes to turn two arms into a mantis",
+      "Leaf veins, burnt edges and the eyes on the wings are painted in leaf space, so they run on from box to box",
+      "The wings with the eyes are folded small behind her back and only grow when the cloak opens",
+      "Two speeds: a slow rocking like a leaf in the wind, and strikes that take two frames",
+      "Nine neckties, four hip leaves, two feelers and a veil swing by themselves"
+    ],
+    "feedback": []
+  }
+}

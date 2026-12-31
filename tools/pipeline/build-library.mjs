@@ -18,7 +18,7 @@ const hash = b => crypto.createHash('sha1').update(b).digest('hex').slice(0, 10)
 function glbNodes(file) { const b = fs.readFileSync(file), n = b.readUInt32LE(12); return new Set((JSON.parse(b.subarray(20, 20 + n).toString()).nodes || []).map(x => x.name)); }
 
 export function buildLibrary({ check = false, quiet = false } = {}) {
-  const tax = readJSON(path.join(LIB, 'taxonomy.json')), errors = [], warnings = [], assets = [], drafts = []; const out = path.join(ROOT, 'public/library'); let total = 0;
+  const tax = readJSON(path.join(LIB, 'taxonomy.json')), errors = [], warnings = [], assets = [], drafts = [], odd = []; const out = path.join(ROOT, 'public/library'); let total = 0;
   const stages = fs.readdirSync(path.join(LIB, 'stages')).filter(f => f.endsWith('.json')).map(f => ({ id: f.slice(0, -5), ...readJSON(path.join(LIB, 'stages', f)) })).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
   const files = []; const emit = (rel, buf) => { files.push([rel, buf]); total += buf.length; return '/library/' + rel; };
   const emitFile = (id, src) => { const b = fs.readFileSync(src), e = path.extname(src); return emit(`${id}/${path.basename(src, e)}.${hash(b)}${e}`, b); };
@@ -39,6 +39,9 @@ export function buildLibrary({ check = false, quiet = false } = {}) {
       const r = tax.rarities[meta.rarity], n = k => (meta.abilities || []).filter(k).length, basic = n(x => x.kind === 'Basic'), passive = n(x => x.kind === 'Passive'), active = n(() => true) - basic - passive, [lo, hi] = r.abilities;
       if (basic !== 1) W(`needs exactly one basic attack, has ${basic}`); if (active < lo || active > hi) W(`${r.label} champions have ${lo === hi ? lo : lo + ' to ' + hi} abilities besides the basic attack, this one has ${active}`); if (passive !== r.passives) W(`${r.label} champions have ${r.passives} passive(s), this one has ${passive}`);
     }
+    if (category === 'champions' && meta.design?.body === 'creature') odd.push(id);
+    const lim = tax.rarities[meta.rarity]; // size budgets came on 2026-12-30, after most of the first pool: older champions are exempt
+    if (category === 'champions' && lim?.cubes && meta.added > '2026-12-30' && build.stats.cubes) { if (build.stats.cubes > lim.cubes[1]) W(`${build.stats.cubes} cubes, a ${lim.label.toLowerCase()} should stay under ${lim.cubes[1]}: take something away`); if (lim.maxHeight && build.stats.height > lim.maxHeight) W(`${build.stats.height} m tall, a ${lim.label.toLowerCase()} should stay under ${lim.maxHeight} m`); }
     let vfx = null; const vf = path.join(dir, 'vfx.json');
     if (fs.existsSync(vf)) { vfx = readJSON(vf); const chk = (e, w) => { if (!VFX_TYPES.includes(e.type)) E(`vfx ${w}: unknown type "${e.type}"`); for (const k of ['bone', 'to', 'from', 'end']) if (typeof e[k] === 'string' && !(k === 'to' && e.type === 'emissive') && !bones.has(e[k])) E(`vfx ${w}: no bone "${e[k]}"`); }; (vfx.always || []).forEach((e, i) => chk(e, `always[${i}]`)); for (const c in vfx.clips || {}) { if (!clips.has(c)) E(`vfx for unknown clip "${c}"`); vfx.clips[c].forEach((e, i) => chk(e, `${c}[${i}]`)); } }
     const size = fs.statSync(glb).size; if (size > 2.5 * 1024 * 1024) W(`GLB is ${kb(size)}, budget is 2.5 MB`);
@@ -47,6 +50,7 @@ export function buildLibrary({ check = false, quiet = false } = {}) {
     const detail = Buffer.from(JSON.stringify({ id, category, ...meta, model: emitFile(id, glb), portrait, banner, vfx, clips: build.clips, buildStats: build.stats }));
     assets.push({ id, category, name: meta.name, title: meta.title, faction: meta.faction, rarity: meta.rarity, roles: meta.roles || [], style: meta.style, tagline: meta.tagline, tags: meta.tags || [], added: meta.added, portrait, banner, detail: emit(`${id}/detail.${hash(detail)}.json`, detail) });
   }
+  if (odd.length > (tax.maxCreatures ?? 2)) warnings.push(`${odd.length} champions are not humanoid (${odd.join(', ')}), at most ${tax.maxCreatures ?? 2} should be`);
   if (warnings.length && !quiet) warnings.forEach(w => console.warn('  ! ' + w));
   if (errors.length) { errors.forEach(e => console.error('  x ' + e)); throw new Error(`Library has ${errors.length} error(s)`); }
   if (check) { console.log(`Library OK: ${findAssets().length - drafts.length} asset(s)${drafts.length ? `, ${drafts.length} draft(s)` : ''}`); return; }
