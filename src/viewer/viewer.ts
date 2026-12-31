@@ -10,7 +10,7 @@ import type { AssetDetail, Shot, StageDef } from '../data/library';
 import { AssetModel, HOLD, LOOP } from './model';
 import { Scenery } from './scenery';
 import { VfxSystem } from './vfx/system';
-import { Fn, builtinAOContext, clamp, dot, float, hash, length, max, min, mix, mrt, normalView, output, pass, renderOutput, screenCoordinate, screenUV, smoothstep, time, uniform, vec2, vec3, vec4 } from './tsl';
+import { Fn, If, builtinAOContext, clamp, dot, float, hash, length, max, min, mix, mrt, normalView, output, pass, renderOutput, screenCoordinate, screenUV, smoothstep, time, uniform, vec2, vec3, vec4 } from './tsl';
 
 export type Quality = 'high' | 'medium' | 'low';
 export type ViewerState = { clip: string; playing: boolean; speed: number; loop: boolean; vfx: boolean; spin: boolean; cinematic: boolean; quality: Quality; stage: string; ready: boolean };
@@ -26,7 +26,7 @@ export class Viewer {
   readonly scene = new THREE.Scene(); readonly camera = new THREE.PerspectiveCamera(30, 1, .1, 200); readonly renderer: THREE.WebGPURenderer; readonly vfx = new VfxSystem(); model: AssetModel | null = null;
   private orbit = new THREE.PerspectiveCamera(30, 1, .1, 200); private controls: OrbitControls; private scenery!: Scenery; private pipeline!: THREE.RenderPipeline; private loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   private subs = new Map<string, Set<(v: any) => void>>(); private last = 0; private detail: AssetDetail | null = null; private inset = { l: 0, r: 0, t: 0, b: 0 }; private size = { w: 1, h: 1 }; private ro: ResizeObserver; private disposed = false; private free = 0; private revealT = -1; private wait = 0; private turn = 0; private compiling: Promise<void> = Promise.resolve();
-  private u = { exposure: uniform(1), bloom: uniform(.5), flash: uniform(0), flashCol: uniform(new THREE.Color('#fff')), vig: uniform(.4), sat: uniform(1.06), con: uniform(1.05) }; private bloomNode: any; private aoNode: any; private scenePass: any; private nodes: { dispose(): void }[] = [];
+  private u = { exposure: uniform(1), bloom: uniform(.5), flash: uniform(0), flashCol: uniform(new THREE.Color('#fff')), vig: uniform(.4), sat: uniform(1.06), con: uniform(1.05), tint: uniform(0), tintCol: uniform(new THREE.Color('#fff')), ink: uniform(0), inkA: uniform(new THREE.Color('#000')), inkB: uniform(new THREE.Color('#fff')), aspect: uniform(1), w0: uniform(new THREE.Vector4()), w1: uniform(new THREE.Vector4()) }; private bloomNode: any; private aoNode: any; private scenePass: any; private nodes: { dispose(): void }[] = [];
   private view: Shot = {}; private fly: null | { from: THREE.Vector3; ft: THREE.Vector3; to: THREE.Vector3; tt: THREE.Vector3; k: number; f0: number; f1: number } = null; private slow = 0; private frames = 0; private autoQ = true; private time0 = 0;
   private raf = 0; private gaps: number[] = []; private hz = 60; private count = 0; private touched = 0; private seen = true; private io: IntersectionObserver; private poke = () => { this.touched = performance.now(); };
 
@@ -57,10 +57,14 @@ export class Viewer {
     }
     const hdr = sp.getTextureNode('output'), b = this.bloomNode = bloom(min(hdr, 5) as any, 1, .62, 1) as any; b.smoothWidth && (b.smoothWidth.value = .35); this.nodes.push(b);
     const graded = Fn(() => {
-      const c = hdr.rgb.add(b.rgb.mul(u.bloom)).mul(u.exposure).toVar(); c.addAssign(u.flashCol.mul(u.flash)); const d = length(screenUV.sub(.5).mul(vec2(1.05, .95))); c.mulAssign(float(1).sub(smoothstep(.32, .86, d).mul(u.vig))); return vec4(c, 1);
+      // a lens wave (w0, w1: centre, radius, strength) pushes the picture outwards along a ring and splits its colours
+      const off = vec2(0).toVar(), wave = (w: any) => { const d = screenUV.sub(w.xy).mul(vec2(u.aspect, 1)), l = max(length(d), .0001), k = l.sub(w.z).div(w.z.mul(.3).add(.03)); return d.div(l).div(vec2(u.aspect, 1)).mul(k.mul(k).negate().exp().mul(k.mul(.5).add(1))).mul(w.w); };
+      If(u.w0.w.greaterThan(0).or(u.w1.w.greaterThan(0)), () => { off.assign(wave(u.w0).add(wave(u.w1))); });
+      const px = hdr.sample(screenUV.sub(off)).rgb.toVar(); If(length(off).greaterThan(.0012), () => { px.r.assign(hdr.sample(screenUV.sub(off.mul(1.35))).r); px.b.assign(hdr.sample(screenUV.sub(off.mul(.65))).b); });
+      const c = px.add(b.rgb.mul(u.bloom)).mul(u.exposure).toVar(); const g = dot(c, vec3(.2126, .7152, .0722)); c.assign(mix(c, u.tintCol.mul(g.mul(1.5)), u.tint)); c.addAssign(u.flashCol.mul(u.flash)); const d = length(screenUV.sub(.5).mul(vec2(1.05, .95))); c.mulAssign(float(1).sub(smoothstep(.32, .86, d).mul(u.vig))); return vec4(c, 1);
     })();
     const look = Fn(() => {
-      const c = renderOutput(graded).rgb.toVar(); const l = dot(c, vec3(.2126, .7152, .0722)); c.assign(mix(vec3(l), c, u.sat)); c.assign(clamp(c.sub(.5).mul(u.con).add(.5), 0, 1)); const n = hash(screenCoordinate.x.add(screenCoordinate.y.mul(1931)).add(time.mul(60).floor().mod(64).mul(7919))).sub(.5); return vec4(max(c.add(n.mul(.014)), 0), 1);
+      const c = renderOutput(graded).rgb.toVar(); const l = dot(c, vec3(.2126, .7152, .0722)); c.assign(mix(vec3(l), c, u.sat)); c.assign(clamp(c.sub(.5).mul(u.con).add(.5), 0, 1)); c.assign(mix(c, mix(u.inkA, u.inkB, smoothstep(.3, .36, dot(c, vec3(.3, .5, .2)))), u.ink)); const n = hash(screenCoordinate.x.add(screenCoordinate.y.mul(1931)).add(time.mul(60).floor().mod(64).mul(7919))).sub(.5); return vec4(max(c.add(n.mul(.014)), 0), 1);
     })();
     const p = this.pipeline = new THREE.RenderPipeline(this.renderer as any); p.outputColorTransform = false; p.outputNode = (q.samples ? look : fxaa(look)) as any; if (this.scenery.def) this.applyGrade(this.scenery.def);
   }
@@ -72,7 +76,7 @@ export class Viewer {
     // only the newest request may finish: with quick clicks an older, slower download would otherwise replace the newer champion
     const turn = ++this.turn, stale = () => this.disposed || turn !== this.turn; this.set({ ready: false });
     performance.mark('viewer:model-start'); const m = await AssetModel.load(d.model, this.loader, onProgress); performance.mark('viewer:model'); if (!stale()) await this.compiling; if (stale()) { m.dispose(); return; }
-    if (this.model) { this.vfx.reset(); this.scene.remove(this.model.root); this.model.dispose(); } this.model = m; this.detail = d; this.scene.add(m.root); this.vfx.setAsset(d.vfx, m.bones); this.revealT = -1; this.vfx.enabled = false; this.frame('full', 0);
+    if (this.model) { this.vfx.reset(); this.scene.remove(this.model.root); this.model.dispose(); } this.model = m; this.detail = d; this.scene.add(m.root); this.vfx.setAsset(d.vfx, m.bones, m.skin); this.revealT = -1; this.vfx.enabled = false; this.frame('full', 0);
     const first = m.clips.has('idle') ? 'idle' : [...m.clips.keys()][0]; if (first) m.pose(first, 0); else m.root.updateMatrixWorld(true); const undo = this.vfx.warm(); m.reveal.value = intro ? 0 : 1; this.update(0); try { await (this.compiling = this.compile()); performance.mark('viewer:compiled'); } finally { undo(); } if (stale()) return; this.vfx.reset();
     this.revealT = intro ? 0 : -1; m.reveal.value = intro ? 0 : 1; if (first) { this.vfx.enabled = !intro && this.state.vfx; this.play(first, 0); } this.last = 0; this.poke(); this.set({ ready: true }); if (!this.renderer.getAnimationLoop?.()) this.renderer.setAnimationLoop(t => this.tick(t));
   }
@@ -129,8 +133,12 @@ export class Viewer {
 
   // ---------------------------------------------------------------- frame
   private update(dt: number, real = dt) {
-    const m = this.model; if (m) { if (this.revealT >= 0) { this.revealT += Math.min(.2, real); const k = this.revealT / 1.5; m.reveal.value = Math.min(1, k * k * (3 - 2 * Math.min(k, 1))); if (!this.vfx.enabled && this.state.vfx && k > .72) { this.vfx.enabled = true; this.vfx.startClip(this.state.clip); } if (k >= 1) { m.reveal.value = 1; this.revealT = -1; } } this.advance(dt); const s = this.vfx.state; m.glow.value = s.glow; this.u.flash.value = s.flash; this.u.flashCol.value.copy(s.flashColor); if (this.scenery.def) this.scenery.dim(s.dim); }
-    this.scenery.update(dt); this.cam(dt); this.vfx.face(this.camera);
+    const m = this.model; if (m) { if (this.revealT >= 0) { this.revealT += Math.min(.2, real); const k = this.revealT / 1.5; m.reveal.value = Math.min(1, k * k * (3 - 2 * Math.min(k, 1))); if (!this.vfx.enabled && this.state.vfx && k > .72) { this.vfx.enabled = true; this.vfx.startClip(this.state.clip); } if (k >= 1) { m.reveal.value = 1; this.revealT = -1; } } this.advance(dt); const s = this.vfx.state; m.glow.value = s.glow; this.u.flash.value = s.flash; this.u.flashCol.value.copy(s.flashColor); if (this.scenery.def) this.scenery.dim(s.dim); this.u.tint.value = s.tint; this.u.tintCol.value.copy(s.tintColor); this.u.ink.value = s.ink; this.u.inkA.value.copy(s.inkA); this.u.inkB.value.copy(s.inkB); }
+    this.scenery.update(dt); this.cam(dt); this.vfx.face(this.camera); this.lens();
+  }
+  /** Where the lens waves of the effects are on the screen */
+  private lens() {
+    const c = this.camera, u = this.u; u.aspect.value = this.size.w / this.size.h; [u.w0, u.w1].forEach((n, i) => { const w = this.vfx.state.warps[i]; if (!w) { n.value.w = 0; return; } const d = c.position.distanceTo(w.p), v = w.p.clone().project(c), s = .5 / (Math.tan(c.fov * rad / 2) * d); n.value.set(v.x * .5 + .5, .5 - v.y * .5, w.r * s, v.z < 1 ? w.amp : 0); });
   }
   /** Which screen refreshes get a new frame: an even divisor of the refresh rate, so motion stays regular */
   private rate(now: number) { return !document.hasFocus() || (now - this.touched > REST && LOOP.has(this.state.clip)) ? CALM : FULL; }

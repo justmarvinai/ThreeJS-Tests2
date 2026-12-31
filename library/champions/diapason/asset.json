@@ -1,0 +1,145 @@
+{
+  "name": "Diapason",
+  "title": "The Held Breath",
+  "rarity": "legendary",
+  "faction": "drowned-choir",
+  "roles": ["support"],
+  "style": "tidebound",
+  "tagline": "The tide had nowhere to go. It came to choir practice.",
+  "tags": ["angel", "organ", "tide", "jellyfish", "music", "support"],
+  "added": "2026-12-31",
+  "stage": "ebb",
+  "quote": "…",
+  "lore": [
+    "When the moon came down, the tide lost its place in the music. It stood in the nave of the drowned cathedral, all of it, every ocean, and did not know when to come in. The choir's soloist did what a soloist does before a long phrase: opened their mouth, and breathed in.",
+    "So now the sea floor is dry, and people cross it on foot, and nobody has drowned since. The organ grew out of their back on the third day. They have not breathed out, nor said a word, nor sneezed. When the moon goes home they will sing the tide back into its bed. Until then: please do not make them laugh."
+  ],
+  "stats": { "Health": 21480, "Attack": 940, "Defense": 1210, "Speed": 104, "Crit rate": 15, "Crit damage": 50, "Accuracy": 42 },
+  "abilities": [
+    {
+      "name": "Concert Pitch",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Strikes the fork and lets one enemy hear exactly how wrong they are. Hits one enemy and removes 1 buff. Heals the ally with the lowest Health by 20% of the damage.",
+      "icon": [
+        ".##.....##.",
+        ".##.....##.",
+        ".##..#..##.",
+        ".##.###.##.",
+        ".##..#..##.",
+        ".###...###.",
+        "..#######..",
+        "....###....",
+        "....###....",
+        "....###....",
+        "....###...."
+      ]
+    },
+    {
+      "name": "Vox Humana",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "All sixteen pipes, then the chord. Places a Shield on all allies worth 25% of Diapason's Health for 2 turns and removes 1 debuff from each of them.",
+      "icon": [
+        ".........##",
+        "......##.##",
+        "...##.##.##",
+        "...##.##.##",
+        "##.##.##.##",
+        "##.##.##.##",
+        "##.##.##.##",
+        "##.##.##.##",
+        "...........",
+        "###########",
+        ".#########."
+      ]
+    },
+    {
+      "name": "Undertow",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Stirs a little of the sea and everything that lives in it. Hits all enemies, takes 20% of their turn meter and shares it out among all allies.",
+      "icon": [
+        "...#####...",
+        "..##...##..",
+        ".##.....##.",
+        "##..###..##",
+        "#..##.##..#",
+        "#..#...#..#",
+        "#..##.....#",
+        "##..####.##",
+        ".##....###.",
+        "..##.......",
+        "...######.."
+      ]
+    },
+    {
+      "name": "The Exhale",
+      "clip": "ultimate",
+      "kind": "Ultimate",
+      "cooldown": 7,
+      "text": "Opens the valve. Heals all allies fully, revives the fallen with 50% Health, and drops the whole tide on the enemy: damage to all, based on Diapason's Health. Then breathes it all back in.",
+      "icon": [
+        "......####.",
+        "....###..##",
+        "...##.....#",
+        "..##..###..",
+        "..#..##.##.",
+        ".##..#...#.",
+        ".#...##....",
+        "##....####.",
+        "#..........",
+        "#.##..##..#",
+        "##..##..##."
+      ]
+    },
+    {
+      "name": "Held Breath",
+      "kind": "Passive",
+      "text": "For every turn Diapason holds their breath, all allies take 5% less damage, up to 30%. The Exhale uses it up. While the breath is held, allies cannot be killed by damage over time.",
+      "icon": [
+        "..#######..",
+        ".#.......#.",
+        "#..##.##..#",
+        "#..##.##..#",
+        "#.........#",
+        "#...###...#",
+        "#..#####..#",
+        "#...###...#",
+        ".#.......#.",
+        "..#######..",
+        ".....#....."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 20, "el": 3, "dist": 40, "y": 3.5, "fov": 29 },
+    "close": { "az": 12, "el": 0, "dist": 14, "y": 4.8, "x": 0, "fov": 28 },
+    "back": { "az": 200, "el": 6, "dist": 40, "y": 3.5, "fov": 29 }
+  },
+  "portrait": { "clip": "idle", "t": 2, "az": 10, "el": -3, "dist": 13, "y": 4.85, "x": 0, "fov": 26 },
+  "banner": { "clip": "ability1", "t": 3.5, "az": 12, "el": -4, "dist": 24, "y": 4.5, "x": -2.4, "fov": 36 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Organ tin", "hex": "#b0c6c8" },
+      { "name": "Wet bronze", "hex": "#c4923e" },
+      { "name": "Cassock teal", "hex": "#0e4e5a" },
+      { "name": "Coral", "hex": "#c85a48" },
+      { "name": "The tide", "hex": "#16a2b4" }
+    ],
+    "proportions": "Seven heads, broad and heavy, lead soles. The organ is 90 units wide closed and about 150 open.",
+    "techniques": [
+      "The wings are an organ front cut down the middle: sixteen pipes, each with its own bone, standing like towers at rest and fanning out like feathers when they open",
+      "Stencilled pipes in the Victorian way, painted by height so the bands line up around the tube",
+      "A cage of ribs with water in it that really empties, and three fish who live there",
+      "A stopcock on the breastbone",
+      "The chest does not rise in any clip. There is a hiccup in the idle",
+      "A train that is a wave, a hem that is surf, a jellyfish for a halo"
+    ],
+    "feedback": []
+  }
+}

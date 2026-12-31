@@ -2,7 +2,7 @@
 import * as THREE from 'three/webgpu';
 import type { VfxEvent } from '../../data/library';
 import { attribute, normalLocalSafe, positionGeometryY } from './nodes';
-import { hex, inCubic, sat, type Ctx, type Effect, type V3 } from './util';
+import { hex, inCubic, place, sat, type Ctx, type Effect, type V3 } from './util';
 
 type P = { x: number; y: number; z: number; vx: number; vy: number; vz: number; age: number; life: number; size: number; long: number; g: number; drag: number; spin: number; ax: THREE.Vector3; ang: number; c0: THREE.Color; c1: THREE.Color; glow: number; floor: number | null; home: null | { ev: VfxEvent; sx: number; sy: number; sz: number; swirl: number }; turb: number; seed: number };
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Color(), D = new THREE.Vector3(), Yax = new THREE.Vector3(0, 1, 0);
@@ -44,9 +44,9 @@ void positionGeometryY;
 
 const dir = new THREE.Vector3(), o = new THREE.Vector3(), t1 = new THREE.Vector3(), t2 = new THREE.Vector3();
 /** Emits one particle from a burst / stream / implode description */
-function emit(ev: VfxEvent, pool: CubePool, c: Ctx, lit: boolean) {
+function emit(ev: VfxEvent, pool: CubePool, c: Ctx, lit: boolean, age = 0) {
   const cols = (ev.colors ?? ['#ffb040']) as string[], r = c.rnd; const col = hex(cols[Math.floor(r() * cols.length)]), end = hex(ev.fade ?? cols[cols.length - 1]);
-  c.point(ev.bone, ev.pos as V3, o, ev.flat); const R = ev.radius ?? 0, sh = ev.shape ?? 'ball';
+  place(ev, age, c, o); const R = ev.radius ?? 0, sh = ev.shape ?? 'ball';
   // spawn volume
   if (sh === 'ring') { const a = r() * 6.2832, q = c.range(R || [0, 0]); o.x += Math.cos(a) * q; o.z += Math.sin(a) * q; o.y += c.range(ev.height ?? 0); dir.set(Math.cos(a), 0, Math.sin(a)); }
   else if (sh === 'line') { c.point(ev.end ?? ev.bone, ev.endPos as V3, t1); o.lerp(t1, r()); dir.set(r() - .5, r() - .5, r() - .5).normalize(); }
@@ -62,8 +62,8 @@ export class Emitter implements Effect {
   constructor(public ev: VfxEvent, private pool: CubePool, private lit: boolean) { this.dur = ev.while ? Infinity : ev.dur ?? 0; this.left = ev.type === 'stream' || ev.rate ? 0 : ev.count ?? 20; }
   update(dt: number, c: Ctx) {
     this.age += dt; const ev = this.ev;
-    if (this.left > 0) { const n = this.dur > 0 ? Math.min(this.left, Math.ceil((ev.count ?? 20) * dt / this.dur)) : this.left; for (let i = 0; i < n; i++) emit(ev, this.pool, c, this.lit); this.left -= n; return this.left > 0; }
-    if (ev.rate || ev.type === 'stream') { if (this.rel || this.age > this.dur) return false; this.acc += (ev.rate ?? 30) * dt * c.size(ev.bone); while (this.acc >= 1) { this.acc--; emit(ev, this.pool, c, this.lit); } return true; }
+    if (this.left > 0) { const n = this.dur > 0 ? Math.min(this.left, Math.ceil((ev.count ?? 20) * dt / this.dur)) : this.left; for (let i = 0; i < n; i++) emit(ev, this.pool, c, this.lit, this.age); this.left -= n; return this.left > 0; }
+    if (ev.rate || ev.type === 'stream') { if (this.rel || this.age > this.dur) return false; this.acc += (ev.rate ?? 30) * dt * c.size(ev.bone); while (this.acc >= 1) { this.acc--; emit(ev, this.pool, c, this.lit, this.age - this.acc / (ev.rate ?? 30)); } return true; }
     return false;
   }
   end() { } release() { this.rel = true; }

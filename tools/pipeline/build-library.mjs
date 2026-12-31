@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url';
 import { ROOT, LIB, readJSON, findAssets, kb } from './lib.mjs';
 
 const REQUIRED = ['name', 'rarity', 'style', 'tagline', 'added'];
-const VFX_TYPES = ['burst', 'stream', 'implode', 'trail', 'ring', 'sigil', 'cracks', 'pillars', 'beam', 'orb', 'spikes', 'flash', 'world', 'shake', 'camera', 'time', 'emissive'];
+const VFX_TYPES = ['burst', 'stream', 'implode', 'trail', 'ring', 'sigil', 'cracks', 'pillars', 'beam', 'orb', 'spikes', 'flash', 'world', 'shake', 'camera', 'time', 'emissive', 'garden', 'sea', 'swarm', 'doors', 'moon', 'ghost', 'shaft', 'dome', 'lines', 'ribbon', 'seal', 'warp', 'ink'];
 const hash = b => crypto.createHash('sha1').update(b).digest('hex').slice(0, 10);
 
 /** Bone names from the GLB header, so VFX that point at a missing bone fail at build time, not on screen */

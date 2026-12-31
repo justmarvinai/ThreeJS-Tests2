@@ -6,14 +6,14 @@ import { Fn, abs, clamp, dot, float, floor, hash, mix, mx_noise_float, normalVie
 export const HOLD = new Set(['death', 'victory']), LOOP = new Set(['idle', 'walk', 'run', 'loop', 'fly', 'stun']);
 export class AssetModel {
   readonly root = new THREE.Group(); readonly bones = new Map<string, THREE.Object3D>(); readonly clips = new Map<string, THREE.AnimationClip>(); readonly bounds = new THREE.Box3();
-  readonly glow = uniform(1); readonly flash = uniform(0); readonly reveal = uniform(1); readonly rim = uniform(new THREE.Color('#000')); mixer!: THREE.AnimationMixer;
+  readonly glow = uniform(1); readonly flash = uniform(0); readonly reveal = uniform(1); readonly rim = uniform(new THREE.Color('#000')); mixer!: THREE.AnimationMixer; skin: THREE.SkinnedMesh | null = null;
   private actions = new Map<string, THREE.AnimationAction>(); private maps = new Set<THREE.Texture>(); current: THREE.AnimationAction | null = null; clip = '';
 
   static async load(url: string, loader: GLTFLoader, onProgress?: (f: number) => void) {
     const g = await loader.loadAsync(url, e => e.total && onProgress?.(e.loaded / e.total)), a = new AssetModel(); a.root.add(g.scene);
     a.bounds.setFromObject(g.scene, true); const top = a.bounds.max.y || 1;
     g.scene.traverse(o => {
-      if ((o as THREE.Mesh).isMesh) { const m = o as THREE.Mesh; m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.material = a.material(m.material as THREE.MeshStandardMaterial, top); } else if (o.name) a.bones.set(o.name, o);
+      if ((o as THREE.Mesh).isMesh) { const m = o as THREE.Mesh; if ((o as THREE.SkinnedMesh).isSkinnedMesh) a.skin = o as THREE.SkinnedMesh; m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.material = a.material(m.material as THREE.MeshStandardMaterial, top); } else if (o.name) a.bones.set(o.name, o);
     });
     g.scene.traverse(o => { if (!(o as THREE.Mesh).isMesh && o.name && !a.bones.has(o.name)) a.bones.set(o.name, o); });
     a.mixer = new THREE.AnimationMixer(g.scene); for (const c of g.animations) { a.clips.set(c.name, c); const act = a.mixer.clipAction(c); act.clampWhenFinished = true; act.setLoop(LOOP.has(c.name) ? THREE.LoopRepeat : THREE.LoopOnce, Infinity); a.actions.set(c.name, act); }

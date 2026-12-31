@@ -1,0 +1,225 @@
+{
+  "name": "Anthesis",
+  "title": "The Only Spring",
+  "rarity": "legendary",
+  "faction": "sallow-fen",
+  "roles": [
+    "vitality"
+  ],
+  "style": "fen-wicker",
+  "tagline": "She ate the last spring so that nobody could waste it.",
+  "tags": [
+    "dancer",
+    "lotus",
+    "flower",
+    "bees",
+    "heal",
+    "vitality"
+  ],
+  "added": "2026-12-31",
+  "stage": "thaw",
+  "lore": [
+    "The Fen had one spring left. One pot of it, in the cellar, under a cloth, and a list on the door of everybody who had asked for some: kings, mostly. The girl who watered it had read the list, and one night she locked the cellar from the inside and ate the lot, roots and all, so that nobody could ever spend it on a garden party.",
+    "It has been coming up through her ever since. Wherever she stops for long enough to be polite there are flowers, and wherever there are flowers there are three bees, the last three, who go where she goes. She gives herself away to the final petal and it always grows back. She is not sure about always. She counts them every morning. There should be eight; one is in her hand."
+  ],
+  "quote": "Hold still. This is going to grow on you.",
+  "stats": {
+    "Health": 27180,
+    "Attack": 860,
+    "Defense": 1120,
+    "Speed": 103,
+    "Crit rate": 15,
+    "Crit damage": 50,
+    "Resistance": 45
+  },
+  "abilities": [
+    {
+      "name": "Deadhead",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "One full turn, one clean cut, and the wound flowers. Hits one enemy, damage based on Health. Removes one buff from them and heals the most injured ally for 10% of her Health.",
+      "icon": [
+        ".........##",
+        "........###",
+        ".......###.",
+        "......###..",
+        ".....###...",
+        "..#.###....",
+        "..####.....",
+        "...##......",
+        "..#.##.....",
+        ".#...#.....",
+        "#.........."
+      ]
+    },
+    {
+      "name": "Hotbed",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 3,
+      "text": "Stamps on a seed, and the ground remembers what it is for. Hits all enemies, damage based on Health, with a 70% chance to Root for 1 turn. Then she picks everything: all allies gain Continuous Heal for 2 turns.",
+      "icon": [
+        "....###....",
+        "...#####...",
+        "...##.##...",
+        "...#####...",
+        "....###....",
+        ".....#.....",
+        "..##.#.##..",
+        "...#####...",
+        ".....#.....",
+        ".....#.....",
+        "###########"
+      ]
+    },
+    {
+      "name": "Close at Dusk",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "Puts the eighth petal back and shuts. She is Unkillable and Provokes all enemies for 1 turn. When she opens, everyone who struck the bud takes twice what they dealt, and she heals by the same amount.",
+      "icon": [
+        ".....#.....",
+        "....###....",
+        "...##.##...",
+        "..##.#.##..",
+        "..#.###.#..",
+        ".##.###.##.",
+        ".#..###..#.",
+        ".##.###.##.",
+        "..##.#.##..",
+        "...#####...",
+        ".....#....."
+      ]
+    },
+    {
+      "name": "The Whole Spring",
+      "clip": "ultimate",
+      "kind": "Ultimate",
+      "cooldown": 7,
+      "text": "Lets all of it out at once. Hits all enemies, damage based on Health, and revives every fallen ally with 50% Health. All allies are healed to full. She pays with her petals and stands bare for 1 turn.",
+      "icon": [
+        "#....#....#",
+        ".##.###.##.",
+        ".#########.",
+        "..###.###..",
+        ".###...###.",
+        "####...####",
+        ".###...###.",
+        "..###.###..",
+        ".#########.",
+        ".##.###.##.",
+        "#....#....#"
+      ]
+    },
+    {
+      "name": "Perennial",
+      "kind": "Passive",
+      "text": "She has eight petals. A hit that would take more than 15% of her Health takes a petal instead. One grows back at the start of each of her turns. Killed, she closes into a seed and returns after 3 turns if any ally still stands.",
+      "icon": [
+        "....#.#....",
+        ".#.##.##.#.",
+        ".##.###.##.",
+        "..##.#.##..",
+        "...#####...",
+        ".....#.....",
+        "..#..#..#..",
+        "..##.#.##..",
+        "...#####...",
+        ".....#.....",
+        "..#######.."
+      ]
+    }
+  ],
+  "render": {
+    "emissiveStrength": 1.5
+  },
+  "design": {
+    "palette": [
+      {
+        "name": "Lotus",
+        "hex": "#f2408c"
+      },
+      {
+        "name": "Inner petal",
+        "hex": "#ff9c74"
+      },
+      {
+        "name": "Fern",
+        "hex": "#3f8a34"
+      },
+      {
+        "name": "Wisteria",
+        "hex": "#8258ba"
+      },
+      {
+        "name": "Stem skin",
+        "hex": "#cae2ba"
+      },
+      {
+        "name": "Pollen",
+        "hex": "#ffba34"
+      }
+    ],
+    "proportions": "Eight heads, a dancer. The flower at her waist is three times as wide as her shoulders; two fern fronds and a fan of stamens finish the outline above, a green train below.",
+    "techniques": [
+      "The tutu is a lotus: fourteen petals on two rings, each with a hinge and a bending tip, so the flower opens, closes, spins, sheds and grows back for real",
+      "One gap in the outer ring: that petal is her sword, and in Close at Dusk it goes back into its place",
+      "Everything she does, the flower repeats a moment later",
+      "Fern fronds of seven joints that curl and uncurl like the real thing",
+      "Wisteria hair and a train of leaves on physics chains",
+      "Three bees with their own flight paths; one lands on her hand in idle, one sits on the seed after her death",
+      "A small bed of living plants grows wherever she stands"
+    ],
+    "feedback": []
+  },
+  "labels": {
+    "hit": "Hit",
+    "death": "Death",
+    "victory": "Victory"
+  },
+  "views": {
+    "full": {
+      "az": 16,
+      "el": 5,
+      "dist": 42,
+      "y": 3.5,
+      "fov": 29
+    },
+    "close": {
+      "az": 12,
+      "el": 1,
+      "dist": 14.5,
+      "y": 4.7,
+      "x": 0,
+      "fov": 28
+    },
+    "back": {
+      "az": 202,
+      "el": 10,
+      "dist": 42,
+      "y": 3.5,
+      "fov": 29
+    }
+  },
+  "portrait": {
+    "clip": "idle",
+    "t": 4.4,
+    "az": 6,
+    "el": 1,
+    "dist": 12.6,
+    "y": 4.85,
+    "x": -0.1,
+    "fov": 28
+  },
+  "banner": {
+    "clip": "ability2",
+    "t": 3.56,
+    "az": 14,
+    "el": 5,
+    "dist": 28,
+    "y": 3.4,
+    "x": -2.8,
+    "fov": 36
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "name": "Whiteout",
+  "order": 6,
+  "about": "A street in winter, after the houses left",
+  "swatch": [
+    "#3a5878",
+    "#ffc27a"
+  ],
+  "exposure": 1,
+  "sky": {
+    "top": "#0c1728",
+    "mid": "#2b4463",
+    "horizon": "#a08a98",
+    "ground": "#1a2636",
+    "stars": 0.12,
+    "sun": {
+      "dir": [
+        -0.5,
+        0.2,
+        -1
+      ],
+      "size": 0.05,
+      "color": "#ffc090",
+      "eclipse": false,
+      "power": 0
+    },
+    "clouds": {
+      "color": "#3d5672",
+      "amount": 0.74,
+      "scale": 0.9
+    }
+  },
+  "fog": {
+    "color": "#4d637c",
+    "density": 0.02
+  },
+  "hemi": {
+    "sky": "#8aa8cc",
+    "ground": "#4a4a58",
+    "intensity": 0.85
+  },
+  "key": {
+    "color": "#ffe6c4",
+    "intensity": 3.3,
+    "pos": [
+      3.8,
+      6.6,
+      6
+    ]
+  },
+  "lights": [
+    {
+      "color": "#7ab4ff",
+      "intensity": 4.4,
+      "pos": [
+        -5,
+        4.6,
+        -6
+      ]
+    },
+    {
+      "color": "#9cc8ff",
+      "intensity": 3,
+      "pos": [
+        6,
+        3.4,
+        -4.6
+      ]
+    },
+    {
+      "color": "#8aa6d0",
+      "intensity": 1.1,
+      "pos": [
+        -5,
+        1.8,
+        6
+      ]
+    }
+  ],
+  "points": [
+    {
+      "color": "#ff9a48",
+      "intensity": 14,
+      "pos": [
+        -4.4,
+        1.6,
+        1.6
+      ],
+      "distance": 8
+    },
+    {
+      "color": "#ff9a48",
+      "intensity": 12,
+      "pos": [
+        4.8,
+        1.5,
+        -1.4
+      ],
+      "distance": 8
+    }
+  ],
+  "env": [
+    {
+      "color": "#fff0dc",
+      "intensity": 5.4,
+      "pos": [
+        6,
+        7,
+        6
+      ],
+      "size": [
+        4,
+        6
+      ]
+    },
+    {
+      "color": "#7ab4ff",
+      "intensity": 4.4,
+      "pos": [
+        -6,
+        4,
+        -8
+      ],
+      "size": [
+        5,
+        7
+      ]
+    },
+    {
+      "color": "#ffa860",
+      "intensity": 2.6,
+      "pos": [
+        9,
+        3,
+        -3
+      ],
+      "size": [
+        4,
+        8
+      ]
+    },
+    {
+      "color": "#b8ccea",
+      "intensity": 1,
+      "pos": [
+        0,
+        11,
+        0
+      ],
+      "size": [
+        10,
+        10
+      ]
+    }
+  ],
+  "envAmbient": "#1e2a3a",
+  "envIntensity": 0.85,
+  "stone": "#a8b8cc",
+  "floor": 6,
+  "set": [
+    {
+      "piece": "brazier",
+      "pos": [
+        -6.6,
+        0.4
+      ],
+      "rot": 20,
+      "scale": 1.15
+    },
+    {
+      "piece": "brazier",
+      "pos": [
+        6.8,
+        -2.2
+      ],
+      "rot": 80,
+      "scale": 1.15
+    },
+    {
+      "piece": "column",
+      "pos": [
+        -9.4,
+        -7.4
+      ],
+      "scale": 1.1
+    },
+    {
+      "piece": "column_broken",
+      "pos": [
+        9.6,
+        -7
+      ],
+      "rot": 100,
+      "scale": 1.3
+    },
+    {
+      "piece": "column",
+      "pos": [
+        -4.6,
+        -12
+      ],
+      "rot": 40,
+      "scale": 1.2
+    },
+    {
+      "piece": "column",
+      "pos": [
+        5.4,
+        -12.4
+      ],
+      "rot": 90,
+      "scale": 1.2
+    },
+    {
+      "piece": "rubble",
+      "pos": [
+        -7.6,
+        -3.4
+      ],
+      "rot": 30,
+      "scale": 1.4
+    },
+    {
+      "piece": "rubble",
+      "pos": [
+        8.4,
+        0.8
+      ],
+      "rot": 120,
+      "scale": 1.1
+    }
+  ],
+  "motes": {
+    "count": 260,
+    "colors": [
+      "#ffffff",
+      "#dcecff",
+      "#c4dcf4"
+    ],
+    "size": [
+      0.02,
+      0.05
+    ],
+    "rise": -0.42,
+    "glow": 0.9
+  },
+  "dais": 1.3,
+  "bloom": {
+    "strength": 0.46,
+    "radius": 0.6,
+    "threshold": 1.1
+  },
+  "stoneGain": 1.25
+}

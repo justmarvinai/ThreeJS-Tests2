@@ -1,0 +1,10 @@
+/* Motion rig for Diapason: a heavy person under water. Skirt and train are sheets, tentacles have almost no weight, everything stops late. The right fist always holds the fork. */
+(function () {
+  const F = Forge, G = window.DIAPASON, D = Math.PI / 180, S = Math.sin, C = Math.cos, chains = [], list = [...G.sk.map(a => [-1, a]), ...G.sk.slice().reverse().map(a => [1, a])];
+  list.forEach(([k, a], i) => chains.push({ bones: ['a', 'b', 'c'].map(q => 'sk' + i + q), end: [S(a * D) * k * G.r[3], G.y[3], -C(a * D) * G.r[3] * .86], stiff: [620, 460, 320], grav: 120, drag: .13, radius: 1, hits: ['leg'], push: [S(a * D) * k, 0, -C(a * D)], windK: .5, max: [70, 54, 46], vmax: 300, sheet: 'skirt', stretch: 1.16, floor: 1 }));
+  for (let c = 0; c < 3; c++) chains.push({ bones: [0, 1, 2, 3].map(j => 'tr' + c + j), end: [(c - 1) * 11.8, G.tr[4][0], G.tr[4][1]], stiff: [70, 50, 40, 60], grav: 170, drag: .14, radius: 1.4, hits: ['leg'], push: [0, 0, 1], windK: .6, max: [60, 60, 60, 40], vmax: 320, sheet: 'train', stretch: 1.2, floor: 1.6 });
+  G.tn.forEach(({ id, end }, i) => chains.push({ bones: ['a', 'b', 'c'].map(q => id + q), end, stiff: [30, 16, 10], grav: 46, drag: .12, radius: .6, hits: ['body'], push: [end[0] / 12, 0, i % 5 > 2 ? 1 : 0], windK: 1.5, max: [80, 80, 80], vmax: 300, floor: 1 }));
+  ['r', 'l'].forEach((n, i) => chains.push({ bones: ['st_' + n + '0', 'st_' + n + '1'], end: [i ? -8.4 : 8.4, 26.6, -8.8], stiff: [60, 40], grav: 160, drag: .12, radius: .6, hits: ['leg'], push: [0, 0, -1], windK: .6, max: 70, vmax: 320 }));
+  [0, 1].forEach(i => chains.push({ bones: ['rb' + i + '0', 'rb' + i + '1'], end: G['rb' + i], stiff: 6, grav: 120, drag: .1, radius: .3, hits: [], windK: 1.2, max: 170, vmax: 400 }));
+  F.rig({ edged: true, wrist: 84, grip: 4, fists: {}, pauldronFollow: .16, chains, colliders: F.legCaps(4.5, 43, 23.6, 5.2, 4.3, 4.7).concat([{ bone: 'chest', a: [-5, 64, 2], b2: [5, 64, 2], r: 7, tag: 'body' }]), lag: [{ bone: 'bell', freq: 1.5, damp: .3, max: 1.8, rot: 5 }, { bone: 'nte', freq: 2, damp: .24, max: 2.4, rot: 8 }] });
+})();

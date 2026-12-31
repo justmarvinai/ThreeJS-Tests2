@@ -1,0 +1,147 @@
+{
+  "name": "Ostiary",
+  "title": "The Last Door",
+  "rarity": "legendary",
+  "faction": "hearthless",
+  "roles": ["defense"],
+  "style": "hearth-timber",
+  "tagline": "Nobody gets put out again. He has all the doors.",
+  "tags": ["giant", "doorman", "door", "winter", "shield", "defense"],
+  "added": "2026-12-31",
+  "stage": "whiteout",
+  "quote": "Wipe your feet.",
+  "lore": [
+    "He kept the door of a very grand house, and he was good at it. Then came the winter of the evictions, and he was told to put a family out. The next night another. On the ninth night he took the front door off its hinges, tucked it under one arm, and left. By spring he had taken every front door in the city.",
+    "You cannot be put out of a house that has no door. He knows it is not a perfect solution. So he carries them all, and wherever he stops walking he puts one up, and whoever knocks may come in. The fire in his chest is somebody's living room. He keeps it going in case they come back for it."
+  ],
+  "stats": { "Health": 24360, "Attack": 720, "Defense": 1640, "Speed": 91, "Crit rate": 15, "Crit damage": 50, "Resistance": 60 },
+  "abilities": [
+    {
+      "name": "Knock, Knock",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Two knocks. On the second, somebody answers. Hits one enemy twice, damage based on Defense. The second hit has a 40% chance to Provoke for 1 turn.",
+      "icon": [
+        "...#####...",
+        "..#.....#..",
+        "..#.###.#..",
+        "...#####...",
+        "....###....",
+        "...#...#...",
+        "..#.....#..",
+        "..#.....#..",
+        "..#.....#..",
+        "...#...#...",
+        "....###...."
+      ]
+    },
+    {
+      "name": "Come In",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Sets up six front doors around the team and opens all of them. All allies gain Increase Defense and Continuous Heal for 2 turns. Attackers from outside lose 10% turn meter.",
+      "icon": [
+        ".....#.....",
+        "...##.##...",
+        ".##.....##.",
+        "#.........#",
+        "..#######..",
+        "..#.....#..",
+        "..#.###.#..",
+        "..#.#.#.#..",
+        "..#.#.#.#..",
+        "..#.#.#.#..",
+        "..#######.."
+      ]
+    },
+    {
+      "name": "Mind the Draught",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Opens the last door on the wrong side and lets the winter out. Hits all enemies, damage based on Defense, with a 75% chance to Freeze for 1 turn.",
+      "icon": [
+        "######.....",
+        "#....#.#...",
+        "#....#..#..",
+        "#....####..",
+        "#..#.#..#..",
+        "#....#.#..#",
+        "#....#.####",
+        "#....#....#",
+        "#....#.##..",
+        "#....####..",
+        "######....."
+      ]
+    },
+    {
+      "name": "Nobody Out in the Cold",
+      "clip": "ultimate",
+      "kind": "Ultimate",
+      "cooldown": 7,
+      "text": "Knocks three times on the world, and it opens. Hits all enemies, damage based on Defense, then shuts every door in their faces: Stun for 1 turn, ignores Resistance. Allies are Shielded for 30% of his Health.",
+      "icon": [
+        "#..#...#..#",
+        ".#..###..#.",
+        "...#####...",
+        "#.##...##.#",
+        "..#..#..#..",
+        "#.#.###.#.#",
+        "..#..#..#..",
+        "..#..#..#..",
+        "#.#.....#.#",
+        "..#.....#..",
+        "###########"
+      ]
+    },
+    {
+      "name": "Under My Roof",
+      "kind": "Passive",
+      "text": "Takes 25% of all damage dealt to allies in their place. The first time an ally would be killed, a door opens behind them instead: they survive with 1 Health and cannot be hit until their next turn.",
+      "icon": [
+        ".....#.....",
+        "....###....",
+        "...##.##...",
+        "..##...##..",
+        ".##.....##.",
+        "##..#.#..##",
+        ".#.#####.#.",
+        ".#.#####.#.",
+        ".#..###..#.",
+        ".#...#...#.",
+        ".#########."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 18, "el": 4, "dist": 44, "y": 3.5, "fov": 29 },
+    "close": { "az": 12, "el": 1, "dist": 17, "y": 4.6, "x": 0, "fov": 28 },
+    "back": { "az": 200, "el": 7, "dist": 44, "y": 3.6, "fov": 29 }
+  },
+  "portrait": { "clip": "idle", "t": 4.4, "az": 10, "el": 0, "dist": 17, "y": 4.7, "x": 0, "fov": 27 },
+  "banner": { "clip": "ability1", "t": 3.2, "az": 16, "el": 5, "dist": 28, "y": 3.6, "x": -2.8, "fov": 36 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Oak", "hex": "#87542c" },
+      { "name": "Greatcoat navy", "hex": "#151d38" },
+      { "name": "Front-door red", "hex": "#c23a2c" },
+      { "name": "Brass", "hex": "#d0a040" },
+      { "name": "Somebody is home", "hex": "#ffb048" },
+      { "name": "Snow", "hex": "#e6f2fa" }
+    ],
+    "proportions": "Five and a half heads, a gatehouse on two legs. Three gables in a row make the outline; five doors stand behind it in a fan.",
+    "techniques": [
+      "Three snowed-up gables (helmet and both shoulders) so the outline is a small street",
+      "Every door is a real door: frame, step, leaf on its own hinge bone, number, letterbox, and a painted room behind it with a fire",
+      "The doors in his chest open too",
+      "A beard of keys on physics chains, porch lanterns that always hang down, a brass hound with a ring that swings",
+      "The last door is a child of the ground, not of the arm, so it can stand by itself while he works",
+      "Half-closed shutters are his eyelids",
+      "Coats and umbrellas are still on the hooks behind the doors"
+    ],
+    "feedback": []
+  }
+}

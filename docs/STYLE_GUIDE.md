@@ -9,7 +9,7 @@ Dense voxel sculpture, not toy bricks. Bodies are built from many small overlapp
 ## Rules for every asset
 
 **Form**
-- **Champions are humanoid.** Upright on two legs, with a head, shoulders, two arms, a waist and hands that can be read in the black silhouette. Four-legged animals and creatures without a human body plan are the exception: two in the whole pool, no more. An animal idea becomes a person: its head or mask, its hide as armour, its wings as a cloak, its claw as a weapon. Monsters and bosses are free of this rule.
+- **Champions are humanoid.** Upright on two legs, with a head, shoulders, two arms, a waist and hands that can be read in the black silhouette. Four-legged animals and creatures without a human body plan are the exception: three in the whole pool (Carronade, Paddock, Withy), no more. An animal idea becomes a person: its head or mask, its hide as armour, its wings as a cloak, its claw as a weapon. Monsters and bosses are free of this rule.
 - Design the silhouette first. It must be recognisable as a flat black shape from front, side and back.
 - One big idea per character, visible at thumbnail size. Vorhelion: a black sun in an open ribcage.
 - Layer: body, under-armour, plate, trim, then loose or floating parts. Overlap boxes by at least 0.3 units and offset faces so no two surfaces share a plane (flicker).
@@ -54,7 +54,7 @@ If everything glows, nothing does.
 | Uncommon | A person or a small creature, 90 to 150 cubes, up to 3.2 m. One distinctive piece (hat, shield, pack) | One accent metal | One small light |
 | Rare | Two arms, two legs, 140 to 200 cubes, up to 3.8 m. Layered armour and a signature weapon, **or** one unusual body part. Not both | Trim and an emblem | Accent glow, light cloth motion |
 | Epic | A person who has taken something, and it shows on one side. Cape, wings or a load, 5.5 to 8 m, 240 to 450 cubes | Two metals, patterned cloth | A second glow tier, simulated cloth, one quiet effect that never stops |
-| Legendary | Reads from any side, parts beyond the body outline, 450 to 650 cubes | Full material set, story in the damage | Heart light, floating parts, ultimate with its own camera |
+| Legendary | Reads from any side, parts beyond the body outline, 450 to 650 cubes, 7 to 9 m (Vorhelion is older and only 4.6 m) | Full material set, story in the damage | Heart light, floating parts, ultimate with its own camera, kinds of effect nobody else has, its own stage |
 | Mythic | Changes shape during abilities | One material nobody else has | Permanent aura that affects the stage |
 
 **Keep the lower tiers simple** (user, 2026-12-30: "Some of the Rares already look like massive Champions which could easily be Epic or even Legendaries"). Everything made up to that day is above these budgets and is no example for size, only for ideas and finish.
@@ -112,9 +112,29 @@ The twelve epics, so the next ones stay different:
 | Orison | Nine husbands' neckties | A closed leaf, then a mantis | Rocks like a leaf, strikes in two frames |
 | Tymbal | Every clock in the house | A bell with two legs, a pillow | Sleepwalks |
 
+**Legendaries are holding the one thing the world is missing.** An epic took something from somebody. A legendary has something that there was only one of, and since then everybody does without: noon, the moon, the tide, home, spring. Their basic attack uses a spoonful of it, the ultimate lets all of it out for ten seconds, and then they take it back. One per faction and one per role.
+
+The five legendaries, so the next ones stay different:
+
+| Legendary | What they hold | Silhouette | How they move | What the ultimate does to the stage |
+| --- | --- | --- | --- | --- |
+| Vorhelion | Noon | Broken halo, cracked greatsword, cape | Weight, wide swings | An eclipse |
+| Perigee | The moon | Tall and slim beside a crescent as big as she is, eight moons around her | Floats, never lands (once, in High Tide) | The full moon comes down behind her and is shot to pieces |
+| Diapason | The tide | Organ pipes for wings, a cage of ribs with water in it | Slow, the chest never rises | A wave taller than the stage |
+| Ostiary | Home | Three snowed-up gables, five doors in a fan, a red door in front | Heavy steps, everything hangs and rattles | A street of lit doors grows out of the snow |
+| Anthesis | Spring | A lotus three times as wide as her shoulders, ferns above | Ballet; the flower repeats what she does a moment later | The whole platform blooms, she stands there bare |
+
+What made these four work, in order of effect:
+- **The body does the ability.** The pipes open like wings, the doors in the chest open, the flower closes around her. The effect only continues what the model already does.
+- **One picture per ability that can be described in five words** ("a street of lit doors"). Then the timing around it.
+- **The effect is made of things, not of light**: flowers, fish, moths, keys, doors, water in cubes. Light comes last and in small amounts.
+- **Rest before and after.** One quiet shot after the climax (Anthesis bare in the field, Diapason breathing out) does more than a second explosion.
+- **The world changes**: sky colour, darkness, ground. A legendary's ultimate takes over the stage.
+- Look at every shot for things standing in the way. Big effects grow into the lens.
+
 Only legendary and mythic have floating parts. Below epic, an effect that never stops is at most a small light and a few drops.
 
-Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). The rares: deep cyan (Maren), cobalt and coloured glass (Lancet), noon gold (Ambry), live coal (Olibane), lamplit skin (Rackett), lantern yellow (Mawkin), window lamp (Quern), shell green (Dodman), wisp turquoise (Withy), honey (Hyssop), powder flash (Carronade), ring blue (Ottavo), lock violet (Lucan), lamp red (Pipette), dew white (Tarantelle). The epics have two tiers of light, often from two owners: rose (Velisande), stolen noon and starlight (Armilla), hearth fire through a seam (Nan), warm bulbs over embers (Fairlie), marsh gas (Turbary), gill peach (Amadou), a turning lighthouse over a tide pool (Skerry), plankton blue in the skull and a lamp in the chest (Baleen), lead that is still hot (Corbel), footlights and a sea-green voice (Esca), mantis green (Orison), window teal (Tymbal). Above them solar orange (Vorhelion).
+Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). The rares: deep cyan (Maren), cobalt and coloured glass (Lancet), noon gold (Ambry), live coal (Olibane), lamplit skin (Rackett), lantern yellow (Mawkin), window lamp (Quern), shell green (Dodman), wisp turquoise (Withy), honey (Hyssop), powder flash (Carronade), ring blue (Ottavo), lock violet (Lucan), lamp red (Pipette), dew white (Tarantelle). The epics have two tiers of light, often from two owners: rose (Velisande), stolen noon and starlight (Armilla), hearth fire through a seam (Nan), warm bulbs over embers (Fairlie), marsh gas (Turbary), gill peach (Amadou), a turning lighthouse over a tide pool (Skerry), plankton blue in the skull and a lamp in the chest (Baleen), lead that is still hot (Corbel), footlights and a sea-green voice (Esca), mantis green (Orison), window teal (Tymbal). Above them the legendaries: solar orange (Vorhelion), white moonlight (Perigee), tide teal (Diapason), a warm window (Ostiary), pollen gold (Anthesis).
 
 ## Named styles
 
@@ -153,6 +173,7 @@ Status: **Approved** with Garrick (common), 2026-12-30: "Perfect".
 - **Uncommons** (Oona, Posy, approved 2026-12-30): one real fire or lantern is allowed, and one glazed or enamelled material (green stove tiles, blue enamel pan) next to the matt wood and wool. An animal of the household may help.
 - **Rares** (Rackett, Mawkin, Quern, 2026-12-30, not yet judged): the household thing has taken over the person: a one-man band, a scarecrow, a windmill. Parade cloth, slate and sailcloth join the wood. Brass only on instruments.
 - **Epics** (Nan, Fairlie, 2026-12-30, not yet judged): whole buildings are carried now: a chimney, a merry-go-round. Fire is seen only through a gap. Brass, gilt boards and bulbs only on the fair.
+- **Legendary** (Ostiary, 2026-12-31, not yet judged): the houses themselves. Oak, greatcoat navy `#151d38`, one front-door red `#c23a2c`, brass, snow on everything that faces up, and warm rooms `#ffb048` that are only seen through a gap. Every door is painted differently and has a number. He stays a doorman: polite, tired, on duty.
 - **Vary it with**: another trade, another object (cartwheel, church pew, washboard).
 - **Avoid**: anything polished, noble or magical.
 
@@ -168,6 +189,7 @@ Status: **Approved** with Sedge (uncommon), 2026-12-30: "Perfect".
 - **Animals** (Paddock, approved 2026-12-30): the champion may be the animal itself. Clothes are woven and slightly too small, the light may be inside the body. Keep it dim enough that the clothes in front of it stay readable.
 - **Rares** (Dodman, Withy, Hyssop, 2026-12-30, not yet judged): the wickerwork is the body: a stag you can see through, a beehive with a face, a snail in a jousting harness. Pewter and brass as the one metal. A single saturated colour (caparison green, hunting red, hyssop violet) keeps straw and willow from turning into porridge.
 - **Epics** (Amadou, 2026-12-30, not yet judged): fungus in and on old steel. The armour is empty and shows it; caps and brackets are painted ring by ring.
+- **Legendary** (Anthesis, 2026-12-31, not yet judged): the only one in full colour, because she has all of it. Lotus pink `#f2408c` against fern green `#3f8a34`, wisteria `#8258ba` for the hair, wicker only as stays and shin guards. Pale green skin has to be paler than it looks right in Blockbench, the site darkens and greens it. The outside of petals needs its own light tone or it turns brown.
 - **Vary it with**: another carrier for the light (jar, gourd, fish trap), another animal to pretend to be.
 - **Avoid**: hiding the face under the brim, more than one light.
 
@@ -192,6 +214,7 @@ Status: **Approved** with Maren (rare), 2026-12-30: "Perfect".
 - **Techniques**: `patina` that spares the edges, light behind thick glass, barnacles, kelp and hoses as loose parts. Every move ends in a heavy stop.
 - **Rares** (Ottavo, 2026-12-30, not yet judged): somebody the sea has always belonged to. Velvet and lace instead of a diving suit, brass kept dull, rings of light on the skin instead of a lamp.
 - **Epics** (Esca, 2026-12-30, not yet judged): the deep sea in evening dress. Satin, lipstick red and gold leaf against deep-water skin, and a stage lit from below.
+- **Legendary** (Diapason, 2026-12-31, not yet judged): a cathedral on the sea floor. Organ tin `#b0c6c8` carries the brightness, stencilled in coral and bronze, cassock teal `#0e4e5a` below. The stage is orange behind and teal below, so that teal cloth stays readable.
 - **Vary it with**: another ship's part (anchor, wheel, figurehead), another growth.
 - **Avoid**: verdigris everywhere (bronze must stay readable), a blue stage behind blue armour.
 
@@ -206,6 +229,7 @@ Status: **Approved** with Velisande (epic), 2026-12-30: "Perfect".
 - **Uncommons** (Crispin, approved 2026-12-30): the staff of the court. Velvet and linen instead of silk and silver, wings stay folded as a tailcoat and only show in the ability. Wing colours stay dusty, bright pink turns to candy.
 - **Rares** (Lucan, Pipette, Tarantelle, 2026-12-30, not yet judged): the officers of the court and one guest. One strong colour per champion on top of silver and night: chestnut shell, blood in glass, saffron silk. A pale face needs a dark ring around bright eyes, or they disappear.
 - **Epics after Velisande** (Orison, Tymbal, 2026-12-30, not yet judged): two more ladies who have nothing in common with her. A dead leaf that is a mantis, brown and night with one green; a cicada in pale pink, teal glass and copper. Large pale areas use the `flat` painter, `cloth` and `gilt` turn to noise on them. Painted eyes on wings or a mask do more than glowing ones.
+- **Legendary** (Perigee, 2026-12-31, not yet judged): not a member of the court but what the court prays to. No insect in her at all, the moths come to her. Pearl `#c6cbe0` on one side, new moon `#151a4a` on the other, and the line between them runs across every box. Moonlight `#d8e8ff` is the only light; no gold, no rose.
 - **Vary it with**: another insect (dragonfly, wasp, moth larva), another wing pattern, another stolen light.
 - **Avoid**: round eyes with a frame (they read as spectacles), bright silver on large flat areas (it flares).
 

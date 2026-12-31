@@ -6,21 +6,21 @@ import * as THREE from 'three/webgpu';
 import type { VfxEvent } from '../../data/library';
 import { Fn, If, Discard, abs, atan, attribute, clamp, cos, exp, float, floor, fract, hash, length, max, min, mix, mod, mx_fractal_noise_float, mx_noise_float, positionLocal, positionWorld, sin, smoothstep, step, time, uniform, uv, vec2, vec3, vec4, normalWorld } from '../tsl';
 import T from '../tsl';
-import { envelope, hex, outCubic, outExpo, sat, smooth, type Ctx, type Effect, type V3 } from './util';
+import { envelope, hex, outCubic, outExpo, place, sat, smooth, type Ctx, type Effect, type V3 } from './util';
 
-const CELL = 1 / 14, TAU = 6.28318;
-type U = Record<string, any>;
-type Item = { obj: THREE.Object3D; u: U; busy: boolean; extra?: any };
+export const CELL = 1 / 14, TAU = 6.28318;
+export type U = Record<string, any>;
+export type Item = { obj: THREE.Object3D; u: U; busy: boolean; extra?: any };
 // forceSinglePass: these are light, not surfaces. Without it three.js draws (and compiles) every double-sided transparent mesh twice
-const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, forceSinglePass: true, fog: false } as const;
+export const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, forceSinglePass: true, fog: false } as const;
 /** rgb is added, alpha darkens what is behind: glowing lines over scorched ground, or a black sun with a corona */
-const premult = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, side: THREE.DoubleSide, forceSinglePass: true, fog: false } as const;
-const mat = (p: any) => new THREE.MeshBasicNodeMaterial(p); const col = () => uniform(new THREE.Color());
+export const premult = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, side: THREE.DoubleSide, forceSinglePass: true, fog: false } as const;
+export const mat = (p: any) => new THREE.MeshBasicNodeMaterial(p), col = () => uniform(new THREE.Color());
 const plane = new THREE.PlaneGeometry(2, 2), box = new THREE.BoxGeometry(1, 1, 1), wall = new THREE.CylinderGeometry(1, 1, 1, 40, 1, true), W = new THREE.Vector3(), W2 = new THREE.Vector3();
 /** Plane coordinates in metres, snapped to the grid */
 const grid = (R: any, cell = CELL) => floor(positionLocal.xy.mul(R).div(cell)).add(.5).mul(cell);
 
-const makers: Record<string, () => Item> = {
+export const makers: Record<string, () => Item> = {
   ring: () => {
     const u = { R: uniform(1), r: uniform(0), w: uniform(.5), a: uniform(1), c: col(), hot: col(), arc: uniform(10), seed: uniform(0) }, m = mat(additive);
     m.colorNode = Fn(() => {
@@ -96,7 +96,7 @@ const makers: Record<string, () => Item> = {
     const im = new THREE.InstancedMesh(g, m, 48); im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; return { obj: im, u, busy: false };
   },
 };
-function merge(list: THREE.BufferGeometry[]) {
+export function merge(list: THREE.BufferGeometry[]) {
   const P: number[] = [], N: number[] = [], U: number[] = [], I: number[] = []; let o = 0;
   for (const g of list) { P.push(...g.attributes.position.array); N.push(...g.attributes.normal.array); U.push(...g.attributes.uv.array); I.push(...[...g.index!.array].map(i => i + o)); o += g.attributes.position.count; g.dispose(); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); return g;
@@ -104,14 +104,15 @@ function merge(list: THREE.BufferGeometry[]) {
 
 export class ShapePool {
   private pools = new Map<string, Item[]>(); constructor(private parent: THREE.Object3D) { }
-  take(kind: string): Item { const l = this.pools.get(kind) ?? []; this.pools.set(kind, l); let it = l.find(i => !i.busy); if (!it) { it = makers[kind](); it.obj.visible = false; it.obj.renderOrder = kind === 'orb' ? 6 : kind === 'cracks' ? 2 : 4; this.parent.add(it.obj); l.push(it); } it.busy = true; it.obj.visible = true; return it; }
+  take(kind: string): Item { const l = this.pools.get(kind) ?? []; this.pools.set(kind, l); let it = l.find(i => !i.busy); if (!it) { it = makers[kind](); it.obj.visible = false; it.obj.renderOrder = it.extra?.order ?? (kind === 'orb' ? 6 : kind === 'cracks' ? 2 : 4); this.parent.add(it.obj); l.push(it); } it.busy = true; it.obj.visible = true; return it; }
   free(it: Item) { it.busy = false; it.obj.visible = false; }
+  each(kind: string, f: (it: Item) => void) { this.pools.get(kind)?.forEach(f); }
   /** Build and show one of each so the renderer can compile them before the first frame */
   warm(kinds: Iterable<string>) { const its = [...kinds].filter(k => makers[k]).map(k => this.take(k)); return () => its.forEach(i => this.free(i)); }
 }
 
-const setCol = (u: U, ev: VfxEvent, def = '#ff8a22') => { const g = ev.glow ?? 3; (u.c.value as THREE.Color).copy(hex(ev.color ?? def)).multiplyScalar(g); (u.hot.value as THREE.Color).copy(hex(ev.hot ?? '#fff0c0')).multiplyScalar(g * 1.2); };
-abstract class Shape implements Effect {
+export const setCol = (u: U, ev: VfxEvent, def = '#ff8a22') => { const g = ev.glow ?? 3; (u.c.value as THREE.Color).copy(hex(ev.color ?? def)).multiplyScalar(g); (u.hot.value as THREE.Color).copy(hex(ev.hot ?? '#fff0c0')).multiplyScalar(g * 1.2); };
+export abstract class Shape implements Effect {
   age = 0; dur: number; protected it: Item; protected o = new THREE.Vector3(); private rel = Infinity; protected first = true;
   constructor(public ev: VfxEvent, protected pool: ShapePool, kind: string, d = 1) { this.it = pool.take(kind); this.dur = ev.while ? Infinity : ev.dur ?? d; if (this.it.u.hot) setCol(this.it.u, ev); }
   update(dt: number, c: Ctx) { this.age += dt; if (this.age >= Math.min(this.dur, this.rel)) return false; this.step(dt, c); this.first = false; return true; }
@@ -153,7 +154,7 @@ export class Orb extends Shape {
   private r = 0;
   constructor(ev: VfxEvent, p: ShapePool) { super(ev, p, 'orb', 1); }
   protected step(_: number, c: Ctx) {
-    const { ev, it } = this, u = it.u; if (this.first) u.seed.value = c.rnd() * 30; c.point(ev.bone, ev.pos as V3, this.o, ev.flat); const k = isFinite(this.dur) ? this.age / this.dur : 1, r0 = ev.r0 ?? ev.radius ?? .3, r1 = ev.r1 ?? ev.radius ?? .3;
+    const { ev, it } = this, u = it.u; if (this.first) u.seed.value = c.rnd() * 30; place(ev, this.age, c, this.o); const k = isFinite(this.dur) ? this.age / this.dur : 1, r0 = ev.r0 ?? ev.radius ?? .3, r1 = ev.r1 ?? ev.radius ?? .3;
     this.r = (r0 + (r1 - r0) * (ev.ease === 'in' ? k ** 3 : smooth(sat(k / (ev.grow ?? 1))))) * (1 + Math.sin(this.age * 9) * (ev.pulse ?? .03)) * (ev.pop ? outExpo(this.age / .2) : 1); u.reach.value = ev.reach ?? 3; u.cells.value = Math.max(3.5, Math.min(26, this.r / (ev.cell ?? .045))); u.dark.value = ev.dark ?? 1; u.rays.value = ev.rays ?? 1; const b = ev.body ? Math.min(1.7, c.bodyGlow) : 1; u.a.value = this.env(.2, .3) * b; if (ev.body) this.r *= sat(b * 1.6); const sz = c.size(ev.bone); this.r *= sz; u.a.value *= smooth(sz * 1.5); it.obj.visible = sz > .02;
     it.obj.position.copy(this.o); it.obj.scale.setScalar(Math.max(.001, this.r * (ev.reach ?? 3) * (isFinite(this.dur) || this.ev.while ? (.6 + .4 * u.a.value) : 1)));
   }

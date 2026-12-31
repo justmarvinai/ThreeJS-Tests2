@@ -15,7 +15,7 @@
     "legendary": { "label": "Legendary", "rank": 5, "cubes": [450, 650], "color": "#f2b23e", "abilities": [3, 3], "passives": 1 },
     "mythic": { "label": "Mythic", "rank": 6, "color": "#e8483f" }
   },
-  "maxCreatures": 2,
+  "maxCreatures": 3,
   "roles": {
     "attack": { "label": "Attack" },
     "defense": { "label": "Defense" },

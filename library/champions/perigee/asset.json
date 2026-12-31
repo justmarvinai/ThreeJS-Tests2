@@ -1,0 +1,143 @@
+{
+  "name": "Perigee",
+  "title": "The Moon That Stayed",
+  "rarity": "legendary",
+  "faction": "moth-court",
+  "roles": ["control"],
+  "style": "moonsilk",
+  "tagline": "She came down to see who was looking.",
+  "tags": ["moon", "bow", "moths", "tides", "night sky", "control"],
+  "added": "2026-12-31",
+  "stage": "moonless",
+  "quote": "You looked up so often. I thought it was only polite to come.",
+  "lore": [
+    "Every night there had ever been, moths flew at the moon, and none of them arrived. She noticed. On the closest night of her closest year she leaned down to see who was looking, and they were so many, and so small, and so sure of her, that she put one foot on the ground.",
+    "That was the last night with a moon in it. The sea went out to look for her and has not come back. The Moth Court has everything it ever prayed for, sitting in its throne room, half of her always turned away, and has not the faintest idea what to say to her. She does not mind. Nobody ever talked to her before, either."
+  ],
+  "stats": { "Health": 18420, "Attack": 1290, "Defense": 1085, "Speed": 112, "Crit rate": 15, "Crit damage": 60, "Accuracy": 88 },
+  "abilities": [
+    {
+      "name": "First Quarter",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "An arrow of moonlight that goes up before it comes down. Hits one enemy. Has a 45% chance to decrease their Speed by 30% for 2 turns.",
+      "icon": [
+        "...####....",
+        "..###..#...",
+        ".###....#..",
+        ".##......#.",
+        "###.......#",
+        "###########",
+        "###.......#",
+        ".##......#.",
+        ".###....#..",
+        "..###..#...",
+        "...####...."
+      ]
+    },
+    {
+      "name": "Everything With Wings",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Calls every moth there is. They land on all enemies: 75% chance to put each of them to Sleep for 1 turn. Sleeping enemies lose all their buffs.",
+      "icon": [
+        "##.......##",
+        "####...####",
+        "#####.#####",
+        ".####.####.",
+        "..###.###..",
+        "....#.#....",
+        "..###.###..",
+        ".####.####.",
+        ".###...###.",
+        "..#.....#.."
+      ]
+    },
+    {
+      "name": "High Tide",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "Takes the weight out of everything, and then gives it back. Hits all enemies and empties their turn meter by 40%. Enemies under a Decrease Speed effect are stunned for 1 turn.",
+      "icon": [
+        ".....#.....",
+        "....###....",
+        "...#.#.#...",
+        ".....#.....",
+        "..#..#..#..",
+        ".###.#.###.",
+        "...#.#.#...",
+        "...#...#...",
+        ".##.....##.",
+        "#..##.##..#",
+        ".....#....."
+      ]
+    },
+    {
+      "name": "Perigee",
+      "clip": "ultimate",
+      "kind": "Ultimate",
+      "cooldown": 7,
+      "text": "Pulls the moon down to its closest point and looses it. Heavy damage to all enemies, ignoring 30% of their Defense, and places Eclipse on them for 2 turns: no healing, no buffs, no revival.",
+      "icon": [
+        "...#####...",
+        "..#######..",
+        ".####.####.",
+        ".###...###.",
+        "####.#.####",
+        "####.#.####",
+        ".###.#.###.",
+        ".####.####.",
+        "..###.###..",
+        "...##.##...",
+        ".....#....."
+      ]
+    },
+    {
+      "name": "Eight Phases",
+      "kind": "Passive",
+      "text": "One of her eight moons fills whenever anyone takes a turn. When all eight are full she takes an extra turn. She always shows the same side: the first control effect placed on her each round goes back to whoever placed it.",
+      "icon": [
+        "....###....",
+        "...#...#...",
+        "...#.###...",
+        "....###....",
+        ".##.....##.",
+        "##.#...####",
+        "#..#...####",
+        ".##.....##.",
+        "....###....",
+        "...###.#...",
+        "....###...."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 24, "el": 3, "dist": 33, "y": 3.7, "fov": 29 },
+    "close": { "az": 16, "el": -1, "dist": 13, "y": 4.9, "x": 0, "fov": 28 },
+    "back": { "az": 204, "el": 6, "dist": 34, "y": 3.6, "fov": 29 }
+  },
+  "portrait": { "clip": "idle", "t": 5, "az": 10, "el": -2, "dist": 13.4, "y": 5.15, "x": -0.15, "fov": 27 },
+  "banner": { "clip": "victory", "t": 4.4, "az": 12, "el": -2, "dist": 27, "y": 4.3, "x": -1.8, "fov": 35 },
+  "render": { "emissiveStrength": 1.5 },
+  "design": {
+    "palette": [
+      { "name": "Pearl", "hex": "#c6cbe0" },
+      { "name": "New moon", "hex": "#151a4a" },
+      { "name": "Moonlight", "hex": "#d8e8ff" },
+      { "name": "Milky way", "hex": "#9a5cb0" },
+      { "name": "Blackened silver", "hex": "#363e6c" }
+    ],
+    "proportions": "Eight heads tall and slim, 104 units to the tips of the diadem. The crescent is as tall as her body, the eight phases circle at arm's length.",
+    "techniques": [
+      "The line between day and night runs through all of her, painted by position across every box: right side cratered pearl, left side starry night",
+      "The bow is a crescent moon that floats on its own and only becomes a bow when her hand closes on it; string, arrow and fingers are solved together",
+      "Hair, cape and sleeves have almost no gravity",
+      "She floats when standing, climbs light when walking, leaps when running, and touches the ground once: in High Tide",
+      "A constellation in the shape of a moth on the cape, visible from behind"
+    ],
+    "feedback": []
+  }
+}
