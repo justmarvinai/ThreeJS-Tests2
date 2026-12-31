@@ -1,0 +1,23 @@
+{
+ "v_greet": { "dur": 4.625, "hit": 0, "voice": true, "kb": 46 },
+ "v_attack": { "dur": 1.905, "hit": 0, "voice": true, "kb": 19 },
+ "v_ability1": { "dur": 2.398, "hit": 0, "voice": true, "kb": 24 },
+ "v_ability2": { "dur": 1.045, "hit": 0, "voice": true, "kb": 11 },
+ "v_ultimate": { "dur": 2.526, "hit": 0, "voice": true, "kb": 25 },
+ "v_hit": { "dur": 0.47, "hit": 0, "voice": true, "kb": 5 },
+ "v_death": { "dur": 1.81, "hit": 0, "voice": true, "kb": 18 },
+ "v_victory": { "dur": 2.025, "hit": 0, "voice": true, "kb": 20 },
+ "hum": { "dur": 7.2, "hit": 0, "loop": true, "kb": 99 },
+ "step": { "dur": 0.815, "hit": 0, "vary": 0.07, "kb": 7 },
+ "rip": { "dur": 0.84, "hit": 0.03, "kb": 7 },
+ "swing": { "dur": 1.255, "hit": 0.145, "kb": 18 },
+ "slam": { "dur": 2.845, "hit": 0.04, "kb": 40 },
+ "blades": { "dur": 1.48, "hit": 0, "vary": 0.04, "kb": 21 },
+ "inhale": { "dur": 2.23, "hit": 1.35, "kb": 31 },
+ "nova": { "dur": 3.49, "hit": 0.06, "kb": 49 },
+ "rise": { "dur": 5.26, "hit": 2.6, "kb": 73 },
+ "fall": { "dur": 4.29, "hit": 0.075, "kb": 60 },
+ "clang": { "dur": 0.35, "hit": 0.025, "vary": 0.04, "kb": 3 },
+ "crumble": { "dur": 2.89, "hit": 0.42, "kb": 40 },
+ "ember": { "dur": 1.945, "hit": 0.2, "kb": 28 }
+}

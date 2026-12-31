@@ -13,6 +13,7 @@
     "asset:new": "node tools/pipeline/new-asset.mjs",
     "asset:build": "node tools/pipeline/build-asset.mjs",
     "asset:check": "node tools/pipeline/build-library.mjs --check",
+    "asset:audio": "node tools/pipeline/build-audio.mjs",
     "asset:portrait": "node tools/pipeline/portraits.mjs"
   },
   "dependencies": {

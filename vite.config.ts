@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 // @ts-ignore plain ESM script
 import { buildLibrary } from './tools/pipeline/build-library.mjs';
 
-const MIME: Record<string, string> = { '.json': 'application/json', '.glb': 'model/gltf-binary', '.webp': 'image/webp' };
+const MIME: Record<string, string> = { '.json': 'application/json', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.mp3': 'audio/mpeg' };
 /**
  * Rebuilds /public/library whenever something in /library changes and serves it directly. Vite lists /public only once at
  * start-up, so without this a newly added asset would need a restart.
@@ -15,7 +15,7 @@ const library = (): Plugin => ({
   configureServer(server) {
     const run = () => { try { buildLibrary(); return true; } catch (e) { server.config.logger.error(String((e as Error).message)); return false; } };
     run(); server.watcher.add('library'); let t: NodeJS.Timeout;
-    server.watcher.on('all', (_, f) => { const p = f.replace(/\\/g, '/'); if (!/(^|\/)library\//.test(p) || /(^|\/)public\//.test(p) || /\.raw\.glb$|\/recipe\/|\/textures\/|\.bbmodel$/.test(p)) return; clearTimeout(t); t = setTimeout(() => { if (run()) server.ws.send({ type: 'full-reload' }); }, 250); });
+    server.watcher.on('all', (_, f) => { const p = f.replace(/\\/g, '/'); if (!/(^|\/)library\//.test(p) || /(^|\/)public\//.test(p) || /\.raw\.glb$|\/recipe\/|\/textures\/|\/audio\/source\/|\.bbmodel$/.test(p)) return; clearTimeout(t); t = setTimeout(() => { if (run()) server.ws.send({ type: 'full-reload' }); }, 250); });
     const root = path.resolve('public/library');
     server.middlewares.use('/library', (req, res) => {
       const f = path.join(root, decodeURIComponent((req.url ?? '').split('?')[0])); if (!f.startsWith(root) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { res.statusCode = 404; return res.end('Not found'); }

@@ -150,6 +150,29 @@ Only legendary and mythic have floating parts. Below epic, an effect that never 
 
 Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). The rares: deep cyan (Maren), cobalt and coloured glass (Lancet), noon gold (Ambry), live coal (Olibane), lamplit skin (Rackett), lantern yellow (Mawkin), window lamp (Quern), shell green (Dodman), wisp turquoise (Withy), honey (Hyssop), powder flash (Carronade), ring blue (Ottavo), lock violet (Lucan), lamp red (Pipette), dew white (Tarantelle). The epics have two tiers of light, often from two owners: rose (Velisande), stolen noon and starlight (Armilla), hearth fire through a seam (Nan), warm bulbs over embers (Fairlie), marsh gas (Turbary), gill peach (Amadou), a turning lighthouse over a tide pool (Skerry), plankton blue in the skull and a lamp in the chest (Baleen), lead that is still hot (Corbel), footlights and a sea-green voice (Esca), mantis green (Orison), window teal (Tymbal). Above them the legendaries: solar orange (Vorhelion), white moonlight (Perigee), tide teal (Diapason), a warm window (Ostiary), pollen gold (Anthesis). At the top, Thuban has no colour of her own but the light of all stars: violet blue `#4a46e6` that ends in white.
 
+## Sound
+
+Only legendary and mythic champions have a voice and sounds (user, 2026-12-31). That silence below is part of the ladder: the first time a champion speaks is a reward.
+
+**Rules**
+- **A champion sounds like what they are made of**, not like "magic". Stone and brass, organ pipes and water, doors and snow. No generic whoosh, laser or fantasy choir unless the body has one.
+- **Few words.** One to eight per line, in character, never the name of the ability. They speak before or after the impact, not over it.
+- **One signature** that can be recognised with closed eyes, and that returns in greeting and victory.
+- **Loud needs quiet.** Before the big hit things breathe in or stop; the impact stands alone; then something small falls down.
+- Everyone has a quiet sound of their own while they just stand there.
+
+| Champion | Voice | Made of | Signature |
+| --- | --- | --- | --- |
+| Vorhelion | Deep, slow, a hollow second voice under it. A tired king | Stone, brass blades, fire under a lid | The sun tearing open |
+| Perigee | Soft, curious, polite | Glass, moth wings, thin air | A bow of light, and dream music on the crescent |
+| Diapason | None. They have held their breath since the tide came in | Organ pipes, water, bubbles | The chord of all sixteen pipes |
+| Ostiary | Gruff and warm, an old innkeeper | Wood, iron, snow | Two knocks |
+| Anthesis | Young, Irish, cheeky | Leaves, petals, bees, earth | The flower opening |
+| Thuban, Base Form | Calm, cold, far away, a faint echo | One needle on stone, stars like small bells | The pin going into the ground |
+| Thuban, Awakened Form | The same woman with two deeper voices under hers | Claws, wings, torn air, a dragon's roar | The roar |
+
+Both forms of a Mythic are one person: the same voice, changed by what the form does to it. Status: **proposed**, waiting for the user's ear.
+
 ## Named styles
 
 ### Gilded Relic (`gilded-relic`)

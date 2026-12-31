@@ -1,0 +1,99 @@
+{
+ "voice": {"name":"Jordan, Young Irish Woman","id":"cMnMwhoOlFYOQDBWBwU1","model":"eleven_v4"},
+ "quote": "v_greet",
+ "lines": {
+  "greet": {"say":"[playfully] Hold still. This is going to grow on you."},
+  "attack": {"say":"[teasing] Snip!"},
+  "ability1": {"say":"[excited] Up you get!"},
+  "ability2": {"say":"[sleepily] Closed. Come back at sunrise."},
+  "ultimate": {"say":"[breathless] [joyful] Oh, have it. Have ALL of it!"},
+  "hit": {"say":"[yelps] Ow!","cut":[0.72,1.28]},
+  "death": {"say":"[softly] [fading] One left... plant it somewhere nice."},
+  "victory": {"say":"[cheerful] Six, seven, eight. All there!"}
+ },
+ "sounds": {
+  "meadow": {"seconds":8,"prompt":"Sunny meadow, a few bees buzzing close, soft breeze in leaves","loop":true,"level":-35},
+  "step": {"seconds":1.5,"prompt":"Bare foot step on soft moss, tiny leaves sprouting","level":-24,"vary":0.07},
+  "snip": {"seconds":1.5,"prompt":"Giant garden shears snip once, crisp sharp metallic slice","level":-18,"vary":0.04,"cut":[0,0.4]},
+  "swish": {"seconds":1.5,"prompt":"Fast spinning dance whoosh, silk, airy","level":-18,"vary":0.04},
+  "stomp": {"seconds":1.5,"prompt":"Bare foot stomp on earth, deep thump, soil cracking","level":-16},
+  "fold": {"seconds":1.5,"prompt":"Giant flower petal folding shut, soft leathery whoosh and thump","level":-18,"vary":0.04},
+  "tear": {"seconds":1.5,"prompt":"Soft slap with torn leaves and petals rustling","level":-18,"vary":0.04},
+  "grow": {"seconds":3,"prompt":"Plants growing extremely fast, vines stretching and creaking, leaves unfurling","level":-16},
+  "bees": {"seconds":3,"prompt":"Swarm of bees rushing past, loud buzzing","level":-20},
+  "bloom": {"seconds":3,"prompt":"Huge soft explosion of petals, airy whoosh with bright chimes","level":-16},
+  "spring": {"seconds":5,"prompt":"Lush orchestral swell with harp, flutes and birdsong, joyful crescendo","level":-12.5},
+  "wither": {"seconds":5,"prompt":"Dry leaves withering, petals falling one by one, soft sighing wind","level":-20},
+  "jig": {"seconds":5,"prompt":"Playful pizzicato strings and flute phrase, spring, happy, ends clearly","level":-19}
+ },
+ "clips": {
+  "idle": [
+   {"t":3,"play":"bees","gain":0.15,"hit":false,"dur":1}
+  ],
+  "walk": [
+   {"t":0.03,"play":"step"},
+   {"t":0.93,"play":"step"}
+  ],
+  "run": [
+   {"t":0.02,"play":"step"},
+   {"t":0.57,"play":"step"}
+  ],
+  "attack": [
+   {"t":0.6,"play":"swish","hit":false},
+   {"t":0.72,"play":"v_attack"},
+   {"t":1.04,"play":"snip","gain":1.7},
+   {"t":1.34,"play":"bloom","gain":0.8}
+  ],
+  "ability1": [
+   {"t":0.92,"play":"stomp"},
+   {"t":1.25,"play":"v_ability1"},
+   {"t":2.4,"play":"grow","rate":1.3},
+   {"t":1.18,"play":"stomp","gain":0.35,"n":3,"gap":0.18,"rates":[1.1,1.2,1.3]},
+   {"t":3.02,"play":"bloom"},
+   {"t":3.3,"play":"swish","gain":0.6,"hit":false}
+  ],
+  "ability2": [
+   {"t":0.1,"play":"v_ability2"},
+   {"t":0.98,"play":"fold","gain":1.2,"rate":1},
+   {"t":1.42,"play":"fold","gain":1.2,"rate":1.05},
+   {"t":1.86,"play":"fold","gain":1.2,"rate":1.1},
+   {"t":2.3,"play":"fold","gain":1.2,"rate":0.9},
+   {"t":1.42,"play":"tear","gain":0.5,"rate":1},
+   {"t":1.86,"play":"tear","gain":0.5,"rate":1.1},
+   {"t":2.3,"play":"tear","gain":0.5,"rate":0.9},
+   {"t":3.34,"play":"bloom","gain":1.2},
+   {"t":3.9,"play":"bees","gain":0.7},
+   {"t":3.86,"play":"stomp","gain":0.5}
+  ],
+  "ultimate": [
+   {"t":0.8,"play":"stomp","gain":0.7,"rate":0.6},
+   {"t":1.28,"play":"stomp","gain":0.7,"rate":0.6},
+   {"t":1.7,"play":"stomp","gain":0.7,"rate":0.62},
+   {"t":1.95,"play":"fold","gain":1.2,"rate":0.8},
+   {"t":2.42,"play":"spring"},
+   {"t":2.42,"play":"bloom"},
+   {"t":2.7,"play":"v_ultimate"},
+   {"t":4,"play":"grow","gain":0.7},
+   {"t":4.66,"play":"swish","gain":0.4,"n":4,"gap":0.2,"rates":[1,1.1,1.2,1.3]},
+   {"t":5.42,"play":"bloom"},
+   {"t":6.2,"play":"bees","gain":0.5},
+   {"t":9.2,"play":"grow","gain":0.6}
+  ],
+  "hit": [
+   {"t":0.03,"play":"tear"},
+   {"t":0.03,"play":"v_hit"}
+  ],
+  "death": [
+   {"t":0.03,"play":"tear"},
+   {"t":2.4,"play":"wither","hit":false},
+   {"t":4.2,"play":"v_death"}
+  ],
+  "victory": [
+   {"t":0.45,"play":"jig","hit":false},
+   {"t":0.6,"play":"swish","gain":0.4,"hit":false},
+   {"t":1.4,"play":"swish","gain":0.4,"hit":false},
+   {"t":2.68,"play":"bloom","gain":0.8},
+   {"t":3.3,"play":"v_victory"}
+  ]
+ }
+}

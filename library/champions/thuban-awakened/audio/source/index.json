@@ -1,0 +1,19 @@
+{
+ "breath": { "generation": "Rhc5HvU8XyThJb7NZzq7", "model": "eleven_text_to_sound_v3", "seconds": 5, "credits": 8.33 },
+ "claw": { "generation": "fBVTBT9pt5jWoXAqYgaH", "model": "eleven_text_to_sound_v3", "seconds": 1.48, "credits": 2.5 },
+ "flap": { "generation": "hsUCnEEgkmY5DLhOshwj", "model": "eleven_text_to_sound_v3", "seconds": 3, "credits": 5 },
+ "growl": { "generation": "5p7xFyPas1Hfb8H7TuPA", "model": "eleven_text_to_sound_v3", "seconds": 3, "credits": 5 },
+ "rip": { "generation": "7l0vb4DFSPqclwjeG8tq", "model": "eleven_text_to_sound_v3", "seconds": 3, "credits": 5 },
+ "roar": { "generation": "XeREkHyXQmlerWcsfKzn", "model": "eleven_text_to_sound_v3", "seconds": 5, "credits": 8.33 },
+ "turn": { "generation": "nJulFvDPaMrMAyaKIJHS", "model": "eleven_text_to_sound_v3", "seconds": 5, "credits": 8.33 },
+ "v_ability1": { "generation": "rHfFdDeDPV5RXi0OqGxc", "model": "eleven_v4", "seconds": 1.36, "credits": 11 },
+ "v_ability2": { "generation": "xIiYNVYnDIM14BIPiNZc", "model": "eleven_v4", "seconds": 2.56, "credits": 16.5 },
+ "v_arrive": { "generation": "mY2jAFmI40Yf2TOnfcDc", "model": "eleven_v4", "seconds": 2.4, "credits": 23.5 },
+ "v_attack": { "generation": "2EERa5zyGtACdc58u8E3", "model": "eleven_v4", "seconds": 2.16, "credits": 8 },
+ "v_death": { "generation": "WPJbFnR1tL4B9CcvoWuK", "model": "eleven_v4", "seconds": 2.4, "credits": 19.5 },
+ "v_hit": { "generation": "FS2WBtBZsmTflcunsnHh", "model": "eleven_v4", "seconds": 2.48, "credits": 7.5 },
+ "v_transform": { "generation": "MxybaP5b0XSvxpVppRvk", "model": "eleven_v4", "seconds": 2.48, "credits": 16 },
+ "v_ultimate": { "generation": "F2SoZ6UUsB3xpT77dNcz", "model": "eleven_v4", "seconds": 1.76, "credits": 18.5 },
+ "v_victory": { "generation": "38yzQx6JPI3oGa14IoSA", "model": "eleven_v4", "seconds": 4.24, "credits": 22.5 },
+ "whistle": { "generation": "69XxvsPN23iFI1GadUIs", "model": "eleven_text_to_sound_v3", "seconds": 1.48, "credits": 2.5 }
+}

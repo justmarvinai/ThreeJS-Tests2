@@ -1,0 +1,113 @@
+{
+ "voice": {"name":"Obsidian","id":"QjEdRoRdZC2i3ncmFpNy","model":"eleven_v4","fx":"asplit[a][b];[b]asetrate=44100*0.75,aresample=44100,atempo=1.3333,volume=0.5[c];[a][c]amix=inputs=2:normalize=0,bass=g=3:f=120,aecho=0.9:0.6:18:0.25"},
+ "quote": "v_greet",
+ "lines": {
+  "greet": {"say":"[deep voice] [slowly] Noon was a debt. I am where it is kept.","source":"voice","cut":[0.1,4.85]},
+  "attack": {"say":"[growling] Burn.","source":"voice","cut":[5.12,7.2]},
+  "ability1": {"say":"[commanding] Every hour has come to judge you.","source":"voice","cut":[7.44,9.9]},
+  "ability2": {"say":"[whispers] Give me the light.","source":"voice","cut":[10.2,11.3]},
+  "ultimate": {"say":"[calm, cold] Look up. One last time.","source":"voice","cut":[11.76,14.35]},
+  "hit": {"say":"[pained grunt] Ngh!","source":"voice","cut":[14.54,15.1]},
+  "death": {"say":"[breathless] It was... worth it.","source":"voice","cut":[15.26,17.15]},
+  "victory": {"say":"[tired, satisfied] Still warm. Good.","source":"voice","cut":[17.55,19.6]}
+ },
+ "sounds": {
+  "hum": {"seconds":8,"prompt":"Deep furnace roar inside a metal chest, low steady rumble, soft crackling","loop":true,"level":-35},
+  "step": {"seconds":1,"prompt":"Single heavy armored boot stomp on stone, deep thud, short metal rattle","level":-27,"vary":0.07},
+  "rip": {"seconds":1.5,"prompt":"Huge iron greatsword ripped out of stone, gritty metallic scrape, short","level":-16},
+  "swing": {"seconds":2,"prompt":"Massive greatsword swing with roaring flame, deep fast whoosh","level":-16},
+  "slam": {"seconds":4,"prompt":"Colossal blade slams into the ground, deep explosive boom, stone debris falling","level":-12.5},
+  "blades": {"seconds":1.5,"prompt":"Rapid series of twelve heavy metal blades stabbing into stone, one after another, very fast","level":-18,"vary":0.04},
+  "inhale": {"seconds":2.5,"prompt":"Huge flames sucked inward into a hollow chest, reverse whoosh rising in pitch and loudness, sudden stop","hit":1.35,"level":-16},
+  "nova": {"seconds":4,"prompt":"Fire shockwave explosion, huge low boom, roaring flames rolling outward","level":-12.5},
+  "rise": {"seconds":6,"prompt":"Ominous low brass and male choir swell with sub bass drone, slowly rising tension","level":-20,"hit":2.6},
+  "fall": {"seconds":5,"prompt":"Gigantic cataclysmic explosion, extremely deep sub bass impact, long burning rumble tail","level":-12.5},
+  "clang": {"seconds":1,"prompt":"Dull heavy hammer blow on thick armor plate, short metallic clang","level":-18,"vary":0.04},
+  "crumble": {"seconds":4,"prompt":"Heavy plate armor collapsing piece by piece onto a stone floor, dull clatter, dying embers hiss","level":-16},
+  "ember": {"seconds":2.5,"prompt":"Flame ignites with a soft deep whoomp, then warm crackling fire very close, loud and clear","level":-20}
+ },
+ "clips": {
+  "idle": [
+   {"t":6.3,"play":"ember","gain":0.45}
+  ],
+  "walk": [
+   {"t":0.02,"play":"step"},
+   {"t":0.87,"play":"step"}
+  ],
+  "run": [
+   {"t":0.02,"play":"step","gain":1.1},
+   {"t":0.48,"play":"step","gain":1.1}
+  ],
+  "attack": [
+   {"t":0,"play":"v_attack"},
+   {"t":0.24,"play":"rip","gain":0.7},
+   {"t":1,"play":"swing","gain":0.9},
+   {"t":1.04,"play":"slam","gain":0.85},
+   {"t":1.6,"play":"clang","gain":0.35,"n":5,"gap":0.09,"rates":[0.9,1,1.1,1.2,1.3]},
+   {"t":2.46,"play":"clang","gain":0.9,"rate":0.75},
+   {"t":2.46,"play":"step","gain":1.2}
+  ],
+  "ability1": [
+   {"t":0.12,"play":"v_ability1"},
+   {"t":0.26,"play":"rip","gain":0.7},
+   {"t":0.76,"play":"clang","gain":0.3,"n":12,"gap":0.05,"rates":[0.9,0.94,0.98,1.02,1.06,1.1,1.14,1.18,1.22,1.26,1.3,1.34]},
+   {"t":1.95,"play":"swing","gain":0.8,"rate":0.8},
+   {"t":2.62,"play":"slam"},
+   {"t":2.78,"play":"blades","gain":0.55,"n":12,"gap":0.0745,"rates":[1,0.92,1.08,0.96,1.12,0.9]},
+   {"t":4.3,"play":"ember","gain":0.6},
+   {"t":4.55,"play":"clang","gain":0.3,"n":11,"gap":0.05,"rates":[1.3,1.24,1.18,1.12,1.06,1,0.95,0.9]},
+   {"t":5.06,"play":"clang","gain":0.8,"rate":0.75}
+  ],
+  "ability2": [
+   {"t":0.02,"play":"v_ability2"},
+   {"t":0.84,"play":"rip","gain":0.9,"rate":0.7},
+   {"t":2.96,"play":"inhale","rate":0.75},
+   {"t":2.98,"play":"clang","gain":0.9,"rate":0.7},
+   {"t":3.42,"play":"nova"},
+   {"t":4.5,"play":"ember","gain":0.6}
+  ],
+  "ultimate": [
+   {"t":1.42,"play":"ember"},
+   {"t":1.6,"play":"v_ultimate"},
+   {"t":3.3,"play":"swing","gain":0.9,"rate":0.85},
+   {"t":4.34,"play":"nova","gain":0.5,"rate":0.8},
+   {"t":7.1,"play":"rise"},
+   {"t":7.12,"play":"swing","gain":0.9,"rate":0.75},
+   {"t":7.72,"play":"fall"},
+   {"t":7.72,"play":"slam","gain":0.7},
+   {"t":10.12,"play":"inhale","gain":0.7,"rate":1.2},
+   {"t":10.14,"play":"clang","rate":0.65},
+   {"t":10.3,"play":"ember","gain":0.7},
+   {"t":10.78,"play":"clang","gain":0.8,"rate":0.8},
+   {"t":10.78,"play":"step","gain":1.2}
+  ],
+  "hit": [
+   {"t":0.02,"play":"v_hit"},
+   {"t":0.03,"play":"clang","gain":1.1}
+  ],
+  "death": [
+   {"t":0.05,"play":"nova","gain":0.4,"hit":false,"dur":1.2},
+   {"t":1.76,"play":"crumble","gain":0.9},
+   {"t":1.96,"play":"clang","gain":0.5,"rate":1},
+   {"t":2.1,"play":"clang","gain":0.5,"rate":0.9},
+   {"t":2.22,"play":"clang","gain":0.5,"rate":1.1},
+   {"t":2.42,"play":"clang","gain":0.5,"rate":0.85},
+   {"t":2.67,"play":"clang","gain":0.5,"rate":1.05},
+   {"t":2.87,"play":"clang","gain":0.5,"rate":0.95},
+   {"t":2.99,"play":"clang","gain":0.5,"rate":1.15},
+   {"t":3.19,"play":"clang","gain":0.5,"rate":1},
+   {"t":3.45,"play":"clang","gain":0.5,"rate":0.9},
+   {"t":3.68,"play":"clang","gain":0.5,"rate":1.1},
+   {"t":3.88,"play":"clang","gain":0.5,"rate":0.85},
+   {"t":4.15,"play":"v_death"},
+   {"t":5.09,"play":"clang","gain":0.5,"rate":0.65}
+  ],
+  "victory": [
+   {"t":0.26,"play":"rip","gain":0.6},
+   {"t":0.9,"play":"ember","gain":0.7},
+   {"t":2.6,"play":"slam","gain":0.65},
+   {"t":2.7,"play":"nova","gain":0.35},
+   {"t":3.3,"play":"v_victory"}
+  ]
+ }
+}

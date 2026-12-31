@@ -1,0 +1,130 @@
+{
+ "voice": {"name":"Tessa, Wise Leader","id":"USEQXnsXRJlw2k9LUzG4","model":"eleven_v4","fx":"aecho=0.9:0.5:60|110:0.18|0.1"},
+ "quote": "v_arrive",
+ "lines": {
+  "arrive": {"say":"[calm] [distant] I never moved. Everything else did."},
+  "attack": {"say":"[coldly] Here is north."},
+  "ability1": {"say":"[slowly] One night. All of it. Now."},
+  "ability2": {"say":"[softly] Under here, it is still night."},
+  "ultimate": {"say":"[calm] Five stars. You KNOW what they draw."},
+  "transform": {"say":"[darkly] I have held still long enough."},
+  "hit": {"say":"[sharp gasp] Hah!"},
+  "death": {"say":"[faint] [whispers] And now... who holds it up?"},
+  "victory": {"say":"[serene] And so, it turns."}
+ },
+ "sounds": {
+  "space": {"seconds":8,"prompt":"Vast slow cosmic drone, deep space, faint singing glass harmonics","loop":true,"level":-35},
+  "step": {"seconds":1.5,"prompt":"Porcelain heel step on stone, clean, hard, small echo","level":-31,"vary":0.07},
+  "thrust": {"seconds":1.5,"prompt":"Needle sharp spear thrust, ultra fast metallic whoosh with piercing high ring","level":-16},
+  "pierce": {"seconds":1.5,"prompt":"Thin beam of light piercing stone, sharp crack, bright ring","level":-16},
+  "pin": {"seconds":1.5,"prompt":"Huge metal spike driven into solid rock, hard clank with deep thud","level":-16},
+  "star": {"seconds":1.5,"prompt":"Single bright crystal ping, pure tone with long shimmer","level":-18},
+  "chip": {"seconds":1.5,"prompt":"Porcelain plate cracked by a blow, hard sharp snap","level":-18,"vary":0.04},
+  "wings": {"seconds":3,"prompt":"Enormous wings unfolding, heavy fabric rush, clattering porcelain plates","level":-20,"hit":0.15},
+  "bite": {"seconds":3,"prompt":"Monstrous jaws snapping shut, crushing, massive","level":-12.5},
+  "dome": {"seconds":3,"prompt":"Heavy magical dome closing overhead, deep hush, low hum","level":-16},
+  "trails": {"seconds":5,"prompt":"Fast whirring spin accelerating, rapid ticking, rushing air, time lapse","level":-16},
+  "wyrm": {"seconds":5,"prompt":"Ethereal dragon roar made of glass and choir, huge, echoing","level":-12.5},
+  "ascend": {"seconds":5,"prompt":"Choir and deep strings rising cluster, cosmic tension, accelerating, sudden stop","level":-16,"hit":3.1},
+  "burst": {"seconds":5,"prompt":"Cosmic explosion, short implosion then enormous deep boom, crystal shards","level":-12.5},
+  "fade": {"seconds":5,"prompt":"Glass bells going out one after another, descending tones, dark","level":-19},
+  "vesper": {"seconds":5,"prompt":"Majestic solemn choir chord with bells, resolving","level":-19}
+ },
+ "clips": {
+  "idle": [
+   {"t":8.1,"play":"star","gain":0.5}
+  ],
+  "walk": [
+   {"t":0.02,"play":"step"},
+   {"t":0.97,"play":"step"}
+  ],
+  "run": [
+   {"t":0.02,"play":"step","gain":1.1},
+   {"t":0.5,"play":"step","gain":1.1}
+  ],
+  "arrive": [
+   {"t":0.56,"play":"pierce"},
+   {"t":0.58,"play":"burst","gain":0.5},
+   {"t":1.06,"play":"star"},
+   {"t":1.38,"play":"pin"},
+   {"t":1.55,"play":"v_arrive"}
+  ],
+  "attack": [
+   {"t":0.08,"play":"v_attack"},
+   {"t":0.72,"play":"thrust","gain":0.8},
+   {"t":0.76,"play":"pierce","gain":0.6},
+   {"t":1.06,"play":"thrust","gain":0.8,"rate":1.08},
+   {"t":1.1,"play":"pierce","gain":0.6,"rate":1.1},
+   {"t":1.57,"play":"thrust","gain":1.1,"rate":0.85},
+   {"t":1.6,"play":"pierce","rate":0.8},
+   {"t":1.62,"play":"burst","gain":0.45},
+   {"t":2.76,"play":"pin","gain":0.7}
+  ],
+  "ability1": [
+   {"t":0.72,"play":"pin"},
+   {"t":0.9,"play":"v_ability1"},
+   {"t":1.86,"play":"trails","hit":false},
+   {"t":2.5,"play":"pierce","gain":0.35,"rate":1},
+   {"t":2.74,"play":"pierce","gain":0.35,"rate":1.06},
+   {"t":2.96,"play":"pierce","gain":0.35,"rate":1.12},
+   {"t":3.16,"play":"pierce","gain":0.35,"rate":1.19},
+   {"t":3.34,"play":"pierce","gain":0.35,"rate":1.26},
+   {"t":3.5,"play":"pierce","gain":0.35,"rate":1.33},
+   {"t":3.66,"play":"pierce","gain":0.35,"rate":1.41},
+   {"t":3.8,"play":"pierce","gain":0.35,"rate":1.5},
+   {"t":3.94,"play":"pierce","gain":0.35,"rate":1.59},
+   {"t":4.2,"play":"burst","gain":0.9},
+   {"t":5.5,"play":"pin","gain":0.7}
+  ],
+  "ability2": [
+   {"t":0.98,"play":"wings"},
+   {"t":0.98,"play":"dome"},
+   {"t":1.15,"play":"v_ability2"},
+   {"t":1.7,"play":"star","gain":0.55,"rate":1},
+   {"t":2.05,"play":"star","gain":0.55,"rate":1.122},
+   {"t":2.4,"play":"star","gain":0.55,"rate":0.891},
+   {"t":2.75,"play":"star","gain":0.55,"rate":1.26},
+   {"t":3.94,"play":"pin","gain":0.5}
+  ],
+  "ultimate": [
+   {"t":0.95,"play":"pin","gain":0.5,"rate":1},
+   {"t":1.35,"play":"pin","gain":0.5,"rate":1.04},
+   {"t":1.75,"play":"pin","gain":0.5,"rate":1.08},
+   {"t":2.15,"play":"pin","gain":0.5,"rate":1.12},
+   {"t":2.55,"play":"pin","gain":0.5,"rate":1.16},
+   {"t":0.97,"play":"star","gain":0.7,"rate":0.749},
+   {"t":1.37,"play":"star","gain":0.7,"rate":0.841},
+   {"t":1.77,"play":"star","gain":0.7,"rate":1},
+   {"t":2.17,"play":"star","gain":0.7,"rate":1.122},
+   {"t":2.57,"play":"star","gain":0.7,"rate":1.335},
+   {"t":2.7,"play":"v_ultimate"},
+   {"t":3.5,"play":"wyrm"},
+   {"t":5.96,"play":"bite"},
+   {"t":5.98,"play":"burst","gain":0.8},
+   {"t":7.8,"play":"star","gain":0.6},
+   {"t":7.8,"play":"pin","gain":0.4}
+  ],
+  "transform": [
+   {"t":0.6,"play":"pin","gain":0.7},
+   {"t":0.85,"play":"v_transform"},
+   {"t":1.3,"play":"star","gain":0.7},
+   {"t":2.1,"play":"wings"},
+   {"t":4.5,"play":"ascend"}
+  ],
+  "hit": [
+   {"t":0.06,"play":"chip"},
+   {"t":0.02,"play":"v_hit"}
+  ],
+  "death": [
+   {"t":1.5,"play":"chip","gain":0.9,"rate":0.7},
+   {"t":1.5,"play":"fade","hit":false},
+   {"t":2.2,"play":"v_death"}
+  ],
+  "victory": [
+   {"t":0.68,"play":"pin","gain":0.7},
+   {"t":2.4,"play":"burst","gain":0.35},
+   {"t":2.4,"play":"vesper","hit":false},
+   {"t":2.8,"play":"v_victory"}
+  ]
+ }
+}

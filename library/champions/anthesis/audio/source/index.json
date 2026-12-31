@@ -1,0 +1,23 @@
+{
+ "bees": { "generation": "6powJpUzrajUKNWgnWzi", "model": "eleven_text_to_sound_v3", "seconds": 3, "credits": 5 },
+ "bloom": { "generation": "9ILwsg67pXrKdx6qLGkd", "model": "eleven_text_to_sound_v3", "seconds": 3, "credits": 5 },
+ "fold": { "generation": "44bGTZt3EVjyWbRtC2ca", "model": "eleven_text_to_sound_v3", "seconds": 1.48, "credits": 2.5 },
+ "grow": { "generation": "bEVNYZsX9W1mhcMKenNZ", "model": "eleven_text_to_sound_v3", "seconds": 3, "credits": 5 },
+ "jig": { "generation": "3t77WwMF0uOFVDZPPwdk", "model": "eleven_text_to_sound_v3", "seconds": 5, "credits": 8.33 },
+ "meadow": { "generation": "72ttWicVOBFwPZxmzMUZ", "model": "eleven_text_to_sound_v3", "seconds": 8, "credits": 13.33 },
+ "snip": { "generation": "GaH1gNQuqirNpFiIMoTz", "model": "eleven_text_to_sound_v3", "seconds": 1.48, "credits": 2.5 },
+ "spring": { "generation": "m3FI7ZRjKO0jVlxYBImg", "model": "eleven_text_to_sound_v3", "seconds": 5, "credits": 8.33 },
+ "step": { "generation": "C5B9bcHSo3G1DsIB4147", "model": "eleven_text_to_sound_v3", "seconds": 1.48, "credits": 2.5 },
+ "stomp": { "generation": "JDUNiX9lQYIFXljEc3qW", "model": "eleven_text_to_sound_v3", "seconds": 1.48, "credits": 2.5 },
+ "swish": { "generation": "mzXeeAFRqHxQAclwCoVF", "model": "eleven_text_to_sound_v3", "seconds": 1.48, "credits": 2.5 },
+ "tear": { "generation": "ZjkfoiTUHbKmjhREsD2f", "model": "eleven_text_to_sound_v3", "seconds": 1.48, "credits": 2.5 },
+ "v_ability1": { "generation": "bNFQa5TA6uCc5nyq48ZV", "model": "eleven_v4", "seconds": 1.12, "credits": 10.5 },
+ "v_ability2": { "generation": "N53RXFa4F3nG4ymGZZfF", "model": "eleven_v4", "seconds": 3.2, "credits": 20 },
+ "v_attack": { "generation": "WOSxID3pGXxw7KZXN375", "model": "eleven_v4", "seconds": 1.36, "credits": 7.5 },
+ "v_death": { "generation": "UmNxS5JG6uueSclpjhyk", "model": "eleven_v4", "seconds": 3.2, "credits": 27 },
+ "v_greet": { "generation": "C6CbbmKyER9XPoKoAVH9", "model": "eleven_v4", "seconds": 3.36, "credits": 26.5 },
+ "v_hit": { "generation": "OFwGhAfCge3jAbGS5CMy", "model": "eleven_v4", "seconds": 1.76, "credits": 5.5 },
+ "v_ultimate": { "generation": "M13BemmocHcMwYe3wWf4", "model": "eleven_v4", "seconds": 3.04, "credits": 25 },
+ "v_victory": { "generation": "Nh8Z4lVU3R9OyyyBD76K", "model": "eleven_v4", "seconds": 3.12, "credits": 20 },
+ "wither": { "generation": "fkrwDTryAtLxFWqzylOW", "model": "eleven_text_to_sound_v3", "seconds": 5, "credits": 8.33 }
+}

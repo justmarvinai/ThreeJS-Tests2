@@ -1,0 +1,21 @@
+{
+  "about": "Every ElevenLabs credit this project has spent. The cap is the user's order of 2026-12-31 and holds for all champions, now and later. Book before generating: node tools/pipeline/credits.mjs book <id> <credits> \"<what>\"",
+  "cap": 10000,
+  "spent": [
+    { "date": "2026-12-31", "id": "vorhelion", "credits": 144, "what": "voice, 8 lines" },
+    { "date": "2026-12-31", "id": "vorhelion", "credits": 70, "what": "13 sounds, 42.5 s" },
+    { "date": "2026-12-31", "id": "perigee", "credits": 162, "what": "voice, 8 lines" },
+    { "date": "2026-12-31", "id": "ostiary", "credits": 139, "what": "voice, 8 lines" },
+    { "date": "2026-12-31", "id": "anthesis", "credits": 142, "what": "voice, 8 lines" },
+    { "date": "2026-12-31", "id": "thuban", "credits": 160, "what": "voice, 9 lines" },
+    { "date": "2026-12-31", "id": "thuban-awakened", "credits": 143, "what": "voice, 9 lines" },
+    { "date": "2026-12-31", "id": "perigee", "credits": 77, "what": "13 sounds, 46 s" },
+    { "date": "2026-12-31", "id": "diapason", "credits": 90, "what": "16 sounds, 54 s" },
+    { "date": "2026-12-31", "id": "ostiary", "credits": 74, "what": "14 sounds, 44 s" },
+    { "date": "2026-12-31", "id": "anthesis", "credits": 69, "what": "13 sounds, 41 s" },
+    { "date": "2026-12-31", "id": "thuban", "credits": 94, "what": "16 sounds, 56 s" },
+    { "date": "2026-12-31", "id": "thuban-awakened", "credits": 45, "what": "8 sounds, 27 s" },
+    { "date": "2026-12-31", "id": "vorhelion", "credits": 5, "what": "ember again, 2.5 s" },
+    { "date": "2026-12-31", "id": "site", "credits": 12, "what": "2 sounds for the entrance of a Mythic, 7 s" }
+  ]
+}

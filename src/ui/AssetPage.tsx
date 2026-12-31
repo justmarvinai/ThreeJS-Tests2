@@ -22,7 +22,7 @@ export default function AssetPage({ lib, category, id }: { lib: Library; categor
     v.init(lib.kit).then(() => ok && setViewer(v), e => ok && setErr(String(e.message ?? e))); (window as any).__viewer = v; return () => { ok = false; off(); v.dispose(); };
   }, [lib, known]);
   useEffect(() => {
-    if (!card) return; let ok = true; document.title = `${card.name}, Champion Library`; if ((window as any).__viewer?.current !== card.id) { setD(null); setLoad(0); setErr(''); setView('full'); setAct(grand ? 'count' : 'over'); } /* else the champion has just changed into this form and is already on the stage */ warm(root0!, lib); loadDetail(card).then(x => ok && setD(x), e => ok && setErr(String(e.message ?? e))); return () => { ok = false; };
+    if (!card) return; let ok = true; document.title = `${card.name}, Champion Library`; if ((window as any).__viewer?.current !== card.id) { setD(null); setLoad(0); setErr(''); setView('full'); setAct(grand ? 'count' : 'over'); if (grand) (window as any).__viewer?.sound.page(lib.sounds); } /* else the champion has just changed into this form and is already on the stage */ warm(root0!, lib); loadDetail(card).then(x => ok && setD(x), e => ok && setErr(String(e.message ?? e))); return () => { ok = false; };
   }, [card, lib]);
   useEffect(() => viewer?.on('form', f => go(`/${category}/${f}`, { replace: true })), [viewer, category]); // eslint-disable-line
   useEffect(() => {
@@ -44,17 +44,17 @@ export default function AssetPage({ lib, category, id }: { lib: Library; categor
     if (!viewer || !d) return; const h = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test((e.target as HTMLElement).tagName) && (e.target as HTMLInputElement).type !== 'range') return;
       const n = +e.key; const hit = d.clips[n - 1]; if (n >= 1 && hit) return play(hit.name); if (e.key === ' ' && (e.target as HTMLElement).tagName !== 'BUTTON') { e.preventDefault(); return viewer.toggle(); }
-      if (e.key === 'h' || (e.key === 'Escape' && bare)) return setBare(b => e.key === 'h' && !b); if (e.key === 'l') viewer.set({ loop: !viewer.state.loop }); if (e.key === 'r') viewer.set({ spin: !viewer.state.spin }); if (e.key === 'f' && twin) become(twin.id);
+      if (e.key === 'h' || (e.key === 'Escape' && bare)) return setBare(b => e.key === 'h' && !b); if (e.key === 'l') viewer.set({ loop: !viewer.state.loop }); if (e.key === 'm' && d.audio) viewer.set({ sound: !viewer.state.sound }); if (e.key === 'r') viewer.set({ spin: !viewer.state.spin }); if (e.key === 'f' && twin) become(twin.id);
     }; addEventListener('keydown', h); return () => removeEventListener('keydown', h);
   }, [viewer, d, bare, play]); // eslint-disable-line
 
   if (!card) return <main className="notice"><p>There is no {tax.categories[category]?.singular?.toLowerCase() ?? 'asset'} called “{id}”.</p><Link className="btn" href="/">Open the library</Link></main>;
   const rar = tax.rarities[card.rarity], fac = card.faction ? tax.factions[card.faction] : null, ready = s?.ready && load === 1, stage = lib.stages.find(x => x.id === s?.stage);
-  const toggle = (k: 'vfx' | 'spin' | 'cinematic' | 'loop', icon: string, label: string) => <button className="tool" aria-pressed={!!s?.[k]} title={label} aria-label={label} onClick={() => viewer?.set({ [k]: !s?.[k] })}><Pix name={icon} /></button>;
+  const toggle = (k: 'sound' | 'vfx' | 'spin' | 'cinematic' | 'loop', icon: string, label: string) => <button className="tool" aria-pressed={!!s?.[k]} title={label} aria-label={label} onClick={() => viewer?.set({ [k]: !s?.[k] })}><Pix name={icon} /></button>;
 
   return (
     <div className={`asset${d && !clips.length ? ' still' : ''}${bare ? ' bare' : ''}${ready ? ' ready' : ''}${grand ? ' grand' : ''}${act === 'over' ? '' : ' heralded'}`} ref={root} style={{ '--rarity': rar.color, '--faction': fac?.color ?? rar.color, ...foilVars(rar) } as CSSProperties}>
-      {grand && !err && <Herald card={card} rar={rar} load={load} act={act} onSkip={() => skip.current()} />}
+      {grand && !err && <Herald card={card} rar={rar} load={load} act={act} onSkip={() => skip.current()} onSound={(n, r) => (window as any).__viewer?.sound.chime(n, r)} />}
       <div className="stage"><canvas ref={canvas} aria-label={`${card.name} in 3D. Drag to turn, scroll to zoom.`} />
         {!ready && !err && !grand && <div className="loading">{card.portrait && <img src={card.portrait} alt="" />}<p>Waking {card.name}</p><span className={`meter${load >= 1 ? ' busy' : ''}`}><i style={{ transform: `scaleX(${.08 + load * .92})` }} /></span></div>}
         {err && <div className="loading"><p>{err}</p><button className="btn" onClick={() => location.reload()}>Reload</button></div>}
@@ -71,7 +71,7 @@ export default function AssetPage({ lib, category, id }: { lib: Library; categor
         {forms.length > 1 && <div className={`switch${s?.clip === 'transform' ? ' busy' : ''}`} role="group" aria-label="Form">{forms.map(f => <button key={f.id} aria-pressed={f.id === id} title={f.id === id ? undefined : `Transform (F)`} onClick={() => f.id !== id && become(f.id)}>{f.portrait && <img src={f.portrait} alt="" />}<span>{f.label}</span></button>)}</div>}
         <div className="tabs" role="tablist">{(['story', 'stats', 'making'] as Tab[]).filter(t => d && (t === 'story' || (t === 'stats' ? d.stats : d.design))).map(t => <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}</div>
         {d && <div className="tab" role="tabpanel">
-          {tab === 'story' && <>{d.quote && <blockquote>{d.quote}</blockquote>}{(d.lore ?? [d.tagline]).map(p => <p key={p}>{p}</p>)}</>}
+          {tab === 'story' && <>{d.quote && <blockquote>{d.quote}{d.audio?.quote && <button className="say" title="Hear it" aria-label="Hear the quote" onClick={() => { if (!s?.sound) viewer?.set({ sound: true }); viewer?.sound.say(); }}><Pix name="sound" size={15} /></button>}</blockquote>}{(d.lore ?? [d.tagline]).map(p => <p key={p}>{p}</p>)}</>}
           {tab === 'stats' && d.stats && <dl className="stats">{Object.entries(d.stats).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v.toLocaleString('en')}{/crit/i.test(k) ? '%' : ''}</dd></div>)}</dl>}
           {tab === 'making' && d.design && <><p>{tax.styles[d.style].label}. {d.design.proportions}</p><ul className="swatches">{d.design.palette.map(p => <li key={p.hex} title={p.hex}><i className="step" style={{ background: p.hex }} />{p.name}</li>)}</ul><ul className="tech">{d.design.techniques.map(t => <li key={t}>{t}</li>)}</ul>
             <dl className="stats small">{[['Triangles', d.buildStats.triangles], ['Cubes', d.buildStats.cubes], ['Bones', d.buildStats.bones], ['Texture', d.buildStats.texture], ['Download', `${Math.round(+d.buildStats.bytes / 1024)} KB`], ['Drawn with', viewer?.backend]].map(([k, v]) => <div key={k as string}><dt>{k}</dt><dd>{typeof v === 'number' ? v.toLocaleString('en') : v}</dd></div>)}</dl></>}
@@ -87,7 +87,7 @@ export default function AssetPage({ lib, category, id }: { lib: Library; categor
         {!!clips.length && d && viewer && s && <Timeline viewer={viewer} detail={d} state={s} onPlay={play} />}
         <div className="tools">
           <div className="group" role="group" aria-label="View">{[['full', 'full', 'Full body'], ['close', 'close_up', 'Portrait'], ['back', 'back_view', 'Back']].map(([k, ic, l]) => <button key={k} className="tool" aria-pressed={view === k} title={l} aria-label={l} onClick={() => frame(k)}><Pix name={ic} /></button>)}</div>
-          <div className="group">{toggle('vfx', 'fx', 'Effects')}{toggle('cinematic', 'camera', 'Ability camera')}{toggle('spin', 'spin', 'Turntable (R)')}{toggle('loop', 'loop', 'Repeat (L)')}</div>
+          <div className="group">{toggle('vfx', 'fx', 'Effects')}{toggle('cinematic', 'camera', 'Ability camera')}{toggle('spin', 'spin', 'Turntable (R)')}{toggle('loop', 'loop', 'Repeat (L)')}{d?.audio && toggle('sound', s?.sound ? 'sound' : 'mute', 'Sound (M)')}</div>
           <div className="group"><span className="qual"><button className="tool wide" aria-expanded={menu} onClick={() => setMenu(!menu)} title="Render quality">{s ? s.quality[0].toUpperCase() + s.quality.slice(1) : 'Quality'}</button>{menu && <span className="qmenu">{(['high', 'medium', 'low'] as Quality[]).map(q => <button key={q} aria-pressed={s?.quality === q} onClick={() => { viewer?.set({ quality: q }); setMenu(false); }}>{q[0].toUpperCase() + q.slice(1)}</button>)}</span>}</span><button className="tool" title="Hide interface (H)" aria-label="Hide interface" onClick={() => setBare(true)}><Pix name="hide" /></button></div>
         </div>
       </footer>

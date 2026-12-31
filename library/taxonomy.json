@@ -12,8 +12,8 @@
     "uncommon": { "label": "Uncommon", "rank": 2, "cubes": [90, 150], "maxHeight": 3.2, "color": "#7fb069", "abilities": [1, 1], "passives": 0 },
     "rare": { "label": "Rare", "rank": 3, "cubes": [140, 200], "maxHeight": 3.8, "color": "#5b9bd5", "abilities": [2, 2], "passives": 0 },
     "epic": { "label": "Epic", "rank": 4, "cubes": [240, 450], "color": "#b06adf", "abilities": [2, 3], "passives": 0 },
-    "legendary": { "label": "Legendary", "rank": 5, "cubes": [450, 650], "color": "#f2b23e", "abilities": [3, 3], "passives": 1 },
-    "mythic": { "label": "Mythic", "rank": 6, "cubes": [600, 900], "color": "#ff4a5e", "foil": ["#ff3d57", "#ff9a5c", "#fff0cf", "#b9a2ff", "#5f86ff"], "abilities": [3, 3], "passives": 0, "forms": 2 }
+    "legendary": { "label": "Legendary", "rank": 5, "cubes": [450, 650], "color": "#f2b23e", "abilities": [3, 3], "passives": 1, "audio": 450 },
+    "mythic": { "label": "Mythic", "rank": 6, "cubes": [600, 900], "color": "#ff4a5e", "foil": ["#ff3d57", "#ff9a5c", "#fff0cf", "#b9a2ff", "#5f86ff"], "abilities": [3, 3], "passives": 0, "forms": 2, "audio": 900 }
   },
   "maxCreatures": 3,
   "roles": {

@@ -13,8 +13,11 @@ export type Ability = { name: string; clip?: string; kind: string; icon?: string
 export type Shot = { clip?: string; t?: number; az?: number; el?: number; dist?: number; y?: number; x?: number; fov?: number; stage?: string };
 export type VfxEvent = { t: number; type: string; dur?: number; bone?: string; [k: string]: any };
 export type VfxData = { always?: VfxEvent[]; clips: Record<string, VfxEvent[]> };
+/** `hit`: the moment inside the recording that belongs to `t`, its impact. `false` starts the recording at `t` instead. `dur` ends it early, `rate` changes speed and pitch */
+export type SoundEvent = { t: number; play: string; gain?: number; rate?: number; dur?: number; hit?: false };
+export type AudioData = { files: Record<string, { url: string; dur: number; hit: number; loop?: boolean; voice?: boolean; /** every time a little different, for steps */ vary?: number }>; clips: Record<string, SoundEvent[]>; /** the recording that belongs to the quote */ quote?: string };
 export type AssetDetail = Omit<AssetCard, 'detail'> & {
-  model: string; vfx: VfxData | null; stage?: string; lore?: string[]; quote?: string; abilities?: Ability[]; stats?: Record<string, number>;
+  model: string; vfx: VfxData | null; /** only the highest rarities have a voice */ audio?: AudioData; stage?: string; lore?: string[]; quote?: string; abilities?: Ability[]; stats?: Record<string, number>;
   labels?: Record<string, string>; views?: Record<string, Shot>; render?: { emissiveStrength?: number; /** colours of the sky inside a body, see viewer/firmament.ts */ sky?: { deep?: string; arm?: string; core?: string; star?: string; gain?: number } };
   design?: { palette: { name: string; hex: string }[]; proportions: string; techniques: string[]; feedback?: { date: string; note: string }[] };
   buildStats: Record<string, number | string>; clips: { name: string; duration: number }[];
@@ -32,7 +35,7 @@ export type StageDef = {
   set: { piece: string; pos: [number, number]; rot?: number; scale?: number }[];
   motes: { count: number; colors: string[]; size: [number, number]; rise: number; glow: number } | null;
 };
-export type Library = { taxonomy: Taxonomy; assets: AssetCard[]; stages: StageDef[]; kit: string };
+export type Library = { taxonomy: Taxonomy; assets: AssetCard[]; stages: StageDef[]; kit: string; /** sounds of the page itself */ sounds?: AudioData };
 
 let library: Promise<Library> | null = null;
 const get = async <T,>(url: string): Promise<T> => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); };

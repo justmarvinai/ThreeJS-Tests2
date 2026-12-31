@@ -1,0 +1,7 @@
+{
+ "about": "Sounds of the page itself, used only where a Mythic appears: `cell` for each light of the count, `call` when the name is called.",
+ "sounds": {
+  "cell": { "seconds": 1, "prompt": "Single soft crystal chime note, clean, pure, short decay", "level": -24 },
+  "call": { "seconds": 6, "prompt": "Epic reveal hit, enormous deep bronze bell struck together with low brass and sub bass drop, long shimmering glass tail, vast hall" }
+ }
+}

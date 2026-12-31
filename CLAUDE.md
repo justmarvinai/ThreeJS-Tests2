@@ -25,6 +25,7 @@ Before building or changing an asset also read `docs/PIPELINE.md`.
 - Champions look humanoid: two legs, two arms, head, shoulders, waist. The three creatures in the pool (Carronade, Paddock, Withy) stay, no new ones (`design.body: "creature"`, counted by `asset:check`).
 - Commons, uncommons and rares stay simple: cube and height budgets are in `library/taxonomy.json`, the reasons under "Rarity ladder" in the style guide.
 - Every champion needs: idle, walk, run, attack, its abilities, hit, death, victory. A Mythic is two complete forms in two folders (`formOf`), each with a basic attack, 3 abilities and a Transform, plus the clips transform and arrive (`docs/PIPELINE.md`, Two forms).
+- Every legendary and mythic gets a voice and sounds from the ElevenLabs MCP, nobody else does. Never more than 10,000 credits for the whole project, ever: book in `library/audio-credits.json` with `tools/pipeline/credits.mjs` before generating (`docs/PIPELINE.md`, Audio). Never delete `audio/source/`.
 - Adding an asset must not need changes in `/src`. If it does, improve the site so the next asset will not.
 - Before showing the user anything, look at it: several angles in Blockbench, then on the site during every clip (`tools/pipeline/shots.mjs`), front, side and back, with and without effects. Fix clipping, pivots, texture errors, weak silhouettes and flat light first. If it is merely okay, keep going.
 - The site must not heat up the user's PC: at most 4 ms of graphics time per frame, 60 fps, less when idle (`docs/PIPELINE.md`, Performance). Measure after every change to the viewer.
@@ -38,6 +39,7 @@ npm run dev                                   site on http://localhost:5180, rel
 npm run asset:new -- champions <id> "<Name>"  scaffold an asset
 npm run asset:build -- <id>                   raw Blockbench export -> game-ready GLB
 npm run asset:portrait -- <id>                card and banner art (dev server must be running)
+npm run asset:audio -- <id>                   recordings -> levelled sounds for the site (legendary, mythic)
 npm run asset:check                           validate all metadata, clips and effects
 npm run build                                 library + typecheck + production build
 ```

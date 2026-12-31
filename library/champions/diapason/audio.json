@@ -1,0 +1,85 @@
+{
+ "voice": {"name":"none","about":"Holds their breath since the tide came in, and never says a word. The organ speaks instead."},
+ "quote": "greet",
+ "sounds": {
+  "deep": {"seconds":8,"prompt":"Muffled underwater rumble inside a flooded cathedral, slow bubbles, distant low organ pipe","loop":true,"level":-35,"cut":[3.1,8]},
+  "step": {"seconds":1.5,"prompt":"Heavy diver boot step under water, dull thud with small bubbles","level":-24,"vary":0.07},
+  "fork": {"seconds":1.5,"prompt":"Large tuning fork struck once, pure clear metallic ring","level":-16},
+  "pipe": {"seconds":1.5,"prompt":"Single short low organ pipe note, breathy attack, resonant","level":-18},
+  "grunt": {"seconds":1.5,"prompt":"Muffled grunt with closed mouth, holding breath, short","level":-18,"vary":0.04},
+  "pop": {"seconds":1.5,"prompt":"Glass resonating and bursting from a sonic pulse, short","level":-16},
+  "bubbles": {"seconds":1.5,"prompt":"A few large air bubbles rising underwater","level":-20},
+  "swirl": {"seconds":3,"prompt":"Whirlpool, rushing underwater current swirling around","level":-16},
+  "splash": {"seconds":3,"prompt":"Huge column of water crashing down, heavy splash","level":-16},
+  "gasp": {"seconds":3,"prompt":"Very long deep breath in through the mouth, air rushing into giant organ bellows","level":-20},
+  "greet": {"seconds":3,"prompt":"Soft low pipe organ chord swelling, mysterious, calm","level":-19},
+  "chord": {"seconds":5,"prompt":"Full pipe organ playing one enormous major chord, cathedral reverb, powerful","level":-16},
+  "choir": {"seconds":5,"prompt":"Massive mixed choir singing one long open vowel chord, fortissimo, with pipe organ, cathedral","level":-12.5},
+  "wave": {"seconds":5,"prompt":"Gigantic tidal wave roaring and crashing, deep water thunder","level":-16},
+  "wheeze": {"seconds":5,"prompt":"Pipe organ running out of air, notes sagging down in pitch, wheezing, dying","level":-20},
+  "fanfare": {"seconds":5,"prompt":"Short joyful pipe organ fanfare, bright, cathedral","level":-19}
+ },
+ "clips": {
+  "idle": [
+   {"t":5.1,"play":"bubbles","gain":0.8}
+  ],
+  "walk": [
+   {"t":0.04,"play":"step"},
+   {"t":1.24,"play":"step"}
+  ],
+  "run": [
+   {"t":0.3,"play":"swirl","gain":0.35,"rate":1.4,"dur":0.5},
+   {"t":1.1,"play":"swirl","gain":0.35,"rate":1.5,"dur":0.5}
+  ],
+  "attack": [
+   {"t":0.62,"play":"fork"},
+   {"t":0.62,"play":"pipe","gain":0.6,"rate":0.5},
+   {"t":1.12,"play":"fork","gain":0.7,"rate":1.5},
+   {"t":1.48,"play":"pop"},
+   {"t":1.48,"play":"pipe","gain":0.6,"rate":0.75}
+  ],
+  "ability1": [
+   {"t":1,"play":"swirl","gain":0.35},
+   {"t":1.32,"play":"pipe","gain":0.34,"dur":0.12,"n":16,"gap":0.1,"rates":[0.5,0.561,0.63,0.667,0.749,0.841,0.944,1,1.122,1.26,1.335,1.498,1.682,1.888,2,2.245]},
+   {"t":3,"play":"chord"},
+   {"t":3.02,"play":"choir","gain":0.9}
+  ],
+  "ability2": [
+   {"t":1,"play":"swirl","gain":0.6},
+   {"t":1.5,"play":"bubbles","gain":0.6},
+   {"t":2.9,"play":"wave","gain":0.7,"rate":1.1,"dur":2.2},
+   {"t":3.12,"play":"splash","gain":1.2},
+   {"t":3.3,"play":"splash","rate":1.12},
+   {"t":3.5,"play":"splash","gain":1.1,"rate":0.85}
+  ],
+  "ultimate": [
+   {"t":1,"play":"pipe","gain":0.7,"rate":0.4},
+   {"t":1.2,"play":"bubbles","gain":0.7,"rate":1},
+   {"t":1.6,"play":"bubbles","gain":0.7,"rate":1.15},
+   {"t":2.12,"play":"choir"},
+   {"t":2.12,"play":"chord","gain":0.7},
+   {"t":3.6,"play":"wave","gain":0.65},
+   {"t":5.52,"play":"splash","gain":1.4,"rate":0.8},
+   {"t":5.52,"play":"chord","gain":0.6,"rate":0.75},
+   {"t":6.6,"play":"gasp","gain":1.1,"hit":false,"rate":1.5},
+   {"t":8.36,"play":"pipe","gain":0.7,"rate":0.4},
+   {"t":8.36,"play":"step","gain":1.4}
+  ],
+  "hit": [
+   {"t":0.03,"play":"grunt"},
+   {"t":0.03,"play":"pipe","gain":0.5,"rate":0.8,"dur":0.25}
+  ],
+  "death": [
+   {"t":0.03,"play":"grunt"},
+   {"t":1.6,"play":"wheeze","hit":false},
+   {"t":2.8,"play":"bubbles","gain":0.6},
+   {"t":3.3,"play":"pipe","gain":0.4,"dur":0.25,"n":8,"gap":0.17,"rates":[1,0.94,0.89,0.84,0.75,0.67,0.6,0.5]},
+   {"t":3.32,"play":"step","gain":0.8,"n":8,"gap":0.17}
+  ],
+  "victory": [
+   {"t":1.16,"play":"fanfare","hit":false,"dur":1.55},
+   {"t":1.2,"play":"choir","gain":0.4,"dur":1.5},
+   {"t":4.7,"play":"bubbles","gain":0.7}
+  ]
+ }
+}

@@ -1,0 +1,4 @@
+{
+ "call": { "generation": "7RbHuQbhKOCzN2BsfV6v", "model": "eleven_text_to_sound_v3", "seconds": 6, "credits": 10 },
+ "cell": { "generation": "7YB6Pa8lqacy8YtFHUu1", "model": "eleven_text_to_sound_v3", "seconds": 1, "credits": 1.67 }
+}
