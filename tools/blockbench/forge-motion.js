@@ -98,6 +98,11 @@
   // left/right open hand orientation: fingers along f, palm facing n. Rest hand: fingers -Y, palm toward the body
   F.handQ = (f, n, side) => { const Y = V(f).normalize().multiplyScalar(-1); let X = V(n).multiplyScalar(-side); X.addScaledVector(Y, -X.dot(Y)).normalize(); const Z = X.clone().cross(Y); return basis(X, Y, Z); };
 
+  // turn that carries the frame (direction a, facing an) over to (direction b, facing bn). For anything that folds: wings, fans, blades
+  const face = (d, n) => { const y = V(d).normalize(), z = V(n).addScaledVector(y, -V(n).dot(y)).normalize(); return basis(y.clone().cross(z), y, z); };
+  F.aim = (a, an, b, bn) => face(b, bn).multiply(face(a, an).invert());
+  F.eulerOf = q => { const e = new T.Euler().setFromQuaternion(q, 'ZYX'); return [e.x * R2D, e.y * R2D, e.z * R2D]; };
+
   // ------------------------------------------------------------------ evaluate body for time t (no cloth)
   const evalBody = (clip, t) => {
     const { B, C, upd } = F.R; F.R.sink = 0; const P = {}; const g = (c, d) => (c in P ? P[c] : clip.val(c, t, d)); const st = { get: g, set: (c, v) => { P[c] = v; }, add: (c, v) => { const cur = g(c, v.map ? v.map(() => 0) : 0); P[c] = v.map ? cur.map((x, i) => x + v[i]) : cur + v; } };
@@ -147,6 +152,8 @@
       handIK('l', wrist, hq, pole);
       if (k > 0) for (const n in C.fists.l) { const b = B[n]; if (!b) continue; const base = g('r:' + n, [0, 0, 0]), f = C.fists.l[n]; rot(b, base.map((v, i) => v + (f[i] - v) * k)); }
     }
+    // st.set('w:<bone>', { p: [x, y, z], y: [bone's +Y], z: [bone's +Z] or q, k: 0..1 }) puts a bone somewhere in the world, whatever carries it: a planted weapon, a thing handed over
+    upd(); Object.values(B).forEach(b => { const v = P['w:' + b.name]; if (!v || !(v.k > 0)) return; b.o.parent.updateWorldMatrix(true, false); const p = b.o.parent.worldToLocal(V(v.p)), q = wq(b.o.parent).invert().multiply(v.q ? v.q.clone() : fromYZ(v.y, v.z)); b.o.position.lerp(p, v.k); b.o.quaternion.copy(slerpU(b.o.quaternion.clone(), q, v.k)); b.o.updateMatrixWorld(true); });
     upd(); return st;
   };
 

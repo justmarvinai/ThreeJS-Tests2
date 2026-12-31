@@ -2,7 +2,8 @@
  * All the noise is computed once per grid cell into two small textures (`bake`), not per screen pixel: that alone was 40 % of the frame. */
 import * as THREE from 'three/webgpu';
 import type { StageDef } from '../data/library';
-import { Fn, abs, asin, atan, clamp, dot, exp, float, floor, fract, hash, length, max, mix, mx_fractal_noise_float, normalize, positionLocal, pow, smoothstep, step, texture, time, uniform, uv, vec2, vec3, vec4 } from './tsl';
+import { heaven, heavenColors, type HeavenDef } from './firmament';
+import { Fn, If, abs, asin, atan, clamp, dot, exp, float, floor, fract, hash, length, max, mix, mx_fractal_noise_float, normalize, positionLocal, pow, smoothstep, step, texture, time, uniform, uv, vec2, vec3, vec4 } from './tsl';
 
 const CELLS = 11, SUN = 264, CLOUD = 512, REACH = 4.4; // grid cells per sun radius, sun texture size, cloud texture size, cloud plane half width
 const C = (h = '#000') => new THREE.Color(h), tmp = new THREE.Color();
@@ -12,6 +13,8 @@ export class Sky {
   readonly mesh: THREE.Mesh;
   /** 1 = normal, 0 = black. Driven by "world" VFX. */
   readonly dim = uniform(1);
+  /** How much of the turning sky (firmament.ts) lies over the stage's own */
+  readonly heaven = uniform(0); private hc = heavenColors();
   private u = { top: uniform(C()), mid: uniform(C()), hor: uniform(C()), fog: uniform(C()), stars: uniform(0), sunDir: uniform(new THREE.Vector3(0, 0, -1)), sunSize: uniform(.1), sunCol: uniform(C()), sunPow: uniform(0), eclipse: uniform(0), own: uniform(1), cloudCol: uniform(C()), cloudAmt: uniform(0), cloudScale: uniform(1) };
 
   private sunRT = new THREE.RenderTarget(SUN, SUN, { type: THREE.HalfFloatType, depthBuffer: false, magFilter: THREE.NearestFilter, minFilter: THREE.NearestFilter }); private cloudRT = new THREE.RenderTarget(CLOUD, CLOUD, { type: THREE.HalfFloatType, depthBuffer: false });
@@ -39,6 +42,7 @@ export class Sky {
       const cq = floor(d.mul(70)).add(.5).div(70), cp = cq.xz.div(max(cq.y, 0).add(.24)).mul(u.cloudScale), n = texture(this.cloudRT.texture, cp.div(u.cloudScale).div(REACH * 2).add(.5)).r.add(u.cloudAmt.sub(.5)), lv = floor(clamp(n.mul(2.4), 0, .999).mul(5)).div(5);
       const lit = mix(u.cloudCol, u.cloudCol.add(u.sunCol.mul(u.sunPow).mul(u.own).mul(.12)), clamp(facing, 0, 1).pow(6)); col.assign(mix(col, lit, lv.mul(step(.001, u.cloudAmt)).mul(smoothstep(.0, .16, y)).mul(float(1).sub(smoothstep(.62, .95, y)))));
 
+      If(this.heaven.greaterThan(0), () => { const h = this.hc; col.assign(mix(col, heaven(d, vec3(0), h.deep, h.arm, h.core, h.star, vec3(1)).mul(h.gain), this.heaven.mul(smoothstep(-.02, .22, y)))); });
       // ground side melts into the fog so the floor has no visible edge
       col.assign(mix(u.fog, col, smoothstep(-.02, .045, y)));
       return col.mul(this.dim.mul(.985).add(.015));
@@ -70,6 +74,7 @@ export class Sky {
     const s = this.def, u = this.u; if (!s || (w === 0 && this.dayW === 0)) return; this.dayW = w; const k = s.sky, to = (c: any, a: string, b?: string) => { (c.value as THREE.Color).set(a); if (d && b && w > 0) c.value.lerp(tmp.set(b), w); }, n = (a: number, b: number) => a + (b - a) * w;
     to(u.top, k.top, d?.top); to(u.mid, k.mid, d?.mid); to(u.hor, k.horizon, d?.horizon); to(u.fog, s.fog.color, d?.fog ?? d?.horizon); to(u.cloudCol, k.clouds?.color ?? '#000', d?.cloud ?? d?.mid); u.stars.value = n(k.stars, d?.stars ?? 0); u.own.value = n(1, d?.sun ?? 0);
   }
+  tint(d: HeavenDef = {}) { const n = heavenColors(d) as any, h = this.hc as any; for (const k in h) if (h[k].value.copy) h[k].value.copy(n[k].value); else h[k].value = n[k].value; }
   dispose() { this.sunRT.dispose(); this.cloudRT.dispose(); }
 
   set(s: StageDef) {

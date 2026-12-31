@@ -10,7 +10,7 @@ export class Scenery {
   readonly exposure = { value: 1 }; def: StageDef | null = null;
   private hemi = new THREE.HemisphereLight(); private dirs: THREE.DirectionalLight[] = []; private points: THREE.PointLight[] = [];
   private set = new THREE.Group(); private kit = new Map<string, THREE.Mesh>(); private fogCol = uniform(new THREE.Color()); private fogDen = uniform(.02); private stone = uniform(new THREE.Color('#fff')); private kitGlow = uniform(1); private setDim = uniform(1); private eye = uniform(new THREE.Vector3(0, 2, 12)); private eyeTo = uniform(new THREE.Vector3(0, 2, 0));
-  private envs = new Map<string, THREE.RenderTarget>(); private motes: THREE.Object3D | null = null; private t = 0; private dimV = 1; private dayV = 0; private tmp = new THREE.Color();
+  private envs = new Map<string, THREE.RenderTarget>(); private motes: THREE.Object3D | null = null; private t = 0; private dimV = 1; private dayV = 0; private turned = false; private tmp = new THREE.Color();
 
   constructor(private scene: THREE.Scene, private renderer: THREE.WebGPURenderer) {
     const k = this.key; k.castShadow = true; k.shadow.mapSize.set(2048, 2048); k.shadow.bias = -.0004; k.shadow.normalBias = .025; k.shadow.radius = 2.4;
@@ -57,6 +57,10 @@ export class Scenery {
     const d = this.def!; this.sky.day(w, to); this.hemi.color.set(d.hemi.sky); this.fogDen.value = d.fog.density; if (!to || w <= 0) return; const g = (x = 1) => 1 + (x - 1) * w, c = (h: string) => this.tmp.set(h);
     this.hemi.color.lerp(c(to.mid), w * .8); this.hemi.intensity *= g(to.ambient ?? to.gain); this.setDim.value = (v * .8 + .2) * g(to.gain); this.key.intensity *= g(to.key); this.scene.environmentIntensity *= g(to.ambient); this.dirs.forEach(l => l.intensity *= g(to.rim)); this.fogCol.value.set(d.fog.color).lerp(c(to.fog ?? to.horizon), w).multiplyScalar(s); this.fogDen.value = d.fog.density * g(to.density);
   }
+  /** Turns the whole stage and its sky around the champion, who stays where they are. Degrees; `pivot` is the height it turns around */
+  turn(deg: number, axis: 'x' | 'y' | 'z', pivot: number) {
+    if (!deg && !this.turned) return; this.turned = !!deg; const a = deg * Math.PI / 180, r = this.set.rotation; r.set(axis === 'x' ? a : 0, axis === 'y' ? a : 0, axis === 'z' ? a : 0); this.sky.mesh.rotation.copy(r); this.set.position.set(0, pivot, 0).sub(new THREE.Vector3(0, pivot, 0).applyEuler(r));
+  }
   look(eye: THREE.Vector3, target: THREE.Vector3) { this.eye.value.copy(eye); this.eyeTo.value.copy(target); }
   update(dt: number) { this.t += dt; this.points.forEach((l, i) => { const f = l.userData.f as number; l.intensity = l.userData.i * (this.dimV * .8 + .2) * (1 - f * .5 + f * .5 * (Math.sin(this.t * 11 + i * 4) * .5 + Math.sin(this.t * 23.7 + i) * .3 + Math.sin(this.t * 5.1 + i * 2) * .4)); }); }
 
@@ -74,6 +78,8 @@ export class Scenery {
     const list = new Map<string, THREE.Matrix4[]>(); const put = (n: string, x: number, py: number, z: number, rot = 0, s = 1) => { if (!this.kit.has(n)) return; const a = list.get(n) ?? []; list.set(n, a); a.push(M.clone().compose(new THREE.Vector3(x, py, z), Q.setFromAxisAngle(Y, rot * Math.PI / 180).clone(), new THREE.Vector3(s, s, s)).multiply(this.kit.get(n)!.matrixWorld)); };
     if (def.dais) put('dais', 0, y, 0, 0, def.dais);
     if (def.floor) for (let i = -def.floor; i <= def.floor; i++) for (let j = -def.floor; j <= def.floor; j++) { const h = Math.abs(Math.sin(i * 127.1 + j * 311.7) * 43758.5) % 1; if (Math.hypot(i, j) <= def.floor + .4) put(h > .72 ? 'slab_b' : 'slab_a', i * 3, y - (h * 7 % 1) * .035, j * 3, Math.floor(h * 97) % 4 * 90); }
+    // the rock the floor rests on, seen when a stage is turned over: ever smaller layers of big slabs
+    for (let k = 0, top = y - .3; k < (def.under ?? 0); k++) { const n = def.under!, s = 2.1 + k * .35, R = ((def.floor ?? 0) * 3 + 1.4) * Math.pow(1 - k / n, .75) - s * 1.2, m = Math.ceil(R / (3 * s)); for (let i = -m; i <= m; i++) for (let j = -m; j <= m; j++) { const h = Math.abs(Math.sin(i * 91.7 + j * 47.3 + k * 13.9) * 43758.5) % 1, x = (i + (k % 2) * .5) * 3 * s, z = (j + (k % 2) * .5) * 3 * s; if (Math.hypot(x, z) <= R) put(h > .5 ? 'slab_b' : 'slab_a', x, top - h * .07 * s, z, Math.floor(h * 97) % 4 * 90, s * (1.02 + h * .1)); } top -= .24 * s; }
     for (const p of def.set) put(p.piece, p.pos[0], y, p.pos[1], p.rot, p.scale);
     for (const [n, ms] of list) { const src = this.kit.get(n)!, im = new THREE.InstancedMesh(src.geometry, src.material, ms.length); ms.forEach((m, i) => im.setMatrixAt(i, m)); im.castShadow = !n.startsWith('slab'); im.receiveShadow = true; im.frustumCulled = false; this.set.add(im); }
     if (def.ground) { // seamless studio floor

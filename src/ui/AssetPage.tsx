@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { Link, useLocation } from 'wouter';
 import { clipLabel, loadDetail, warm, type AssetDetail, type Library } from '../data/library';
 import { Viewer, type Quality, type ViewerState } from '../viewer/viewer';
-import { Pix, Rank } from './Pix';
+import { Herald, type Act } from './Herald';
+import { Pix, Rank, foilVars } from './Pix';
 import { Timeline } from './Timeline';
 import './asset.css';
 
@@ -10,8 +11,8 @@ const STAGE = 'viewer:stage', isPhone = () => matchMedia('(max-width: 900px)').m
 type Tab = 'story' | 'stats' | 'making';
 
 export default function AssetPage({ lib, category, id }: { lib: Library; category: string; id: string }) {
-  const card = lib.assets.find(a => a.id === id && a.category === category), tax = lib.taxonomy, canvas = useRef<HTMLCanvasElement>(null), root = useRef<HTMLDivElement>(null);
-  const [viewer, setViewer] = useState<Viewer | null>(null), [d, setD] = useState<AssetDetail | null>(null), [s, setS] = useState<ViewerState | null>(null), [load, setLoad] = useState(0), [err, setErr] = useState(''), [bare, setBare] = useState(false), [tab, setTab] = useState<Tab>('story'), [view, setView] = useState('full'), [menu, setMenu] = useState(false), [, go] = useLocation();
+  const card = lib.assets.find(a => a.id === id && a.category === category), root0 = card?.formOf ? lib.assets.find(a => a.id === card.formOf) ?? card : card, forms = root0?.forms?.length ? root0.forms.flatMap(f => { const a = lib.assets.find(x => x.id === f.id); return a ? [{ ...a, label: f.label }] : []; }) : [], twin = forms.find(f => f.id !== id), grand = !!card && !!lib.taxonomy.rarities[card.rarity].foil, tax = lib.taxonomy, canvas = useRef<HTMLCanvasElement>(null), root = useRef<HTMLDivElement>(null);
+  const [viewer, setViewer] = useState<Viewer | null>(null), [d, setD] = useState<AssetDetail | null>(null), [s, setS] = useState<ViewerState | null>(null), [load, setLoad] = useState(0), [err, setErr] = useState(''), [bare, setBare] = useState(false), [tab, setTab] = useState<Tab>('story'), [view, setView] = useState('full'), [menu, setMenu] = useState(false), [act, setAct] = useState<Act>(grand ? 'count' : 'over'), skip = useRef<() => void>(() => {}), [, go] = useLocation();
 
   // one viewer for the page, reused when stepping between assets
   const known = !!card;
@@ -21,22 +22,29 @@ export default function AssetPage({ lib, category, id }: { lib: Library; categor
     v.init(lib.kit).then(() => ok && setViewer(v), e => ok && setErr(String(e.message ?? e))); (window as any).__viewer = v; return () => { ok = false; off(); v.dispose(); };
   }, [lib, known]);
   useEffect(() => {
-    if (!card) return; let ok = true; setD(null); setLoad(0); setErr(''); setView('full'); document.title = `${card.name}, Champion Library`; warm(card, lib); loadDetail(card).then(x => ok && setD(x), e => ok && setErr(String(e.message ?? e))); return () => { ok = false; };
+    if (!card) return; let ok = true; document.title = `${card.name}, Champion Library`; if ((window as any).__viewer?.current !== card.id) { setD(null); setLoad(0); setErr(''); setView('full'); setAct(grand ? 'count' : 'over'); } /* else the champion has just changed into this form and is already on the stage */ warm(root0!, lib); loadDetail(card).then(x => ok && setD(x), e => ok && setErr(String(e.message ?? e))); return () => { ok = false; };
   }, [card, lib]);
+  useEffect(() => viewer?.on('form', f => go(`/${category}/${f}`, { replace: true })), [viewer, category]); // eslint-disable-line
   useEffect(() => {
-    if (!viewer || !d) return; let ok = true; const want = sessionStorage.getItem(STAGE) ?? d.stage; viewer.setStage(lib.stages.find(x => x.id === want) ?? lib.stages[0]); viewer.setAsset(d, f => ok && setLoad(f)).then(() => ok && setLoad(1), e => { console.error(e); if (ok) setErr('This model could not be loaded. ' + (e.message ?? e)); }); return () => { ok = false; };
+    if (!viewer || !d || viewer.current === d.id) return; let ok = true, late = 0; const quick = matchMedia('(prefers-reduced-motion: reduce)').matches, other = twin ? loadDetail(twin) : null, ready = () => other?.then(x => { if (ok) return viewer.prepare(x); }).catch(console.warn);
+    /* waits at least ms and until `work` is done, unless it is skipped */ const wait = (ms: number, work?: Promise<unknown>) => new Promise<void>(r => { const time = new Promise(t => { late = window.setTimeout(t, quick ? 0 : ms); }); Promise.all([time, quick ? 0 : work]).then(() => r()); skip.current = () => { clearTimeout(late); r(); }; });
+    /* the entrance of the highest rarity: name first, then the dark parts. While the name stands there, the other form is made ready, so nothing has to be compiled during the arrival */
+    const gate = async () => { if (!ok) return; setAct('name'); await wait(1750, ready()); if (!ok) return; setAct('open'); const done = () => { clearTimeout(late); if (ok) setAct('over'); }; late = window.setTimeout(done, 1300); skip.current = done; };
+    const want = sessionStorage.getItem(STAGE) ?? d.stage; viewer.setStage(lib.stages.find(x => x.id === want) ?? lib.stages[0]); viewer.setAsset(d, f => ok && setLoad(f), true, grand ? gate : undefined).then(() => { if (!ok) return; setLoad(1); if (!grand) ready(); }, e => { console.error(e); if (ok) { setAct('over'); setErr('This model could not be loaded. ' + (e.message ?? e)); } }); return () => { ok = false; };
   }, [viewer, d, lib]);
 
   // keep the champion centred in the space the panels leave free
   useEffect(() => { if (!viewer) return; const f = () => { const w = window.innerWidth; if (bare || isPhone()) viewer.setInset(0, 0, 0, bare ? 0 : 10); else viewer.setInset(w > 1180 ? 330 : 280, w > 1180 ? 330 : 280, 40, 120); }; f(); if (d) viewer.frame(view, 0); addEventListener('resize', f); return () => removeEventListener('resize', f); }, [viewer, bare]); // eslint-disable-line
 
   const play = useCallback((c: string) => { viewer?.trigger(c); if (isPhone()) root.current?.scrollTo({ top: 0, behavior: 'smooth' }); }, [viewer]), frame = (v: string) => { setView(v); viewer?.frame(v); };
-  const clips = d?.clips ?? [], sib = lib.assets.filter(a => a.category === category), si = card ? sib.indexOf(card) : -1;
+  const clips = d?.clips ?? [], sib = lib.assets.filter(a => a.category === category && !a.formOf), si = root0 ? sib.indexOf(root0) : -1;
+  /** The other form: through the champion's own transformation when it is loaded, otherwise straight away */
+  const become = useCallback((to: string) => { if (viewer?.state.twin && viewer.state.clip !== 'transform') { viewer.set({ loop: false }); play('transform'); } else if (!viewer?.state.twin) go(`/${category}/${to}`, { replace: true }); }, [viewer, play, category]); // eslint-disable-line
   useEffect(() => {
     if (!viewer || !d) return; const h = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test((e.target as HTMLElement).tagName) && (e.target as HTMLInputElement).type !== 'range') return;
       const n = +e.key; const hit = d.clips[n - 1]; if (n >= 1 && hit) return play(hit.name); if (e.key === ' ' && (e.target as HTMLElement).tagName !== 'BUTTON') { e.preventDefault(); return viewer.toggle(); }
-      if (e.key === 'h' || (e.key === 'Escape' && bare)) return setBare(b => e.key === 'h' && !b); if (e.key === 'l') viewer.set({ loop: !viewer.state.loop }); if (e.key === 'r') viewer.set({ spin: !viewer.state.spin });
+      if (e.key === 'h' || (e.key === 'Escape' && bare)) return setBare(b => e.key === 'h' && !b); if (e.key === 'l') viewer.set({ loop: !viewer.state.loop }); if (e.key === 'r') viewer.set({ spin: !viewer.state.spin }); if (e.key === 'f' && twin) become(twin.id);
     }; addEventListener('keydown', h); return () => removeEventListener('keydown', h);
   }, [viewer, d, bare, play]); // eslint-disable-line
 
@@ -45,9 +53,10 @@ export default function AssetPage({ lib, category, id }: { lib: Library; categor
   const toggle = (k: 'vfx' | 'spin' | 'cinematic' | 'loop', icon: string, label: string) => <button className="tool" aria-pressed={!!s?.[k]} title={label} aria-label={label} onClick={() => viewer?.set({ [k]: !s?.[k] })}><Pix name={icon} /></button>;
 
   return (
-    <div className={`asset${d && !clips.length ? ' still' : ''}${bare ? ' bare' : ''}${ready ? ' ready' : ''}`} ref={root} style={{ '--rarity': rar.color, '--faction': fac?.color ?? rar.color } as CSSProperties}>
+    <div className={`asset${d && !clips.length ? ' still' : ''}${bare ? ' bare' : ''}${ready ? ' ready' : ''}${grand ? ' grand' : ''}${act === 'over' ? '' : ' heralded'}`} ref={root} style={{ '--rarity': rar.color, '--faction': fac?.color ?? rar.color, ...foilVars(rar) } as CSSProperties}>
+      {grand && !err && <Herald card={card} rar={rar} load={load} act={act} onSkip={() => skip.current()} />}
       <div className="stage"><canvas ref={canvas} aria-label={`${card.name} in 3D. Drag to turn, scroll to zoom.`} />
-        {!ready && !err && <div className="loading">{card.portrait && <img src={card.portrait} alt="" />}<p>Waking {card.name}</p><span className={`meter${load >= 1 ? ' busy' : ''}`}><i style={{ transform: `scaleX(${.08 + load * .92})` }} /></span></div>}
+        {!ready && !err && !grand && <div className="loading">{card.portrait && <img src={card.portrait} alt="" />}<p>Waking {card.name}</p><span className={`meter${load >= 1 ? ' busy' : ''}`}><i style={{ transform: `scaleX(${.08 + load * .92})` }} /></span></div>}
         {err && <div className="loading"><p>{err}</p><button className="btn" onClick={() => location.reload()}>Reload</button></div>}
       </div>
 
@@ -57,8 +66,9 @@ export default function AssetPage({ lib, category, id }: { lib: Library; categor
       </header>
 
       <section className="who">
-        <p className="who-meta"><Rank rank={rar.rank!} />{rar.label}</p><h1>{card.name}</h1>{card.title && <p className="who-title">{card.title}</p>}
+        <p className="who-meta"><Rank rank={rar.rank!} foil={rar.foil} />{rar.label}</p><h1 className={grand ? 'foil' : ''}>{card.name}</h1>{card.title && <p className="who-title">{card.title}</p>}
         <p className="who-sub">{[fac?.label, ...card.roles.map(r => tax.roles[r].label)].filter(Boolean).map(x => <span key={x}>{x}</span>)}</p>
+        {forms.length > 1 && <div className={`switch${s?.clip === 'transform' ? ' busy' : ''}`} role="group" aria-label="Form">{forms.map(f => <button key={f.id} aria-pressed={f.id === id} title={f.id === id ? undefined : `Transform (F)`} onClick={() => f.id !== id && become(f.id)}>{f.portrait && <img src={f.portrait} alt="" />}<span>{f.label}</span></button>)}</div>}
         <div className="tabs" role="tablist">{(['story', 'stats', 'making'] as Tab[]).filter(t => d && (t === 'story' || (t === 'stats' ? d.stats : d.design))).map(t => <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}</div>
         {d && <div className="tab" role="tabpanel">
           {tab === 'story' && <>{d.quote && <blockquote>{d.quote}</blockquote>}{(d.lore ?? [d.tagline]).map(p => <p key={p}>{p}</p>)}</>}

@@ -1,0 +1,147 @@
+{
+  "name": "Thuban",
+  "title": "What the Sky Turned Around",
+  "rarity": "mythic",
+  "faction": "drowned-choir",
+  "roles": ["attack", "control"],
+  "style": "firmament",
+  "tagline": "You were never looking at a star. You were looking at an eye.",
+  "tags": ["mythic", "dragon", "night sky", "wings", "claws", "breath", "gravity", "attack", "two forms"],
+  "added": "2026-12-31",
+  "stage": "true-north",
+  "quote": "Hold on to something.",
+  "lore": [
+    "The charts call her a star because nobody who drew them had come close enough. What the sky turned around was the forehead of something asleep, curled up around the pole with its wings shut, and it held still because it was comfortable.",
+    "It is not comfortable any more. When she puts the star back where it belongs, the porcelain no longer fits, the hands split into claws and the night she folded around herself opens into wings. She is not angry with anyone in particular. She would just like to find out what happens if, for once, she stays where she is and everything else has to turn."
+  ],
+  "stats": { "Health": 22680, "Attack": 1810, "Defense": 1090, "Speed": 121, "Crit rate": 30, "Crit damage": 110, "Accuracy": 60 },
+  "abilities": [
+    {
+      "name": "Claw the Dark Open",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Rakes one enemy with both hands, then tears the air behind them open. What comes out hits everyone standing next to them for half the damage.",
+      "icon": [
+        "#...#...#..",
+        "#...#...#..",
+        "##..##..##.",
+        ".#...#...#.",
+        ".##..##..##",
+        "..#...#...#",
+        "..#...#...#",
+        "..##..##..#",
+        "...#...#..#",
+        "...#...#..."
+      ]
+    },
+    {
+      "name": "Breath of Seven Stars",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Breathes the seven stars of the Plough across all enemies. They stay where they fall and go off one after the other: seven extra hits on random targets.",
+      "icon": [
+        "##.........",
+        "##..##.....",
+        "....##..##.",
+        "........##.",
+        "...........",
+        ".......##..",
+        ".......##..",
+        "##.........",
+        "##......##.",
+        "........##."
+      ]
+    },
+    {
+      "name": "Nightfall",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "Takes off and brings the night down in pieces, then follows it. Hits all enemies and stuns every one that has no Shield left for a turn.",
+      "icon": [
+        "......#...#",
+        "..#..#...#.",
+        ".#..#...#..",
+        "#..###.#...",
+        "...###..##.",
+        "..#.....##.",
+        "##..##.#...",
+        "##..##.....",
+        "...........",
+        "###########"
+      ]
+    },
+    {
+      "name": "All of It Turns",
+      "clip": "ultimate",
+      "kind": "Ultimate",
+      "cooldown": 7,
+      "text": "Takes hold of the sky and turns the battlefield over. All enemies fall up, then down, for damage that rises with their highest stat. The order of turns is reversed for one round.",
+      "icon": [
+        "...######..",
+        "..#......#.",
+        ".#..###...#",
+        "#..#...#..#",
+        "#..#.#..#.#",
+        "#.#..#.#..#",
+        "#..#...#..#",
+        ".#...###.##",
+        "..#.....###",
+        "...####.###"
+      ]
+    },
+    {
+      "name": "Come Down",
+      "clip": "transform",
+      "kind": "Transform",
+      "cooldown": 3,
+      "text": "Tears the star out of her forehead and returns to her Base Form. Every ally gets back a tenth of the damage she dealt while awake as health. Health carries over; both forms keep their own cooldowns.",
+      "icon": [
+        "....###....",
+        "...#.#.#...",
+        "..#..#..#..",
+        ".#...#...#.",
+        "#....#....#",
+        "#...###...#",
+        ".#...#...#.",
+        "..#..#..#..",
+        "...#.#.#...",
+        "....###...."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 20, "el": 1, "dist": 31, "y": 5.4, "fov": 30 },
+    "close": { "az": 16, "el": -4, "dist": 12, "y": 7, "x": 0, "fov": 30 },
+    "back": { "az": 200, "el": 6, "dist": 31, "y": 5.4, "fov": 30 }
+  },
+  "portrait": { "clip": "idle", "t": 1.5, "az": 16, "el": -7, "dist": 11.5, "y": 7, "x": 0, "fov": 32 },
+  "banner": { "clip": "victory", "t": 4.7, "az": 16, "el": -6, "dist": 21, "y": 5.8, "x": -4.8, "fov": 40 },
+  "render": { "emissiveStrength": 1.6 },
+  "design": {
+    "palette": [
+      { "name": "Star porcelain", "hex": "#e9e4ec" },
+      { "name": "Night, turning", "hex": "#1d1650" },
+      { "name": "Core of the spiral", "hex": "#d07ac8" },
+      { "name": "Trail light", "hex": "#a9b0ff" },
+      { "name": "Old brass", "hex": "#c08a3c" },
+      { "name": "Sailor's cord", "hex": "#b3162e" }
+    ],
+    "proportions": "Still two legs, two arms, shoulders and a waist, but 10.9 m to the wing tips: a dragon head on a deep chest, long arms with claws, feet that stand on their toes, and a tail.",
+    "techniques": [
+      "The same person with the porcelain burst open: bones with the same name sit in the same places as in the Base Form, so effects can follow through the change",
+      "A dragon made of night. White bone lies on it only where a constellation would have a star, and thin gold runs between them like the lines of a chart",
+      "Wings of twelve fingers in three pieces each, with open sky stretched between them. They stay upright when she goes down on all fours",
+      "Her star is back in her forehead, and the last piece of the tail is the head of the pin",
+      "The red cord held. It is around her wrist now, and its ends are burnt",
+      "In her ultimate she is the only thing that stands still: floor, columns and sky turn around her"
+    ],
+    "feedback": [
+      { "date": "2026-12-31", "note": "Asked for as the second form of the first Mythic." }
+    ]
+  },
+  "formOf": "thuban",
+  "formLabel": "Awakened Form"
+}

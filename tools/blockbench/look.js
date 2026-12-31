@@ -18,6 +18,7 @@
     Forge.sheet(Object.assign({ file: out + id + '-m.jpg', views: ['front', 'q1', 'right', 'back', 'q2', 'b1'], cols: 3, size: [560, 620], target: [0, 21, 0], dist: 135 }, o || {})); return r;
   };
   window.POSE = (id, list, o) => {
+    const p = ModelProject.all.find(p => p.name === id); if (p && Project !== p) p.select();
     run(repo + 'tools/blockbench/forge-motion.js'); run(dirOf(id) + '/recipe/rig.js'); run(dirOf(id) + '/recipe/anims.js'); Modes.options.edit.select();
     const views = []; list.forEach(([clip, t, vs]) => vs.forEach(v => views.push(Object.assign(v && v.view ? Object.assign({}, v) : { view: v }, { label: clip + ' ' + t, pre: () => Forge.samplePose(Forge.clips[clip], t, .5) }))));
     Forge.sheet(Object.assign({ file: out + id + '-p.jpg', cols: 3, size: [560, 560], target: [0, 21, 0], dist: 140 }, o || {}, { views })); Forge.resetScene(); return Object.keys(Forge.clips);

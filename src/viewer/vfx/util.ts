@@ -7,6 +7,9 @@ export const smooth = (x: number) => { x = sat(x); return x * x * (3 - 2 * x); }
 export const outCubic = (x: number) => 1 - (1 - sat(x)) ** 3, outExpo = (x: number) => x >= 1 ? 1 : 1 - 2 ** (-9 * sat(x)), inCubic = (x: number) => sat(x) ** 3;
 /** Attack / hold / release envelope. `dur` is the whole length, null = held until released */
 export const envelope = (age: number, dur: number, i = .1, o = .3) => (i > 0 ? smooth(age / i) : 1) * (o > 0 && isFinite(dur) ? smooth((dur - age) / o) : 1);
+/** A number, or [time, value] pairs that are blended smoothly */
+export type Keys = number | [number, number][];
+export const keyed = (k: Keys | undefined, t: number, def: number) => { if (k === undefined) return def; if (typeof k === 'number') return k; if (t <= k[0][0]) return k[0][1]; for (let i = 1; i < k.length; i++) if (t < k[i][0]) return k[i - 1][1] + (k[i][1] - k[i - 1][1]) * smooth((t - k[i - 1][0]) / Math.max(1e-4, k[i][0] - k[i - 1][0])); return k[k.length - 1][1]; };
 const cache = new Map<string, THREE.Color>();
 export const hex = (c: string) => { let k = cache.get(c); if (!k) cache.set(c, k = new THREE.Color(c)); return k; };
 

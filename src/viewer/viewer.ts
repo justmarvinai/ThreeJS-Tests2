@@ -9,12 +9,13 @@ import { fxaa } from 'three/addons/tsl/display/FXAANode.js';
 import type { AssetDetail, Shot, StageDef } from '../data/library';
 import { AssetModel, HOLD, LOOP } from './model';
 import { Scenery } from './scenery';
+import { HEAVEN } from './firmament';
 import { VfxSystem } from './vfx/system';
 import { Fn, If, builtinAOContext, clamp, dot, float, hash, length, max, min, mix, mrt, normalView, output, pass, renderOutput, screenCoordinate, screenUV, smoothstep, time, uniform, vec2, vec3, vec4 } from './tsl';
 
 export type Quality = 'high' | 'medium' | 'low';
-export type ViewerState = { clip: string; playing: boolean; speed: number; loop: boolean; vfx: boolean; spin: boolean; cinematic: boolean; quality: Quality; stage: string; ready: boolean };
-type Events = { state: ViewerState; time: { t: number; d: number }; error: Error };
+export type ViewerState = { clip: string; playing: boolean; speed: number; loop: boolean; vfx: boolean; spin: boolean; cinematic: boolean; quality: Quality; stage: string; ready: boolean; /** the champion's other form is loaded: they can change */ twin: boolean };
+type Events = { state: ViewerState; time: { t: number; d: number }; error: Error; /** the champion has just changed into this asset */ form: string };
 const Q: Record<Quality, { px: number; dpr: number; samples: number; ao: number; shadow: number }> = { high: { px: 4.2e6, dpr: 2, samples: 4, ao: .5, shadow: 2048 }, medium: { px: 2.1e6, dpr: 1.5, samples: 4, ao: .5, shadow: 2048 }, low: { px: 1.1e6, dpr: 1, samples: 0, ao: 0, shadow: 1024 } };
 /** Frame rates. A 180 Hz screen would otherwise draw three times the frames for no visible gain, and heat the room */
 const FULL = 60, CALM = 30, REST = 60e3;
@@ -22,10 +23,10 @@ const rad = Math.PI / 180;
 
 export class Viewer {
   static readonly Q = Q;
-  readonly state: ViewerState = { clip: '', playing: true, speed: 1, loop: false, vfx: true, spin: false, cinematic: true, quality: 'high', stage: '', ready: false };
+  readonly state: ViewerState = { clip: '', playing: true, speed: 1, loop: false, vfx: true, spin: false, cinematic: true, quality: 'high', stage: '', ready: false, twin: false };
   readonly scene = new THREE.Scene(); readonly camera = new THREE.PerspectiveCamera(30, 1, .1, 200); readonly renderer: THREE.WebGPURenderer; readonly vfx = new VfxSystem(); model: AssetModel | null = null;
   private orbit = new THREE.PerspectiveCamera(30, 1, .1, 200); private controls: OrbitControls; private scenery!: Scenery; private pipeline!: THREE.RenderPipeline; private loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  private subs = new Map<string, Set<(v: any) => void>>(); private last = 0; private detail: AssetDetail | null = null; private inset = { l: 0, r: 0, t: 0, b: 0 }; private size = { w: 1, h: 1 }; private ro: ResizeObserver; private disposed = false; private free = 0; private revealT = -1; private wait = 0; private turn = 0; private compiling: Promise<void> = Promise.resolve();
+  private subs = new Map<string, Set<(v: any) => void>>(); private last = 0; private detail: AssetDetail | null = null; private other: { detail: AssetDetail; model: AssetModel } | null = null; private turnV = 0; private turnAxis: 'x' | 'y' | 'z' = 'y'; private turnY = 0; private viewName: string | Shot = 'full'; private inset = { l: 0, r: 0, t: 0, b: 0 }; private size = { w: 1, h: 1 }; private ro: ResizeObserver; private disposed = false; private free = 0; private revealT = -1; private wait = 0; private turn = 0; private compiling: Promise<void> = Promise.resolve();
   private u = { exposure: uniform(1), bloom: uniform(.5), flash: uniform(0), flashCol: uniform(new THREE.Color('#fff')), vig: uniform(.4), sat: uniform(1.06), con: uniform(1.05), tint: uniform(0), tintCol: uniform(new THREE.Color('#fff')), ink: uniform(0), inkA: uniform(new THREE.Color('#000')), inkB: uniform(new THREE.Color('#fff')), aspect: uniform(1), w0: uniform(new THREE.Vector4()), w1: uniform(new THREE.Vector4()) }; private bloomNode: any; private aoNode: any; private scenePass: any; private nodes: { dispose(): void }[] = [];
   private view: Shot = {}; private fly: null | { from: THREE.Vector3; ft: THREE.Vector3; to: THREE.Vector3; tt: THREE.Vector3; k: number; f0: number; f1: number } = null; private slow = 0; private frames = 0; private autoQ = true; private time0 = 0;
   private raf = 0; private gaps: number[] = []; private hz = 60; private count = 0; private touched = 0; private seen = true; private io: IntersectionObserver; private poke = () => { this.touched = performance.now(); };
@@ -72,16 +73,33 @@ export class Viewer {
   setStage(s: StageDef) { this.scenery.apply(s); this.applyGrade(s); this.set({ stage: s.id }); }
 
   // ---------------------------------------------------------------- asset
-  async setAsset(d: AssetDetail, onProgress?: (f: number) => void, intro = true) {
+  async setAsset(d: AssetDetail, onProgress?: (f: number) => void, intro = true, /** everything is ready: the entrance waits until this resolves */ gate?: () => Promise<void>) {
     // only the newest request may finish: with quick clicks an older, slower download would otherwise replace the newer champion
-    const turn = ++this.turn, stale = () => this.disposed || turn !== this.turn; this.set({ ready: false });
-    performance.mark('viewer:model-start'); const m = await AssetModel.load(d.model, this.loader, onProgress); performance.mark('viewer:model'); if (!stale()) await this.compiling; if (stale()) { m.dispose(); return; }
-    if (this.model) { this.vfx.reset(); this.scene.remove(this.model.root); this.model.dispose(); } this.model = m; this.detail = d; this.controls.maxDistance = Math.max(16, m.bounds.max.y * 2.55); this.scene.add(m.root); this.vfx.setAsset(d.vfx, m.bones, m.skin); this.revealT = -1; this.vfx.enabled = false; this.frame('full', 0);
-    const first = m.clips.has('idle') ? 'idle' : [...m.clips.keys()][0]; if (first) m.pose(first, 0); else m.root.updateMatrixWorld(true); const undo = this.vfx.warm(); m.reveal.value = intro ? 0 : 1; this.update(0); try { await (this.compiling = this.compile()); performance.mark('viewer:compiled'); } finally { undo(); } if (stale()) return; this.vfx.reset();
+    const turn = ++this.turn, stale = () => this.disposed || turn !== this.turn; this.set({ ready: false, twin: false }); const enters = intro ? 'arrive' : '';
+    performance.mark('viewer:model-start'); const m = await AssetModel.load(d.model, this.loader, onProgress, d.render?.sky); performance.mark('viewer:model'); if (!stale()) await this.compiling; if (stale()) { m.dispose(); return; }
+    if (this.model) { this.vfx.reset(); this.scene.remove(this.model.root); this.model.dispose(); } this.dropOther(); this.turnV = 0; this.scenery.sky.tint(d.render?.sky); this.model = m; this.detail = d; this.controls.maxDistance = Math.max(16, m.bounds.max.y * 2.55); this.scene.add(m.root); this.vfx.setAsset(d.vfx, m.bones, m.skin); this.revealT = -1; this.vfx.enabled = false; this.frame('full', 0);
+    /* a champion with an arrival of their own does not need the burning edge */ if (m.clips.has(enters)) intro = false; const first = m.clips.has(enters) ? enters : m.clips.has('idle') ? 'idle' : [...m.clips.keys()][0]; if (first) m.pose(first, 0); else m.root.updateMatrixWorld(true); const undo = this.vfx.warm(); m.reveal.value = intro ? 0 : 1; this.update(0); try { await (this.compiling = this.compile()); performance.mark('viewer:compiled'); } finally { undo(); } if (stale()) return; this.vfx.reset(); if (gate) { await gate(); if (stale()) return; }
     this.revealT = intro ? 0 : -1; m.reveal.value = intro ? 0 : 1; if (first) { this.vfx.enabled = !intro && this.state.vfx; this.play(first, 0); } this.last = 0; this.poke(); this.set({ ready: true }); if (!this.renderer.getAnimationLoop?.()) this.renderer.setAnimationLoop(t => this.tick(t));
   }
+  get current() { return this.detail?.id ?? ''; }
+  private dropOther() { const o = this.other; this.other = null; if (o) { this.scene.remove(o.model.root); o.model.dispose(); } }
+  /** Loads the champion's other form behind the scenes, in small pieces between two frames, so that changing takes no time at all */
+  async prepare(d: AssetDetail) {
+    const turn = this.turn, m = await AssetModel.load(d.model, this.loader, undefined, d.render?.sky), gone = () => this.disposed || turn !== this.turn, drop = () => { this.scene.remove(m.root); m.dispose(); }; await this.compiling; if (gone()) return drop();
+    m.root.visible = false; this.scene.add(m.root); m.pose(m.clips.has('arrive') ? 'arrive' : 'idle', 0); const parts = this.vfx.extra(d.vfx), steps: THREE.Object3D[][] = [[m.root]]; for (let i = 0; i < parts.length; i += 2) steps.push(parts.slice(i, i + 2));
+    for (const s of steps) { /* before the entrance nothing else is moving, so there is no need to spread the work out */ await new Promise(r => setTimeout(r, this.state.ready ? 34 : 0)); if (gone()) return drop(); s.forEach(o => { o.visible = true; }); let p; try { p = this.scenePass.compileAsync(this.renderer); } finally { s.forEach(o => { o.visible = false; }); } try { await p; } catch { /* the first frame compiles instead */ } }
+    if (gone()) return drop(); m.reveal.value = 0; m.root.visible = true; this.draw(); m.root.visible = false; m.reveal.value = 1; await this.settle(); if (gone()) return drop(); // depth and shadow passes
+    this.other = { detail: d, model: m }; this.set({ twin: true });
+  }
+  /** One form leaves, the other is already there. Called when the clip `transform` is over */
+  private change() {
+    const o = this.other!, a = { detail: this.detail!, model: this.model! }; this.other = a; a.model.root.visible = false; this.model = o.model; this.detail = o.detail; o.model.root.visible = true; o.model.reveal.value = 1; this.vfx.change(o.detail.vfx, o.model.bones, o.model.skin); this.scenery.sky.tint(o.detail.render?.sky); this.controls.maxDistance = Math.max(16, o.model.bounds.max.y * 2.55);
+    this.play(o.model.clips.has('arrive') ? 'arrive' : 'idle', 0); o.model.root.updateMatrixWorld(true); this.vfx.fire(-1e-6, 0); if (this.free !== 1) this.frame(this.viewName); this.emit('form', o.detail.id);
+  }
   // Everything compiles before the entrance. Compiling ability effects afterwards was tried: he appeared 0.3 s sooner, but effects then took 6 s more
-  private async compile() { try { await this.scenePass.compileAsync?.(this.renderer); } catch { /* first frame compiles instead */ } this.draw(); }
+  private async compile() { try { await this.scenePass.compileAsync?.(this.renderer); } catch { /* first frame compiles instead */ } this.draw(); await this.settle(); }
+  /** Until the graphics driver has built everything it was asked for. Otherwise it does so during the first seconds, and they stutter */
+  private async settle() { try { await (this.renderer.backend as any)?.device?.queue?.onSubmittedWorkDone?.(); } catch { /* WebGL: nothing to wait for */ } }
 
   // ---------------------------------------------------------------- playback
   play(clip: string, fade = .22) { const m = this.model; if (!m?.clips.has(clip)) return; m.play(clip, fade); this.time0 = -1e-6; this.free = this.free === 1 ? 1 : 0; this.wait = 0; this.vfx.startClip(clip); this.set({ clip, playing: true }); }
@@ -101,7 +119,7 @@ export class Viewer {
     const h = dt * s.speed * this.vfx.state.timeScale, loop = LOOP.has(m.clip); let t = this.time0 + h; m.mixer.update(h);
     if (loop && t >= d) { m.root.updateMatrixWorld(true); this.vfx.fire(this.time0, d); t -= d; m.current.time = t; this.time0 = -1e-6; } else if (!loop && t > d) t = d;
     m.root.updateMatrixWorld(true); this.vfx.fire(this.time0, t); this.vfx.update(h);
-    if (!loop && t >= d) { this.wait += h; this.time0 = d; if (s.loop) { if (this.wait > (HOLD.has(m.clip) ? 1.4 : .5)) this.play(m.clip, .15); } else if (!HOLD.has(m.clip) && m.clips.has('idle')) { this.play('idle', .35); return; } } else this.time0 = t;
+    if (!loop && t >= d && m.clip === 'transform' && this.other && !this.state.loop) { this.change(); return; } if (!loop && t >= d) { this.wait += h; this.time0 = d; if (s.loop) { if (this.wait > (HOLD.has(m.clip) ? 1.4 : .5)) this.play(m.clip, .15); } else if (!HOLD.has(m.clip) && m.clips.has('idle')) { this.play('idle', .35); return; } } else this.time0 = t;
     this.emit('time', { t: Math.min(t, d), d });
   }
 
@@ -114,7 +132,7 @@ export class Viewer {
     return { full: { az: 24, el: 7, dist: Math.max(2.2, h * 2.55), y: h * .475 }, close: { az: 18, el: 4, dist: Math.max(1.2, h * .85), y: h * .78 }, back: { az: 205, el: 9, dist: Math.max(2.2, h * 2.5), y: h * .47 }, ...this.detail?.views };
   }
   frame(name: string | Shot, dur = .9) {
-    const v = typeof name === 'string' ? this.views()[name] ?? this.views().full : name; this.view = v; const fit = Math.max(1, 1.02 / Math.max(.35, this.usable())), t = new THREE.Vector3(v.x ?? 0, v.y ?? 1.6, 0), p = this.sph(v.az ?? 0, v.el ?? 5, (v.dist ?? 8) * fit).add(t), f = v.fov ?? 30;
+    this.viewName = name; const v = typeof name === 'string' ? this.views()[name] ?? this.views().full : name; this.view = v; const fit = Math.max(1, 1.02 / Math.max(.35, this.usable())), t = new THREE.Vector3(v.x ?? 0, v.y ?? 1.6, 0), p = this.sph(v.az ?? 0, v.el ?? 5, (v.dist ?? 8) * fit).add(t), f = v.fov ?? 30;
     if (!dur) { this.orbit.position.copy(p); this.controls.target.copy(t); this.orbit.fov = f; this.fly = null; this.controls.update(); } else this.fly = { from: this.orbit.position.clone(), ft: this.controls.target.clone(), to: p, tt: t, k: 0, f0: this.orbit.fov, f1: f }; this.free = 0; void dur;
   }
   private usable() { const { w, h } = this.size, i = this.inset; return Math.max(1, w - i.l - i.r) / Math.max(1, h - i.t - i.b); }
@@ -133,8 +151,13 @@ export class Viewer {
 
   // ---------------------------------------------------------------- frame
   private update(dt: number, real = dt) {
-    const m = this.model; if (m) { if (this.revealT >= 0) { this.revealT += Math.min(.2, real); const k = this.revealT / 1.5; m.reveal.value = Math.min(1, k * k * (3 - 2 * Math.min(k, 1))); if (!this.vfx.enabled && this.state.vfx && k > .72) { this.vfx.enabled = true; this.vfx.startClip(this.state.clip); } if (k >= 1) { m.reveal.value = 1; this.revealT = -1; } } this.advance(dt); const s = this.vfx.state; m.glow.value = s.glow; this.u.flash.value = s.flash; this.u.flashCol.value.copy(s.flashColor); if (this.scenery.def) this.scenery.dim(s.dim, s.day, s.dayTo); this.u.tint.value = s.tint; this.u.tintCol.value.copy(s.tintColor); this.u.ink.value = s.ink; this.u.inkA.value.copy(s.inkA); this.u.inkB.value.copy(s.inkB); }
+    const m = this.model; if (m) { if (this.revealT >= 0) { this.revealT += Math.min(.2, real); const k = this.revealT / 1.5; m.reveal.value = Math.min(1, k * k * (3 - 2 * Math.min(k, 1))); if (!this.vfx.enabled && this.state.vfx && k > .72) { this.vfx.enabled = true; this.vfx.startClip(this.state.clip); } if (k >= 1) { m.reveal.value = 1; this.revealT = -1; } } this.advance(dt); const s = this.vfx.state; m.glow.value = s.glow; this.u.flash.value = s.flash; this.u.flashCol.value.copy(s.flashColor); if (this.scenery.def) { this.scenery.dim(s.dim, s.day, s.dayTo); this.heavens(dt); } this.u.tint.value = s.tint; this.u.tintCol.value.copy(s.tintColor); this.u.ink.value = s.ink; this.u.inkA.value.copy(s.inkA); this.u.inkB.value.copy(s.inkB); }
     this.scenery.update(dt); this.cam(dt); this.vfx.face(this.camera); this.lens();
+  }
+  /** The turning sky, and the stage turning with it. A turn that was cut short runs on to the next full circle */
+  private heavens(dt: number) {
+    const s = this.vfx.state; this.scenery.sky.heaven.value = s.heaven; HEAVEN.expo.value = Math.max(.004, s.expo); HEAVEN.turn.value = (HEAVEN.turn.value + s.spin * dt) % 64;
+    if (s.turn) { this.turnV = s.turn; this.turnAxis = s.axis; this.turnY = s.pivot; } else if (this.turnV) { const rest = this.turnV - Math.round(this.turnV / 360) * 360; this.turnV = dt === 0 || Math.abs(rest) < .2 ? 0 : rest * Math.exp(-dt * 6); } this.scenery.turn(this.turnV, this.turnAxis, this.turnY);
   }
   /** Where the lens waves of the effects are on the screen */
   private lens() {
@@ -148,8 +171,8 @@ export class Viewer {
   }
   private tick(now: number) {
     if (this.disposed || document.hidden || !this.seen || !this.due(now)) return; const raw = this.last ? now - this.last : 0, dt = Math.min(.05, raw / 1000); this.last = now; this.update(dt, raw / 1000); this.draw();
-    // step quality down once if this device clearly cannot hold 40 fps
-    if (this.autoQ && this.state.ready && raw < 400 && this.rate(now) === FULL) { this.frames++; this.slow += raw; if (this.frames >= 90) { const avg = this.slow / this.frames; this.frames = this.slow = 0; if (avg > 26 && this.state.quality !== 'low') { this.state.quality = this.state.quality === 'high' ? 'medium' : 'low'; this.buildPost(); this.resize(); this.emit('state', { ...this.state }); } } }
+    // step quality down if this device clearly cannot hold 40 fps: most frames are slow, not just a few very long ones while something loads
+    if (this.autoQ && this.state.ready && raw < 400 && this.rate(now) === FULL) { this.frames++; if (raw > 26) this.slow++; if (this.frames >= 90) { const most = this.slow > this.frames * .6; this.frames = this.slow = 0; if (most && this.state.quality !== 'low') { this.state.quality = this.state.quality === 'high' ? 'medium' : 'low'; this.buildPost(); this.resize(); this.emit('state', { ...this.state }); } } }
   }
   private draw() { this.scenery.sky.bake(this.renderer); this.pipeline.render(); }
   /** One frame on demand, for captures */
@@ -164,6 +187,6 @@ export class Viewer {
     const el = this.canvas.parentElement; if (!el || !this.renderer) return; const w = Math.max(1, el.clientWidth), h = Math.max(1, el.clientHeight), q = Q[this.state.quality]; this.size = { w, h }; const pr = Math.min(q.dpr, window.devicePixelRatio || 1, Math.sqrt(q.px / (w * h))); this.renderer.setPixelRatio(pr); this.renderer.setSize(w, h, false);
     const i = this.inset; for (const c of [this.camera, this.orbit]) { c.aspect = w / h; c.setViewOffset(w, h, -(i.l - i.r) / 2, -(i.t - i.b) / 2, w, h); c.updateProjectionMatrix(); }
   }
-  dispose() { this.disposed = true; this.ro.disconnect(); this.io.disconnect(); for (const e of ['pointermove', 'pointerdown', 'wheel', 'keydown', 'focus']) removeEventListener(e, this.poke); this.controls.dispose(); this.renderer.setAnimationLoop(null); this.model?.dispose(); this.scenery?.sky.dispose(); this.nodes.forEach(n => n.dispose?.()); try { this.pipeline?.dispose(); this.renderer.dispose(); } catch { /* backend may not have started */ } }
+  dispose() { this.disposed = true; this.ro.disconnect(); this.io.disconnect(); for (const e of ['pointermove', 'pointerdown', 'wheel', 'keydown', 'focus']) removeEventListener(e, this.poke); this.controls.dispose(); this.renderer.setAnimationLoop(null); this.model?.dispose(); this.other?.model.dispose(); this.scenery?.sky.dispose(); this.nodes.forEach(n => n.dispose?.()); try { this.pipeline?.dispose(); this.renderer.dispose(); } catch { /* backend may not have started */ } }
 }
 void output;

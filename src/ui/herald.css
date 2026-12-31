@@ -1,0 +1,21 @@
+.herald { position: absolute; inset: 0; z-index: 5; overflow: hidden; cursor: pointer; touch-action: none; }
+/* two leaves with a stepped edge, closed over the whole page */
+.leaf { position: absolute; top: 0; bottom: 0; width: calc(50% + 24px); background: #07060d; } .leaf.l { left: 0; clip-path: polygon(0 0, 100% 0, 100% 20%, calc(100% - 24px) 20%, calc(100% - 24px) 38%, 100% 38%, 100% 62%, calc(100% - 24px) 62%, calc(100% - 24px) 80%, 100% 80%, 100% 100%, 0 100%); } .leaf.r { right: 0; clip-path: inset(0); }
+/* the champion waits in the dark and comes out a little with every cell */
+.leaf span { position: absolute; top: 0; bottom: 0; width: 100vw; background: center 40% / cover; opacity: calc(var(--lit) * .42); filter: grayscale(.75) contrast(1.5) brightness(.55); mask: radial-gradient(60% 75% at 50% 45%, #000 20%, transparent); transition: opacity .5s, filter .9s; } .leaf.l span { left: 0; } .leaf.r span { right: 0; } .herald.name .leaf span, .herald.open .leaf span { opacity: .5; filter: grayscale(.2) contrast(1.25) brightness(.7); }
+.leaf::after { content: ''; position: absolute; top: 0; bottom: 0; width: 3px; background: linear-gradient(transparent, var(--f1) 18%, var(--f2) 34%, var(--f3) 50%, var(--f4) 66%, var(--f5) 82%, transparent); opacity: 0; } .leaf.l::after { right: 0; } .leaf.r::after { left: 0; }
+.call { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; padding: 0 20px 4vh; }
+.cells { display: flex; gap: 14px; } .cells i { width: 26px; height: 26px; background: #2a2438; } .cells i.on { background: var(--c); animation: cell .5s cubic-bezier(.2, 1.6, .4, 1) both; } @keyframes cell { from { transform: scale(2.1) rotate(45deg); filter: brightness(3); } }
+.call b { margin-top: 26px; font-size: 25px; font-weight: 700; color: var(--f2); opacity: 0; } .call strong { font: 400 clamp(110px, 19vw, 330px) / .8 var(--name); opacity: 0; margin-top: 6px; padding: 0 .08em .08em; } .call em { font-style: normal; font-size: clamp(20px, 2vw, 29px); font-weight: 600; color: var(--bone); opacity: 0; margin-top: 18px; }
+.herald.name .call b { animation: say .35s .06s ease-out both; } .herald.name .call strong { animation: name .75s .16s cubic-bezier(.12, .8, .2, 1) both; } .herald.name .call em { animation: say .5s .52s ease-out both; }
+@keyframes say { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } } @keyframes name { from { opacity: 0; transform: scale(1.5); filter: brightness(4); } 40% { opacity: 1; } to { opacity: 1; transform: none; filter: none; } }
+.herald.name .leaf::after { opacity: 1; transition: opacity .9s .3s; }
+.herald.open { pointer-events: none; } .herald.open .leaf { transition: transform .95s cubic-bezier(.7, 0, .16, 1); } .herald.open .leaf::after { opacity: 1; } .herald.open .leaf.l { transform: translateX(-102%); } .herald.open .leaf.r { transform: translateX(102%); }
+.herald.open .call > * { opacity: 1; } .herald.open .call { animation: gone .34s ease-in both; } @keyframes gone { to { opacity: 0; transform: scale(1.12); } }
+
+/* the page stays out of the way until the champion stands there */
+.asset.heralded .top, .asset.heralded .who, .asset.heralded .abilities, .asset.heralded .deck, .asset.heralded .switch { opacity: 0; pointer-events: none; } .asset.heralded::before, .asset.heralded::after, .asset.heralded .stage::before, .asset.heralded .stage::after { opacity: 0; }
+.asset .top, .asset .who, .asset .abilities, .asset .deck { transition: opacity .7s; }
+
+@media (prefers-reduced-motion: reduce) { .herald.name .call > *, .herald.open .call > * { opacity: 1; } .herald.open { display: none; } }
+@media (max-width: 900px) { .herald { position: fixed; } .cells i { width: 20px; height: 20px; } .cells { gap: 10px; } }

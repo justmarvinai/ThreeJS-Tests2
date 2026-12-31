@@ -8,10 +8,10 @@ import { CubePool, Emitter } from './cubes';
 import { Beam, Cracks, Orb, Pillar, Ring, ShapePool, Sigil, Spikes, Trail } from './shapes';
 import type { Daylight } from '../sky';
 import { HERO, dress, poolOf, prepare, undress } from './hero';
-import { envelope, place, sat, smooth, type Ctx, type Effect, type V3 } from './util';
+import { envelope, keyed, place, sat, smooth, type Ctx, type Effect, type Keys, type V3 } from './util';
 
 export type Shot = { w: number; az: number; el: number; dist: number; fov: number; target: THREE.Vector3; roll: number };
-export type WorldState = { dim: number; glow: number; shake: number; flash: number; flashColor: THREE.Color; timeScale: number; shots: Shot[]; /** colour of the whole picture, 0 = untouched */ tint: number; tintColor: THREE.Color; /** hard two-tone cut, for a frame or two */ ink: number; inkA: THREE.Color; inkB: THREE.Color; /** lens waves running through the picture */ warps: { p: THREE.Vector3; r: number; w: number; amp: number }[]; /** another time of day over this stage, 0 = its own */ day: number; dayTo: Daylight | null };
+export type WorldState = { dim: number; glow: number; shake: number; flash: number; flashColor: THREE.Color; timeScale: number; shots: Shot[]; /** colour of the whole picture, 0 = untouched */ tint: number; tintColor: THREE.Color; /** hard two-tone cut, for a frame or two */ ink: number; inkA: THREE.Color; inkB: THREE.Color; /** lens waves running through the picture */ warps: { p: THREE.Vector3; r: number; w: number; amp: number }[]; /** another time of day over this stage, 0 = its own */ day: number; dayTo: Daylight | null; /** the turning sky behind everything, how long its trails are, and how fast it turns (turns per second) */ heaven: number; expo: number; spin: number; /** the whole stage turned around the champion, in degrees */ turn: number; axis: 'x' | 'y' | 'z'; pivot: number };
 const LIGHTS = 4, KIND: Record<string, string> = { ring: 'ring', sigil: 'sigil', cracks: 'cracks', pillars: 'pillar', beam: 'pillar', orb: 'orb', trail: 'trail', spikes: 'spikes' };
 
 /** Envelope-only events: lights, world dim, camera, shake, time, body glow */
@@ -25,7 +25,7 @@ class Track implements Effect {
 
 export class VfxSystem implements Ctx {
   readonly scene = new THREE.Group(); ground = 0; bodyGlow = 1; enabled = true; body: THREE.SkinnedMesh | null = null;
-  readonly state: WorldState = { dim: 1, glow: 1, shake: 0, flash: 0, flashColor: new THREE.Color('#fff'), timeScale: 1, shots: [], tint: 0, tintColor: new THREE.Color('#fff'), ink: 0, inkA: new THREE.Color('#000'), inkB: new THREE.Color('#fff'), warps: [], day: 0, dayTo: null };
+  readonly state: WorldState = { dim: 1, glow: 1, shake: 0, flash: 0, flashColor: new THREE.Color('#fff'), timeScale: 1, shots: [], tint: 0, tintColor: new THREE.Color('#fff'), ink: 0, inkA: new THREE.Color('#000'), inkB: new THREE.Color('#fff'), warps: [], day: 0, dayTo: null, heaven: 0, expo: 0, spin: 0, turn: 0, axis: 'y', pivot: 0 };
   private glowCubes = new CubePool(1400, false); private debris = new CubePool(220, true); private shapes = new ShapePool(this.scene); private lights: THREE.PointLight[] = [];
   private live: Effect[] = []; private data: VfxData | null = null; private bones = new Map<string, THREE.Object3D>(); private clip = ''; private seed = 1; private always: Effect[] = [];
 
@@ -42,6 +42,10 @@ export class VfxSystem implements Ctx {
   size(bone: string | undefined) { const e = bone ? this.bones.get(bone)?.matrixWorld.elements : undefined; return e ? sat(Math.hypot(e[0], e[1], e[2])) : 1; }
 
   setAsset(data: VfxData | null, bones: Map<string, THREE.Object3D>, body: THREE.SkinnedMesh | null = null) { this.reset(); this.shapes.each('ghost', undress); this.data = data; this.bones = bones; this.body = body; for (const l of [...Object.values(data?.clips ?? {}), data?.always ?? []]) prepare(l); }
+  /** The same champion in another form: what is still flying lands, everything that lasts lets go, and the new form takes over the same lamps and pools */
+  change(data: VfxData | null, bones: Map<string, THREE.Object3D>, body: THREE.SkinnedMesh | null) { for (const e of this.live) if (!isFinite(e.dur) || e.ev.while || (e instanceof Track && e.ev.type !== 'flash')) e.release(); this.always.length = 0; this.shapes.each('ghost', undress); this.data = data; this.bones = bones; this.body = body; }
+  /** What another form needs beyond the shapes that already exist, built but hidden */
+  extra(data: VfxData | null) { for (const l of [...Object.values(data?.clips ?? {}), data?.always ?? []]) prepare(l); return this.shapes.grow(this.need(data)); }
   events(clip: string) { return this.data?.clips[clip] ?? []; }
 
   private spawn(ev: VfxEvent) {
@@ -66,13 +70,13 @@ export class VfxSystem implements Ctx {
   fire(from: number, to: number) { if (!this.enabled) return; for (const ev of this.events(this.clip)) if ((ev.while ? ev.t > 0 : true) && ev.t > from && ev.t <= to) this.spawn(ev); }
 
   update(dt: number) {
-    const s = this.state; this.bodyGlow = s.glow; s.dim = 1; s.glow = 1; s.shake = 0; s.flash = 0; s.timeScale = 1; s.shots.length = 0; s.tint = s.ink = s.day = 0; s.warps.length = 0;
+    const s = this.state; this.bodyGlow = s.glow; s.dim = 1; s.glow = 1; s.shake = 0; s.flash = 0; s.timeScale = 1; s.shots.length = 0; s.tint = s.ink = s.day = s.heaven = s.expo = s.spin = s.turn = 0; s.warps.length = 0;
     let n = 0; for (const e of this.live) {
       if ((e as any).paused) { this.live[n++] = e; continue; } if (!e.update(dt, this)) { e.end(); continue; } this.live[n++] = e;
       if (e instanceof Track) {
         const ev = e.ev, w = e.w;
         if (ev.type === 'flash') { if (e.light) { e.light.position.copy(e.p); e.light.intensity = (ev.intensity ?? 40) * w * (ev.body ? Math.min(2, this.bodyGlow) : 1) * this.size(ev.bone); } if (ev.screen) { const k = ev.screen * envelope(e.age, ev.screenDur ?? .14, .01, .13); if (k > s.flash) { s.flash = k; s.flashColor.set(ev.color ?? '#fff'); } } }
-        else if (ev.type === 'world') { s.dim = Math.min(s.dim, 1 - (1 - (ev.dim ?? 1)) * w); if (ev.tint && (ev.amount ?? .5) * w > s.tint) { s.tint = (ev.amount ?? .5) * w; s.tintColor.set(ev.tint); } if (ev.sky && w > s.day) { s.day = w; s.dayTo = ev.sky as Daylight; } }
+        else if (ev.type === 'world') { s.dim = Math.min(s.dim, 1 - (1 - (ev.dim ?? 1)) * w); if (ev.tint && (ev.amount ?? .5) * w > s.tint) { s.tint = (ev.amount ?? .5) * w; s.tintColor.set(ev.tint); } if (ev.sky && w * (ev.skyAmount ?? 1) > s.day) { s.day = w * (ev.skyAmount ?? 1); s.dayTo = ev.sky as Daylight; } if (ev.heaven) s.heaven = Math.max(s.heaven, ev.heaven * w); if (ev.expo !== undefined) s.expo = Math.max(s.expo, keyed(ev.expo as Keys, e.age, 0) * w); if (ev.spin !== undefined) s.spin += keyed(ev.spin as Keys, e.age, 0) * w; if (ev.turn !== undefined) { s.turn = keyed(ev.turn as Keys, e.age, 0); s.axis = ev.axis ?? 'y'; s.pivot = ev.pivot ?? 0; } }
         else if (ev.type === 'ink') { if (w > s.ink) { s.ink = w; s.inkA.set(ev.dark ?? '#050510'); s.inkB.set(ev.color ?? '#ffffff'); } }
         else if (ev.type === 'warp') { const k = Math.min(1, e.age / e.dur), o = 1 - (1 - k) ** 2.2; if (s.warps.length < 2) s.warps.push({ p: e.p, r: (ev.r0 ?? .1) + ((ev.r1 ?? 6) - (ev.r0 ?? .1)) * o, w: ev.width ?? 1.2, amp: (ev.amp ?? .035) * (1 - k) * smooth(e.age / .04) }); } else if (ev.type === 'emissive') s.glow *= 1 + ((ev.to ?? 2) - 1) * w; else if (ev.type === 'shake') s.shake = Math.max(s.shake, (ev.amp ?? .1) * w * (.55 + .45 * Math.sin(e.age * 60)));
         else if (ev.type === 'time') s.timeScale = Math.min(s.timeScale, 1 - (1 - (ev.scale ?? .1)) * w);
@@ -82,13 +86,16 @@ export class VfxSystem implements Ctx {
     this.live.length = n; this.glowCubes.update(dt, this); this.debris.update(dt, this);
   }
   face(cam: THREE.Camera) { for (const e of this.live) e.face?.(cam); }
-  reset() { for (const e of this.live) e.end(); this.live.length = 0; this.always.length = 0; this.glowCubes.clear(); this.debris.clear(); this.state.dim = this.state.glow = this.state.timeScale = 1; this.state.shake = this.state.flash = this.state.tint = this.state.ink = this.state.day = 0; this.state.shots.length = this.state.warps.length = 0; }
+  reset() { for (const e of this.live) e.end(); this.live.length = 0; this.always.length = 0; this.glowCubes.clear(); this.debris.clear(); this.state.dim = this.state.glow = this.state.timeScale = 1; this.state.shake = this.state.flash = this.state.tint = this.state.ink = this.state.day = this.state.heaven = this.state.expo = this.state.spin = this.state.turn = 0; this.state.shots.length = this.state.warps.length = 0; }
   get stats() { return { effects: this.live.length, cubes: this.glowCubes.count + this.debris.count }; }
 
   /** Creates the most instances any clip needs at once and shows them so their shaders can be compiled. Returns an undo. */
+  private need(data: VfxData | null) {
+    const need = new Map<string, number>(); const lists = [...Object.values(data?.clips ?? {}), data?.always ?? []];
+    for (const l of lists) { const c = new Map<string, number>(); for (const e of l) { const k = HERO[e.type] ? poolOf(e) : KIND[e.type]; if (k) c.set(k, (c.get(k) ?? 0) + (['pillars', 'shaft', 'ghost'].includes(e.type) ? e.count ?? 1 : 1)); } for (const [k, v] of c) need.set(k, Math.max(need.get(k) ?? 0, v)); } return need;
+  }
   warm() {
-    const need = new Map<string, number>(); const lists = [...Object.values(this.data?.clips ?? {}), this.data?.always ?? []];
-    for (const l of lists) { const c = new Map<string, number>(); for (const e of l) { const k = HERO[e.type] ? poolOf(e) : KIND[e.type]; if (k) c.set(k, (c.get(k) ?? 0) + (['pillars', 'shaft', 'ghost'].includes(e.type) ? e.count ?? 1 : 1)); } for (const [k, v] of c) need.set(k, Math.max(need.get(k) ?? 0, v)); }
+    const need = this.need(this.data);
     const undo = this.shapes.warm([...need].flatMap(([k, v]) => Array<string>(v).fill(k))); if (this.body) this.shapes.each('ghost', it => dress(it, this.body!)); const cubes = [this.glowCubes.mesh, this.debris.mesh].map(m => ({ m, v: m.visible, n: m.count })); cubes.forEach(({ m }) => { m.visible = true; m.count = Math.max(1, m.count); }); return () => { undo(); cubes.forEach(({ m, v, n }) => { m.visible = v; m.count = n; }); };
   }
 }

@@ -55,7 +55,7 @@ If everything glows, nothing does.
 | Rare | Two arms, two legs, 140 to 200 cubes, up to 3.8 m. Layered armour and a signature weapon, **or** one unusual body part. Not both | Trim and an emblem | Accent glow, light cloth motion |
 | Epic | A person who has taken something, and it shows on one side. Cape, wings or a load, 5.5 to 8 m, 240 to 450 cubes | Two metals, patterned cloth | A second glow tier, simulated cloth, one quiet effect that never stops |
 | Legendary | Reads from any side, parts beyond the body outline, 450 to 650 cubes, 7 to 9 m | Full material set, story in the damage | Heart light, floating parts, ultimate with its own camera, kinds of effect nobody else has, its own stage |
-| Mythic | Changes shape during abilities | One material nobody else has | Permanent aura that affects the stage |
+| Mythic | **Two complete forms**, each 600 to 900 cubes and 9 to 11 m, that change into each other. Readable from any side in both | One material nobody else has | The stage reacts to them all the time (their sky turns, stones circle). Effects move the whole world, not only its light. Own stage, own entrance on the site |
 
 **Keep the lower tiers simple** (user, 2026-12-30: "Some of the Rares already look like massive Champions which could easily be Epic or even Legendaries"). Everything made up to that day is above these budgets and is no example for size, only for ideas and finish.
 - One unusual thing per champion below epic. A snail **or** a knight's harness **or** a lance as tall as a house.
@@ -132,15 +132,29 @@ What made these four work, in order of effect:
 - **The world changes**: sky colour, darkness, ground. A legendary's ultimate takes over the stage.
 - Look at every shot for things standing in the way. Big effects grow into the lens.
 
+**A Mythic is the reason it went missing.** An epic took something from somebody, a legendary holds the one thing the world is missing. Behind all of that is somebody who let go, once, long before. So a Mythic explains the pool instead of adding to it, and the older champions become part of their story.
+
+| Mythic | What they let go of | Base Form | Awakened Form | The change |
+| --- | --- | --- | --- | --- |
+| Thuban | The point the sky turns around | A narrow white column in a coat of wings, a needle twice her height. Calm, exact, hardly moves her feet | The dragon the constellation shows. On all fours when she breathes fire, wings as wide as the stage | The wings close to a bud, the forms swap inside it, the bud breaks |
+
+What a Mythic needs, on top of everything a legendary has (user, 2026-12-31: "even more crazy and outstanding than legendaries", "the ABSOLUTE highlight"):
+- **Two bodies, one person.** The same face, colours and one keepsake in both (Thuban: the red cord). Bones with the same name sit in the same place, so effects survive the change.
+- **Opposites in motion.** One form does everything with one precise move, the other with its whole weight. If both could swap clips, the second form is not done.
+- **The change is the best moment of the champion** and is one unbroken shot: into a closed shape, a hard two-colour frame, out of it again. It must work in both directions.
+- **The material is alive.** Thuban's body is a window into the sky that also hangs behind the stage. When an ability turns the sky, it turns inside her too.
+- **The last ability moves the stage itself**: she stands still while floor, columns and sky go over her head.
+- **The champion stays readable.** Circling stars, trails and stones begin outside the wings (8 m and more) and are thin. In the first version they ran in front of her, and the most expensive moment was the one in which nobody saw her.
+
 Only legendary and mythic have floating parts. Below epic, an effect that never stops is at most a small light and a few drops.
 
-Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). The rares: deep cyan (Maren), cobalt and coloured glass (Lancet), noon gold (Ambry), live coal (Olibane), lamplit skin (Rackett), lantern yellow (Mawkin), window lamp (Quern), shell green (Dodman), wisp turquoise (Withy), honey (Hyssop), powder flash (Carronade), ring blue (Ottavo), lock violet (Lucan), lamp red (Pipette), dew white (Tarantelle). The epics have two tiers of light, often from two owners: rose (Velisande), stolen noon and starlight (Armilla), hearth fire through a seam (Nan), warm bulbs over embers (Fairlie), marsh gas (Turbary), gill peach (Amadou), a turning lighthouse over a tide pool (Skerry), plankton blue in the skull and a lamp in the chest (Baleen), lead that is still hot (Corbel), footlights and a sea-green voice (Esca), mantis green (Orison), window teal (Tymbal). Above them the legendaries: solar orange (Vorhelion), white moonlight (Perigee), tide teal (Diapason), a warm window (Ostiary), pollen gold (Anthesis).
+Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). The rares: deep cyan (Maren), cobalt and coloured glass (Lancet), noon gold (Ambry), live coal (Olibane), lamplit skin (Rackett), lantern yellow (Mawkin), window lamp (Quern), shell green (Dodman), wisp turquoise (Withy), honey (Hyssop), powder flash (Carronade), ring blue (Ottavo), lock violet (Lucan), lamp red (Pipette), dew white (Tarantelle). The epics have two tiers of light, often from two owners: rose (Velisande), stolen noon and starlight (Armilla), hearth fire through a seam (Nan), warm bulbs over embers (Fairlie), marsh gas (Turbary), gill peach (Amadou), a turning lighthouse over a tide pool (Skerry), plankton blue in the skull and a lamp in the chest (Baleen), lead that is still hot (Corbel), footlights and a sea-green voice (Esca), mantis green (Orison), window teal (Tymbal). Above them the legendaries: solar orange (Vorhelion), white moonlight (Perigee), tide teal (Diapason), a warm window (Ostiary), pollen gold (Anthesis). At the top, Thuban has no colour of her own but the light of all stars: violet blue `#4a46e6` that ends in white.
 
 ## Named styles
 
 ### Gilded Relic (`gilded-relic`)
 
-Status: **proposed** with Vorhelion, not yet approved by the user ("Awesome" was said about the first version and the site together). Vorhelion was rebuilt at legendary size on 2026-12-31, not yet judged.
+Status: **Approved** by the user on 2026-12-31 with the rebuilt Vorhelion ("Perfect, you did a amazing job!").
 
 - **Idea**: sacred objects worn as armour. Something holy is locked inside, and it is leaking.
 - **Palette**: obsidian indigo `#241f38`, antique gold `#c9973f`, relic ivory `#e6d6b4`, amethyst cloth `#4b2a5e`, ember lining `#a33a1c`, one light colour (Vorhelion: `#ff8a1e`). Roughly 60 % dark, 25 % gold, 10 % cloth and ivory, 5 % light.
@@ -149,7 +163,7 @@ Status: **proposed** with Vorhelion, not yet approved by the user ("Awesome" was
 - **Vary it with**: another light colour, another sacred shape (arch, wheel, censer, bell), another thing locked inside.
 - **Rares** (Ambry, 2026-12-30, not yet judged): the relic itself, carried around. Bone and velvet carry the colour, gilt only on carved work and rays, the light stays shut in the ribs until the ability opens them.
 - **Epics** (Armilla, 2026-12-30, not yet judged): a brass instrument instead of armour, split down the middle into day and night. Two light colours are allowed when they are the subject.
-- **Legendary** (Vorhelion rebuilt, 2026-12-31, not yet judged): the damage tells the story. Every crack starts at the heart and gets worse towards the hand he used, the breastplate is bent outwards because it was opened from inside, the hems burn. Things that belong to him come apart and return: crown, halo, sword, half of the face.
+- **Legendary** (Vorhelion rebuilt, 2026-12-31, approved): the damage tells the story. Every crack starts at the heart and gets worse towards the hand he used, the breastplate is bent outwards because it was opened from inside, the hems burn. Things that belong to him come apart and return: crown, halo, sword, half of the face.
 - **Avoid**: gold on large flat areas, more than one light colour (unless the two are the idea), glow on every edge. Many small gilded edges glitter quickly: keep the body's light at about 1.15 (`emissiveStrength`) and the sky behind the head calm and dark.
 
 ### Leadlight (`leadlight`)
@@ -273,7 +287,21 @@ Status: **proposed** with Bobbin (common), not yet approved by the user.
 - **Vary it with**: another larva or another trade (milliner, lamplighter, shoemaker), another half-finished garment.
 - **Avoid**: stitches on every edge and woven texture on muslin (both turn into noise from a distance), silver and silk (that is Moonsilk).
 
+### Firmament (`firmament`)
+
+Status: **proposed** with Thuban (mythic, both forms), not yet judged by the user. Reserved for mythics: the open sky is their material.
+
+- **Idea**: nothing is inside the armour but the night. Porcelain, gold seams and holes.
+- **Palette**: porcelain from `#3d4778` in the shade to `#f8faff`, gold `#b07c30` only as thin edges, night `#1a2352`, spiral rose `#d07ac8`, trail light `#a9b0ff`, and one thing that does not belong to the sky: cord red `#d02c40`.
+- **Proportions**: seven heads and narrow in the Base Form; deep chest, long arms and standing on the toes in the Awakened Form.
+- **Techniques**: texels marked `sky` show the turning sky (see PIPELINE.md). Every side of a pale plate gets its own step of the ramp, because light alone does not separate white from white. Star trails as solid arcs. The real constellation Draco across the closed coat.
+- **Stage**: dark violet above, one warm rose band at the horizon behind the shoulders. White needs that band to stand out.
+- **Avoid**: long exposure at full strength behind her (thousands of white lines eat the silhouette; trails get thinner and fewer the longer they are), pure white effects (keep the outer colour violet), circles between her and the camera, more than one red thing.
+- **Vary it with**: another thing the heavens did (a comet that turned back, an eclipse that stayed), other glazes, another map drawn on the back.
+
 ## Interface
+
+- **Rarities with a `foil` in the taxonomy are celebrated everywhere**: a card across the whole row with both forms and a running foil frame, the name in foil, and an entrance on their page (the cells of the rank light up while the model loads, the name is called, the dark parts, the champion arrives). A key or a click skips it. Nothing else on the site may use the foil.
 
 - Stepped pixel corners are the signature shape. Colours come from the champions: ink `#0c0a14`, bone `#f0e5cd`, gold `#e0a845`, plus the asset's rarity and faction colour.
 - Names are set in Jacquard 24, everything else in Sofia Sans Condensed.

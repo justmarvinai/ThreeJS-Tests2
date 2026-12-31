@@ -24,7 +24,7 @@ Before building or changing an asset also read `docs/PIPELINE.md`.
 - One Blockbench build at a time. Wait until `window.BUILD_DONE` is a number before starting the next. Never close or overwrite Blockbench tabs that this toolkit did not create.
 - Champions look humanoid: two legs, two arms, head, shoulders, waist. The three creatures in the pool (Carronade, Paddock, Withy) stay, no new ones (`design.body: "creature"`, counted by `asset:check`).
 - Commons, uncommons and rares stay simple: cube and height budgets are in `library/taxonomy.json`, the reasons under "Rarity ladder" in the style guide.
-- Every champion needs: idle, walk, run, attack, its abilities, hit, death, victory.
+- Every champion needs: idle, walk, run, attack, its abilities, hit, death, victory. A Mythic is two complete forms in two folders (`formOf`), each with a basic attack, 3 abilities and a Transform, plus the clips transform and arrive (`docs/PIPELINE.md`, Two forms).
 - Adding an asset must not need changes in `/src`. If it does, improve the site so the next asset will not.
 - Before showing the user anything, look at it: several angles in Blockbench, then on the site during every clip (`tools/pipeline/shots.mjs`), front, side and back, with and without effects. Fix clipping, pivots, texture errors, weak silhouettes and flat light first. If it is merely okay, keep going.
 - The site must not heat up the user's PC: at most 4 ms of graphics time per frame, 60 fps, less when idle (`docs/PIPELINE.md`, Performance). Measure after every change to the viewer.

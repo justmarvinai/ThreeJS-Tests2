@@ -13,7 +13,7 @@
     "rare": { "label": "Rare", "rank": 3, "cubes": [140, 200], "maxHeight": 3.8, "color": "#5b9bd5", "abilities": [2, 2], "passives": 0 },
     "epic": { "label": "Epic", "rank": 4, "cubes": [240, 450], "color": "#b06adf", "abilities": [2, 3], "passives": 0 },
     "legendary": { "label": "Legendary", "rank": 5, "cubes": [450, 650], "color": "#f2b23e", "abilities": [3, 3], "passives": 1 },
-    "mythic": { "label": "Mythic", "rank": 6, "color": "#e8483f" }
+    "mythic": { "label": "Mythic", "rank": 6, "cubes": [600, 900], "color": "#ff4a5e", "foil": ["#ff3d57", "#ff9a5c", "#fff0cf", "#b9a2ff", "#5f86ff"], "abilities": [3, 3], "passives": 0, "forms": 2 }
   },
   "maxCreatures": 3,
   "roles": {
@@ -60,6 +60,7 @@
     "threadbare": { "label": "Threadbare", "about": "Worn velvet, paper patterns, basting stitches and pins. Clothes that are not finished yet, and neither is the wearer." },
     "leadlight": { "label": "Leadlight", "about": "Stained glass in lead and antique gold, lit from inside. A cathedral window that got up." },
     "moonsilk": { "label": "Moonsilk", "about": "Pale silver, fur and patterned wings. Soft shapes with needle-sharp ends, lit by glowing eyespots." },
-    "mirebronze": { "label": "Mirebronze", "about": "Bronze age gold and green bronze, tanned skin and black peat. Everything that was ever given to the bog, and it kept all of it." }
+    "mirebronze": { "label": "Mirebronze", "about": "Bronze age gold and green bronze, tanned skin and black peat. Everything that was ever given to the bog, and it kept all of it." },
+    "firmament": { "label": "Firmament", "about": "White porcelain edged in gold over a body that is a window into the night. Whatever moves, the sky inside it turns around one fixed point." }
   }
 }

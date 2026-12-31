@@ -9,6 +9,7 @@ import { Fn, If, abs, asin, atan, attribute, cameraPosition, clamp, cos, cross, 
 import T from '../tsl';
 import { CELL, Shape, ShapePool, TAU, additive, col, makers, mat, merge, premult, type Item } from './shapes';
 import { backOut, bell, boxes, inst, many, ringOf, seeded, setC, sq, whole, yawed, type B9 } from './kit';
+import { Breath, Constellation, Night, Orbit, Rift, Starfall } from './polar';
 import { Blades, Loops, Scar, Sun } from './solar';
 import { envelope, hex, outCubic, outExpo, place, sat, smooth, type Ctx, type V3 } from './util';
 
@@ -323,7 +324,7 @@ export class Seal extends Shape {
 /** Drawings are made before the champion appears, not in the middle of an ability */
 export const prepare = (list: VfxEvent[]) => list.forEach(e => { if (e.type === 'seal' && e.art) seal(e.art); });
 
-export const HERO: Record<string, new (ev: VfxEvent, p: ShapePool, i?: number, n?: number) => Shape> = { garden: Garden, sea: Sea, swarm: Swarm, doors: Doors, moon: Moon, ghost: Ghost, shaft: Shaft, dome: Dome, lines: Lines, ribbon: Ribbon, seal: Seal, sun: Sun, blades: Blades, loops: Loops, scar: Scar };
+export const HERO: Record<string, new (ev: VfxEvent, p: ShapePool, i?: number, n?: number) => Shape> = { garden: Garden, sea: Sea, swarm: Swarm, doors: Doors, moon: Moon, ghost: Ghost, shaft: Shaft, dome: Dome, lines: Lines, ribbon: Ribbon, seal: Seal, sun: Sun, blades: Blades, loops: Loops, scar: Scar, orbit: Orbit, constellation: Constellation, rift: Rift, night: Night, breath: Breath, starfall: Starfall };
 /** The pool an event draws from, for warming up */
-export const poolOf = (e: VfxEvent) => e.type === 'garden' ? 'garden-' + (e.kind ?? 'anemone') : e.type === 'swarm' ? 'swarm-' + (e.kind ?? 'moth') : e.type;
+export const poolOf = (e: VfxEvent) => e.type === 'garden' ? 'garden-' + (e.kind ?? 'anemone') : e.type === 'swarm' ? 'swarm-' + (e.kind ?? 'moth') : e.type === 'orbit' ? 'orbit-' + (e.kind === 'stone' ? 'stone' : 'star') : e.type;
 void If;

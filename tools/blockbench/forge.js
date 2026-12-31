@@ -36,7 +36,7 @@
     // Rebuilding replaces the open tab, but only one this toolkit made: never discard someone's unsaved manual work
     const p = ModelProject.all.find(p => p.name === name);
     if (p && !p.__forge && !p.saved) throw new Error('"' + name + '" is open in Blockbench with unsaved changes. Save or close that tab first.');
-    if (p) p.close(true);
+    if (p) { if (Project !== p) p.select(); /* closing a tab in the background brings the old front tab back later, over the new one */ p.close(true); }
     newProject(Formats.free);
     F.project = Project; Project.__forge = true;
     Project.name = name; Project.geometry_name = name;
@@ -152,6 +152,8 @@
   const P = F.painters;
   const edge = (f, x, y) => Math.min(x, y, f.w - 1 - x, f.h - 1 - y);
   P.flat = (f, m) => (x, y) => ({ t: m.base, h: 0 });
+  // A window into the turning sky: the viewer draws the stars, this is only the tint. Use it on a material with `sky: 1`
+  P.sky = (f, m) => (x, y) => { const p = f.pos(x, y); return { t: m.base + (vnoise(p[0] * .09 + 30, p[1] * .09 + p[2] * .07 + 30, 5) - .5) * m.noise * 2, h: 0, r: m.rough }; };
 
   // Hard metal plate: bevelled rim, top-lit gradient, cool scratches, chipped edges
   P.plate = (f, m) => {
@@ -394,13 +396,13 @@
       const ny = new T.Vector3(...f.n).applyMatrix3(b.R).y;
       const bias = (F.opt.dirBias ?? .12) * ny;
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-        const c = Object.assign({ ramp: mat.ramp, m: mat.metal, r: mat.rough, e: 0, h: 0, lit: 1 }, fn(x, y));
+        const c = Object.assign({ ramp: mat.ramp, m: mat.metal, r: mat.rough, e: 0, h: 0, lit: 1, sky: mat.sky || 0 }, fn(x, y));
         c.t += bias + (o.tone || 0);
         cell.push(c);
       }
       const at = (x, y) => (x >= 0 && y >= 0 && x < w && y < h) ? cell[y * w + x] : null;
       const vert = f.k !== 'up' && f.k !== 'down';
-      const useMat = (c, name, t, hh) => { const m2 = F.mats[name]; c.ramp = m2.ramp; c.m = m2.metal; c.r = m2.rough; c.t = t; c.h = hh ?? 0; c.e = m2.painter === 'glow' ? (m2.glow ?? 1) : 0; };
+      const useMat = (c, name, t, hh) => { const m2 = F.mats[name]; c.ramp = m2.ramp; c.m = m2.metal; c.r = m2.rough; c.t = t; c.h = hh ?? 0; c.e = m2.painter === 'glow' ? (m2.glow ?? 1) : 0; c.sky = m2.sky || 0; };
       // trims
       if (o.trim) {
         const tr = typeof o.trim === 'number' ? { t: o.trim, b: o.trim, l: o.trim, r: o.trim, cap: o.trim } : o.trim, tm = tr.mat || 'gold';
@@ -440,11 +442,11 @@
         const c = at(x, y), R = F.ramps[c.ramp];
         const a = ao(x, y); f.aoMax = Math.max(f.aoMax || 0, a);
         let t = c.t;
-        if (c.e < .5) t -= Math.pow(a, .85) * aoK;
+        if (c.e < .5 && !c.sky) t -= Math.pow(a, .85) * aoK;
         const q = t * (R.length - 1) + (bayer[(y & 3) * 4 + (x & 3)] / 16 - .5) * (mat.dither ?? .3);
         const i = clamp(Math.round(q), 0, R.length - 1), C = R[i];
         // tiny AO multiply on top so deep recesses really go dark
-        const k = c.e >= .5 ? 1 : 1 - .45 * smooth(.35, .95, a);
+        const k = c.e >= .5 || c.sky ? 1 : 1 - .45 * smooth(.35, .95, a);
         const l = at(x - 1, y) || c, r = at(x + 1, y) || c, u = at(x, y - 1) || c, d = at(x, y + 1) || c;
         let nx = -(r.h - l.h) * HS, nyy = (d.h - u.h) * HS;
         if (F.opt.edgeNormals !== false && w > 2 && h > 2 && c.h <= -.99) { if (x === 0) nx -= .5; if (x === w - 1) nx += .5; if (y === 0) nyy += .5; if (y === h - 1) nyy -= .5; }
@@ -452,7 +454,7 @@
         const px = [Math.round(C[0] * k), Math.round(C[1] * k), Math.round(C[2] * k)];
         const nn = [Math.round((nx / L * .5 + .5) * 255), Math.round((nyy / L * .5 + .5) * 255), Math.round((1 / L * .5 + .5) * 255)];
         const mm = [Math.round(clamp(c.m) * 255), Math.round(clamp(c.e) * 255), Math.round(clamp(c.r + a * .2, .05, 1) * 255)];
-        const put = (X, Y) => { const j = (Y * A + X) * 4; if (X < 0 || Y < 0 || X >= A || Y >= A) return; for (let z = 0; z < 3; z++) { col.data[j + z] = px[z]; nor.data[j + z] = nn[z]; mer.data[j + z] = mm[z]; } col.data[j + 3] = nor.data[j + 3] = mer.data[j + 3] = 255; };
+        const put = (X, Y) => { const j = (Y * A + X) * 4; if (X < 0 || Y < 0 || X >= A || Y >= A) return; for (let z = 0; z < 3; z++) { col.data[j + z] = px[z]; nor.data[j + z] = nn[z]; mer.data[j + z] = mm[z]; } nor.data[j + 3] = mer.data[j + 3] = 255; col.data[j + 3] = c.sky ? 250 : 255; };
         put(f.ax + x, f.ay + y);
         for (let p = 1; p <= pad; p++) {
           const X = f.ax + x, Y = f.ay + y;

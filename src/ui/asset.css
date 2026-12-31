@@ -50,3 +50,6 @@
   .clips { margin: 0 -16px; padding: 0 16px; } .clips button { min-height: 44px; } .clips button:first-child { margin-left: 0; } .scrub { gap: 10px; } .num { display: none; } .tool { width: 36px; height: 44px; } .tool.wide { padding: 0 8px; } .tools { justify-content: space-between; gap: 0; margin: 2px 0; } .speeds button { min-height: 44px; } .tab { overflow: visible; mask-image: none; padding-bottom: 4px; } .who h1 { font-size: clamp(64px, 20vw, 100px); } .next { position: absolute; inset: calc(60svh - 62px) 0 auto; margin: 0; justify-content: space-between; } .top .next { pointer-events: none; } .next button { min-height: 44px; padding: 0 14px; background: rgb(12 10 20 / .66); color: var(--bone); pointer-events: auto; }
   .bare .who, .bare .abilities, .bare .deck { display: none; } .bare .stage { height: 100%; } .unbare { opacity: .7; }
 }
+
+.who .switch { margin-top: 18px; } .who .switch button { flex: 1; }
+@media (max-width: 1180px) and (min-width: 901px) { .who .switch img { display: none; } .who .switch button { padding: 0 12px; min-height: 44px; justify-content: center; text-align: center; } }

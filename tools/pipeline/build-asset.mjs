@@ -81,9 +81,10 @@ if (joints.length > 255) throw new Error('More than 255 bones: switch JOINTS_0 t
 
 // ---- textures: MER (metal, emissive, rough) -> ORM + emissive
 const px = f => sharp(path.join(dir, 'textures', f + '.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-const [c, m, n] = await Promise.all(['color', 'mer', 'normal'].map(px)); const { width, height } = c.info, orm = Buffer.alloc(width * height * 3), emi = Buffer.alloc(width * height * 3), col = Buffer.alloc(width * height * 3), nrm = Buffer.alloc(width * height * 3);
+const [c, m, n] = await Promise.all(['color', 'mer', 'normal'].map(px)); const { width, height } = c.info, orm = Buffer.alloc(width * height * 3), emi = Buffer.alloc(width * height * 3), col = Buffer.alloc(width * height * 3), nrm = Buffer.alloc(width * height * 3); let windows = 0;
 for (let i = 0; i < width * height; i++) {
-  const e = m.data[i * 4 + 1] / 255; orm[i * 3] = 255; orm[i * 3 + 1] = m.data[i * 4 + 2]; orm[i * 3 + 2] = m.data[i * 4];
+  const e = m.data[i * 4 + 1] / 255, open = c.data[i * 4 + 3] > 1 && c.data[i * 4 + 3] < 254; if (open) windows++; orm[i * 3] = open ? 0 : 255; // red: 0 = a window into the turning sky (forge material with `sky: 1`)
+   orm[i * 3 + 1] = m.data[i * 4 + 2]; orm[i * 3 + 2] = m.data[i * 4];
   for (let k = 0; k < 3; k++) { emi[i * 3 + k] = Math.round(c.data[i * 4 + k] * e); col[i * 3 + k] = Math.round(c.data[i * 4 + k] * (1 - .55 * e)); nrm[i * 3 + k] = n.data[i * 4 + k]; }
 }
 const webp = b => sharp(b, { raw: { width, height, channels: 3 } }).webp({ lossless: true, effort: 6 }).toBuffer();
@@ -95,6 +96,7 @@ const mat = doc.createMaterial(id).setBaseColorTexture(tex('color', tc)).setMeta
   .setExtension('KHR_materials_emissive_strength', doc.createExtension(KHRMaterialsEmissiveStrength).createEmissiveStrength().setEmissiveStrength(strength));
 for (const g of ['getBaseColorTextureInfo', 'getMetallicRoughnessTextureInfo', 'getNormalTextureInfo', 'getEmissiveTextureInfo']) mat[g]().setMagFilter(9728).setMinFilter(9987).setWrapS(33071).setWrapT(33071);
 
+if (windows) mat.setExtras({ sky: true });
 const material = mat;
 if (isKit) {
   const list = [...pieces.entries()].map(([n, p], i, a) => ({ n, from: p.start, to: i + 1 < a.length ? a[i + 1][1].start : idx.length }));

@@ -1,0 +1,150 @@
+{
+  "name": "Thuban",
+  "title": "The Star That Stood Still",
+  "rarity": "mythic",
+  "faction": "drowned-choir",
+  "roles": ["control", "attack"],
+  "style": "firmament",
+  "tagline": "Once, the whole sky turned around her. Then it moved on.",
+  "tags": ["mythic", "star", "dragon", "needle", "night sky", "wings", "constellation", "control", "two forms"],
+  "added": "2026-12-31",
+  "stage": "true-north",
+  "quote": "I never moved. Everything else did.",
+  "lore": [
+    "Every sky turns around something. For an age it was her: one star that never moved while the others went round, and sailors tied their courses to her with red cord because she was the only light that would still be there tomorrow. Then the sky began to wobble. It leaned a little further every year, and one night it was turning around somebody else.",
+    "She waited a thousand years to be asked back. Then she stood up, pulled out the pin the sky had been turning on, folded what was left of the night around herself and walked away with it. Noon has been getting swallowed since then. The moon comes too close, the tide forgets to return, and the ship that steered by her is on the sea floor, still singing her name. She did none of that. She only stopped holding it all up."
+  ],
+  "stats": { "Health": 22680, "Attack": 1385, "Defense": 1420, "Speed": 108, "Crit rate": 20, "Crit damage": 80, "Accuracy": 95 },
+  "abilities": [
+    {
+      "name": "True North",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Three thrusts at one enemy, and the sky turns around whatever she points at. The last one cannot miss and pushes the target's turn back by 15%.",
+      "icon": [
+        ".....#.....",
+        "....###....",
+        "....###....",
+        ".....#.....",
+        "###..#..###",
+        ".....#.....",
+        "#..#.#.#..#",
+        ".#...#...#.",
+        "...#####...",
+        ".....#....."
+      ]
+    },
+    {
+      "name": "Long Exposure",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Drives the pin into the ground, stands on it, and lets a whole night pass at once. Hits all enemies four times. Everyone it touches is a night behind: their abilities take one turn longer.",
+      "icon": [
+        "...#####...",
+        ".##.....##.",
+        "#...###...#",
+        "#.##...##.#",
+        "#.#..#..#.#",
+        "..#.###.#..",
+        "#.#..#..#.#",
+        "#.##...##..",
+        "#...####..#",
+        ".##.....##."
+      ]
+    },
+    {
+      "name": "Night Under Wing",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Opens her wings and puts the sky over her allies. All of them get a Shield for two turns, and whatever hits it is thrown back at half its strength.",
+      "icon": [
+        "....###....",
+        "..##...##..",
+        ".#..#....#.",
+        ".#.....#.#.",
+        "#...#.....#",
+        "#.#...#...#",
+        "#.....#.#.#",
+        "###########",
+        "...........",
+        ".#..#..#..#"
+      ]
+    },
+    {
+      "name": "Asterism",
+      "clip": "ultimate",
+      "kind": "Ultimate",
+      "cooldown": 6,
+      "text": "Pins five stars to the sky, draws the lines between them, and lets the dragon she was named after out of the drawing. It bites all enemies, ignores half their Defense and swallows every buff it finds.",
+      "icon": [
+        "#.......#..",
+        ".#.....#...",
+        "..#####....",
+        ".#..#..##..",
+        "#.......###",
+        "#...#####.#",
+        "#..#.......",
+        "#..#######.",
+        ".#.......#.",
+        "..#######.."
+      ]
+    },
+    {
+      "name": "Unfold",
+      "clip": "transform",
+      "kind": "Transform",
+      "cooldown": 3,
+      "text": "Sets the star back into her forehead and takes her Awakened Form. Removes every debuff from her and gives her an extra turn. Health carries over; both forms keep their own cooldowns.",
+      "icon": [
+        "#....#....#",
+        "##...#...##",
+        "###.###.###",
+        "#.##.#.##.#",
+        "#..#####..#",
+        "#..#####..#",
+        ".#..###..#.",
+        "..#..#..#..",
+        "...#.#.#...",
+        "....###...."
+      ]
+    }
+  ],
+  "labels": { "hit": "Hit", "death": "Death", "victory": "Victory" },
+  "views": {
+    "full": { "az": 18, "el": 3, "dist": 25, "y": 4.7, "fov": 29 },
+    "close": { "az": 12, "el": -1, "dist": 10, "y": 6, "x": 0.1, "fov": 28 },
+    "back": { "az": 200, "el": 6, "dist": 25, "y": 4.7, "fov": 29 }
+  },
+  "portrait": { "clip": "victory", "t": 4.9, "az": 12, "el": -7, "dist": 12, "y": 5.9, "x": 0, "fov": 30 },
+  "banner": { "clip": "victory", "t": 4.6, "az": 16, "el": -8, "dist": 17, "y": 5.8, "x": -4.6, "fov": 50 },
+  "render": { "emissiveStrength": 1.6 },
+  "design": {
+    "palette": [
+      { "name": "Star porcelain", "hex": "#e9e4ec" },
+      { "name": "Night, turning", "hex": "#1d1650" },
+      { "name": "Core of the spiral", "hex": "#d07ac8" },
+      { "name": "Trail light", "hex": "#a9b0ff" },
+      { "name": "Old brass", "hex": "#c08a3c" },
+      { "name": "Sailor's cord", "hex": "#b3162e" }
+    ],
+    "proportions": "Seven heads and very narrow, 5.6 m to the crown of horns and 9 m with the pin. Closed, she is a column: the wings hang around her like a coat and hide most of what is inside. Open, she is three times as wide.",
+    "techniques": [
+      "Everything dark on her is an opening: texels marked as `sky` show the real sky that turns behind the stage, with stars, spiral and star trails. When an effect turns the sky, it turns inside her too",
+      "White porcelain plates over nothing. There is no body between them, only the night she took along",
+      "Fourteen porcelain blades in two pieces, each on its own bone, with blades of sky between them. Closed they are a coat, half open a cloak, open a clock face. Across the closed coat lies the real constellation Draco, drawn from its star positions",
+      "The pin is a compass needle twice her height, with a ring and a star at the top. She never puts it down gently: the sky moves one notch every time",
+      "The red cord around her waist and the pin is what the sailors tied to their star. It is the only colour on her that is not part of the sky",
+      "The circles behind her head are star trails: solid arcs around one point, and the point is her",
+      "The transformation is one shot: the wings close to a bud, the forms change inside it, the bud opens"
+    ],
+    "feedback": [
+      {
+        "date": "2026-12-31",
+        "note": "Asked for as the first Mythic: two forms, a basic attack, three abilities and a transformation each, \"even more crazy and outstanding than legendaries\"."
+      }
+    ]
+  },
+  "formLabel": "Base Form"
+}

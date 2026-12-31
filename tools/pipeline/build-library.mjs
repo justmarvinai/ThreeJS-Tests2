@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url';
 import { ROOT, LIB, readJSON, findAssets, kb } from './lib.mjs';
 
 const REQUIRED = ['name', 'rarity', 'style', 'tagline', 'added'];
-const VFX_TYPES = ['burst', 'stream', 'implode', 'trail', 'ring', 'sigil', 'cracks', 'pillars', 'beam', 'orb', 'spikes', 'flash', 'world', 'shake', 'camera', 'time', 'emissive', 'garden', 'sea', 'swarm', 'doors', 'moon', 'ghost', 'shaft', 'dome', 'lines', 'ribbon', 'seal', 'warp', 'ink', 'sun', 'blades', 'loops', 'scar'];
+const VFX_TYPES = ['burst', 'stream', 'implode', 'trail', 'ring', 'sigil', 'cracks', 'pillars', 'beam', 'orb', 'spikes', 'flash', 'world', 'shake', 'camera', 'time', 'emissive', 'garden', 'sea', 'swarm', 'doors', 'moon', 'ghost', 'shaft', 'dome', 'lines', 'ribbon', 'seal', 'warp', 'ink', 'sun', 'blades', 'loops', 'scar', 'orbit', 'constellation', 'rift', 'night', 'breath', 'starfall'];
 const hash = b => crypto.createHash('sha1').update(b).digest('hex').slice(0, 10);
 
 /** Bone names from the GLB header, so VFX that point at a missing bone fail at build time, not on screen */
@@ -23,7 +23,8 @@ export function buildLibrary({ check = false, quiet = false } = {}) {
   const files = []; const emit = (rel, buf) => { files.push([rel, buf]); total += buf.length; return '/library/' + rel; };
   const emitFile = (id, src) => { const b = fs.readFileSync(src), e = path.extname(src); return emit(`${id}/${path.basename(src, e)}.${hash(b)}${e}`, b); };
 
-  for (const a of findAssets()) {
+  const all = findAssets(), metaOf = Object.fromEntries(all.map(a => [a.id, a.meta])), formsOf = id => { const main = metaOf[id]?.formOf ?? id, rest = all.filter(a => a.meta.formOf === main); return rest.length ? [main, ...rest.map(a => a.id)].map((x, i) => ({ id: x, label: metaOf[x]?.formLabel ?? (i ? 'Second Form' : 'Base Form') })) : undefined; };
+  for (const a of all) {
     const { id, dir, meta, category } = a, E = m => errors.push(`${category}/${id}: ${m}`), W = m => warnings.push(`${category}/${id}: ${m}`);
     for (const k of REQUIRED) if (!meta[k]) E(`asset.json is missing "${k}"`);
     if (meta.rarity && !tax.rarities[meta.rarity]) E(`unknown rarity "${meta.rarity}"`); if (meta.faction && !tax.factions[meta.faction]) E(`unknown faction "${meta.faction}"`);
@@ -36,9 +37,13 @@ export function buildLibrary({ check = false, quiet = false } = {}) {
     if (category === 'champions') for (const c of ['idle', 'walk', 'run', 'attack', 'hit', 'death', 'victory']) if (!clips.has(c)) W(`missing clip "${c}"`);
     for (const ab of meta.abilities || []) { if (ab.clip && !clips.has(ab.clip)) E(`ability "${ab.name}" uses unknown clip "${ab.clip}"`); if (!ab.clip && ab.kind !== 'Passive') E(`ability "${ab.name}" needs a clip (only passives have none)`); }
     if (category === 'champions' && tax.rarities[meta.rarity]?.abilities) { // how many abilities a rarity gets is a game rule, see library/taxonomy.json
-      const r = tax.rarities[meta.rarity], n = k => (meta.abilities || []).filter(k).length, basic = n(x => x.kind === 'Basic'), passive = n(x => x.kind === 'Passive'), active = n(() => true) - basic - passive, [lo, hi] = r.abilities;
+      const r = tax.rarities[meta.rarity], n = k => (meta.abilities || []).filter(k).length, basic = n(x => x.kind === 'Basic'), passive = n(x => x.kind === 'Passive'), change = n(x => x.kind === 'Transform'), active = n(() => true) - basic - passive - change, [lo, hi] = r.abilities;
       if (basic !== 1) W(`needs exactly one basic attack, has ${basic}`); if (active < lo || active > hi) W(`${r.label} champions have ${lo === hi ? lo : lo + ' to ' + hi} abilities besides the basic attack, this one has ${active}`); if (passive !== r.passives) W(`${r.label} champions have ${r.passives} passive(s), this one has ${passive}`);
+      if (r.forms > 1) { // both forms are complete champions, and each can change into the other
+        const f = formsOf(id); if (f?.length !== r.forms) W(`${r.label} champions have ${r.forms} forms (a second asset folder with "formOf"), this one has ${f?.length ?? 1}`); if (change !== 1) W(`each form of a ${r.label.toLowerCase()} champion needs one ability of the kind Transform, this one has ${change}`); for (const c of ['transform', 'arrive']) if (!clips.has(c)) W(`missing clip "${c}"`);
+      }
     }
+    if (meta.formOf) { const m = metaOf[meta.formOf]; if (!m) E(`formOf points at "${meta.formOf}", which does not exist`); else for (const k of ['rarity', 'faction', 'added']) if (m[k] !== meta[k]) E(`${k} differs from ${meta.formOf}: both forms are one champion`); }
     if (category === 'champions' && meta.design?.body === 'creature') odd.push(id);
     const lim = tax.rarities[meta.rarity]; // size budgets came on 2026-12-30, after most of the first pool: older champions are exempt
     if (category === 'champions' && lim?.cubes && meta.added > '2026-12-30' && build.stats.cubes) { if (build.stats.cubes > lim.cubes[1]) W(`${build.stats.cubes} cubes, a ${lim.label.toLowerCase()} should stay under ${lim.cubes[1]}: take something away`); if (lim.maxHeight && build.stats.height > lim.maxHeight) W(`${build.stats.height} m tall, a ${lim.label.toLowerCase()} should stay under ${lim.maxHeight} m`); }
@@ -47,8 +52,8 @@ export function buildLibrary({ check = false, quiet = false } = {}) {
     const size = fs.statSync(glb).size; if (size > 2.5 * 1024 * 1024) W(`GLB is ${kb(size)}, budget is 2.5 MB`);
     if (check) continue;
     const img = n => { const f = path.join(dir, n + '.webp'); return fs.existsSync(f) ? emitFile(id, f) : null; }; const portrait = img('portrait'), banner = img('banner'); if (!portrait) W(`no portrait.webp (npm run asset:portrait -- ${id})`);
-    const detail = Buffer.from(JSON.stringify({ id, category, ...meta, model: emitFile(id, glb), portrait, banner, vfx, clips: build.clips, buildStats: build.stats }));
-    assets.push({ id, category, name: meta.name, title: meta.title, faction: meta.faction, rarity: meta.rarity, roles: meta.roles || [], style: meta.style, tagline: meta.tagline, tags: meta.tags || [], added: meta.added, portrait, banner, detail: emit(`${id}/detail.${hash(detail)}.json`, detail) });
+    const detail = Buffer.from(JSON.stringify({ id, category, ...meta, model: emitFile(id, glb), portrait, banner, vfx, clips: build.clips, buildStats: build.stats, forms: formsOf(id) }));
+    assets.push({ id, category, name: meta.name, title: meta.title, faction: meta.faction, rarity: meta.rarity, roles: meta.roles || [], style: meta.style, tagline: meta.tagline, tags: meta.tags || [], added: meta.added, portrait, banner, formOf: meta.formOf, forms: formsOf(id), detail: emit(`${id}/detail.${hash(detail)}.json`, detail) });
   }
   if (odd.length > (tax.maxCreatures ?? 2)) warnings.push(`${odd.length} champions are not humanoid (${odd.join(', ')}), at most ${tax.maxCreatures ?? 2} should be`);
   if (warnings.length && !quiet) warnings.forEach(w => console.warn('  ! ' + w));

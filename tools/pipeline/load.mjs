@@ -7,7 +7,7 @@ const ctx = await b.newContext({ viewport: { width: 3440, height: 1300 } }), pag
 const list = process.argv.length > 2 ? process.argv.slice(2) : ['vorhelion', 'ottilie@ability1'], base = process.env.SITE || 'http://localhost:5180';
 for (const item of list) {
   const [id, clip = 'idle'] = item.split('@');
-  await page.goto(base + '/champions/' + id); await page.waitForSelector('.asset.ready'); await W(2200);
+  await page.goto(base + '/champions/' + id); await page.waitForSelector('.asset.ready'); await page.waitForFunction(() => !document.querySelector('.who .switch') || window.__viewer.state.twin); await W(2200);
   await page.evaluate(c => { const v = window.__viewer; v.set({ loop: true }); v.trigger(c); const o = v.draw.bind(v); window.__n = 0; v.draw = () => { window.__n++; o(); }; window.__t = performance.now(); }, clip);
   let on = true; const poke = (async () => { let k = 0; while (on) { await page.mouse.move(1500 + (k++ % 2) * 6, 80); await W(700); } })();
   const ps = `$s=Get-Counter '\\GPU Engine(pid_${pid}_*)\\Utilization Percentage' -SampleInterval 1 -MaxSamples 5; ($s | % { ($_.CounterSamples | measure CookedValue -Sum).Sum.ToString([cultureinfo]::InvariantCulture) }) -join ' '`;

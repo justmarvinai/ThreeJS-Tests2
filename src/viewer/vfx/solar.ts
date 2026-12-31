@@ -8,12 +8,9 @@ import { Fn, abs, atan, attribute, clamp, cos, cross, exp, float, floor, fract, 
 import T from '../tsl';
 import { CELL, Shape, ShapePool, TAU, col, makers, mat, premult } from './shapes';
 import { boxes, inst, many, seeded, setC, sq, whole, type B9 } from './kit';
-import { inCubic, outCubic, outExpo, place, sat, smooth, type Ctx, type V3 } from './util';
+import { inCubic, keyed, outCubic, outExpo, place, sat, smooth, type Ctx, type Keys, type V3 } from './util';
 
 const D = Math.PI / 180;
-/** A number that changes over time: 3, or [[seconds, value], ...] with soft steps in between */
-type Keys = number | [number, number][];
-const keyed = (k: Keys | undefined, t: number, def: number) => { if (k === undefined) return def; if (typeof k === 'number') return k; if (t <= k[0][0]) return k[0][1]; for (let i = 1; i < k.length; i++) if (t < k[i][0]) return k[i - 1][1] + (k[i][1] - k[i - 1][1]) * smooth((t - k[i - 1][0]) / Math.max(1e-4, k[i][0] - k[i - 1][0])); return k[k.length - 1][1]; };
 
 // ---------------------------------------------------------------- a sun
 makers.sun = () => {

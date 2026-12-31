@@ -29,9 +29,9 @@
 .frame { display: block; padding: 2px; background: var(--line); transition: background .15s, padding .15s; --s: 4px; } .pic { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 4; background: var(--ink-3); color: var(--line-2); overflow: hidden; }
 .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); } .card:hover img { transform: scale(1.05); }
 .tag { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 9px; background: linear-gradient(0deg, rgb(12 10 20 / .85), transparent); display: flex; } .tag .rank i { width: 7px; height: 7px; }
-/* The frame gets richer with rarity: plain, tinted, solid, double, gilded, shifting */
+/* The frame gets richer with rarity: plain, tinted, solid, double, gilded, foil */
 .r2 .frame { background: color-mix(in srgb, var(--rarity) 45%, var(--line)); } .r3 .frame, .r4 .frame { background: color-mix(in srgb, var(--rarity) 75%, var(--ink)); padding: 3px; }
-.r5 .frame, .r6 .frame { padding: 4px; background: linear-gradient(160deg, #fff1c2 0, var(--rarity) 16%, #7a4a12 46%, var(--rarity) 62%, #ffe9a8 72%, #8a5516 100%); } .r6 .frame { background: linear-gradient(200deg, #ffd9c9 0, var(--rarity) 22%, #5a0e16 50%, var(--rarity) 78%, #ffc2a8 100%); background-size: 100% 300%; animation: shift 6s linear infinite; } @keyframes shift { to { background-position: 0 300%; } }
+.r5 .frame { padding: 4px; background: linear-gradient(160deg, #fff1c2 0, var(--rarity) 16%, #7a4a12 46%, var(--rarity) 62%, #ffe9a8 72%, #8a5516 100%); }
 .card[aria-pressed=true] { filter: drop-shadow(0 0 14px color-mix(in srgb, var(--rarity) 45%, transparent)); } .card[aria-pressed=true] strong { color: var(--rarity); }
 .empty { padding: 40px 0; display: grid; gap: 16px; justify-items: start; font-size: 19px; color: var(--bone-2); }
 
@@ -40,8 +40,15 @@
 .spot h2 { font: 400 clamp(76px, 9.6vw, 168px) / .82 var(--name); margin: 14px 0 0 -4px; text-shadow: 0 3px 30px rgb(12 10 20 / .7); } .spot-title { font-size: 26px; font-weight: 600; margin-top: 12px; } .spot-line { font-size: 19px; color: var(--bone-2); max-width: 44ch; margin: 6px 0 24px; text-wrap: balance; }
 
 @media (max-width: 900px) {
-  .lib { display: block; } .lib-art { position: absolute; height: 74vh; inset: 0 0 auto; } .lib-art img { width: 100%; mask-image: linear-gradient(0deg, transparent, #000 40%); object-position: 62% 20%; height: 86%; } .lib-art::after { height: 80%; }
+  .lib { display: block; } .lib-art { position: absolute; height: 74vh; inset: 0 0 auto; } .lib-art img { width: 100%; mask-image: linear-gradient(0deg, transparent, #000 40%); object-position: 62% 20%; height: 86%; } .lib-art::after { height: 86%; background: linear-gradient(0deg, var(--ink) 14%, color-mix(in srgb, var(--ink) 80%, transparent) 58%, color-mix(in srgb, var(--ink) 52%, transparent) 82%, transparent); }
   .lib { display: flex; flex-direction: column; } .spot { order: -1; align-self: stretch; min-height: 66vh; min-height: 66svh; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 0 20px 22px; } .spot h2 { font-size: clamp(64px, 21vw, 120px); } .spot-title { font-size: 22px; margin-top: 8px; } .spot-line { margin-bottom: 16px; }
   .roster { height: auto; padding: 14px 0 0 20px; } .roster > * { padding-right: 20px; } .lib-head h1 { font-size: 20px; } .search { flex-basis: 150px; height: 44px; } .cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .cats button { min-height: 44px; } .facet > button, .sort select { min-height: 44px; } .menu { top: 44px; } .menu label { min-height: 44px; } .grid { overflow: visible; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); padding-right: 20px; } .facets { margin-right: 20px; }
 }
 @media (max-width: 420px) { .facets { gap: 0 14px; } .menu { left: auto; } .facet:first-child .menu { left: 0; } }
+
+/* The highest rarity gets a whole row: both forms side by side, cut along a stepped diagonal, in a foil frame */
+.wide { grid-column: 1 / -1; } .grid { grid-auto-flow: dense; } .holo .frame { padding: 5px; background: linear-gradient(115deg, var(--f1), var(--f2) 14%, var(--f3) 26%, var(--f4) 40%, var(--f5) 54%, var(--f4) 66%, var(--f3) 78%, var(--f2) 88%, var(--f1)) 0 0 / 300% 100%; animation: foil3 12s steps(36) infinite; } @keyframes foil3 { to { background-position: -300% 0; } }
+.holo .pic { aspect-ratio: 8 / 5; background: var(--ink); } .holo .pic img { width: 58%; object-position: 50% 24%; } .holo .pic img.first { left: 0; right: auto; clip-path: polygon(0 0, 100% 0, 100% 20%, 93.1% 20%, 93.1% 40%, 86.2% 40%, 86.2% 60%, 79.3% 60%, 79.3% 80%, 72.4% 80%, 72.4% 100%, 0 100%); z-index: 1; } .holo .pic img.second { left: auto; right: 0; } .card.holo:hover img { transform: none; } .card.holo:hover img.first { transform: translateX(-1.5%); } .card.holo:hover img.second { transform: translateX(1.5%); }
+.holo .tag { z-index: 2; padding: 60px 14px 12px; align-items: center; gap: 0 14px; flex-wrap: wrap; } .holo .tag b { font: 400 58px / .8 var(--name); flex-basis: 100%; margin-bottom: 12px; } .holo .tag .rank i { width: 10px; height: 10px; } .holo .tag small { font-size: 16px; font-weight: 700; color: var(--f2); }
+.holo > strong { display: none; } .holo > em { display: block; margin-top: 8px; } .card.holo[aria-pressed=true] { filter: drop-shadow(0 0 20px color-mix(in srgb, var(--f1) 40%, transparent)); }
+.spot.grand .switch { margin: 0 0 22px; } .spot.grand .switch button { padding-right: 18px; }

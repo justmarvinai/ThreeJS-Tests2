@@ -25,3 +25,13 @@ button, input, select { font: inherit; color: inherit; } button { background: no
 .notice { height: 100%; display: grid; place-content: center; justify-items: start; gap: 18px; padding: 24px; font-size: 20px; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Foil: the colours of the highest rarity. It moves in slow steps, about three repaints a second, so an open page stays cool */
+.foil { background: linear-gradient(100deg, var(--f1), var(--f2) 18%, var(--f3) 34%, var(--f4) 52%, var(--f5) 68%, var(--f4) 80%, var(--f1)) 0 0 / 150% 100%; } h1.foil, h2.foil, strong.foil, b.foil { color: transparent; -webkit-background-clip: text; background-clip: text; text-shadow: none !important; animation: foil 14s steps(42) infinite; } h1.foil, h2.foil { filter: drop-shadow(0 3px 14px rgb(12 10 20 / .75)); padding-right: .08em; }
+@keyframes foil { from { background-position: 0 0; } to { background-position: 300% 0; } }
+
+/* Two forms of one champion */
+.switch { display: flex; gap: 6px; } .switch button { position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px 0 5px; font-weight: 700; font-size: 16px; line-height: 1.1; color: var(--bone-2); background: rgb(12 10 20 / .5); box-shadow: inset 0 0 0 2px rgb(240 229 205 / .16); transition: color .15s, background .15s; } .switch button:hover { color: var(--bone); background: rgb(12 10 20 / .78); }
+.switch img { width: 42px; height: 42px; object-fit: cover; object-position: 50% 22%; filter: saturate(.55) brightness(.75); } .switch button:hover img { filter: none; } .switch button[aria-pressed=true] { color: var(--bone); background: rgb(12 10 20 / .82); box-shadow: inset 0 0 0 2px transparent; } .switch button[aria-pressed=true] img { filter: none; }
+.switch button[aria-pressed=true]::after { content: ''; position: absolute; inset: 0; padding: 2px; background: linear-gradient(100deg, var(--f1), var(--f2), var(--f3), var(--f4), var(--f5)); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+.switch.busy button { color: var(--bone); } .switch.busy button:not([aria-pressed=true]) { animation: turn .5s steps(4) infinite alternate; } @keyframes turn { to { background: color-mix(in srgb, var(--rarity) 45%, rgb(12 10 20)); } }

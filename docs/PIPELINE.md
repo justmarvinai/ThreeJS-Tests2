@@ -51,12 +51,22 @@ Nothing in `/src` changes when an asset is added. The site reads whatever is in 
 Required: `name`, `rarity`, `style`, `tagline`, `added`. Champions also need `faction` and `roles`. Values must exist in `library/taxonomy.json`; add new factions, styles or categories there and they appear as filters.
 
 - `stage`: the environment shown first.
-- `abilities[]`: `name`, `clip`, `kind`, `cooldown`, `text`, `icon` (rows of `#` and `.`). `kind` is Basic, Ability, Ultimate or Passive. A passive has no `clip` and no `cooldown`. How many each rarity needs is in `library/taxonomy.json` under `rarities`, and `asset:check` enforces it.
+- `abilities[]`: `name`, `clip`, `kind`, `cooldown`, `text`, `icon` (rows of `#` and `.`). `kind` is Basic, Ability, Ultimate, Passive or Transform (see "Two forms"). A passive has no `clip` and no `cooldown`. How many each rarity needs is in `library/taxonomy.json` under `rarities`, and `asset:check` enforces it.
 - `views`: camera presets `full`, `close`, `back` as `{ az, el, dist, y, x, fov }`. `az` 0 is the front. Left out, they are worked out from the model's size. The free camera goes no further than 16 m, or 2.55 times the champion's height if that is more; a larger `dist` is cut to that.
 - `render.emissiveStrength`: how strongly glow textures shine. Needs `asset:build` again after a change.
+- `render.sky`: `{ deep, arm, core, star, gain }`, the colours of the turning sky inside the body and behind the stage.
 - `design`: `palette`, `proportions`, `techniques`, `feedback`.
 
 Clips named idle, walk, run, loop, fly or stun repeat. death and victory hold their last pose. Everything else plays once and returns to idle.
+
+### Two forms
+
+A Mythic is two asset folders. The second one has `formOf: "<id of the first>"`; both have a `formLabel`. Rarity, faction and date must be equal. The library lists the first and shows both on its card.
+
+- Each form is a complete champion with its own model, clips, effects, abilities and pictures, plus one ability of the kind `Transform`.
+- Extra clips: `transform` ends in a closed shape, `arrive` starts in the same shape and place. When `transform` is over the viewer swaps the models and plays the other form's `arrive`, without loading. A two-colour `ink` frame at the end of one and the start of the other hides what is different.
+- `arrive` is also the entrance on the page, for any champion that has it.
+- The other form is prepared while the entrance still shows the name. Until it is ready, the switch opens its page instead.
 
 ## vfx.json
 
@@ -91,13 +101,21 @@ Clips named idle, walk, run, loop, fly or stun repeat. death and victory hold th
 | `blades` | Up to 24 solid swords that fly from one formation to the next | `count`, `size`, `moves` (list of `{ at, form, pos, r, turn, tilt, lean, dur, stagger, ease, rise }`, form `dial`, `down` or `row`), `tick`, `start`, `out`, `lamp`, `gold`, `dark` |
 | `loops` | Arcs of plasma that rise from the ground and come back to it | `count`, `r` (also over time), `arc`, `height`, `span`, `lean`, `draw`, `size`, `out` |
 | `scar` | Cut in the ground that cools from white to black | `arc: [radius, from, to]`, or a line with `dir` or `toPos`; `width`, `draw`, `cool`, `flow` (the ground runs past under a tip that is dragged) |
+| `orbit` | Stars with trails (up to 48) or stones (up to 40) that circle a point | `kind` (star, stone), `count`, `r` [inner, outer], `height` [low, high], `up` (axis), `spin` or `turn` [[second, turns]], `trail` (share of the circle, over time), `size`, `width`, `grow`, `rise` and `drop` (stones) |
+| `constellation` | A picture made of stars and lines, filled with sky, that moves and can bite | `nodes` [x, y, z, part, size], `edges`, `faces`, `fill`, `moves` [{ at, pos, yaw, pitch, scale, dur, ease }], `jaw`, `hinge`, `draw`, `pins` [x, y, z, second] with `pinEdges` and `gather` |
+| `rift` | Tears in the air or a hole in the ground with the sky behind | `form` (claw, hole), `size` [half length, half width] or `radius`, `count`, `gap`, `roll`, `yaw`, `pitch` (-90 lies on the ground), `curve`, `open` [[second, 0..1]], `tear`, `sky` |
+| `night` | A dome that shows another sky from inside and outside | `radius`, or `r0`, `r1` and `grow`; `build`, `sky` |
+| `breath` | A stream of stars out of a mouth, down to the ground | `bone`, `reach`, `r0`, `r1`, `shoot`, `size`, `colors` (three) |
+| `starfall` | Up to 56 lances of light that fall, stick in the ground and cool | `count`, `radius`, `r0`, `from`, `lean` [x, z], `span`, `fall`, `stick`, `size` |
 | `warp`, `ink` | A lens wave through the picture; a hard two-colour frame at the moment of impact | `pos`, `r1`, `amp`; `dark`, `color` (`dur` .1 is enough) |
 | `flash` | Point light, and screen flash with `screen` | `intensity`, `distance`, `screen` |
-| `world`, `emissive`, `time` | Darken or tint the stage, turn it to another time of day, brighten the body, slow time | `dim`, `tint` with `amount`, `sky: { top, mid, horizon, fog, cloud, stars, sun, gain, key, rim, ambient, density }`; `to`; `scale` |
+| `world`, `emissive`, `time` | Darken or tint the stage, turn it to another time of day, brighten the body, slow time | `dim`, `tint` with `amount`, `sky: { top, mid, horizon, fog, cloud, stars, sun, gain, key, rim, ambient, density }`; `to`; `scale`. The turning sky: `heaven` (0..1, how much of it is visible), `expo` (length of the star trails in turns, .004 = points), `spin` (turns a second), `skyAmount`. The whole stage: `turn` [[second, degrees]], `axis`, `pivot` (height) |
 | `camera`, `shake` | Ability shot, camera shake | `az`, `el`, `dist`, `at` `[x, y, z]` (or just `y` and `x`, as in `views`; left out it is 1.7 m), `fov`, `roll`; `amp` |
 
 Easy to get wrong:
 
+- `expo` above .02 turns every star into a line. Fine for a second, tiring for a whole ability.
+- `world.turn` turns floor, columns and sky around the champion, who stays. Keep the camera within 10 degrees of the front (or of the back), or the floor passes between the lens and the champion. Give the stage `under`, or it looks like paper from below.
 - In a `world` event with `sky`, `gain` lights the set, `key`, `rim` and `ambient` light the champion. A low `key` in front of a bright sky makes a silhouette. `sun: 0` takes the stage's own sun away.
 - On a bright sky everything that glows turns white. Keep `glow` near 1 there, against 1.5 at night.
 - Effects at the enemies (z 10 to 12) are close to the free camera. End them before the ability camera goes home, or they fly through the lens.
@@ -158,6 +176,10 @@ Easy to get wrong:
 - When an elbow crosses the line of the weapon, the hand flips within one frame. `asset:build` repairs what happens between the frames (`tools/pipeline/flips.mjs`), but a pose that keeps the elbow on one side is better. `node tools/pipeline/flips.mjs <id>` lists what is left.
 - In Node scripts never put recipe code into the second argument of `String.replace`: `$'` has a special meaning there.
 
+- A window into the sky is a material with `sky: 1` and the painter `sky`; its ramp is only the tint. `asset:build` stores it in the red channel of the metal/roughness texture, so it costs no extra texture and no extra draw call.
+- Things that fold (wings, fans, blades): `F.aim(a, facingA, b, facingB)` gives the turn from one pose of a blade to the other, `F.eulerOf` the angles for a key. Examples: both recipes of Thuban.
+- To put a bone at a place in the world, whatever carries it (a planted weapon, a thing handed over): `st.set('w:<bone>', { p, y, z, k })`. `k` blends it in and out.
+
 ## Drafts
 
 An asset without a GLB and without a `build.json` is a draft. It is skipped with a warning and does not block the site.
@@ -169,6 +191,8 @@ The user's PC got hot and loud, so the graphics load is a requirement, not a det
 - The viewer draws at most 60 frames per second, 30 when the window is not in focus or nobody has touched it for a minute, and none when it is off screen (`FULL`, `CALM` and `REST` in `src/viewer/viewer.ts`).
 - The sky's noise is baked once per stage (`src/viewer/sky.ts`). Do not put animated noise back into the sky shader.
 - Budget: at most 4 ms of graphics time per frame at 3440 x 1300 on the RTX 5060 Ti. At 60 fps that is a share of 24 %. Measure it with `node tools/pipeline/load.mjs vorhelion bobbin@ability1` (dev server running). `__viewer.gpuMs()` is only a rough hint: it reads far too low in a headless browser.
+- When the graphics card is slow for most of 90 frames, the site lowers its quality by itself. Single long frames while something loads do not count.
+- Before an entrance starts, the viewer waits until the graphics driver has built every shader (`settle()`). Skipping that saves nothing: the driver then works through the queue during the first seconds, and they stutter.
 - Anything a model loads must be freed in `AssetModel.dispose()`. After switching through all champions twice, `__viewer.renderer.info.memory.textures` must not keep growing.
 
 Measured on that PC at 3440 pixels wide, 180 Hz screen (share of the graphics card used by the site, power of the whole card):
@@ -182,11 +206,13 @@ Measured on that PC at 3440 pixels wide, 180 Hz screen (share of the graphics ca
 
 Per champion, measured 2026-12-30 with `load.mjs`: Vorhelion 20 %, Ottilie 19 %, Bobbin 18 %, Kilder 17 %, Hernshaw 15 % (the last four during their ability). The uncommons, during their ability: Tallis 19 %, Aldous 18 %, Constance 17 %, Oona, Posy and Crispin 16 %, Paddock 15 %. The new rares, during an ability: Olibane 19 %, Ambry 19 %, Lancet and Hyssop 19 %, Dodman, Mawkin, Quern and Carronade 18 %, Rackett, Lucan and Tarantelle 17 %, Ottavo 17 %, Withy 16 %, Pipette 15 % (Vorhelion in the same session: 21 %). The epics, during an ability, measured after the rares: Skerry and Armilla 17 %, Tymbal, Amadou, Nan and Esca 16 %, Turbary, Fairlie and Corbel 15 %, Baleen and Orison 14 % (Vorhelion: 20 %). The legendaries of 2026-12-31, during the ultimate: Diapason 23 %, Perigee 21 % (peaks of 26 %), Ostiary 15 %, Anthesis 14 % (18 % in Close at Dusk); standing still 16 to 18 %. Vorhelion after his rebuild: 20 % standing still and in the basic attack, 19 % in the ultimate, 16 to 17 % in the other two (Ostiary standing still in the same session: 17 %). The frame rate in this test moves between 52 and 60 with whatever else the PC is doing, so always measure an older champion next to a new one. If the frame rate drops below 50 and the shares look too good, another program has the card: check `nvidia-smi` and measure again.
 
+Thuban, 2026-12-31, with two forms in memory: Base Form 17 % standing still, 16 to 17 % in every ability; Awakened Form 18 % standing still, 15 to 18 % in every ability (Vorhelion in the same session: 19 %). A game and a Java program ran at the same time. Readings below 50 fps are worthless, repeat them.
+
 Other programs were running, so compare the shares rather than the watts.
 
 ## Stages
 
-One JSON file per environment in `library/stages/`. Copy one, change it, and it shows up in the switcher (`order` sorts it, the neutral Gallery is last). Each legendary has a stage of its own: Zenith, Moonless, Ebb, Whiteout, Thaw. Last Noon was Vorhelion's first one and now belongs to everybody. `set` places pieces of the stage kit (`dais`, `column`, `column_broken`, `sunring`, `rubble`, `brazier`, `banner`, `slab_a`, `slab_b`). Limits: 3 `lights`, 2 `points`. More would cost every visitor frame rate.
+One JSON file per environment in `library/stages/`. Copy one, change it, and it shows up in the switcher (`order` sorts it, the neutral Gallery is last). Each legendary has a stage of its own: Zenith, Moonless, Ebb, Whiteout, Thaw. Mythics too: True North. Last Noon was Vorhelion's first one and now belongs to everybody. `under` puts that many layers of rock below the floor, for stages that get turned over. `set` places pieces of the stage kit (`dais`, `column`, `column_broken`, `sunring`, `rubble`, `brazier`, `banner`, `slab_a`, `slab_b`). Limits: 3 `lights`, 2 `points`. More would cost every visitor frame rate.
 
 The kit is a Blockbench model too: `library/environments/_stage-kit/`. Folders that start with `_` are never listed on the site.
 

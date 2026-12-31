@@ -106,6 +106,8 @@ export class ShapePool {
   private pools = new Map<string, Item[]>(); constructor(private parent: THREE.Object3D) { }
   take(kind: string): Item { const l = this.pools.get(kind) ?? []; this.pools.set(kind, l); let it = l.find(i => !i.busy); if (!it) { it = makers[kind](); it.obj.visible = false; it.obj.renderOrder = it.extra?.order ?? (kind === 'orb' ? 6 : kind === 'cracks' ? 2 : 4); this.parent.add(it.obj); l.push(it); } it.busy = true; it.obj.visible = true; return it; }
   free(it: Item) { it.busy = false; it.obj.visible = false; }
+  /** Makes sure that many of each kind exist; returns the new ones, still hidden */
+  grow(need: Map<string, number>) { const out: THREE.Object3D[] = []; for (const [k, n] of need) if (makers[k]) { const had = this.pools.get(k)?.length ?? 0, its: Item[] = []; for (let i = 0; i < n; i++) its.push(this.take(k)); its.forEach(i => this.free(i)); for (const it of this.pools.get(k)!.slice(had)) out.push(it.obj); } return out; }
   each(kind: string, f: (it: Item) => void) { this.pools.get(kind)?.forEach(f); }
   /** Build and show one of each so the renderer can compile them before the first frame */
   warm(kinds: Iterable<string>) { const its = [...kinds].filter(k => makers[k]).map(k => this.take(k)); return () => its.forEach(i => this.free(i)); }
