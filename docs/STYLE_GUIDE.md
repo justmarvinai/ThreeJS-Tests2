@@ -112,9 +112,9 @@ The twelve epics, so the next ones stay different:
 | Orison | Nine husbands' neckties | A closed leaf, then a mantis | Rocks like a leaf, strikes in two frames |
 | Tymbal | Every clock in the house | A bell with two legs, a pillow | Sleepwalks |
 
-**Legendaries are holding the one thing the world is missing.** An epic took something from somebody. A legendary has something that there was only one of, and since then everybody does without: noon, the moon, the tide, home, spring. Their basic attack uses a spoonful of it, the ultimate lets all of it out for ten seconds, and then they take it back. One per faction and one per role.
+**Legendaries are holding the one thing the world is missing.** An epic took something from somebody. A legendary has something that there was only one of, and since then everybody does without: noon, the moon, the tide, home, spring. Their basic attack uses a spoonful of it, the ultimate lets all of it out for ten seconds, and then they take it back. The first five stand one per faction and one per role; from the sixth on, faction and role may repeat as long as the silhouette and the thing they hold do not.
 
-The five legendaries, so the next ones stay different:
+The seven legendaries, so the next ones stay different:
 
 | Legendary | What they hold | Silhouette | How they move | What the ultimate does to the stage |
 | --- | --- | --- | --- | --- |
@@ -123,8 +123,10 @@ The five legendaries, so the next ones stay different:
 | Diapason | The tide | Organ pipes for wings, a cage of ribs with water in it | Slow, the chest never rises | A wave taller than the stage |
 | Ostiary | Home | Three snowed-up gables, five doors in a fan, a red door in front | Heavy steps, everything hangs and rattles | A street of lit doors grows out of the snow |
 | Anthesis | Spring | A lotus three times as wide as her shoulders, ferns above | Ballet; the flower repeats what she does a moment later | The whole platform blooms, she stands there bare |
+| Oriflamme | War (the last one) | A flag as large as she is on a pike half as high again, five captured standards behind her, feathered antennae | On parade. Nothing moves except the cloth and the antennae | All colour drains out of the world except red, and her dead army charges past her |
+| Brontide | Storms (the last one) | A small old man under a cloud that is wider than he is tall, with a village on top | Walks it like a very large dog, and it pulls | He lets go of the rope: a tornado with the village in it, then a rainbow |
 
-What made these four work, in order of effect:
+What made them work, in order of effect:
 - **The body does the ability.** The pipes open like wings, the doors in the chest open, the flower closes around her. The effect only continues what the model already does.
 - **One picture per ability that can be described in five words** ("a street of lit doors"). Then the timing around it.
 - **The effect is made of things, not of light**: flowers, fish, moths, keys, doors, water in cubes. Light comes last and in small amounts.
@@ -148,13 +150,13 @@ What a Mythic needs, on top of everything a legendary has (user, 2026-12-31: "ev
 
 Only legendary and mythic have floating parts. Below epic, an effect that never stops is at most a small light and a few drops.
 
-Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). The rares: deep cyan (Maren), cobalt and coloured glass (Lancet), noon gold (Ambry), live coal (Olibane), lamplit skin (Rackett), lantern yellow (Mawkin), window lamp (Quern), shell green (Dodman), wisp turquoise (Withy), honey (Hyssop), powder flash (Carronade), ring blue (Ottavo), lock violet (Lucan), lamp red (Pipette), dew white (Tarantelle). The epics have two tiers of light, often from two owners: rose (Velisande), stolen noon and starlight (Armilla), hearth fire through a seam (Nan), warm bulbs over embers (Fairlie), marsh gas (Turbary), gill peach (Amadou), a turning lighthouse over a tide pool (Skerry), plankton blue in the skull and a lamp in the chest (Baleen), lead that is still hot (Corbel), footlights and a sea-green voice (Esca), mantis green (Orison), window teal (Tymbal). Above them the legendaries: solar orange (Vorhelion), white moonlight (Perigee), tide teal (Diapason), a warm window (Ostiary), pollen gold (Anthesis). At the top, Thuban has no colour of her own but the light of all stars: violet blue `#4a46e6` that ends in white.
+Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). The rares: deep cyan (Maren), cobalt and coloured glass (Lancet), noon gold (Ambry), live coal (Olibane), lamplit skin (Rackett), lantern yellow (Mawkin), window lamp (Quern), shell green (Dodman), wisp turquoise (Withy), honey (Hyssop), powder flash (Carronade), ring blue (Ottavo), lock violet (Lucan), lamp red (Pipette), dew white (Tarantelle). The epics have two tiers of light, often from two owners: rose (Velisande), stolen noon and starlight (Armilla), hearth fire through a seam (Nan), warm bulbs over embers (Fairlie), marsh gas (Turbary), gill peach (Amadou), a turning lighthouse over a tide pool (Skerry), plankton blue in the skull and a lamp in the chest (Baleen), lead that is still hot (Corbel), footlights and a sea-green voice (Esca), mantis green (Orison), window teal (Tymbal). Above them the legendaries: solar orange (Vorhelion), white moonlight (Perigee), tide teal (Diapason), a warm window (Ostiary), pollen gold (Anthesis), lightning in a jam jar (Brontide). Oriflamme has none: she has one red instead, and takes the other colours away. At the top, Thuban has no colour of her own but the light of all stars: violet blue `#4a46e6` that ends in white.
 
 ## Sound
 
 Only legendary and mythic champions have a voice and sounds (user, 2026-12-31). That silence below is part of the ladder: the first time a champion speaks is a reward.
 
-Status of the voices: **Approved** on 2027-01-01 ("Great"). The first effects were "a bit too underwhelming for how amazing the abilities look"; the second version of the same day is **proposed**.
+Status of the voices: **Approved** on 2027-01-01 ("Great"). The first effects were "a bit too underwhelming for how amazing the abilities look"; the second version of the same day is **Approved** ("Nice").
 
 **Rules**
 - **A champion sounds like what they are made of**, not like "magic". Stone and brass, organ pipes and water, doors and snow. No generic whoosh, laser or fantasy choir unless the body has one.
@@ -172,6 +174,8 @@ Status of the voices: **Approved** on 2027-01-01 ("Great"). The first effects we
 | Diapason | None. They have held their breath since the tide came in | Organ pipes, water, bubbles | The chord of all sixteen pipes |
 | Ostiary | Gruff and warm, an old innkeeper | Wood, iron, snow | Two knocks |
 | Anthesis | Young, Irish, cheeky | Leaves, petals, bees, earth | The flower opening |
+| Oriflamme | Low, smoky, tired, never loud | Heavy cloth, boots, steel, arrows. Her army makes no sound with its mouth | The flag snapping, and a bugle in the silence after the charge |
+| Brontide | Old, Scottish, amused | Thunder, rain on stone, rope, jam jars, a village in a tornado (bell, sheep) | Three taps on a raindrop, then the thunder |
 | Thuban, Base Form | Calm, cold, far away, a faint echo | One needle on stone, stars like small bells | The pin going into the ground |
 | Thuban, Awakened Form | The same woman with two deeper voices under hers | Claws, wings, torn air, a dragon's roar | The roar |
 
@@ -216,6 +220,7 @@ Status: **Approved** with Garrick (common), 2026-12-30: "Perfect".
 - **Rares** (Rackett, Mawkin, Quern, 2026-12-30, not yet judged): the household thing has taken over the person: a one-man band, a scarecrow, a windmill. Parade cloth, slate and sailcloth join the wood. Brass only on instruments.
 - **Epics** (Nan, Fairlie, 2026-12-30, not yet judged): whole buildings are carried now: a chimney, a merry-go-round. Fire is seen only through a gap. Brass, gilt boards and bulbs only on the fair.
 - **Legendary** (Ostiary, 2026-12-31, not yet judged): the houses themselves. Oak, greatcoat navy `#151d38`, one front-door red `#c23a2c`, brass, snow on everything that faces up, and warm rooms `#ffb048` that are only seen through a gap. Every door is painted differently and has a number. He stays a doorman: polite, tired, on duty.
+- **Legendary** (Brontide, 2027-01-01, not yet judged): weather as livestock. Oilskin yellow `#f4b416` below, storm indigo `#384478` above, ship's rope between them. The household is a whole village, and it stays small, lit and busy on top of the cloud. Lightning `#38b6ff` lives in jam jars with red lids. Jokes stay in the props (labels by year, a red boot, an umbrella for a shoulder plate); he himself is tender with the thing.
 - **Vary it with**: another trade, another object (cartwheel, church pew, washboard).
 - **Avoid**: anything polished, noble or magical.
 
@@ -272,6 +277,7 @@ Status: **Approved** with Velisande (epic), 2026-12-30: "Perfect".
 - **Rares** (Lucan, Pipette, Tarantelle, 2026-12-30, not yet judged): the officers of the court and one guest. One strong colour per champion on top of silver and night: chestnut shell, blood in glass, saffron silk. A pale face needs a dark ring around bright eyes, or they disappear.
 - **Epics after Velisande** (Orison, Tymbal, 2026-12-30, not yet judged): two more ladies who have nothing in common with her. A dead leaf that is a mantis, brown and night with one green; a cicada in pale pink, teal glass and copper. Large pale areas use the `flat` painter, `cloth` and `gilt` turn to noise on them. Painted eyes on wings or a mask do more than glowing ones.
 - **Legendary** (Perigee, 2026-12-31, not yet judged): not a member of the court but what the court prays to. No insect in her at all, the moths come to her. Pearl `#c6cbe0` on one side, new moon `#151a4a` on the other, and the line between them runs across every box. Moonlight `#d8e8ff` is the only light; no gold, no rose.
+- **Legendary** (Oriflamme, 2027-01-01, not yet judged): the court at war, and after it. Dress black `#141626`, parade steel, ermine, and one red `#d4202e` that belongs to the flag and is found nowhere else on her in the same strength. Cloak and skirt are other people's flags, so every other colour is a captured one. Embroidery is thread, not metal (metal .08, rough .7): metallic gold on cloth flares white as soon as it waves.
 - **Vary it with**: another insect (dragonfly, wasp, moth larva), another wing pattern, another stolen light.
 - **Avoid**: round eyes with a frame (they read as spectacles), bright silver on large flat areas (it flares).
 

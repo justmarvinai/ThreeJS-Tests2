@@ -21,4 +21,6 @@ export const boxes = (list: B9[]) => {
   const g = merge(list.map(([x, y, z, w, h, d, , ry = 0, rz = 0]) => { const b = new THREE.BoxGeometry(w, h, d); b.translate(x, y, z); if (rz) b.rotateZ(rz * Math.PI / 180); if (ry) b.rotateY(ry * Math.PI / 180); return b; }));
   const n = g.attributes.position.count, p = new Float32Array(n); for (let i = 0; i < n; i++) p[i] = list[Math.floor(i / 24)][6]; g.setAttribute('part', new THREE.Float32BufferAttribute(p, 1)); return g;
 };
+/** The same entry, turned about Z around its own middle instead of around the origin */
+export const tilted = ([x, y, z, w, h, d, part, , rz = 0]: B9): B9 => { const a = -rz * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [x * c - y * s, x * s + y * c, z, w, h, d, part, 0, rz]; };
 export const ringOf = (n: number, f: (i: number, a: number) => B9[]) => Array.from({ length: n }, (_, i) => f(i, i / n * 360)).flat();

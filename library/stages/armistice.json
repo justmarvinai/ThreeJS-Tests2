@@ -1,0 +1,44 @@
+{
+  "name": "Armistice",
+  "order": 11,
+  "about": "A battlefield in the fog, on the first morning without a battle",
+  "swatch": ["#8e949c", "#d4202e"],
+  "exposure": 1,
+  "sky": {
+    "top": "#4a515c", "mid": "#767d87", "horizon": "#a9acae", "ground": "#3c4048", "stars": 0,
+    "sun": { "dir": [-0.35, 0.3, -1], "size": 0.07, "color": "#f4ece0", "eclipse": false, "power": 0 },
+    "clouds": { "color": "#9aa0a8", "amount": 0.72, "scale": 0.8 }
+  },
+  "fog": { "color": "#747a83", "density": 0.013 },
+  "hemi": { "sky": "#c2c9d2", "ground": "#54504e", "intensity": 0.9 },
+  "key": { "color": "#fff2e0", "intensity": 3.9, "pos": [4.4, 7.4, 5.4] },
+  "lights": [
+    { "color": "#dfe8f4", "intensity": 4.2, "pos": [-5, 5, -6] },
+    { "color": "#ffd8c8", "intensity": 2.6, "pos": [6, 3.4, -4.8] },
+    { "color": "#a4b0c2", "intensity": 1, "pos": [-5, 1.8, 6] }
+  ],
+  "points": [],
+  "env": [
+    { "color": "#fff6ea", "intensity": 5.4, "pos": [6, 7, 6], "size": [4, 6] },
+    { "color": "#dce6f2", "intensity": 4.4, "pos": [-6, 4, -8], "size": [5, 7] },
+    { "color": "#ffdccc", "intensity": 2, "pos": [9, 3, -3], "size": [4, 8] },
+    { "color": "#c8ced6", "intensity": 1.2, "pos": [0, 11, 0], "size": [10, 10] }
+  ],
+  "envAmbient": "#343840",
+  "envIntensity": 0.9,
+  "stone": "#6e6c6c",
+  "floor": 5,
+  "set": [
+    { "piece": "rubble", "pos": [-7.8, -3.6], "rot": 30, "scale": 1.5 },
+    { "piece": "rubble", "pos": [8.6, 0.6], "rot": 120, "scale": 1.3 },
+    { "piece": "rubble", "pos": [-9.4, 3.4], "rot": 200, "scale": 1.2 },
+    { "piece": "column_broken", "pos": [9.8, -7.2], "rot": 100, "scale": 1.2 },
+    { "piece": "column_broken", "pos": [-10.4, -8.4], "rot": 10, "scale": 1.3 },
+    { "piece": "column_broken", "pos": [3.4, -13.4], "rot": 50, "scale": 1.1 },
+    { "piece": "rubble", "pos": [-4, -12], "rot": 70, "scale": 1.7 }
+  ],
+  "motes": { "count": 220, "colors": ["#d8d4d0", "#b0aeb0", "#e0303c"], "size": [0.02, 0.045], "rise": -0.1, "glow": 0.7 },
+  "dais": 1.3,
+  "bloom": { "strength": 0.36, "radius": 0.55, "threshold": 1.2 },
+  "stoneGain": 1.1
+}

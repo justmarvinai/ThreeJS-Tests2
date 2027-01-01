@@ -12,7 +12,7 @@ import { Scenery } from './scenery';
 import { HEAVEN } from './firmament';
 import { Sound } from './audio';
 import { VfxSystem } from './vfx/system';
-import { Fn, If, builtinAOContext, clamp, dot, float, hash, length, max, min, mix, mrt, normalView, output, pass, renderOutput, screenCoordinate, screenUV, smoothstep, time, uniform, vec2, vec3, vec4 } from './tsl';
+import { Fn, If, builtinAOContext, clamp, dot, float, hash, length, max, min, mix, mrt, normalView, output, pass, renderOutput, screenCoordinate, screenUV, select, smoothstep, time, uniform, vec2, vec3, vec4 } from './tsl';
 
 export type Quality = 'high' | 'medium' | 'low';
 export type ViewerState = { clip: string; playing: boolean; speed: number; loop: boolean; vfx: boolean; sound: boolean; spin: boolean; cinematic: boolean; quality: Quality; stage: string; ready: boolean; /** the champion's other form is loaded: they can change */ twin: boolean };
@@ -28,7 +28,7 @@ export class Viewer {
   readonly scene = new THREE.Scene(); readonly camera = new THREE.PerspectiveCamera(30, 1, .1, 200); readonly renderer: THREE.WebGPURenderer; readonly vfx = new VfxSystem(); readonly sound = new Sound(); model: AssetModel | null = null;
   private orbit = new THREE.PerspectiveCamera(30, 1, .1, 200); private controls: OrbitControls; private scenery!: Scenery; private pipeline!: THREE.RenderPipeline; private loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   private subs = new Map<string, Set<(v: any) => void>>(); private last = 0; private detail: AssetDetail | null = null; private other: { detail: AssetDetail; model: AssetModel } | null = null; private turnV = 0; private turnAxis: 'x' | 'y' | 'z' = 'y'; private turnY = 0; private viewName: string | Shot = 'full'; private inset = { l: 0, r: 0, t: 0, b: 0 }; private size = { w: 1, h: 1 }; private ro: ResizeObserver; private disposed = false; private free = 0; private revealT = -1; private wait = 0; private turn = 0; private compiling: Promise<void> = Promise.resolve();
-  private u = { exposure: uniform(1), bloom: uniform(.5), flash: uniform(0), flashCol: uniform(new THREE.Color('#fff')), vig: uniform(.4), sat: uniform(1.06), con: uniform(1.05), tint: uniform(0), tintCol: uniform(new THREE.Color('#fff')), ink: uniform(0), inkA: uniform(new THREE.Color('#000')), inkB: uniform(new THREE.Color('#fff')), aspect: uniform(1), w0: uniform(new THREE.Vector4()), w1: uniform(new THREE.Vector4()) }; private bloomNode: any; private aoNode: any; private scenePass: any; private nodes: { dispose(): void }[] = [];
+  private u = { exposure: uniform(1), bloom: uniform(.5), flash: uniform(0), flashCol: uniform(new THREE.Color('#fff')), vig: uniform(.4), sat: uniform(1.06), con: uniform(1.05), tint: uniform(0), tintCol: uniform(new THREE.Color('#fff')), ink: uniform(0), inkA: uniform(new THREE.Color('#000')), inkB: uniform(new THREE.Color('#fff')), aspect: uniform(1), w0: uniform(new THREE.Vector4()), w1: uniform(new THREE.Vector4()), drain: uniform(new THREE.Vector4()), keep: uniform(new THREE.Vector3(1, 0, 0)) }; private bloomNode: any; private aoNode: any; private scenePass: any; private nodes: { dispose(): void }[] = [];
   private view: Shot = {}; private fly: null | { from: THREE.Vector3; ft: THREE.Vector3; to: THREE.Vector3; tt: THREE.Vector3; k: number; f0: number; f1: number } = null; private slow = 0; private frames = 0; private autoQ = true; private time0 = 0;
   private raf = 0; private gaps: number[] = []; private hz = 60; private count = 0; private touched = 0; private seen = true; private io: IntersectionObserver; private poke = () => { this.touched = performance.now(); };
 
@@ -63,7 +63,10 @@ export class Viewer {
       const off = vec2(0).toVar(), wave = (w: any) => { const d = screenUV.sub(w.xy).mul(vec2(u.aspect, 1)), l = max(length(d), .0001), k = l.sub(w.z).div(w.z.mul(.3).add(.03)); return d.div(l).div(vec2(u.aspect, 1)).mul(k.mul(k).negate().exp().mul(k.mul(.5).add(1))).mul(w.w); };
       If(u.w0.w.greaterThan(0).or(u.w1.w.greaterThan(0)), () => { off.assign(wave(u.w0).add(wave(u.w1))); });
       const px = hdr.sample(screenUV.sub(off)).rgb.toVar(); If(length(off).greaterThan(.0012), () => { px.r.assign(hdr.sample(screenUV.sub(off.mul(1.35))).r); px.b.assign(hdr.sample(screenUV.sub(off.mul(.65))).b); });
-      const c = px.add(b.rgb.mul(u.bloom)).mul(u.exposure).toVar(); const g = dot(c, vec3(.2126, .7152, .0722)); c.assign(mix(c, u.tintCol.mul(g.mul(1.5)), u.tint)); c.addAssign(u.flashCol.mul(u.flash)); const d = length(screenUV.sub(.5).mul(vec2(1.05, .95))); c.mulAssign(float(1).sub(smoothstep(.32, .86, d).mul(u.vig))); return vec4(c, 1);
+      const c = px.add(b.rgb.mul(u.bloom)).mul(u.exposure).toVar(); const g = dot(c, vec3(.2126, .7152, .0722));
+      // colour drains out of the picture from one point, and only one hue is allowed to stay
+      If(u.drain.w.greaterThan(0), () => { const dd = length(screenUV.sub(u.drain.xy).mul(vec2(u.aspect, 1))), in0 = select(u.drain.z.lessThan(.001), float(1), smoothstep(u.drain.z, u.drain.z.sub(.07), dd)), like = smoothstep(.87, .95, dot(c, u.keep).div(max(length(c), .0001))), gg = g.mul(g.mul(.5).add(.72)); c.assign(mix(c, mix(vec3(gg), c.mul(1.25), like), u.drain.w.mul(in0))); });
+      c.assign(mix(c, u.tintCol.mul(g.mul(1.5)), u.tint)); c.addAssign(u.flashCol.mul(u.flash)); const d = length(screenUV.sub(.5).mul(vec2(1.05, .95))); c.mulAssign(float(1).sub(smoothstep(.32, .86, d).mul(u.vig))); return vec4(c, 1);
     })();
     const look = Fn(() => {
       const c = renderOutput(graded).rgb.toVar(); const l = dot(c, vec3(.2126, .7152, .0722)); c.assign(mix(vec3(l), c, u.sat)); c.assign(clamp(c.sub(.5).mul(u.con).add(.5), 0, 1)); c.assign(mix(c, mix(u.inkA, u.inkB, smoothstep(.3, .36, dot(c, vec3(.3, .5, .2)))), u.ink)); const n = hash(screenCoordinate.x.add(screenCoordinate.y.mul(1931)).add(time.mul(60).floor().mod(64).mul(7919))).sub(.5); return vec4(max(c.add(n.mul(.014)), 0), 1);
@@ -133,7 +136,7 @@ export class Viewer {
     return { full: { az: 24, el: 7, dist: Math.max(2.2, h * 2.55), y: h * .475 }, close: { az: 18, el: 4, dist: Math.max(1.2, h * .85), y: h * .78 }, back: { az: 205, el: 9, dist: Math.max(2.2, h * 2.5), y: h * .47 }, ...this.detail?.views };
   }
   frame(name: string | Shot, dur = .9) {
-    this.viewName = name; const v = typeof name === 'string' ? this.views()[name] ?? this.views().full : name; this.view = v; const fit = Math.max(1, 1.02 / Math.max(.35, this.usable())), t = new THREE.Vector3(v.x ?? 0, v.y ?? 1.6, 0), p = this.sph(v.az ?? 0, v.el ?? 5, (v.dist ?? 8) * fit).add(t), f = v.fov ?? 30;
+    this.viewName = name; const v = typeof name === 'string' ? this.views()[name] ?? this.views().full : name; this.view = v; const fit = Math.max(1, 1.02 / Math.max(.35, this.usable())), t = new THREE.Vector3(v.x ?? 0, v.y ?? 1.6, v.z ?? 0), p = this.sph(v.az ?? 0, v.el ?? 5, (v.dist ?? 8) * fit).add(t), f = v.fov ?? 30;
     if (!dur) { this.orbit.position.copy(p); this.controls.target.copy(t); this.orbit.fov = f; this.fly = null; this.controls.update(); } else this.fly = { from: this.orbit.position.clone(), ft: this.controls.target.clone(), to: p, tt: t, k: 0, f0: this.orbit.fov, f1: f }; this.free = 0; void dur;
   }
   private usable() { const { w, h } = this.size, i = this.inset; return Math.max(1, w - i.l - i.r) / Math.max(1, h - i.t - i.b); }
@@ -162,7 +165,7 @@ export class Viewer {
   }
   /** Where the lens waves of the effects are on the screen */
   private lens() {
-    const c = this.camera, u = this.u; u.aspect.value = this.size.w / this.size.h; [u.w0, u.w1].forEach((n, i) => { const w = this.vfx.state.warps[i]; if (!w) { n.value.w = 0; return; } const d = c.position.distanceTo(w.p), v = w.p.clone().project(c), s = .5 / (Math.tan(c.fov * rad / 2) * d); n.value.set(v.x * .5 + .5, .5 - v.y * .5, w.r * s, v.z < 1 ? w.amp : 0); });
+    const c = this.camera, u = this.u, S = this.vfx.state; if (S.drain > 0) { const d = c.position.distanceTo(S.drainP), v = S.drainP.clone().project(c); u.drain.value.set(v.x * .5 + .5, .5 - v.y * .5, S.drainR * .5 / (Math.tan(c.fov * rad / 2) * d), S.drain); const k = S.keep, l = Math.hypot(k.r, k.g, k.b) || 1; u.keep.value.set(k.r / l, k.g / l, k.b / l); } else u.drain.value.w = 0; u.aspect.value = this.size.w / this.size.h; [u.w0, u.w1].forEach((n, i) => { const w = this.vfx.state.warps[i]; if (!w) { n.value.w = 0; return; } const d = c.position.distanceTo(w.p), v = w.p.clone().project(c), s = .5 / (Math.tan(c.fov * rad / 2) * d); n.value.set(v.x * .5 + .5, .5 - v.y * .5, w.r * s, v.z < 1 ? w.amp : 0); });
   }
   /** Which screen refreshes get a new frame: an even divisor of the refresh rate, so motion stays regular */
   private rate(now: number) { return !document.hasFocus() || (now - this.touched > REST && LOOP.has(this.state.clip)) ? CALM : FULL; }

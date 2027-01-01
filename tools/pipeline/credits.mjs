@@ -3,6 +3,7 @@
  *   node tools/pipeline/credits.mjs                                overview
  *   node tools/pipeline/credits.mjs book vorhelion 210 "12 sounds" book BEFORE generating, with the number from estimate_only. Refuses (exit 1) what does not fit
  *   node tools/pipeline/credits.mjs fix <line> <credits>           correct a booking when the real charge was different
+ * "meter" as id is for what the account charged beyond the prices it gave: compare account_get_usage before and after, and book the difference, so the cap stays true.
  * "site" as id is for sounds that belong to the page (the entrance of a rarity). Budgets per champion: `audio` in library/taxonomy.json. Both forms of a Mythic share one budget.
  */
 import fs from 'node:fs';
@@ -14,7 +15,7 @@ const FILE = path.join(LIB, 'audio-credits.json'), sum = l => l.reduce((a, x) =>
 export function ledger() {
   const book = readJSON(FILE), tax = readJSON(path.join(LIB, 'taxonomy.json')), all = findAssets(), of = Object.fromEntries(all.map(a => [a.id, a.meta])), main = id => of[id]?.formOf ?? id;
   const per = {}; for (const s of book.spent) per[main(s.id)] = (per[main(s.id)] ?? 0) + s.credits;
-  return { book, main, per, total: sum(book.spent), left: book.cap - sum(book.spent), budget: id => id === 'site' ? 300 : tax.rarities[of[main(id)]?.rarity]?.audio ?? 0 };
+  return { book, main, per, total: sum(book.spent), left: book.cap - sum(book.spent), budget: id => id === 'site' ? 300 : id === 'meter' ? 1000 : tax.rarities[of[main(id)]?.rarity]?.audio ?? 0 };
 }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [cmd, id, n, what] = process.argv.slice(2), L = ledger(), die = m => { console.error('REFUSED: ' + m); process.exit(1); }, save = () => fs.writeFileSync(FILE, JSON.stringify(L.book, null, 2).replace(/\{\s+"date": (.*),\s+"id": (.*),\s+"credits": (.*),\s+"what": (.*)\s+\}/g, '{ "date": $1, "id": $2, "credits": $3, "what": $4 }') + '\n');

@@ -1,0 +1,289 @@
+{
+ "voice": {"name":"Autumn, Velvet Authority","id":"xlicDQTKpL4FQEp0IehJ","model":"eleven_v4","level":-16},
+ "quote": "v_greet",
+ "lines": {
+  "greet": {"say":"[tired] [softly] Stand easy. It is only me."},
+  "hit": {"say":"[pained grunt] Ngh!","cut":[0,0.95]},
+  "death": {"say":"[relieved] [softly] At ease... all of you."},
+  "victory": {"say":"[calm] [gently] That was the last one. Go home."}
+ },
+ "sounds": {
+  "air": {"seconds":8,"prompt":"Empty foggy battlefield at dawn, soft cold wind, cloth flapping gently far away","loop":true,"level":-35},
+  "step": {"seconds":1.5,"prompt":"Armoured cavalry boot step on stone, spur jingle, heavy cloth","vary":0.07,"level":-24},
+  "lastpost": {"seconds":5,"prompt":"Lone bugle playing a slow mournful phrase, distant, in fog","level":-19,"cut":[1.55,5]},
+  "theme": {"seconds":5,"prompt":"Quiet dignified brass and soft snare phrase at dawn, hopeful, resolving","level":-17},
+  "fade": {"seconds":4,"prompt":"Large flag sinking to the ground, soft cloth, dry petals drifting, wind fading","level":-21}
+ },
+ "mixes": {
+  "point": { "level":-13,"room":"stone","wet":-11,"tail":0.9, "layers": [
+   {"rise":{"dur":0.3},"db":-15,"until":-0.03},
+   {"use":"kit/whoosh","db":-8,"until":-0.02,"dur":0.25,"rate":1.2},
+   {"crack":{"tone":3000},"db":-4},
+   {"use":"lance"},
+   {"use":"stab","db":-3},
+   {"use":"kit/slab","db":-7,"rate":1.2},
+   {"sub":{"from":110,"to":46,"dur":0.5},"db":-4,"wet":false}
+  ] },
+  "cloth": { "level":-10.5,"room":"valley","wet":-10,"tail":1.7, "layers": [
+   {"use":"flagroar","db":-9,"until":-0.04,"dur":0.45,"fade":[0.25,0.02]},
+   {"crack":{"tone":1500},"db":-3},
+   {"use":"flagsnap","db":1},
+   {"use":"flagsnap","db":-2,"rate":0.68},
+   {"use":"kit/whip","db":-6,"rate":0.8},
+   {"use":"kit/cannon","db":-3,"rate":1.1},
+   {"use":"anthesis/sail","db":-5},
+   {"use":"kit/gust","db":-12,"at":0.15,"dur":1},
+   {"sub":{"from":112,"to":38,"dur":0.9},"db":-1,"wet":false}
+  ] },
+  "sweep": { "level":-17,"room":"valley","wet":-11,"tail":0.8, "layers": [
+   {"use":"curtain","rate":1.1,"fade":[0.3,0.4]},
+   {"use":"flagroar","db":-4,"hit":false,"at":-0.5,"dur":1.3,"fade":[0.4,0.4],"pan":[-0.8,0.8]},
+   {"use":"kit/gust","db":-8,"rate":0.9,"dur":1.2}
+  ] },
+  "risen": { "level":-17,"room":"valley","wet":-9,"tail":1, "layers": [
+   {"use":"risen","pan":-0.5},
+   {"use":"risen","db":-3,"rate":0.86,"at":0.28,"pan":0.5},
+   {"use":"kit/quake","db":-7,"hit":false,"dur":1.4,"fade":[0.3,0.5]},
+   {"use":"ash","db":-8,"reverse":true,"until":0.4,"dur":1.2}
+  ] },
+  "plant": { "level":-11,"room":"valley","wet":-9,"tail":1.5, "layers": [
+   {"crack":{"tone":1100},"db":-3},
+   {"use":"kit/slab","db":0,"rate":0.85},
+   {"use":"kit/cannon","db":-2},
+   {"use":"flagsnap","db":-3,"rate":0.8,"at":0.06},
+   {"use":"lance","db":-10,"rate":0.7},
+   {"use":"kit/rubble","db":-14,"at":0.12,"dur":1},
+   {"sub":{"from":118,"to":36,"dur":1.2},"db":0,"wet":false}
+  ] },
+  "pikes": { "level":-13.5,"room":"valley","wet":-10,"tail":0.7, "layers": [
+   {"use":"pikes","pan":-0.45},
+   {"use":"pikes","db":-1,"rate":0.84,"at":0.045,"pan":0.45},
+   {"use":"salute","db":-2,"rate":0.9},
+   {"use":"kit/taiko","db":-5,"rate":0.9},
+   {"sub":{"from":95,"to":48,"dur":0.4},"db":-6,"wet":false}
+  ] },
+  "phalanx": { "level":-8.5,"room":"valley","wet":-8,"tail":3.2, "layers": [
+   {"use":"drums","db":-13,"until":-0.07,"dur":0.5,"fade":[0.3,0.02]},
+   {"rise":{"dur":0.5},"db":-13,"until":-0.07},
+   {"crack":{"tone":2300},"db":-2},
+   {"use":"stab","ats":[0,0.05,0.11,0.18],"rates":[1,0.84,1.12,0.74],"pans":[-0.7,0.6,-0.2,0.3],"dbs":[0,-1,-3,-2]},
+   {"use":"clash","db":-1},
+   {"use":"lance","db":-4,"rate":0.72},
+   {"use":"kit/blast","db":0,"rate":0.75,"boom":3},
+   {"use":"kit/cannon","db":-2,"rate":0.8},
+   {"use":"kit/slab","db":-3,"rate":0.66},
+   {"use":"kit/rubble","db":-12,"at":0.35,"dur":2},
+   {"sub":{"from":135,"to":31,"dur":2.3},"db":1,"wet":false}
+  ] },
+  "crumble": { "level":-21,"room":"valley","wet":-8,"tail":2.6, "layers": [
+   {"use":"ash","hit":false,"fade":[0.2,1]},
+   {"use":"ash","db":-3,"rate":0.8,"at":0.4,"hit":false,"pan":0.6,"fade":[0.3,1]},
+   {"use":"perigee/moths","db":-9,"at":0.3,"rate":0.9,"dur":1.8,"fade":[0.4,0.8]}
+  ] },
+  "loosen": { "level":-13.5,"room":"valley","wet":-11,"tail":0.6, "layers": [
+   {"use":"bows","ats":[0,0.1,0.28,0.4],"rates":[1,0.9,1.1,0.84],"pans":[-0.7,0.5,-0.3,0.7],"dbs":[0,-1,-2,-1]},
+   {"use":"kit/whip","db":-7,"rate":0.9},
+   {"use":"flagroar","db":-10,"dur":0.8},
+   {"use":"kit/whoosh","db":-5,"at":0.08,"rate":0.9},
+   {"sub":{"from":100,"to":50,"dur":0.4},"db":-7,"wet":false}
+  ] },
+  "flight": { "level":-17,"room":"valley","wet":-12,"tail":0.3, "layers": [
+   {"use":"flight","until":0,"dur":1.2,"fade":[0.3,0.03],"bend":[1.15,0.9]},
+   {"use":"flight","db":-3,"rate":0.78,"until":0,"dur":1.1,"fade":[0.4,0.03],"pan":[0.8,-0.8]},
+   {"use":"kit/rocket","db":-13,"rate":1.4,"until":0,"dur":1,"fade":[0.4,0.02]},
+   {"rise":{"dur":1},"db":-13,"until":-0.02}
+  ] },
+  "dropflag": { "level":-14,"room":"valley","wet":-11,"tail":0.9, "layers": [
+   {"crack":{"tone":1700},"db":-5},
+   {"use":"flagsnap","rate":0.9},
+   {"use":"kit/cannon","db":-4,"rate":1.2},
+   {"use":"anthesis/sail","db":-5,"rate":0.8},
+   {"sub":{"from":104,"to":44,"dur":0.6},"db":-3,"wet":false}
+  ] },
+  "arrowrain": { "level":-9,"room":"valley","wet":-10,"tail":2.2, "layers": [
+   {"use":"arrowrain","hit":false,"dur":1.5,"fade":[0.01,0.4]},
+   {"use":"arrowrain","db":-2,"rate":0.8,"at":0.1,"hit":false,"dur":1.6,"fade":[0.05,0.4],"pan":0.5},
+   {"use":"stab","db":-4,"ats":[0,0.14,0.3,0.44,0.62,0.8,0.98],"rates":[0.9,1.1,0.8,1,1.2,0.85,1],"pans":[-0.8,0.6,0.1,-0.5,0.8,-0.2,0.4]},
+   {"use":"kit/cannon","db":-4,"ats":[0,0.2,0.42,0.66,0.92],"rates":[1.1,1.35,1,1.25,0.85],"pans":[-0.4,0.5,-0.6,0.3,0],"dbs":[0,-3,-2,-4,1]},
+   {"use":"kit/grit","db":-9,"ats":[0.1,0.5,0.9]},
+   {"use":"kit/rubble","db":-12,"at":1,"dur":1.8},
+   {"sub":{"from":110,"to":46,"dur":0.5},"db":-3,"wet":false,"ats":[0,0.42]},
+   {"sub":{"from":118,"to":34,"dur":1.4},"db":0,"wet":false,"at":0.92}
+  ] },
+  "planted": { "level":-9.5,"room":"void","wet":-7,"tail":2.6, "layers": [
+   {"crack":{"tone":1000},"db":-2},
+   {"use":"kit/slab","db":0,"rate":0.7},
+   {"use":"kit/blast","db":-1,"rate":0.7,"boom":4},
+   {"use":"flagsnap","db":-3,"rate":0.6},
+   {"use":"kit/hull","db":-8,"rate":0.6,"at":0.1},
+   {"use":"vorhelion/inhale","db":-11,"at":0.5,"rate":0.8},
+   {"use":"kit/thunder","db":-8,"rate":0.6},
+   {"sub":{"from":132,"to":27,"dur":2.8},"db":2,"wet":false}
+  ] },
+  "drawn": { "level":-18,"room":"void","wet":-8,"tail":1.7, "layers": [
+   {"use":"sabre","hit":false},
+   {"use":"sabre","db":-9,"rate":0.5,"hit":false},
+   {"use":"perigee/bowed","db":-14,"at":0.25,"rate":1.2,"dur":1.4,"fade":[0.3,0.8]}
+  ] },
+  "army": { "level":-15,"room":"void","wet":-8,"tail":1.6,"lead":0.8, "layers": [
+   {"use":"risen","ats":[-0.6,-0.2,0.25,0.7],"rates":[0.9,0.78,1,0.7],"pans":[-0.8,0.7,-0.3,0.4],"dbs":[-5,-3,-1,0]},
+   {"use":"march","db":-6,"hit":false,"at":-0.5,"dur":2,"fade":[0.8,0.6],"rate":0.85},
+   {"use":"kit/quake","db":-3,"hit":false,"at":-0.7,"dur":2.2,"fade":[0.8,0.6]},
+   {"sub":{"from":44,"to":62,"dur":1.8},"db":-5,"wet":false,"at":-0.7}
+  ] },
+  "salutes": { "level":-13,"room":"valley","wet":-9,"tail":0.9, "layers": [
+   {"use":"salute"},
+   {"use":"salute","db":-2,"rate":0.8,"at":0.05,"pan":0.5},
+   {"use":"kit/taiko","db":-3,"rate":0.75},
+   {"use":"kit/slab","db":-7},
+   {"sub":{"from":90,"to":40,"dur":0.7},"db":-3,"wet":false}
+  ] },
+  "horncall": { "level":-14,"room":"valley","wet":-5,"tail":2.3, "layers": [
+   {"use":"horn","hit":false,"dur":2.1,"fade":[0.02,0.5]},
+   {"use":"horn","db":-5,"rate":0.6674,"hit":false,"dur":2.1,"fade":[0.05,0.5]},
+   {"use":"kit/gust","db":-13,"dur":1.6}
+  ] },
+  "charging": { "level":-12.5,"room":"valley","wet":-14,"tail":0.05, "layers": [
+   {"use":"stampede","until":-0.1,"dur":1.85,"fade":[0.8,0.02],"bend":[0.85,1.1]},
+   {"use":"stampede","db":-3,"rate":0.7,"until":-0.1,"dur":1.8,"fade":[0.9,0.02],"pan":[-0.9,0.5]},
+   {"use":"drums","db":-4,"until":-0.1,"dur":1.85,"fade":[0.5,0.02]},
+   {"use":"march","db":-7,"rate":1.3,"until":-0.1,"dur":1.8,"fade":[0.3,0.02],"pan":[0.9,-0.5]},
+   {"use":"kit/quake","db":-3,"until":-0.1,"dur":1.8,"fade":[0.8,0.02]},
+   {"use":"kit/avalanche","db":-7,"until":-0.1,"dur":1.5,"fade":[0.8,0.02]},
+   {"rise":{"dur":1.5},"db":-9,"until":-0.1}
+  ] },
+  "warend": { "level":-7,"room":"valley","wet":-9,"tail":1.1, "layers": [
+   {"crack":{"tone":2000},"db":-1},
+   {"use":"clash","db":1},
+   {"use":"clash","db":-1,"rate":0.7,"at":0.1,"pan":0.4},
+   {"use":"stab","db":-3,"ats":[0,0.07,0.15,0.26],"rates":[0.8,1,0.7,0.9],"pans":[-0.8,0.8,-0.3,0.5]},
+   {"use":"lance","db":-4,"rate":0.6},
+   {"use":"kit/blast","db":1,"rate":0.58,"boom":4},
+   {"use":"kit/thunder","db":-3,"rate":0.7},
+   {"use":"kit/cannon","db":-1,"rate":0.7},
+   {"use":"kit/slab","db":-3,"rate":0.55},
+   {"use":"kit/avalanche","db":-8,"at":0.1,"dur":0.9,"fade":[0.02,0.5]},
+   {"sub":{"from":142,"to":26,"dur":1.7},"db":3,"wet":false}
+  ] },
+  "curtain": { "level":-12.5,"room":"void","wet":-12,"tail":0.9,"lead":0.5, "layers": [
+   {"use":"curtain","rate":0.8,"fade":[0.3,0.5]},
+   {"use":"flagroar","db":-1,"hit":false,"at":-0.55,"dur":1.15,"fade":[0.3,0.35],"rate":0.8,"pan":[0.9,-0.9]},
+   {"use":"flagsnap","db":-4,"rate":0.55},
+   {"use":"kit/gust","db":-6,"rate":0.7,"at":-0.1,"dur":1},
+   {"sub":{"from":70,"to":38,"dur":0.8},"db":-5,"wet":false}
+  ] },
+  "colours": { "level":-20,"room":"sky","wet":-5,"tail":2.2,"lead":0.5, "layers": [
+   {"use":"anthesis/gliss","db":-3,"rate":0.8},
+   {"use":"perigee/bowed","db":-4,"rate":0.8909,"hit":false,"at":-0.5,"dur":2.4,"fade":[0.9,1]},
+   {"use":"anthesis/bloom","db":-5,"rate":0.8},
+   {"use":"ash","db":-9,"hit":false,"fade":[0.3,0.8]}
+  ] },
+  "struck": { "level":-16,"room":"stone","wet":-13,"tail":0.6,"lead":0.03, "layers": [
+   {"use":"lance","rate":1.15},
+   {"use":"kit/slab","db":-2,"rate":1.1},
+   {"use":"flagsnap","db":-7,"rate":1.3},
+   {"sub":{"from":95,"to":52,"dur":0.3},"db":-6,"wet":false}
+  ] },
+  "kneel": { "level":-14.5,"room":"valley","wet":-9,"tail":1.2, "layers": [
+   {"use":"risen","dur":0.9,"fade":[0.02,0.5]},
+   {"use":"kit/slab","db":-1,"rate":0.75},
+   {"use":"kit/cannon","db":-7,"rate":0.8},
+   {"use":"flagsnap","db":-10,"rate":0.6,"at":0.1},
+   {"sub":{"from":92,"to":38,"dur":0.9},"db":-2,"wet":false}
+  ] },
+  "wave": { "level":-17,"room":"valley","wet":-10,"tail":0.7, "layers": [
+   {"use":"flagsnap"},
+   {"use":"flagroar","db":-7,"dur":0.6,"fade":[0.15,0.3]},
+   {"use":"kit/whoosh","db":-9,"rate":0.8}
+  ] },
+  "tramp": { "level":-26,"room":"valley","wet":-7,"tail":0.3, "layers": [
+   {"use":"salute","rate":0.9,"pan":-0.4,"dur":0.5},
+   {"use":"salute","db":-2,"rate":0.76,"at":0.03,"pan":0.5,"dur":0.5}
+  ] }
+ },
+ "clips": {
+  "walk": [
+   {"t":0.02,"play":"step","rate":1},
+   {"t":0.05,"play":"tramp"},
+   {"t":1.22,"play":"step","rate":0.94},
+   {"t":1.25,"play":"tramp","gain":0.85}
+  ],
+  "run": [
+   {"t":0.02,"play":"step","rate":1.1},
+   {"t":0.04,"play":"tramp","gain":1.2},
+   {"t":0.44,"play":"step","rate":1.03},
+   {"t":0.46,"play":"tramp"}
+  ],
+  "attack": [
+   {"t":0.62,"play":"point"},
+   {"t":1.36,"play":"cloth"}
+  ],
+  "ability1": [
+   {"t":1.3,"play":"sweep"},
+   {"t":1.75,"play":"risen"},
+   {"t":2.05,"play":"plant"},
+   {"t":2.7,"play":"pikes"},
+   {"t":3.3,"play":"phalanx"},
+   {"t":4.3,"play":"crumble","hit":false}
+  ],
+  "ability2": [
+   {"t":0.78,"play":"loosen"},
+   {"t":1.3,"play":"dropflag"},
+   {"t":2.2,"play":"flight"},
+   {"t":2.22,"play":"arrowrain"}
+  ],
+  "ultimate": [
+   {"t":0.9,"play":"planted"},
+   {"t":1.5,"play":"drawn","hit":false},
+   {"t":2.4,"play":"army"},
+   {"t":2.66,"play":"salutes"},
+   {"t":3.3,"play":"horncall","hit":false},
+   {"t":5.36,"play":"charging"},
+   {"t":5.36,"play":"warend"},
+   {"t":6.3,"play":"curtain"},
+   {"t":7.3,"play":"lastpost","hit":false},
+   {"t":8.9,"play":"colours"}
+  ],
+  "hit": [
+   {"t":0.03,"play":"struck"},
+   {"t":0.05,"play":"v_hit"}
+  ],
+  "death": [
+   {"t":0.03,"play":"struck","gain":0.7},
+   {"t":2,"play":"kneel"},
+   {"t":2.7,"play":"v_death"},
+   {"t":3.4,"play":"fade","hit":false},
+   {"t":4.2,"play":"crumble","hit":false,"gain":0.7}
+  ],
+  "victory": [
+   {"t":0.5,"play":"wave","gain":0.8},
+   {"t":1.15,"play":"wave","rate":1.06,"gain":0.9},
+   {"t":1.8,"play":"wave","rate":0.95},
+   {"t":1.9,"play":"theme","hit":false},
+   {"t":2.4,"play":"wave","rate":1.1,"gain":0.9},
+   {"t":3.06,"play":"plant","gain":0.7},
+   {"t":3.7,"play":"v_victory"},
+   {"t":5,"play":"risen","gain":0.6}
+  ]
+ },
+ "sources": {
+  "flagsnap": {"seconds":2,"prompt":"Huge heavy canvas flag snapping once in the wind, loud crack"},
+  "flagroar": {"seconds":4,"prompt":"Giant battle flag fluttering violently in a strong wind, close"},
+  "march": {"seconds":5,"prompt":"Hundreds of soldiers marching in step on stone, heavy boots, no voices"},
+  "risen": {"seconds":3,"prompt":"Hundreds of armoured soldiers standing up at once, armour clanking, no voices"},
+  "pikes": {"seconds":2,"prompt":"Row of long pikes lowered at once, wood and steel clack"},
+  "stab": {"seconds":1.5,"prompt":"Many spears stabbing into shields at once, metal and wood"},
+  "flight": {"seconds":4,"prompt":"Hundreds of arrows flying overhead, whistling volley passing"},
+  "arrowrain": {"seconds":4,"prompt":"Hundreds of arrows hitting ground and wooden shields, rapid thuds"},
+  "bows": {"seconds":1.5,"prompt":"A hundred longbows released at the same time, strings snap"},
+  "sabre": {"seconds":2,"prompt":"Cavalry sabre drawn slowly from a steel scabbard, long ring"},
+  "horn": {"seconds":5,"prompt":"Deep ancient war horn blown once, long and powerful, echo in a valley"},
+  "drums": {"seconds":5,"prompt":"Military snare drums and bass drum, fast roll building up, stops abruptly"},
+  "ash": {"seconds":3,"prompt":"Dry leaves and ash crumbling and drifting down, soft papery rustle"},
+  "lance": {"seconds":1.5,"prompt":"Lance point striking steel armour, heavy metallic clang"},
+  "stampede": {"seconds":5,"prompt":"Thousands of armoured boots running past very close, ground shaking, no voices"},
+  "clash": {"seconds":4,"prompt":"Two armies colliding, shields, spears and armour crashing, massive, no voices"},
+  "curtain": {"seconds":3,"prompt":"Enormous heavy cloth sweeping past very close, deep airy whoosh"},
+  "salute": {"seconds":1.5,"prompt":"Hundreds of soldiers stamping one boot at once, armour clank"}
+ }
+}

@@ -11,6 +11,8 @@ import { CELL, Shape, ShapePool, TAU, additive, col, makers, mat, merge, premult
 import { backOut, bell, boxes, inst, many, ringOf, seeded, setC, sq, whole, yawed, type B9 } from './kit';
 import { Breath, Constellation, Night, Orbit, Rift, Starfall } from './polar';
 import { Blades, Loops, Scar, Sun } from './solar';
+import { Banner, Legion, Volley, prepareFlags } from './war';
+import { Bolt, Rain, Rainbow, Thunderhead, Twister } from './weather';
 import { envelope, hex, outCubic, outExpo, place, sat, smooth, type Ctx, type V3 } from './util';
 
 
@@ -20,6 +22,8 @@ const PLANTS: Record<string, { g: () => B9[]; head: number }> = {
   spire: { head: .55, g: () => [[0, .5, 0, .05, 1, .05, 0], [.12, .2, 0, .28, .04, .1, 3, 10, 30], [-.12, .26, 0, .26, .04, .1, 3, 130, 30], ...Array.from({ length: 9 }, (_, i) => [.1 - i * .006, .5 + i * .055, 0, .13 - i * .008, .08, .12 - i * .008, i % 3 ? 1 : 4, i * 137, 0] as B9), [0, 1.02, 0, .06, .08, .06, 2]] },
   lily: { head: .1, g: () => [[0, .03, 0, .9, .05, .62, 3], [0, .032, 0, .62, .05, .9, 3], [0, .031, 0, .8, .05, .8, 3, 45], ...ringOf(8, (_, a) => [[.24, .08, 0, .36, .05, .17, 1, a, 26]]), ...ringOf(6, (_, a) => [[.14, .12, 0, .26, .05, .14, 4, a + 20, 52]]), [0, .2, 0, .14, .14, .14, 2]] },
   grass: { head: 2, g: () => [[0, .3, 0, .06, .6, .03, 3, 0, 8], [.08, .24, .04, .05, .5, .03, 3, 50, -14], [-.07, .27, -.04, .05, .54, .03, 3, 100, 16], [.02, .2, -.09, .05, .42, .03, 3, 160, -10]] },
+  // four broad petals in a bowl, a black heart, a thin stem that nods
+  poppy: { head: .9, g: () => [[0, .45, 0, .035, .9, .035, 0], [.08, .2, 0, .2, .035, .05, 3, 20, 34], [-.08, .3, 0, .18, .035, .05, 3, 80, -34], ...ringOf(4, (_, a) => [[.13, .1, 0, .2, .05, .24, 1, a, 38], [.24, .22, 0, .05, .16, .26, 1, a, 8]]), ...ringOf(4, (_, a) => [[.1, .07, 0, .13, .05, .16, 4, a + 45, 30]]), [0, .97, 0, .09, .1, .09, 2]] },
   shard: { head: 2, g: () => [[0, .34, 0, .22, .7, .22, 1, 12, 5], [0, .72, 0, .13, .34, .13, 4, 12, 5], [.16, .2, .05, .15, .44, .15, 1, 40, -24], [-.15, .16, -.05, .13, .36, .13, 4, 70, 28], [0, .92, 0, .06, .2, .06, 4, 12, 5]] },
 };
 for (const kind in PLANTS) makers['garden-' + kind] = () => {
@@ -322,9 +326,9 @@ export class Seal extends Shape {
   protected step(dt: number, c: Ctx) { const { ev, it } = this, u = it.u, R = (ev.radius ?? 2) * (ev.r1 ? 1 + (ev.r1 / (ev.radius ?? 2) - 1) * outCubic(this.age / this.dur) : 1); if (this.first || ev.follow || ev.path) { place({ ...ev, flat: ev.flat ?? true }, this.age, c, this.o); if (!ev.air && !ev.path && !ev.rot) this.o.y = c.ground + .028; } it.obj.position.copy(this.o); if (ev.move) it.obj.position.addScaledVector(new THREE.Vector3(...(ev.move as V3)), outCubic(this.age / this.dur)); if (ev.rot) it.obj.rotation.set(...(ev.rot as V3).map(x => x * Math.PI / 180) as V3, 'YXZ'); else it.obj.rotation.set(-Math.PI / 2, 0, 0); it.obj.scale.setScalar(R); u.R.value = R; u.k.value = outCubic(this.age / (ev.sweep ?? .6)); u.rot.value += dt * (ev.spin ?? .3); u.pulse.value = ev.beat ? (this.age % ev.beat) / ev.beat * 1.4 - .15 : -1; u.a.value = this.env(.12, .5); }
 }
 /** Drawings are made before the champion appears, not in the middle of an ability */
-export const prepare = (list: VfxEvent[]) => list.forEach(e => { if (e.type === 'seal' && e.art) seal(e.art); });
+export const prepare = (list: VfxEvent[]) => { prepareFlags(list); list.forEach(e => { if (e.type === 'seal' && e.art) seal(e.art); }); };
 
-export const HERO: Record<string, new (ev: VfxEvent, p: ShapePool, i?: number, n?: number) => Shape> = { garden: Garden, sea: Sea, swarm: Swarm, doors: Doors, moon: Moon, ghost: Ghost, shaft: Shaft, dome: Dome, lines: Lines, ribbon: Ribbon, seal: Seal, sun: Sun, blades: Blades, loops: Loops, scar: Scar, orbit: Orbit, constellation: Constellation, rift: Rift, night: Night, breath: Breath, starfall: Starfall };
+export const HERO: Record<string, new (ev: VfxEvent, p: ShapePool, i?: number, n?: number) => Shape> = { garden: Garden, sea: Sea, swarm: Swarm, doors: Doors, moon: Moon, ghost: Ghost, shaft: Shaft, dome: Dome, lines: Lines, ribbon: Ribbon, seal: Seal, sun: Sun, blades: Blades, loops: Loops, scar: Scar, orbit: Orbit, constellation: Constellation, rift: Rift, night: Night, breath: Breath, starfall: Starfall, legion: Legion, volley: Volley, banner: Banner, bolt: Bolt, rain: Rain, twister: Twister, thunderhead: Thunderhead, rainbow: Rainbow };
 /** The pool an event draws from, for warming up */
 export const poolOf = (e: VfxEvent) => e.type === 'garden' ? 'garden-' + (e.kind ?? 'anemone') : e.type === 'swarm' ? 'swarm-' + (e.kind ?? 'moth') : e.type === 'orbit' ? 'orbit-' + (e.kind === 'stone' ? 'stone' : 'star') : e.type;
 void If;

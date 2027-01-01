@@ -153,7 +153,9 @@
       if (k > 0) for (const n in C.fists.l) { const b = B[n]; if (!b) continue; const base = g('r:' + n, [0, 0, 0]), f = C.fists.l[n]; rot(b, base.map((v, i) => v + (f[i] - v) * k)); }
     }
     // st.set('w:<bone>', { p: [x, y, z], y: [bone's +Y], z: [bone's +Z] or q, k: 0..1 }) puts a bone somewhere in the world, whatever carries it: a planted weapon, a thing handed over
-    upd(); Object.values(B).forEach(b => { const v = P['w:' + b.name]; if (!v || !(v.k > 0)) return; b.o.parent.updateWorldMatrix(true, false); const p = b.o.parent.worldToLocal(V(v.p)), q = wq(b.o.parent).invert().multiply(v.q ? v.q.clone() : fromYZ(v.y, v.z)); b.o.position.lerp(p, v.k); b.o.quaternion.copy(slerpU(b.o.quaternion.clone(), q, v.k)); b.o.updateMatrixWorld(true); });
+    // it may also be a function (at) => ({...}) that runs when arms and legs are done: at('hand_l', [x, y, z]) is where that point of the model is now (a rope between two things). s: [x, y, z] stretches the bone
+    const seen = (n, q) => V(q).applyMatrix4(B[n].restW.clone().invert()).applyMatrix4(B[n].o.matrixWorld).toArray();
+    upd(); Object.values(B).forEach(b => { let v = P['w:' + b.name]; if (typeof v === 'function') v = v(seen); if (!v || !(v.k > 0)) return; b.o.parent.updateWorldMatrix(true, false); const p = b.o.parent.worldToLocal(V(v.p)), q = wq(b.o.parent).invert().multiply(v.q ? v.q.clone() : fromYZ(v.y, v.z)); b.o.position.lerp(p, v.k); b.o.quaternion.copy(slerpU(b.o.quaternion.clone(), q, v.k)); if (v.s) b.o.scale.set(...v.s); b.o.updateMatrixWorld(true); });
     upd(); return st;
   };
 

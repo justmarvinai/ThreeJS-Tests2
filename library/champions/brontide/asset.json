@@ -1,0 +1,230 @@
+{
+  "name": "Brontide",
+  "title": "The Last Storm",
+  "rarity": "legendary",
+  "faction": "hearthless",
+  "roles": [
+    "control",
+    "attack"
+  ],
+  "style": "hearth-timber",
+  "tagline": "It took his village. He went and got it back.",
+  "tags": [
+    "storm",
+    "fisherman",
+    "cloud",
+    "lightning",
+    "rain",
+    "old",
+    "control"
+  ],
+  "added": "2027-01-01",
+  "stage": "squall",
+  "quote": "Mind the lightning. It is only playing.",
+  "lore": [
+    "On a Tuesday a storm took his village. All of it: the houses, the church, the washing, two people who were in the bath. He was out fishing. When he rowed home there was a very clean field. So he put on his coat and walked after it. It took eleven years. He caught it asleep over a turnip field, with a ship's rope, by the tail.",
+    "They are all still in there. On quiet evenings he can hear them arguing about whose turn it is to sweep. He has not worked out how to get them down gently, so for now he walks it, feeds it, and takes the worst of the lightning off it in jam jars. It has not rained anywhere else since."
+  ],
+  "stats": {
+    "Health": 18600,
+    "Attack": 1380,
+    "Defense": 1060,
+    "Speed": 108,
+    "Crit rate": 15,
+    "Crit damage": 63,
+    "Accuracy": 80
+  },
+  "abilities": [
+    {
+      "name": "Open a Jar",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "Last Thursday's lightning, straight from the glass. Hits one enemy, damage based on Attack, then jumps to 2 more for 50% of the damage. Each has a 30% chance to lose 15% turn meter.",
+      "icon": [
+        "..#######..",
+        "..#.#.#.#..",
+        "...#####...",
+        "..#...#.#..",
+        "..#..##.#..",
+        "..#.###.#..",
+        "..#...##.#.",
+        "..#..##.#..",
+        "..#.#...#..",
+        "..#.....#..",
+        "...#####..."
+      ]
+    },
+    {
+      "name": "Fetch",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "He throws the storm, and it has the time of its life. Hits all enemies 4 times, damage based on Attack. Places Decrease Speed for 2 turns, and a 50% chance to remove one random buff with each hit.",
+      "icon": [
+        "...####....",
+        "..######.#.",
+        ".#########.",
+        "###########",
+        ".#########.",
+        "...........",
+        ".#..#..#..#",
+        "#..#..#..#.",
+        ".....#.....",
+        "..#.....#..",
+        ".#.....#..."
+      ]
+    },
+    {
+      "name": "Count to Three",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "First you see it. Then you count. Hits all enemies, damage based on Attack, with an 85% chance to Stun for 1 turn. Enemies that are already slowed cannot resist.",
+      "icon": [
+        "....###....",
+        "...##......",
+        "..##.......",
+        "..######...",
+        ".....##....",
+        "....##.....",
+        "...##......",
+        "...#.......",
+        "...........",
+        "#....#....#",
+        "#....#....#"
+      ]
+    },
+    {
+      "name": "The Day It Took the Village",
+      "clip": "ultimate",
+      "kind": "Ultimate",
+      "cooldown": 7,
+      "text": "He lets go of the rope. Hits all enemies, damage based on Attack, mixes up their turn order and sets all of their turn meters to 0. Afterwards the sun comes out: all allies recover 20% of their Health.",
+      "icon": [
+        "###########",
+        ".#########.",
+        "..#.#####..",
+        "...######..",
+        "...#.###...",
+        "....####...",
+        ".....##....",
+        "....##.....",
+        ".....#.....",
+        "..#.###.#..",
+        ".#########."
+      ]
+    },
+    {
+      "name": "Preserves",
+      "kind": "Passive",
+      "text": "Whenever an enemy uses an ability, he puts a little of it in a jar (up to 5). Each jar increases his damage by 8%. Opening his Ultimate empties the larder. He and his allies are immune to Freeze and Burn while it is raining, and it is always raining.",
+      "icon": [
+        "###########",
+        ".#.#.#.#.#.",
+        ".###.#.###.",
+        ".#.#.#.#.#.",
+        ".###.#.###.",
+        "###########",
+        ".#.#.#.#.#.",
+        ".###.#.###.",
+        ".#.#.#.#.#.",
+        ".###.#.###.",
+        "###########"
+      ]
+    }
+  ],
+  "labels": {
+    "hit": "Hit",
+    "death": "Death",
+    "victory": "Victory"
+  },
+  "views": {
+    "full": {
+      "az": 18,
+      "el": 4,
+      "dist": 50,
+      "y": 4.5,
+      "x": -0.4,
+      "fov": 29
+    },
+    "close": {
+      "az": 12,
+      "el": 1,
+      "dist": 18,
+      "y": 5.3,
+      "x": 0,
+      "fov": 28
+    },
+    "back": {
+      "az": 188,
+      "el": 7,
+      "dist": 50,
+      "y": 4.5,
+      "x": 0,
+      "fov": 29
+    }
+  },
+  "portrait": {
+    "clip": "ability2",
+    "t": 1.9,
+    "az": 10,
+    "el": -3,
+    "dist": 16.5,
+    "y": 6.3,
+    "x": 0.5,
+    "fov": 31
+  },
+  "banner": {
+    "clip": "ultimate",
+    "t": 6.8,
+    "az": 98,
+    "el": 0,
+    "dist": 38,
+    "y": 7.2,
+    "z": 5.5,
+    "fov": 40
+  },
+  "render": {
+    "emissiveStrength": 1.6
+  },
+  "design": {
+    "palette": [
+      {
+        "name": "Oilskin",
+        "hex": "#f4b416"
+      },
+      {
+        "name": "Storm",
+        "hex": "#384478"
+      },
+      {
+        "name": "Lightning",
+        "hex": "#38b6ff"
+      },
+      {
+        "name": "Weathercock copper",
+        "hex": "#d07a3a"
+      },
+      {
+        "name": "Ship's rope",
+        "hex": "#b88e4c"
+      },
+      {
+        "name": "Jam-jar lid",
+        "hex": "#d24438"
+      }
+    ],
+    "proportions": "Six and a half heads of old man under a cloud that is wider than he is tall. Yellow below, indigo above, a rope in between.",
+    "techniques": [
+      "The storm is a character of its own: fifteen puffs that never hold the same shape, lightning between them, and a tail",
+      "The village is still on it: lit windows, a church, the washing, his rowing boat",
+      "Tail and rope are laid out after the arms are solved, so the rope always ends in his hand",
+      "A larder of jam jars on his back, labelled by year",
+      "The weathercock turns with what he does",
+      "An umbrella that gave up is his shoulder plate",
+      "One small red boot that belongs to somebody up there",
+      "When he dies the cloud comes down and lies next to him"
+    ],
+    "feedback": []
+  }
+}

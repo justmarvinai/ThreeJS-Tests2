@@ -24,6 +24,7 @@ export default function AssetPage({ lib, category, id }: { lib: Library; categor
   useEffect(() => {
     if (!card) return; let ok = true; document.title = `${card.name}, Champion Library`; if ((window as any).__viewer?.current !== card.id) { setD(null); setLoad(0); setErr(''); setView('full'); setAct(grand ? 'count' : 'over'); if (grand) (window as any).__viewer?.sound.page(lib.sounds); } /* else the champion has just changed into this form and is already on the stage */ warm(root0!, lib); loadDetail(card).then(x => ok && setD(x), e => ok && setErr(String(e.message ?? e))); return () => { ok = false; };
   }, [card, lib]);
+  const row = useRef<HTMLDivElement>(null); useEffect(() => { const r = row.current, b = r?.querySelector<HTMLElement>('[aria-pressed=true]'); if (r && b && r.scrollWidth > r.clientWidth) r.scrollLeft = b.offsetLeft - (r.clientWidth - b.offsetWidth) / 2; }, [s?.stage]);
   useEffect(() => viewer?.on('form', f => go(`/${category}/${f}`, { replace: true })), [viewer, category]); // eslint-disable-line
   useEffect(() => {
     if (!viewer || !d || viewer.current === d.id) return; let ok = true, late = 0; const quick = matchMedia('(prefers-reduced-motion: reduce)').matches, other = twin ? loadDetail(twin) : null, ready = () => other?.then(x => { if (ok) return viewer.prepare(x); }).catch(console.warn);
@@ -62,7 +63,7 @@ export default function AssetPage({ lib, category, id }: { lib: Library; categor
 
       <header className="top"><Link href="/" className="back"><Pix name="back" /><span>Library</span></Link>
         {sib.length > 1 && <nav className="next" aria-label="Browse"><button onClick={() => { const n = sib[(si - 1 + sib.length) % sib.length]; go(`/${n.category}/${n.id}`); }}>Previous</button><button onClick={() => { const n = sib[(si + 1) % sib.length]; go(`/${n.category}/${n.id}`); }}>Next</button></nav>}
-        <div className="stages" role="group" aria-label="Lighting and environment">{lib.stages.map(x => <button key={x.id} aria-pressed={s?.stage === x.id} title={x.about} onClick={() => { sessionStorage.setItem(STAGE, x.id); viewer?.setStage(x); }}><i style={{ background: `linear-gradient(135deg, ${x.swatch[0]} 50%, ${x.swatch[1]} 50%)` }} /><span>{x.name}</span></button>)}</div>
+        <div className="stages" ref={row} role="group" aria-label="Lighting and environment">{lib.stages.map(x => <button key={x.id} aria-pressed={s?.stage === x.id} aria-label={`${x.name}. ${x.about ?? ''}`} onClick={() => { sessionStorage.setItem(STAGE, x.id); viewer?.setStage(x); }}><i style={{ background: `linear-gradient(135deg, ${x.swatch[0]} 50%, ${x.swatch[1]} 50%)` }} /><span>{x.name}</span></button>)}</div>
       </header>
 
       <section className="who">

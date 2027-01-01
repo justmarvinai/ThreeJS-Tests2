@@ -1,7 +1,7 @@
 /*
  * Renders the library card and spotlight banner for an asset with the real viewer, lighting and effects.
  *   npm run asset:portrait -- <id>        (needs `npm run dev` running)
- * Framing comes from "portrait" and "banner" in asset.json: { clip, t, az, el, dist, y, x, fov, stage }
+ * Framing comes from "portrait" and "banner" in asset.json: { clip, t, az, el, dist, y, x, z, fov, stage }
  */
 import path from 'node:path'; import sharp from 'sharp'; import { findAsset, kb } from './lib.mjs'; import { openCapture } from './browser.mjs';
 const id = process.argv[2]; if (!id) { console.error('usage: npm run asset:portrait -- <id>'); process.exit(1); } const { dir, meta } = findAsset(id);

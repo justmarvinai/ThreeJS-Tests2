@@ -11,7 +11,7 @@ import { HERO, dress, poolOf, prepare, undress } from './hero';
 import { envelope, keyed, place, sat, smooth, type Ctx, type Effect, type Keys, type V3 } from './util';
 
 export type Shot = { w: number; az: number; el: number; dist: number; fov: number; target: THREE.Vector3; roll: number };
-export type WorldState = { dim: number; glow: number; shake: number; flash: number; flashColor: THREE.Color; timeScale: number; shots: Shot[]; /** colour of the whole picture, 0 = untouched */ tint: number; tintColor: THREE.Color; /** hard two-tone cut, for a frame or two */ ink: number; inkA: THREE.Color; inkB: THREE.Color; /** lens waves running through the picture */ warps: { p: THREE.Vector3; r: number; w: number; amp: number }[]; /** another time of day over this stage, 0 = its own */ day: number; dayTo: Daylight | null; /** the turning sky behind everything, how long its trails are, and how fast it turns (turns per second) */ heaven: number; expo: number; spin: number; /** the whole stage turned around the champion, in degrees */ turn: number; axis: 'x' | 'y' | 'z'; pivot: number };
+export type WorldState = { dim: number; glow: number; shake: number; flash: number; flashColor: THREE.Color; timeScale: number; shots: Shot[]; /** colour of the whole picture, 0 = untouched */ tint: number; tintColor: THREE.Color; /** hard two-tone cut, for a frame or two */ ink: number; inkA: THREE.Color; inkB: THREE.Color; /** lens waves running through the picture */ warps: { p: THREE.Vector3; r: number; w: number; amp: number }[]; /** another time of day over this stage, 0 = its own */ day: number; dayTo: Daylight | null; /** the turning sky behind everything, how long its trails are, and how fast it turns (turns per second) */ heaven: number; expo: number; spin: number; /** the whole stage turned around the champion, in degrees */ turn: number; axis: 'x' | 'y' | 'z'; pivot: number; /** colour leaves the picture, all but one: how much, how far from `drainP` it has got (metres, 0 = everywhere), and the one that stays */ drain: number; drainR: number; drainP: THREE.Vector3; keep: THREE.Color };
 const LIGHTS = 4, KIND: Record<string, string> = { ring: 'ring', sigil: 'sigil', cracks: 'cracks', pillars: 'pillar', beam: 'pillar', orb: 'orb', trail: 'trail', spikes: 'spikes' };
 
 /** Envelope-only events: lights, world dim, camera, shake, time, body glow */
@@ -25,7 +25,7 @@ class Track implements Effect {
 
 export class VfxSystem implements Ctx {
   readonly scene = new THREE.Group(); ground = 0; bodyGlow = 1; enabled = true; body: THREE.SkinnedMesh | null = null;
-  readonly state: WorldState = { dim: 1, glow: 1, shake: 0, flash: 0, flashColor: new THREE.Color('#fff'), timeScale: 1, shots: [], tint: 0, tintColor: new THREE.Color('#fff'), ink: 0, inkA: new THREE.Color('#000'), inkB: new THREE.Color('#fff'), warps: [], day: 0, dayTo: null, heaven: 0, expo: 0, spin: 0, turn: 0, axis: 'y', pivot: 0 };
+  readonly state: WorldState = { dim: 1, glow: 1, shake: 0, flash: 0, flashColor: new THREE.Color('#fff'), timeScale: 1, shots: [], tint: 0, tintColor: new THREE.Color('#fff'), ink: 0, inkA: new THREE.Color('#000'), inkB: new THREE.Color('#fff'), warps: [], day: 0, dayTo: null, heaven: 0, expo: 0, spin: 0, turn: 0, axis: 'y', pivot: 0, drain: 0, drainR: 0, drainP: new THREE.Vector3(), keep: new THREE.Color('#ff2030') };
   private glowCubes = new CubePool(1400, false); private debris = new CubePool(220, true); private shapes = new ShapePool(this.scene); private lights: THREE.PointLight[] = [];
   private live: Effect[] = []; private data: VfxData | null = null; private bones = new Map<string, THREE.Object3D>(); private clip = ''; private seed = 1; private always: Effect[] = [];
 
@@ -60,23 +60,25 @@ export class VfxSystem implements Ctx {
     }
   }
 
+  /** An effect that never stops takes a break in the clips named in `not`: it holds still and is not drawn */
+  private rest(e: Effect, clip: string) { const off = !!(e.ev.not as string[] | undefined)?.includes(clip), x = e as any; x.paused = off; if (x.it) x.it.obj.visible = !off; if (x.light && off) x.light.intensity = 0; }
   startClip(clip: string) {
     for (const e of this.live) if (e.ev.while && !this.always.includes(e)) e.release();
-    this.clip = clip; this.seed = 1234567; for (const e of this.always) (e as any).paused = (e.ev.not as string[] | undefined)?.includes(clip);
+    this.clip = clip; this.seed = 1234567; for (const e of this.always) this.rest(e, clip);
     if (this.enabled) for (const ev of this.events(clip)) if (ev.while && !ev.t) this.spawn(ev);
-    if (this.enabled && !this.always.length) for (const ev of this.data?.always ?? []) { const e = this.spawn({ ...ev, while: true }); (e as any).paused = (ev.not as string[] | undefined)?.includes(clip); this.always.push(e); }
+    if (this.enabled && !this.always.length) for (const ev of this.data?.always ?? []) { const e = this.spawn({ ...ev, while: true }); this.rest(e, clip); this.always.push(e); }
   }
   /** Fire everything in (from, to] of the current clip. The first frame includes t = 0. */
   fire(from: number, to: number) { if (!this.enabled) return; for (const ev of this.events(this.clip)) if ((ev.while ? ev.t > 0 : true) && ev.t > from && ev.t <= to) this.spawn(ev); }
 
   update(dt: number) {
-    const s = this.state; this.bodyGlow = s.glow; s.dim = 1; s.glow = 1; s.shake = 0; s.flash = 0; s.timeScale = 1; s.shots.length = 0; s.tint = s.ink = s.day = s.heaven = s.expo = s.spin = s.turn = 0; s.warps.length = 0;
+    const s = this.state; this.bodyGlow = s.glow; s.dim = 1; s.glow = 1; s.shake = 0; s.flash = 0; s.timeScale = 1; s.shots.length = 0; s.tint = s.ink = s.day = s.heaven = s.expo = s.spin = s.turn = s.drain = 0; s.warps.length = 0;
     let n = 0; for (const e of this.live) {
       if ((e as any).paused) { this.live[n++] = e; continue; } if (!e.update(dt, this)) { e.end(); continue; } this.live[n++] = e;
       if (e instanceof Track) {
         const ev = e.ev, w = e.w;
         if (ev.type === 'flash') { if (e.light) { e.light.position.copy(e.p); e.light.intensity = (ev.intensity ?? 40) * w * (ev.body ? Math.min(2, this.bodyGlow) : 1) * this.size(ev.bone); } if (ev.screen) { const k = ev.screen * envelope(e.age, ev.screenDur ?? .14, .01, .13); if (k > s.flash) { s.flash = k; s.flashColor.set(ev.color ?? '#fff'); } } }
-        else if (ev.type === 'world') { s.dim = Math.min(s.dim, 1 - (1 - (ev.dim ?? 1)) * w); if (ev.tint && (ev.amount ?? .5) * w > s.tint) { s.tint = (ev.amount ?? .5) * w; s.tintColor.set(ev.tint); } if (ev.sky && w * (ev.skyAmount ?? 1) > s.day) { s.day = w * (ev.skyAmount ?? 1); s.dayTo = ev.sky as Daylight; } if (ev.heaven) s.heaven = Math.max(s.heaven, ev.heaven * w); if (ev.expo !== undefined) s.expo = Math.max(s.expo, keyed(ev.expo as Keys, e.age, 0) * w); if (ev.spin !== undefined) s.spin += keyed(ev.spin as Keys, e.age, 0) * w; if (ev.turn !== undefined) { s.turn = keyed(ev.turn as Keys, e.age, 0); s.axis = ev.axis ?? 'y'; s.pivot = ev.pivot ?? 0; } }
+        else if (ev.type === 'world') { s.dim = Math.min(s.dim, 1 - (1 - (ev.dim ?? 1)) * w); if (ev.tint && (ev.amount ?? .5) * w > s.tint) { s.tint = (ev.amount ?? .5) * w; s.tintColor.set(ev.tint); } if (ev.sky && w * (ev.skyAmount ?? 1) > s.day) { s.day = w * (ev.skyAmount ?? 1); s.dayTo = ev.sky as Daylight; } if (ev.drain) { const k = keyed(ev.drain as Keys, e.age, 1) * w; if (k > s.drain) { s.drain = k; s.drainR = keyed(ev.drainR as Keys, e.age, 0); s.drainP.copy(e.p); s.keep.set(ev.keep ?? '#ff2030'); } } if (ev.heaven) s.heaven = Math.max(s.heaven, ev.heaven * w); if (ev.expo !== undefined) s.expo = Math.max(s.expo, keyed(ev.expo as Keys, e.age, 0) * w); if (ev.spin !== undefined) s.spin += keyed(ev.spin as Keys, e.age, 0) * w; if (ev.turn !== undefined) { s.turn = keyed(ev.turn as Keys, e.age, 0); s.axis = ev.axis ?? 'y'; s.pivot = ev.pivot ?? 0; } }
         else if (ev.type === 'ink') { if (w > s.ink) { s.ink = w; s.inkA.set(ev.dark ?? '#050510'); s.inkB.set(ev.color ?? '#ffffff'); } }
         else if (ev.type === 'warp') { const k = Math.min(1, e.age / e.dur), o = 1 - (1 - k) ** 2.2; if (s.warps.length < 2) s.warps.push({ p: e.p, r: (ev.r0 ?? .1) + ((ev.r1 ?? 6) - (ev.r0 ?? .1)) * o, w: ev.width ?? 1.2, amp: (ev.amp ?? .035) * (1 - k) * smooth(e.age / .04) }); } else if (ev.type === 'emissive') s.glow *= 1 + ((ev.to ?? 2) - 1) * w; else if (ev.type === 'shake') s.shake = Math.max(s.shake, (ev.amp ?? .1) * w * (.55 + .45 * Math.sin(e.age * 60)));
         else if (ev.type === 'time') s.timeScale = Math.min(s.timeScale, 1 - (1 - (ev.scale ?? .1)) * w);
@@ -86,7 +88,7 @@ export class VfxSystem implements Ctx {
     this.live.length = n; this.glowCubes.update(dt, this); this.debris.update(dt, this);
   }
   face(cam: THREE.Camera) { for (const e of this.live) e.face?.(cam); }
-  reset() { for (const e of this.live) e.end(); this.live.length = 0; this.always.length = 0; this.glowCubes.clear(); this.debris.clear(); this.state.dim = this.state.glow = this.state.timeScale = 1; this.state.shake = this.state.flash = this.state.tint = this.state.ink = this.state.day = this.state.heaven = this.state.expo = this.state.spin = this.state.turn = 0; this.state.shots.length = this.state.warps.length = 0; }
+  reset() { for (const e of this.live) e.end(); this.live.length = 0; this.always.length = 0; this.glowCubes.clear(); this.debris.clear(); this.state.dim = this.state.glow = this.state.timeScale = 1; this.state.shake = this.state.flash = this.state.tint = this.state.ink = this.state.day = this.state.heaven = this.state.expo = this.state.spin = this.state.turn = this.state.drain = 0; this.state.shots.length = this.state.warps.length = 0; }
   get stats() { return { effects: this.live.length, cubes: this.glowCubes.count + this.debris.count }; }
 
   /** Creates the most instances any clip needs at once and shows them so their shaders can be compiled. Returns an undo. */

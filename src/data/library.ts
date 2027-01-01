@@ -10,7 +10,7 @@ export type AssetCard = {
 };
 /** A passive has no clip: it is shown but cannot be played */
 export type Ability = { name: string; clip?: string; kind: string; icon?: string[]; cooldown?: number; text: string };
-export type Shot = { clip?: string; t?: number; az?: number; el?: number; dist?: number; y?: number; x?: number; fov?: number; stage?: string };
+export type Shot = { clip?: string; t?: number; az?: number; el?: number; dist?: number; y?: number; x?: number; z?: number; fov?: number; stage?: string };
 export type VfxEvent = { t: number; type: string; dur?: number; bone?: string; [k: string]: any };
 export type VfxData = { always?: VfxEvent[]; clips: Record<string, VfxEvent[]> };
 /** `hit`: the moment inside the recording that belongs to `t`, its impact. `false` starts the recording at `t` instead. `dur` ends it early, `rate` changes speed and pitch */

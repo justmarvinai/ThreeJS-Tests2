@@ -1,0 +1,14 @@
+/* Motion rig for Oriflamme: an officer. The pike stands on the ground (rw: 1), its +Z is the direction the great flag flies to: `e` in the pose turns the flag around the pole. */
+(function () {
+  const F = Forge, G = window.ORIFLAMME, D = Math.PI / 180, S = Math.sin, C = Math.cos, chains = [], O = G.F0;
+  G.list.forEach(([k, a], i) => chains.push({ bones: ['a', 'b', 'c'].map(q => 'sk' + i + q), end: [S(a * D) * k * G.r[3], G.y[3], -C(a * D) * G.r[3] * .9], stiff: [420, 280, 190], grav: 300, drag: .12, radius: 1, hits: ['leg'], push: [S(a * D) * k, 0, -C(a * D)], windK: .4, max: [44, 40, 40], vmax: 320, sheet: 'skirt', stretch: 1.3, floor: 1 }));
+  G.cx.forEach((x, c) => chains.push({ bones: [0, 1, 2, 3, 4].map(j => 'cp' + c + j), end: [x, G.cy[5], G.cz[5]], stiff: [150, 100, 80, 60, 60], grav: 230, drag: .13, radius: 1, hits: ['leg', 'body'], push: [0, 0, 1], windK: .6, max: [60, 50, 50, 50, 50], vmax: 320, sheet: 'cape', stretch: 1.06, floor: 1.4 }));
+  // the great flag: five strips side by side, stiff at the pole and loose at the end
+  for (let r = 0; r < G.rows; r++) chains.push({ bones: [0, 1, 2, 3, 4, 5].map(j => 'fl' + r + j), end: [O[0], G.top - (r + .5) * G.fh, O[2] + 1.2 + 6 * G.seg], stiff: [150, 90, 60, 44, 34, 30], grav: 74, drag: .1, radius: .5, hits: [], windK: 1, max: [66, 56, 50, 46, 46, 46], vmax: 520, sheet: 'flag', stretch: 1.05, floor: 1.5 });
+  [0, 1].forEach(i => chains.push({ bones: ['a', 'b', 'c'].map(q => 'pn' + i + q), end: [O[0] + (i ? 1.4 : -1.4), O[1] + 83.6 - 27, O[2] - 2.4], stiff: [14, 10, 8], grav: 90, drag: .1, radius: .3, hits: [], windK: 1.4, max: 150, vmax: 420 }));
+  ['r', 'l'].forEach(n => chains.push({ bones: ['an1_' + n, 'an2_' + n], end: [n === 'r' ? 4.4 : -4.4, 134, -4.6], stiff: [900, 620], grav: 0, drag: .06, radius: .3, hits: [], windK: .5, max: 20, vmax: 420 }));
+  chains.push({ bones: ['hb0', 'hb1', 'hb2'], end: [1.5, 61.8, 11], stiff: [60, 40, 30], grav: 190, drag: .1, radius: 1.2, hits: ['body'], push: [0, 0, 1], windK: .5, max: 60, vmax: 300 });
+  chains.push({ bones: ['pl1', 'pl2', 'pl3'], end: [0, 82.4, 19.4], stiff: [260, 160, 110], grav: 60, drag: .1, radius: 1, hits: [], windK: .9, max: [34, 40, 50], vmax: 380 });
+  chains.push({ bones: ['med'], end: [-5.8, 72, -8.6], stiff: 20, grav: 260, drag: .05, radius: .3, hits: [], windK: .3, max: 40, vmax: 300 });
+  F.rig({ edged: true, wrist: 84, grip: 4.2, grip2: [0, -20, 0], fists: { l: { fg_l: [0, 0, 92] } }, pauldronFollow: .34, chains, colliders: F.legCaps(5.6, 50, 27.6, 6.4, 5, 4.6).concat([{ bone: 'chest', a: [-7, 70, 2], b2: [7, 70, 2], r: 7.4, tag: 'body' }, { bone: 'hips', a: [-4, 52, 0], b2: [4, 52, 0], r: 7, tag: 'body' }]), lag: [{ bone: 'fm0', freq: 1.3, damp: .3, max: 9, rot: 5 }, { bone: 'fm1', freq: 1.1, damp: .3, max: 10, rot: 4 }, { bone: 'fm2', freq: 1.5, damp: .3, max: 8, rot: 5 }, { bone: 'scab', freq: 2.2, damp: .3, max: .8, rot: 9 }] });
+})();

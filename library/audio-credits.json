@@ -25,6 +25,11 @@
     { "date": "2027-01-01", "id": "anthesis", "credits": 114, "what": "10 heavy layers, 34 s" },
     { "date": "2027-01-01", "id": "thuban", "credits": 117, "what": "11 heavy layers, 35 s" },
     { "date": "2027-01-01", "id": "thuban-awakened", "credits": 94, "what": "7 heavy layers, 28 s" },
-    { "date": "2027-01-01", "id": "site", "credits": 5, "what": "sound kit: grit, 1.5 s, to see the price" }
+    { "date": "2027-01-01", "id": "site", "credits": 5, "what": "sound kit: grit, 1.5 s, to see the price" },
+    { "date": "2027-01-01", "id": "oriflamme", "credits": 151, "what": "voice, 4 lines" },
+    { "date": "2027-01-01", "id": "oriflamme", "credits": 269, "what": "23 sounds, 80.5 s" },
+    { "date": "2027-01-01", "id": "brontide", "credits": 147, "what": "voice, 4 lines" },
+    { "date": "2027-01-01", "id": "brontide", "credits": 257, "what": "23 sounds, 77 s" },
+    { "date": "2027-01-01", "id": "meter", "credits": 175, "what": "account went up 1011, the prices given add up to 836" }
   ]
 }

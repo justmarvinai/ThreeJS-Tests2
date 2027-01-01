@@ -1,0 +1,47 @@
+{
+  "name": "Squall",
+  "order": 12,
+  "about": "The place where a village used to be, under weather that followed somebody here",
+  "swatch": ["#3a4c6e", "#f4c02a"],
+  "exposure": 1,
+  "sky": {
+    "top": "#0f1828", "mid": "#2c3f5a", "horizon": "#8f9a86", "ground": "#1c2630", "stars": 0,
+    "sun": { "dir": [0.55, 0.12, -1], "size": 0.05, "color": "#ffe6a0", "eclipse": false, "power": 0 },
+    "clouds": { "color": "#33445e", "amount": 0.86, "scale": 0.72 }
+  },
+  "fog": { "color": "#4a5c6e", "density": 0.011 },
+  "hemi": { "sky": "#8aa4c4", "ground": "#4c4a40", "intensity": 0.8 },
+  "key": { "color": "#fff0c8", "intensity": 3.2, "pos": [4.6, 6.4, 5.6] },
+  "lights": [
+    { "color": "#8ec8ff", "intensity": 4.6, "pos": [-5, 5, -6] },
+    { "color": "#ffe28a", "intensity": 3.2, "pos": [6, 3.2, -4.6] },
+    { "color": "#7f9cc8", "intensity": 1, "pos": [-5, 1.8, 6] }
+  ],
+  "points": [
+    { "color": "#ffb050", "intensity": 10, "pos": [-5.2, 1.6, -0.6], "distance": 7 }
+  ],
+  "env": [
+    { "color": "#fff2d0", "intensity": 5, "pos": [6, 7, 6], "size": [4, 6] },
+    { "color": "#8ec8ff", "intensity": 4.6, "pos": [-6, 4, -8], "size": [5, 7] },
+    { "color": "#ffe08a", "intensity": 2.6, "pos": [9, 3, -3], "size": [4, 8] },
+    { "color": "#a8bcd6", "intensity": 1, "pos": [0, 11, 0], "size": [10, 10] }
+  ],
+  "envAmbient": "#1e2936",
+  "envIntensity": 0.85,
+  "stone": "#7c8894",
+  "floor": 5,
+  "set": [
+    { "piece": "brazier", "pos": [-7, -0.8], "rot": 20, "scale": 1.05 },
+    { "piece": "column_broken", "pos": [-9.8, -7.4], "rot": 20, "scale": 1.2 },
+    { "piece": "column_broken", "pos": [9.4, -6.6], "rot": 130, "scale": 1.3 },
+    { "piece": "column", "pos": [5.2, -12.6], "rot": 90, "scale": 1.1 },
+    { "piece": "rubble", "pos": [8.2, 1.2], "rot": 120, "scale": 1.3 },
+    { "piece": "rubble", "pos": [-7.8, -4.4], "rot": 30, "scale": 1.5 },
+    { "piece": "rubble", "pos": [-3.6, -11], "rot": 70, "scale": 1.6 },
+    { "piece": "rubble", "pos": [-9, 3.6], "rot": 200, "scale": 1.1 }
+  ],
+  "motes": { "count": 240, "colors": ["#cfe2f4", "#9ab8d4", "#e8d88a"], "size": [0.02, 0.04], "rise": -1.5, "glow": 0.5 },
+  "dais": 1.3,
+  "bloom": { "strength": 0.44, "radius": 0.6, "threshold": 1.1 },
+  "stoneGain": 1.15
+}

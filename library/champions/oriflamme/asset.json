@@ -1,0 +1,227 @@
+{
+  "name": "Oriflamme",
+  "title": "The Last War",
+  "rarity": "legendary",
+  "faction": "moth-court",
+  "roles": [
+    "attack",
+    "support"
+  ],
+  "style": "moonsilk",
+  "tagline": "She won by taking every flag there was.",
+  "tags": [
+    "knight",
+    "general",
+    "banner",
+    "war",
+    "moth",
+    "army",
+    "attack"
+  ],
+  "added": "2027-01-01",
+  "stage": "armistice",
+  "quote": "Stand easy. It is only me.",
+  "lore": [
+    "She led the armies of the Moth Court for thirty years in a war that nobody could explain any more. Each time it was nearly over, somebody on one side or the other raised a flag, and it started again. So one night she put on her dress uniform, walked through both camps, and took them. All of them. Theirs and ours.",
+    "You cannot march behind a flag that is not there. In the morning two armies stood in the fog and did not know which way to walk, and by noon they had gone home. She kept the flags. They are her cloak and her skirt, and five of them ride on her back. She kept the war, too. It lives in the red one. Somebody had to hold on to it."
+  ],
+  "stats": {
+    "Health": 17340,
+    "Attack": 1560,
+    "Defense": 1010,
+    "Speed": 104,
+    "Crit rate": 15,
+    "Crit damage": 80,
+    "Accuracy": 40
+  },
+  "abilities": [
+    {
+      "name": "Colours Forward",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "The point first, then the cloth. Hits one enemy twice, damage based on Attack. The second hit has a 45% chance to place Decrease Attack for 2 turns.",
+      "icon": [
+        "#..........",
+        "##.........",
+        "####.......",
+        "#######....",
+        "##########.",
+        "#########..",
+        "######.....",
+        "##.........",
+        "#..........",
+        "#..........",
+        "#.........."
+      ]
+    },
+    {
+      "name": "Fall In",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "The old regiment steps out of the cloth and lowers its pikes. Hits all enemies, damage based on Attack, and ignores 25% of Defense. Every ally gains Increase Attack for 2 turns.",
+      "icon": [
+        ".#...#...#.",
+        ".#...#...#.",
+        ".#...#...#.",
+        ".#...#...#.",
+        ".#...#...#.",
+        ".#..###..#.",
+        "###.###.###",
+        "###.###.###",
+        "###..#..###",
+        ".#..###..#.",
+        "###.###.###"
+      ]
+    },
+    {
+      "name": "A Roof of Arrows",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "She lowers the flag, and the sky comes down with it. Hits all enemies 3 times, damage based on Attack. Each hit has a 35% chance to place Decrease Defense for 2 turns.",
+      "icon": [
+        "#...#...#..",
+        ".#...#...#.",
+        "..#...#...#",
+        "#..#...#...",
+        ".#..#...#..",
+        "..#..##..##",
+        "...##.##.##",
+        ".#.###.#.#.",
+        "..##.......",
+        ".###.......",
+        "..........."
+      ]
+    },
+    {
+      "name": "The Last Charge",
+      "clip": "ultimate",
+      "kind": "Ultimate",
+      "cooldown": 7,
+      "text": "The whole war, once more, in one direction. Hits all enemies, damage based on Attack, and removes all of their buffs. Afterwards it is quiet: no enemy can be given a buff for 2 turns.",
+      "icon": [
+        "..##...##..",
+        ".####.####.",
+        ".#########.",
+        ".####.####.",
+        "..##...##..",
+        ".###.#.###.",
+        ".####.####.",
+        "..##.#.##..",
+        ".....#.....",
+        "...#.#.#...",
+        "....###...."
+      ]
+    },
+    {
+      "name": "As Long as It Stands",
+      "kind": "Passive",
+      "text": "While she has more than half of her Health, no ally can drop below 1 Health from a single hit. When she is killed the flag stays up: all allies gain Shield for 20% of her Health for 2 turns.",
+      "icon": [
+        ".#.........",
+        ".#########.",
+        ".########..",
+        ".#######...",
+        ".########..",
+        ".#########.",
+        ".#.........",
+        ".#.........",
+        ".#.........",
+        ".#.........",
+        "#####......"
+      ]
+    }
+  ],
+  "labels": {
+    "hit": "Hit",
+    "death": "Death",
+    "victory": "Victory"
+  },
+  "views": {
+    "full": {
+      "az": 20,
+      "el": 4,
+      "dist": 46,
+      "y": 4.2,
+      "fov": 29
+    },
+    "close": {
+      "az": 14,
+      "el": 1,
+      "dist": 18,
+      "y": 5.6,
+      "x": 0,
+      "fov": 28
+    },
+    "back": {
+      "az": 190,
+      "el": 7,
+      "dist": 46,
+      "y": 4.1,
+      "fov": 29
+    }
+  },
+  "portrait": {
+    "clip": "ultimate",
+    "t": 4.8,
+    "az": 10,
+    "el": -3,
+    "dist": 15.6,
+    "y": 5.15,
+    "x": -0.6,
+    "fov": 29
+  },
+  "banner": {
+    "clip": "ultimate",
+    "t": 5,
+    "az": 16,
+    "el": 3,
+    "dist": 27,
+    "y": 5.1,
+    "x": -3.4,
+    "fov": 34
+  },
+  "render": {
+    "emissiveStrength": 1.6
+  },
+  "design": {
+    "palette": [
+      {
+        "name": "The last flag",
+        "hex": "#d4202e"
+      },
+      {
+        "name": "Dress black",
+        "hex": "#141626"
+      },
+      {
+        "name": "Parade steel",
+        "hex": "#b4b8cc"
+      },
+      {
+        "name": "Flame-moth gold",
+        "hex": "#d8a838"
+      },
+      {
+        "name": "Ermine",
+        "hex": "#e6e4ea"
+      },
+      {
+        "name": "Other people's colours",
+        "hex": "#3f7a5a"
+      }
+    ],
+    "proportions": "Six and a half heads, straight as a pole, and then the pole: with the pike she is half as high again. The flag is as large as she is.",
+    "techniques": [
+      "The flag is thirty bones in five strips that hold together like cloth, with a golden flame moth painted across all of them",
+      "Cloak and skirt are sewn from captured flags, each with its own arms, torn edge and stitching",
+      "Five surrendered standards in a rack on her back; in an ability they fly out, unfurl and stand in the ground by themselves",
+      "One eye glows, the other is a closed scar",
+      "Medals from both sides",
+      "Feathered antennae on the helmet that show what the face does not",
+      "When she dies the flag stays standing"
+    ],
+    "feedback": []
+  }
+}

@@ -1,0 +1,309 @@
+{
+ "voice": {"name":"Arkadius, Old Storyteller","id":"O4uxPTtvgxrA0QCLHI1J","model":"eleven_v4","level":-16},
+ "quote": "v_greet",
+ "lines": {
+  "greet": {"say":"[warm] [amused] Mind the lightning. It is only playing."},
+  "hit": {"say":"[grunts] Oof!","cut":[0,0.78]},
+  "death": {"say":"[softly] Go on, then. Let them down gently."},
+  "victory": {"say":"[chuckles] Bit of a sting, that one."}
+ },
+ "sounds": {
+  "air": {"seconds":8,"prompt":"Light rain on stone, soft wind, very distant gentle thunder","loop":true,"level":-35,"cut":[1,6.2]},
+  "step": {"seconds":1.5,"prompt":"Heavy rubber boot step in a shallow puddle, glass jars clinking","vary":0.07,"level":-24},
+  "jar": {"seconds":1.5,"prompt":"Glass jar taken out of a wooden crate, electricity buzzing inside","level":-21},
+  "tap": {"seconds":1.5,"prompt":"Tiny pure glass ping, one water drop tapped, short","level":-19},
+  "blackbird": {"seconds":5,"prompt":"After a storm, last drops falling, one blackbird singing, peaceful","level":-21,"cut":[0.3,4]},
+  "shanty": {"seconds":5,"prompt":"Cosy concertina sea shanty phrase, slow and warm, ends clearly","level":-17,"cut":[0,4.4]},
+  "village": {"seconds":4,"prompt":"Small village square, doors opening, relieved people laughing softly, bell","level":-22,"cut":[0,3]}
+ },
+ "mixes": {
+  "smash": { "level":-14,"room":"valley","wet":-12,"tail":0.6, "layers": [
+   {"use":"rodhum","db":-9,"until":-0.02,"dur":0.45,"fade":[0.3,0.02],"bend":[1,1.6]},
+   {"crack":{"tone":4200},"db":-5},
+   {"use":"jarbreak"},
+   {"use":"perigee/arc","db":-5,"rate":1.1},
+   {"use":"vane","db":-10,"rate":1.2,"dur":0.7},
+   {"use":"kit/slab","db":-9,"rate":1.5}
+  ] },
+  "jolt": { "level":-10,"room":"valley","wet":-9,"tail":1.9, "layers": [
+   {"rise":{"dur":0.25},"db":-13,"until":-0.04},
+   {"crack":{"tone":4600},"db":-1},
+   {"use":"bolt","rate":1.1},
+   {"use":"rodstrike","db":-2,"rate":1.15},
+   {"use":"perigee/arc","db":-6,"rate":0.9},
+   {"use":"kit/cannon","db":-4,"rate":1.15},
+   {"use":"kit/thunder","db":-5,"at":0.05,"rate":1.1},
+   {"sub":{"from":124,"to":40,"dur":1.1},"db":-1,"wet":false}
+  ] },
+  "jump": { "level":-14,"room":"valley","wet":-10,"tail":0.7, "layers": [
+   {"use":"perigee/arc","ats":[0,0.08],"rates":[1.2,1],"pans":[-0.8,0.8]},
+   {"crack":{"tone":5200},"db":-3,"ats":[0,0.08]},
+   {"use":"jarbreak","db":-8,"rate":1.3,"at":0.08,"dur":0.5}
+  ] },
+  "swings": { "level":-17.5,"room":"valley","wet":-12,"tail":0.5,"lead":0.5, "layers": [
+   {"use":"swing","ats":[-0.5,-0.08,0.3],"rates":[0.9,1.05,1.2],"pans":[-0.8,0.8,-0.5],"dbs":[-3,-1,0]},
+   {"use":"kit/gust","db":-4,"hit":false,"at":-0.5,"dur":1.1,"fade":[0.3,0.2],"rate":0.8},
+   {"use":"kit/hull","db":-12,"rate":0.8,"at":-0.4,"dur":1}
+  ] },
+  "hurl": { "level":-13,"room":"valley","wet":-10,"tail":0.8, "layers": [
+   {"use":"kit/whoosh","db":-1,"rate":0.75},
+   {"use":"swing","db":-2,"rate":0.8},
+   {"use":"heave","db":-5},
+   {"use":"kit/cannon","db":-6,"rate":0.9},
+   {"use":"kit/gust","db":-3,"at":0.05,"rate":0.8,"dur":1},
+   {"sub":{"from":100,"to":42,"dur":0.7},"db":-3,"wet":false}
+  ] },
+  "pour": { "level":-18,"room":"valley","wet":-14,"tail":3.1, "layers": [
+   {"use":"downpour","hit":false,"dur":2.7,"fade":[0.35,0.6]},
+   {"use":"downpour","db":-3,"rate":0.8,"hit":false,"at":0.05,"dur":2.7,"fade":[0.4,0.6],"pan":0.6},
+   {"use":"roll","db":-6,"hit":false,"dur":2.6,"fade":[0.3,0.8]}
+  ] },
+  "strike": { "level":-11.5,"room":"valley","wet":-10,"tail":1.1, "layers": [
+   {"crack":{"tone":3800},"db":-1},
+   {"use":"bolt"},
+   {"use":"rodstrike","db":-5,"rate":0.9},
+   {"use":"kit/cannon","db":-4,"rate":1.2},
+   {"use":"kit/blast","db":-7,"rate":1.1},
+   {"sub":{"from":118,"to":44,"dur":0.7},"db":-2,"wet":false}
+  ] },
+  "bigstrike": { "level":-8.5,"room":"valley","wet":-8,"tail":2.9, "layers": [
+   {"rise":{"dur":0.25},"db":-12,"until":-0.05},
+   {"crack":{"tone":3000},"db":0},
+   {"use":"bolt","rate":0.8},
+   {"use":"rodstrike","db":-1,"rate":0.85},
+   {"use":"kit/thunder","db":-1,"rate":0.85},
+   {"use":"roll","db":-6,"at":0.15},
+   {"use":"kit/blast","db":-1,"rate":0.68,"boom":3},
+   {"use":"kit/rubble","db":-13,"at":0.3,"dur":1.6},
+   {"sub":{"from":138,"to":28,"dur":2.5},"db":2,"wet":false}
+  ] },
+  "fetched": { "level":-18,"room":"valley","wet":-12,"tail":0.6,"lead":0.5, "layers": [
+   {"use":"swing","rate":0.85},
+   {"use":"heave","db":-1,"at":0.12},
+   {"use":"kit/gust","db":-7,"dur":1},
+   {"use":"kit/whoosh","db":-7,"rate":0.7,"reverse":true,"until":0.1,"dur":0.5}
+  ] },
+  "rodhit": { "level":-9.5,"room":"valley","wet":-11,"tail":0.16, "layers": [
+   {"crack":{"tone":4000},"db":0},
+   {"use":"bolt","rate":0.95,"dur":0.3,"fade":[0.001,0.12]},
+   {"use":"rodstrike","db":0,"dur":0.3,"fade":[0.001,0.12]},
+   {"use":"kit/thunder","db":-3,"dur":0.32,"fade":[0.001,0.15]},
+   {"use":"kit/cannon","db":-2,"dur":0.35,"fade":[0.001,0.15]},
+   {"sub":{"from":120,"to":50,"dur":0.35},"db":0,"wet":false}
+  ] },
+  "still": { "level":-17,"room":"void","wet":-7,"tail":1.3,"lead":0.6, "layers": [
+   {"use":"stillness","until":0.1,"dur":0.7,"fade":[0.1,0.02]},
+   {"use":"downpour","db":-3,"reverse":true,"until":0.08,"dur":0.6,"fade":[0.3,0.01],"bend":[1,1.8]},
+   {"use":"perigee/bowed","db":-9,"at":0.12,"rate":1.5,"dur":1.6,"fade":[0.05,1.2]},
+   {"use":"diapason/fork","db":-8,"rate":1.5,"at":0.1}
+  ] },
+  "held": { "level":-26,"room":"void","wet":-8,"tail":0.1, "layers": [
+   {"use":"perigee/bowed","until":0,"dur":1.5,"rate":0.75,"fade":[0.8,0.3]},
+   {"use":"rodhum","db":-3,"until":0,"dur":1.5,"rate":0.8,"fade":[1,0.3]}
+  ] },
+  "cloudburst": { "level":-7.2,"room":"valley","wet":-7,"tail":3.9, "layers": [
+   {"use":"rodhum","db":-9,"until":-0.07,"dur":0.55,"fade":[0.3,0.02],"bend":[1,2]},
+   {"rise":{"dur":0.5},"db":-11,"until":-0.07},
+   {"crack":{"tone":2600},"db":0},
+   {"use":"bolt","rate":0.72},
+   {"use":"rodstrike","db":-3,"rate":0.75},
+   {"use":"kit/thunder","db":1,"rate":0.72},
+   {"use":"kit/blast","db":1,"rate":0.55,"boom":4},
+   {"use":"rainwall","db":-1},
+   {"use":"rainwall","db":-2,"rate":0.72,"at":0.08,"pan":0.5},
+   {"use":"diapason/breaker","db":-6,"rate":0.9},
+   {"use":"roll","db":-4,"at":0.3},
+   {"use":"kit/avalanche","db":-7,"at":0.1,"dur":2},
+   {"use":"downpour","db":-12,"at":0.7,"hit":false,"dur":2,"fade":[0.3,1.4]},
+   {"sub":{"from":142,"to":25,"dur":3.4},"db":3,"wet":false}
+  ] },
+  "letgo": { "level":-13.5,"room":"valley","wet":-9,"tail":1, "layers": [
+   {"use":"heave","db":-2,"rate":1.1},
+   {"use":"kit/whip","db":-3,"rate":0.7},
+   {"use":"kit/whoosh","db":-1,"rate":0.65},
+   {"use":"kit/gust","db":-1,"rate":0.75,"dur":1.2},
+   {"use":"kit/cannon","db":-6},
+   {"sub":{"from":60,"to":110,"dur":0.6},"db":-5,"wet":false}
+  ] },
+  "gathers": { "level":-12.5,"room":"valley","wet":-10,"tail":0.25, "layers": [
+   {"use":"gather","until":-0.05,"dur":1.65,"fade":[0.5,0.02],"bend":[0.8,1.3]},
+   {"use":"kit/riser","db":-7,"until":-0.05},
+   {"use":"tornado","db":-5,"until":-0.05,"dur":1.3,"fade":[1,0.02],"bend":[0.6,1]},
+   {"use":"kit/quake","db":-3,"until":-0.05,"dur":1.6,"fade":[0.6,0.02]},
+   {"use":"roll","db":-4,"until":-0.05,"dur":1.6,"fade":[0.3,0.05]},
+   {"rise":{"dur":1.3},"db":-9,"until":-0.05}
+  ] },
+  "touchdown": { "level":-7.8,"room":"valley","wet":-9,"tail":2.4, "layers": [
+   {"crack":{"tone":900},"db":-1},
+   {"use":"kit/blast","db":1,"rate":0.55,"boom":4},
+   {"use":"wreck","db":0},
+   {"use":"kit/avalanche","db":-2},
+   {"use":"kit/cannon","db":-1,"rate":0.7},
+   {"use":"kit/slab","db":-3,"rate":0.6},
+   {"use":"kit/thunder","db":-4,"rate":0.65},
+   {"use":"tornado","db":-4,"dur":2,"fade":[0.02,0.8]},
+   {"sub":{"from":136,"to":25,"dur":2.8},"db":3,"wet":false}
+  ] },
+  "funnel": { "level":-12.5,"room":"valley","wet":-14,"tail":5.45, "layers": [
+   {"use":"tornado","hit":false,"dur":3.2,"fade":[0.15,0.6],"pan":[-0.7,0.7]},
+   {"use":"tornado","hit":false,"at":2.5,"dur":3,"fade":[0.6,0.08],"rate":1.08,"pan":[0.7,-0.7]},
+   {"use":"kit/gust","db":-3,"hit":false,"ats":[0.2,1.7,3.1,4.2],"rates":[0.8,0.7,0.9,0.75],"pans":[0.8,-0.8,0.6,-0.6],"fade":[0.3,0.3]},
+   {"use":"wreck","db":-2,"hit":false,"ats":[1,3.05],"rates":[1,0.85],"pans":[-0.7,0.7],"dur":2.2,"fade":[0.05,0.5]},
+   {"use":"churchbell","db":-7,"hit":false,"at":0.5,"dur":3.8,"fade":[0.1,0.8],"pan":[-0.9,0.9]},
+   {"use":"sheep","db":-5,"ats":[1.75,3.9],"rates":[1,1.15],"pans":[0.9,-0.9]},
+   {"use":"vane","db":-10,"hit":false,"ats":[0.4,2.5,4],"rates":[1.2,1.35,1.5]},
+   {"use":"downpour","db":-9,"hit":false,"dur":4.8,"fade":[0.4,0.3]},
+   {"sub":{"from":46,"to":52,"dur":5.2},"db":-6,"wet":false}
+  ] },
+  "haul": { "level":-13,"room":"valley","wet":-10,"tail":0.5, "layers": [
+   {"use":"heave","db":1},
+   {"use":"kit/taiko","db":-1,"rate":0.8},
+   {"use":"kit/hull","db":-7,"rate":0.9,"dur":0.6},
+   {"use":"kit/cannon","db":-4,"rate":1.1},
+   {"sub":{"from":100,"to":46,"dur":0.5},"db":-2,"wet":false}
+  ] },
+  "caught": { "level":-8.8,"room":"valley","wet":-9,"tail":2, "layers": [
+   {"use":"heave","db":-5,"until":-0.05,"dur":0.4,"fade":[0.2,0.02]},
+   {"use":"vorhelion/vacuum","db":-8,"until":-0.05,"dur":0.5},
+   {"crack":{"tone":1700},"db":-1},
+   {"use":"kit/slab","db":0,"rate":0.7},
+   {"use":"kit/blast","db":-1,"rate":0.75,"boom":3},
+   {"use":"bolt","db":-4,"rate":0.9},
+   {"use":"kit/cannon","db":-1,"rate":0.8},
+   {"use":"kit/whip","db":-4,"rate":0.6},
+   {"use":"kit/rubble","db":-12,"at":0.2,"dur":1.4},
+   {"sub":{"from":130,"to":28,"dur":1.9},"db":2,"wet":false}
+  ] },
+  "bow": { "level":-20,"room":"sky","wet":-5,"tail":2.4,"lead":0.3, "layers": [
+   {"use":"anthesis/gliss","db":-4,"rate":0.9},
+   {"use":"perigee/bowed","db":-2,"hit":false,"at":-0.3,"dur":2.4,"fade":[0.8,1.1]},
+   {"use":"tap","db":-6,"ats":[0.1,0.45,0.8,1.15,1.5],"rates":[1,1.1225,1.26,1.4983,2],"pans":[-0.8,-0.4,0,0.4,0.8]}
+  ] },
+  "struck": { "level":-16,"room":"valley","wet":-13,"tail":0.6,"lead":0.03, "layers": [
+   {"use":"kit/slab","db":-1,"rate":1.1},
+   {"use":"step","db":-4},
+   {"use":"perigee/arc","db":-6,"rate":1.2,"at":0.03},
+   {"sub":{"from":95,"to":50,"dur":0.3},"db":-6,"wet":false}
+  ] },
+  "sits": { "level":-16,"room":"valley","wet":-10,"tail":0.9, "layers": [
+   {"use":"kit/slab","rate":0.8},
+   {"use":"step","db":-2,"rate":0.9},
+   {"use":"heave","db":-7,"rate":0.8},
+   {"sub":{"from":86,"to":40,"dur":0.7},"db":-4,"wet":false}
+  ] },
+  "settles": { "level":-19,"room":"valley","wet":-8,"tail":2,"lead":1, "layers": [
+   {"use":"kit/gust","db":-2,"rate":0.6,"hit":false,"at":-1,"dur":2,"fade":[0.7,0.9]},
+   {"use":"roll","db":-3,"rate":0.8,"hit":false,"at":-0.9,"dur":2.6,"fade":[0.8,1.2]},
+   {"use":"kit/quake","db":-8,"hit":false,"at":-0.3,"dur":1.2,"fade":[0.3,0.7]},
+   {"sub":{"from":70,"to":36,"dur":1.1},"db":-5,"wet":false}
+  ] },
+  "shock": { "level":-14,"room":"valley","wet":-10,"tail":1, "layers": [
+   {"crack":{"tone":5000},"db":-1},
+   {"use":"perigee/arc","rate":1.1},
+   {"use":"rodstrike","db":-3,"rate":1.4},
+   {"use":"kit/thunder","db":-9,"rate":1.3},
+   {"use":"step","db":-8,"at":0.1},
+   {"sub":{"from":110,"to":55,"dur":0.4},"db":-5,"wet":false}
+  ] },
+  "pourshort": { "level":-18,"room":"valley","wet":-14,"tail":1, "layers": [
+   {"use":"downpour","hit":false,"dur":0.95,"fade":[0.15,0.05]},
+   {"use":"downpour","db":-3,"rate":0.8,"hit":false,"dur":0.95,"fade":[0.15,0.05],"pan":0.6},
+   {"use":"roll","db":-6,"hit":false,"dur":0.9,"fade":[0.1,0.1]}
+  ] }
+ },
+ "clips": {
+  "walk": [
+   {"t":0.02,"play":"step","rate":1},
+   {"t":0.87,"play":"step","rate":0.93}
+  ],
+  "run": [
+   {"t":0.02,"play":"step","rate":1.08},
+   {"t":0.48,"play":"step","rate":1}
+  ],
+  "attack": [
+   {"t":0.44,"play":"jar"},
+   {"t":0.98,"play":"smash"},
+   {"t":1.3,"play":"jolt"},
+   {"t":1.44,"play":"jump"}
+  ],
+  "ability1": [
+   {"t":0.75,"play":"swings"},
+   {"t":1.3,"play":"hurl"},
+   {"t":1.65,"play":"pour","hit":false},
+   {"t":1.95,"play":"strike","rate":1,"gain":0.6},
+   {"t":2.28,"play":"strike","rate":0.9,"gain":0.55},
+   {"t":2.56,"play":"strike","rate":1.1,"gain":0.64},
+   {"t":2.84,"play":"strike","rate":0.95,"gain":0.56},
+   {"t":3.12,"play":"strike","rate":1.06,"gain":0.66},
+   {"t":3.4,"play":"strike","rate":0.88,"gain":0.6},
+   {"t":3.66,"play":"strike","rate":1.12,"gain":0.7},
+   {"t":3.94,"play":"bigstrike"},
+   {"t":4.5,"play":"fetched"}
+  ],
+  "ability2": [
+   {"t":0,"play":"pourshort","hit":false},
+   {"t":0.8,"play":"rodhit"},
+   {"t":1,"play":"still"},
+   {"t":3.2,"play":"held"},
+   {"t":1.5,"play":"tap","rate":1},
+   {"t":2.1,"play":"tap","rate":1.1225},
+   {"t":2.7,"play":"tap","rate":1.26},
+   {"t":3.3,"play":"cloudburst"}
+  ],
+  "ultimate": [
+   {"t":0.5,"play":"shock","gain":0.5},
+   {"t":1.3,"play":"letgo"},
+   {"t":3.04,"play":"gathers"},
+   {"t":3.04,"play":"touchdown"},
+   {"t":3.1,"play":"funnel","hit":false},
+   {"t":3.5,"play":"strike","rate":1,"gain":0.6},
+   {"t":4.05,"play":"strike","rate":0.9,"gain":0.65},
+   {"t":4.62,"play":"strike","rate":1.1,"gain":0.6},
+   {"t":5.2,"play":"strike","rate":0.95,"gain":1},
+   {"t":5.72,"play":"strike","rate":1.06,"gain":0.6},
+   {"t":6.2,"play":"strike","rate":0.88,"gain":0.65},
+   {"t":6.66,"play":"strike","rate":1.12,"gain":0.7},
+   {"t":7.34,"play":"haul","gain":0.85},
+   {"t":7.84,"play":"haul","rate":0.92},
+   {"t":8.38,"play":"caught"},
+   {"t":8.9,"play":"blackbird","hit":false},
+   {"t":9.3,"play":"bow"}
+  ],
+  "hit": [
+   {"t":0.03,"play":"struck"},
+   {"t":0.06,"play":"v_hit"}
+  ],
+  "death": [
+   {"t":0.03,"play":"struck","gain":0.7},
+   {"t":2.3,"play":"sits"},
+   {"t":2.8,"play":"v_death"},
+   {"t":5,"play":"settles"},
+   {"t":5.1,"play":"village","hit":false},
+   {"t":6.5,"play":"bow","gain":0.7}
+  ],
+  "victory": [
+   {"t":0.5,"play":"jar"},
+   {"t":1.7,"play":"shock"},
+   {"t":2.1,"play":"shanty","hit":false,"gain":0.8},
+   {"t":2.7,"play":"v_victory"}
+  ]
+ },
+ "sources": {
+  "jarbreak": {"seconds":1.5,"prompt":"Glass jar smashed on a metal rod, electric burst"},
+  "bolt": {"seconds":3,"prompt":"Lightning strike extremely close, violent sharp crack, tearing boom"},
+  "rodstrike": {"seconds":3,"prompt":"Lightning hitting a metal rod, explosive electric crack, sizzling"},
+  "roll": {"seconds":5,"prompt":"Long deep thunder rolling over hills, heavy rumble"},
+  "downpour": {"seconds":5,"prompt":"Torrential rain pouring on stone, very heavy, close"},
+  "swing": {"seconds":2,"prompt":"Thick ship rope swung round fast, whooshing and creaking"},
+  "heave": {"seconds":2,"prompt":"Heavy rope pulled hard, wood creaking under strain"},
+  "tornado": {"seconds":5,"prompt":"Tornado directly overhead, deafening freight train roar"},
+  "wreck": {"seconds":4,"prompt":"Wooden house torn apart by a tornado, planks, roof tiles, barrels flying"},
+  "churchbell": {"seconds":4,"prompt":"Small village church bell ringing wildly in a storm"},
+  "sheep": {"seconds":2,"prompt":"One surprised sheep bleating once"},
+  "vane": {"seconds":2,"prompt":"Rusty weathervane spinning fast and squeaking in the wind"},
+  "stillness": {"seconds":2,"prompt":"Loud rain sucked backwards into sudden silence"},
+  "rainwall": {"seconds":3,"prompt":"Wall of rain hurled sideways, hissing watery explosion"},
+  "rodhum": {"seconds":3,"prompt":"Metal rod humming with electric charge, rising in pitch"},
+  "gather": {"seconds":4,"prompt":"Enormous storm wind building up, howling, low rumble rising"}
+ }
+}
