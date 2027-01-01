@@ -1,0 +1,88 @@
+{
+ "voice": {
+  "name": "Kelli LaShae",
+  "id": "Z5JpFCNFIz8Nhe4KEikq",
+  "model": "eleven_v4",
+  "level": -16
+ },
+ "quote": "v_greet",
+ "lines": {
+  "greet": { "say": "[warm] [calm] Feet on the ground? Good. You're welcome." },
+  "hit": { "say": "[grunts] Hmph!", "cut": [ 0.9, 1.55 ] },
+  "death": { "say": "[surprised] Oh. [amused] Up we go, then." },
+  "victory": { "say": "[satisfied] And stay down." }
+ },
+ "sounds": {
+  "air": { "seconds": 8, "prompt": "Deep under water, old wooden ship hull creaking slowly, soft low current", "loop": true, "level": -35 },
+  "step": { "seconds": 1.5, "prompt": "Very heavy iron boot step on stone slab, short chain rattle", "vary": 0.06, "level": -25 },
+  "apple": { "seconds": 1.5, "prompt": "One apple dropped on stone, small hollow thud", "level": -24 },
+  "tuba": { "seconds": 5, "prompt": "Slow warm tuba and concertina sea shanty phrase, cosy, ends clearly", "level": -17 }
+ },
+ "mixes": {
+  "down": { "level": -9.5, "room": "valley", "wet": -9, "tail": 1.9, "layers": [ { "use": "whirl", "db": -7, "until": -0.05, "dur": 0.5, "fade": [ 0.2, 0.02 ] }, { "rise": { "dur": 0.25 }, "db": -14, "until": -0.06 }, { "crack": { "tone": 1300 }, "db": -1 }, { "use": "anchorhit" }, { "use": "kit/cannon", "db": -2, "rate": 0.8 }, { "use": "kit/slab", "db": -3, "rate": 0.7 }, { "use": "ring", "db": -9, "at": 0.03, "rate": 0.9, "dur": 1.8, "fade": [ 0.01, 1.2 ] }, { "use": "slabs", "db": -8, "at": 0.05 }, { "use": "kit/rubble", "db": -13, "at": 0.25, "dur": 1.3 }, { "sub": { "from": 128, "to": 30, "dur": 1.6 }, "db": 1, "wet": false } ] },
+  "debris": { "level": -17, "room": "valley", "wet": -10, "tail": 0.9, "layers": [ { "use": "kit/rubble", "dur": 0.9 }, { "use": "slabs", "db": -3, "rate": 0.9, "dur": 0.8 }, { "sub": { "from": 70, "to": 40, "dur": 0.5 }, "db": -6, "wet": false } ] },
+  "shoulder": { "level": -17, "room": "valley", "wet": -12, "tail": 0.7, "layers": [ { "use": "taut", "rate": 0.9 }, { "use": "kit/taiko", "db": -2, "rate": 0.8 }, { "use": "step", "db": -3, "rate": 0.85 }, { "sub": { "from": 84, "to": 44, "dur": 0.5 }, "db": -4, "wet": false } ] },
+  "swings": { "level": -16, "room": "valley", "wet": -12, "tail": 0.5, "lead": 0.5, "layers": [ { "use": "whirl", "ats": [ -0.45, -0.08, 0.24 ], "rates": [ 0.8, 0.95, 1.15 ], "pans": [ -0.85, 0.85, -0.6 ], "dbs": [ -4, -1, 0 ] }, { "use": "chainrun", "db": -9, "hit": false, "at": -0.5, "dur": 1, "fade": [ 0.3, 0.2 ], "rate": 1.1 }, { "use": "kit/gust", "db": -5, "hit": false, "at": -0.5, "dur": 1.1, "fade": [ 0.3, 0.2 ], "rate": 0.75 } ] },
+  "hurl": { "level": -12, "room": "valley", "wet": -10, "tail": 1, "layers": [ { "use": "kit/whoosh", "db": -1, "rate": 0.65 }, { "use": "whirl", "db": -1, "rate": 0.75 }, { "use": "taut", "db": -4 }, { "use": "chainrun", "db": -5, "at": 0.08, "dur": 1, "fade": [ 0.02, 0.5 ], "bend": [ 1, 1.3 ] }, { "use": "kit/cannon", "db": -5, "rate": 0.85 }, { "sub": { "from": 104, "to": 40, "dur": 0.8 }, "db": -2, "wet": false } ] },
+  "falls": { "level": -15, "room": "valley", "wet": -12, "tail": 0.05, "lead": 1.7, "layers": [ { "use": "falling", "until": -0.07, "dur": 1.6, "fade": [ 0.8, 0.02 ], "bend": [ 1.25, 0.75 ] }, { "use": "vorhelion/meteor", "db": -5, "until": -0.07, "dur": 1.3, "fade": [ 0.8, 0.02 ], "rate": 0.9 }, { "use": "chainrun", "db": -9, "until": -0.07, "dur": 1.3, "fade": [ 0.7, 0.02 ], "bend": [ 1.3, 0.9 ] }, { "rise": { "dur": 0.9 }, "db": -9, "until": -0.06 } ] },
+  "landing": { "level": -7.3, "room": "valley", "wet": -7, "tail": 3.2, "layers": [ { "crack": { "tone": 850 }, "db": 0 }, { "use": "anchorhit", "db": 1, "rate": 0.72 }, { "use": "ring", "db": -5, "rate": 0.62, "at": 0.02, "dur": 3.4, "fade": [ 0.01, 2 ] }, { "use": "kit/blast", "rate": 0.58, "boom": 4 }, { "use": "kit/cannon", "db": -1, "rate": 0.66 }, { "use": "kit/slab", "db": -3, "rate": 0.55 }, { "use": "slabs", "db": -4, "at": 0.06, "rate": 0.85 }, { "use": "kit/avalanche", "db": -4, "at": 0.1 }, { "use": "kit/quake", "db": -6, "at": 0.05 }, { "use": "kit/rubble", "db": -11, "at": 0.6, "dur": 2 }, { "sub": { "from": 140, "to": 24, "dur": 3.2 }, "db": 3, "wet": false } ] },
+  "chaindown": { "level": -16.5, "room": "valley", "wet": -11, "tail": 0.9, "layers": [ { "use": "chainrun", "dur": 1.1, "fade": [ 0.01, 0.25 ], "rate": 0.85 }, { "use": "chainrun", "db": -3, "at": 0.05, "dur": 1, "fade": [ 0.01, 0.3 ], "rate": 1.15, "pan": 0.6 }, { "use": "taut", "db": -3, "rate": 0.8 }, { "sub": { "from": 90, "to": 45, "dur": 0.6 }, "db": -5, "wet": false } ] },
+  "tug": { "level": -15.5, "room": "valley", "wet": -11, "tail": 0.8, "layers": [ { "use": "taut" }, { "use": "taut", "db": -3, "rate": 0.7, "at": 0.02 }, { "use": "kit/taiko", "db": -2, "rate": 0.75 }, { "use": "groan", "db": -10, "dur": 0.8, "hit": false }, { "sub": { "from": 96, "to": 44, "dur": 0.6 }, "db": -2, "wet": false } ] },
+  "plant": { "level": -13, "room": "valley", "wet": -10, "tail": 1.1, "layers": [ { "crack": { "tone": 1500 }, "db": -6 }, { "use": "anchorhit", "rate": 1.12, "dur": 1 }, { "use": "taut", "db": -4 }, { "use": "kit/slab", "db": -3, "rate": 0.85 }, { "use": "ring", "db": -12, "dur": 1.2, "fade": [ 0.01, 0.8 ] }, { "sub": { "from": 110, "to": 42, "dur": 0.8 }, "db": -1, "wet": false } ] },
+  "gathers": { "level": -14, "room": "valley", "wet": -10, "tail": 0.06, "lead": 2, "layers": [ { "use": "clump", "until": -0.02, "dur": 1.95, "fade": [ 0.7, 0.03 ], "bend": [ 0.75, 1.2 ] }, { "use": "slabs", "db": -3, "ats": [ -1.7, -1.15, -0.6 ], "rates": [ 0.8, 0.95, 1.1 ], "pans": [ -0.8, 0.8, -0.5 ], "dur": 0.9, "fade": [ 0.02, 0.3 ] }, { "use": "perigee/boulder", "db": -5, "until": -0.02, "dur": 1.9, "fade": [ 0.6, 0.03 ], "bend": [ 0.8, 1.3 ] }, { "use": "pressure", "db": -6, "until": -0.02, "dur": 1.9, "fade": [ 0.6, 0.05 ] }, { "use": "kit/quake", "db": -5, "until": -0.02, "dur": 1.8, "fade": [ 0.7, 0.03 ] }, { "sub": { "from": 34, "to": 62, "dur": 1.8 }, "db": -5, "at": -1.85, "wet": false } ] },
+  "heave": { "level": -13, "room": "valley", "wet": -10, "tail": 0.7, "layers": [ { "use": "kit/whoosh", "rate": 0.55 }, { "use": "brontide/heave", "db": -3, "rate": 0.8 }, { "use": "whirl", "db": -2, "rate": 0.65 }, { "use": "groan", "db": -7, "dur": 0.7, "hit": false, "rate": 1.2 }, { "sub": { "from": 100, "to": 40, "dur": 0.7 }, "db": -2, "wet": false } ] },
+  "bursts": { "level": -8, "room": "valley", "wet": -8, "tail": 2.6, "layers": [ { "crack": { "tone": 1100 }, "db": -1 }, { "use": "burst", "rate": 0.85 }, { "use": "burst", "db": -3, "rate": 0.62, "at": 0.03 }, { "use": "kit/blast", "rate": 0.66, "boom": 3 }, { "use": "kit/avalanche", "db": -3 }, { "use": "ship", "db": -5, "rate": 1.05, "dur": 2 }, { "use": "kit/cannon", "db": -2, "rate": 0.75 }, { "use": "kit/rubble", "db": -10, "at": 0.35, "dur": 1.8 }, { "sub": { "from": 134, "to": 27, "dur": 2.2 }, "db": 2, "wet": false } ] },
+  "shield": { "level": -15, "room": "deep", "wet": -7, "tail": 1.5, "layers": [ { "use": "thuban/dome", "dur": 1.6, "fade": [ 0.02, 0.9 ] }, { "use": "pressure", "db": -5, "hit": false, "dur": 1.5, "fade": [ 0.1, 0.9 ] }, { "use": "ring", "db": -12, "rate": 1.5, "dur": 1.4, "fade": [ 0.02, 1 ] }, { "sub": { "from": 50, "to": 90, "dur": 0.6 }, "db": -5, "wet": false } ] },
+  "letsgo": { "level": -11.5, "room": "deep", "wet": -8, "tail": 1.3, "layers": [ { "use": "pull", "rate": 0.85 }, { "use": "taut", "db": -3, "rate": 0.8 }, { "use": "kit/slab", "db": -3, "rate": 0.9 }, { "use": "kit/gust", "db": -4, "at": 0.05, "rate": 0.6, "dur": 1.2 }, { "use": "perigee/float", "db": -3, "at": 0.1, "hit": false, "dur": 1.3, "fade": [ 0.2, 0.5 ] }, { "sub": { "from": 38, "to": 96, "dur": 1.2 }, "db": -2, "wet": false } ] },
+  "weightless": { "level": -20, "room": "deep", "wet": -5, "tail": 3.5, "layers": [ { "use": "pressure", "hit": false, "dur": 3.5, "fade": [ 0.5, 0.5 ] }, { "use": "pressure", "db": -3, "hit": false, "rate": 0.7, "dur": 3.5, "fade": [ 0.6, 0.5 ], "pan": 0.6 }, { "use": "groan", "db": -4, "hit": false, "ats": [ 0.3, 1.7 ], "rates": [ 0.9, 0.75 ], "pans": [ -0.8, 0.8 ], "dur": 1.7, "fade": [ 0.4, 0.6 ] }, { "use": "horn", "db": -5, "hit": false, "at": 0.5, "rate": 0.9, "dur": 2.8, "fade": [ 0.4, 1.2 ] }, { "use": "diapason/whale", "db": -8, "hit": false, "at": 1.5, "dur": 1.9, "fade": [ 0.3, 0.6 ] }, { "use": "diapason/bubbles", "db": -9, "ats": [ 0.4, 1.5, 2.5 ], "rates": [ 1, 1.3, 0.9 ], "pans": [ 0.7, -0.7, 0.3 ] } ] },
+  "pulldown": { "level": -14.5, "room": "deep", "wet": -10, "tail": 0.05, "lead": 1.4, "layers": [ { "use": "falling", "until": -0.07, "dur": 1.3, "fade": [ 0.6, 0.02 ], "bend": [ 1, 0.7 ] }, { "use": "kit/riser", "db": -5, "until": -0.07 }, { "use": "groan", "db": -3, "until": -0.07, "dur": 1.2, "fade": [ 0.5, 0.02 ], "bend": [ 0.8, 1.4 ] }, { "use": "kit/quake", "db": -4, "until": -0.07, "dur": 1, "fade": [ 0.6, 0.02 ] }, { "rise": { "dur": 1 }, "db": -9, "until": -0.06 } ] },
+  "slam": { "level": -8, "room": "valley", "wet": -8, "tail": 1.9, "layers": [ { "crack": { "tone": 900 }, "db": 0 }, { "use": "anchorhit", "db": 1, "rate": 0.78 }, { "use": "kit/blast", "rate": 0.62, "boom": 4 }, { "use": "kit/cannon", "db": -1, "rate": 0.7 }, { "use": "slabs", "db": -2, "rate": 0.8 }, { "use": "kit/slab", "db": -3, "rate": 0.6 }, { "use": "ring", "db": -8, "rate": 0.7, "dur": 1.8, "fade": [ 0.01, 1.2 ] }, { "use": "flood", "db": -7, "at": 0.15, "dur": 1.7 }, { "sub": { "from": 138, "to": 26, "dur": 2 }, "db": 3, "wet": false } ] },
+  "wreck": { "level": -10.5, "room": "valley", "wet": -9, "tail": 1.1, "layers": [ { "crack": { "tone": 1300 }, "db": -3 }, { "use": "ship" }, { "use": "mast", "db": -3 }, { "use": "kit/hull", "db": -5, "rate": 0.9 }, { "use": "kit/cannon", "db": -3, "rate": 0.85 }, { "use": "kit/slab", "db": -5, "rate": 0.8 }, { "sub": { "from": 118, "to": 36, "dur": 0.9 }, "db": 0, "wet": false } ] },
+  "lastship": { "level": -7.2, "room": "valley", "wet": -7, "tail": 3.4, "layers": [ { "use": "groan", "db": -6, "until": -0.05, "dur": 0.35, "fade": [ 0.15, 0.02 ], "rate": 1.3 }, { "crack": { "tone": 1000 }, "db": 0 }, { "use": "ship", "db": 1, "rate": 0.72 }, { "use": "ship", "db": -3, "at": 0.12, "rate": 0.9, "pan": -0.5 }, { "use": "mast", "db": -3, "at": 0.25, "rate": 0.75 }, { "use": "kit/blast", "rate": 0.55, "boom": 4 }, { "use": "flood", "rate": 0.85 }, { "use": "kit/avalanche", "db": -3 }, { "use": "kit/cannon", "db": -1, "rate": 0.66 }, { "use": "ring", "db": -10, "rate": 0.55, "dur": 3, "fade": [ 0.01, 2 ] }, { "use": "kit/rubble", "db": -11, "at": 0.7, "dur": 2 }, { "sub": { "from": 142, "to": 24, "dur": 3.4 }, "db": 3, "wet": false } ] },
+  "struck": { "level": -16, "room": "valley", "wet": -13, "tail": 0.5, "lead": 0.03, "layers": [ { "use": "taut", "db": -3, "rate": 1.2 }, { "use": "kit/slab", "db": -1, "rate": 1 }, { "use": "step", "db": -4 }, { "sub": { "from": 95, "to": 50, "dur": 0.3 }, "db": -6, "wet": false } ] },
+  "sits": { "level": -17, "room": "valley", "wet": -10, "tail": 0.8, "layers": [ { "use": "kit/hull", "db": -2, "rate": 1, "dur": 0.7 }, { "use": "step", "db": -1, "rate": 0.8 }, { "use": "kit/slab", "db": -4, "rate": 0.9 }, { "sub": { "from": 86, "to": 42, "dur": 0.5 }, "db": -4, "wet": false } ] },
+  "floats": { "level": -21, "room": "deep", "wet": -5, "tail": 2.6, "layers": [ { "use": "perigee/float", "hit": false, "dur": 2.6, "fade": [ 0.5, 0.8 ] }, { "use": "pressure", "db": -3, "hit": false, "dur": 2.6, "fade": [ 0.6, 0.8 ] }, { "use": "diapason/bubbles", "db": -6, "ats": [ 0.3, 1.2, 2 ], "rates": [ 1, 1.2, 1.4 ], "pans": [ -0.5, 0.5, 0 ] }, { "sub": { "from": 40, "to": 70, "dur": 2 }, "db": -7, "wet": false } ] },
+  "held": { "level": -15, "room": "valley", "wet": -8, "tail": 2, "layers": [ { "use": "taut", "rate": 0.9 }, { "use": "chainrun", "db": -7, "dur": 0.35, "fade": [ 0.01, 0.15 ] }, { "use": "ring", "db": -8, "rate": 1.1, "dur": 2, "fade": [ 0.01, 1.4 ] }, { "use": "groan", "db": -9, "at": 0.1, "hit": false, "dur": 1.3, "fade": [ 0.1, 0.6 ] }, { "sub": { "from": 80, "to": 46, "dur": 0.6 }, "db": -4, "wet": false } ] },
+  "farewell": { "level": -22, "room": "valley", "wet": -4, "tail": 3, "layers": [ { "use": "horn", "hit": false, "rate": 0.9, "dur": 2.8, "fade": [ 0.3, 1.2 ] }, { "use": "kit/gust", "db": -9, "hit": false, "rate": 0.6, "dur": 2, "fade": [ 0.6, 0.8 ] } ] },
+  "surfing": { "level": -21, "room": "valley", "wet": -14, "tail": 1.68, "layers": [ { "use": "surf", "hit": false, "dur": 1.68, "fade": [ 0.1, 0.1 ] }, { "use": "surf", "db": -3, "hit": false, "rate": 0.75, "dur": 1.68, "fade": [ 0.1, 0.1 ], "pan": 0.6 }, { "use": "chainrun", "db": -8, "hit": false, "dur": 1.68, "fade": [ 0.1, 0.1 ], "rate": 1.2 }, { "use": "kit/gust", "db": -9, "hit": false, "dur": 1.6, "fade": [ 0.2, 0.2 ] } ] }
+ },
+ "clips": {
+  "walk": [ { "t": 0.06, "play": "step" }, { "t": 1.16, "play": "step", "rate": 0.93 }
+  ],
+  "run": [ { "t": 0, "play": "surfing", "hit": false }
+  ],
+  "attack": [ { "t": 0.86, "play": "down" }, { "t": 1.56, "play": "debris" }, { "t": 2.44, "play": "shoulder" }
+  ],
+  "ability1": [ { "t": 0.9, "play": "swings" }, { "t": 1.34, "play": "hurl" }, { "t": 3.15, "play": "falls" }, { "t": 3.15, "play": "landing" }, { "t": 3.86, "play": "chaindown" }, { "t": 4.36, "play": "tug" }, { "t": 5.12, "play": "shoulder" }
+  ],
+  "ability2": [ { "t": 0.62, "play": "plant" }, { "t": 2.92, "play": "gathers" }, { "t": 3.36, "play": "heave" }, { "t": 3.85, "play": "bursts" }, { "t": 4.1, "play": "shield" }, { "t": 5.76, "play": "shoulder" }
+  ],
+  "ultimate": [ { "t": 0.62, "play": "plant" }, { "t": 1.3, "play": "letsgo" }, { "t": 1.8, "play": "weightless", "hit": false }, { "t": 5.72, "play": "pulldown" }, { "t": 5.72, "play": "slam", "gain": 0.86 }, { "t": 6.12, "play": "wreck", "gain": 0.6 }, { "t": 6.5, "play": "wreck", "rate": 0.9, "gain": 0.62 }, { "t": 6.92, "play": "wreck", "rate": 1.08, "gain": 0.66 }, { "t": 7.2, "play": "wreck", "rate": 0.95, "gain": 0.7 }, { "t": 7.72, "play": "lastship" }, { "t": 8.74, "play": "apple" }, { "t": 10.46, "play": "shoulder" }
+  ],
+  "hit": [ { "t": 0.03, "play": "struck" }, { "t": 0.06, "play": "v_hit" }
+  ],
+  "death": [ { "t": 0.03, "play": "struck", "gain": 0.7 }, { "t": 1.56, "play": "plant" }, { "t": 1.7, "play": "floats", "hit": false }, { "t": 2.1, "play": "v_death" }, { "t": 4.16, "play": "held" }, { "t": 4.7, "play": "farewell", "hit": false }
+  ],
+  "victory": [ { "t": 0.92, "play": "plant" }, { "t": 1.97, "play": "sits" }, { "t": 1.22, "play": "v_victory" }, { "t": 3.1, "play": "tuba", "hit": false, "gain": 0.8 }, { "t": 3.72, "play": "apple", "rate": 1.2, "gain": 0.6 }
+  ]
+ },
+ "sources": {
+  "anchorhit": { "seconds": 3, "prompt": "Gigantic iron anchor slammed into stone ground, colossal metallic boom" },
+  "ring": { "seconds": 4, "prompt": "Huge iron anchor struck once, deep long bell-like ring" },
+  "chainrun": { "seconds": 4, "prompt": "Massive ship anchor chain running out fast, deafening iron rattle" },
+  "taut": { "seconds": 2, "prompt": "Heavy iron chain snapping taut, loud clank" },
+  "whirl": { "seconds": 2, "prompt": "Heavy iron weight on a chain swung round fast, deep whoosh" },
+  "falling": { "seconds": 3, "prompt": "Huge iron object falling from the sky, descending roar getting louder" },
+  "slabs": { "seconds": 3, "prompt": "Stone paving slabs ripped out of the ground, heavy cracking" },
+  "clump": { "seconds": 4, "prompt": "Barrels, crates and planks flying together and crushed into a ball" },
+  "burst": { "seconds": 3, "prompt": "Huge ball of wood and stone bursting apart on impact" },
+  "groan": { "seconds": 4, "prompt": "Wooden ship hull groaning under enormous pressure, very deep" },
+  "ship": { "seconds": 4, "prompt": "Wooden sailing ship crashing on rocks from great height, timber exploding" },
+  "mast": { "seconds": 2, "prompt": "Thick ship mast snapping, dry loud crack, rigging whipping" },
+  "pressure": { "seconds": 4, "prompt": "Deep slow underwater hum, heavy water pressure" },
+  "flood": { "seconds": 4, "prompt": "Enormous wall of water crashing down on a stone harbour" },
+  "horn": { "seconds": 4, "prompt": "Very low ship foghorn, one long blast" },
+  "pull": { "seconds": 2, "prompt": "Anchor wrenched out of the ground, iron scraping stone" },
+  "surf": { "seconds": 3, "prompt": "Heavy iron plate sliding fast over stone, grinding, sparks" }
+ }
+}

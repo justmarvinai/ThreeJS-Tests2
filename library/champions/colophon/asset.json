@@ -1,0 +1,231 @@
+{
+  "name": "Colophon",
+  "title": "How It Ends",
+  "rarity": "legendary",
+  "faction": "ashen-meridian",
+  "roles": [
+    "support",
+    "control"
+  ],
+  "style": "marginalia",
+  "tagline": "He has read the last page. He took it with him.",
+  "tags": [
+    "librarian",
+    "book",
+    "quill",
+    "illumination",
+    "ink",
+    "paper hat",
+    "cat",
+    "support"
+  ],
+  "added": "2027-01-01",
+  "stage": "flyleaf",
+  "quote": "Ah, there you are. Just as written.",
+  "lore": [
+    "The Meridian keeps a book in which everybody is. He was its librarian for forty years and only ever dusted it. Then one evening he did what one does not do, and turned to the last page. He read it twice. He tore it out, folded it into a hat, and has not taken it off in company since.",
+    "Without a last page nothing ends properly any more. Wars stop in the middle of a sentence, and the dead are late. The book sends its illuminators after him, but they have only got as far as his belt. If you ask him how it ends he says: badly typeset. His cat knows too."
+  ],
+  "stats": {
+    "Health": 19800,
+    "Attack": 1120,
+    "Defense": 1290,
+    "Speed": 108,
+    "Crit rate": 15,
+    "Crit damage": 60,
+    "Accuracy": 90
+  },
+  "abilities": [
+    {
+      "name": "Full Stop",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "He strikes one enemy out, in red, and puts a full stop after them. Hits one enemy twice. The full stop has a 60% chance to end their turn: lowers their turn meter by 25%.",
+      "icon": [
+        ".........##",
+        "........##.",
+        ".......##..",
+        "......##...",
+        ".....##....",
+        "....##.....",
+        "...##......",
+        "..##.......",
+        "##.........",
+        ".......###.",
+        ".......###."
+      ]
+    },
+    {
+      "name": "Editor’s Note",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "He has looked at what the enemies are planning and has one remark. It is two letters long and weighs four tons. Hits all enemies, removes 2 buffs from each and places Block Buffs for 2 turns.",
+      "icon": [
+        "#...#.###..",
+        "##..#.#.#..",
+        "#.#.#.#.#..",
+        "#..##.#.#..",
+        "#...#.###..",
+        "..........#",
+        "###########",
+        "...........",
+        ".#########.",
+        "...........",
+        ".######...."
+      ]
+    },
+    {
+      "name": "Turn Back a Page",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "He turns back one page, for everybody. Heals all allies by what they lost since their last turn, removes their debuffs, and revives one fallen ally with 40% Health: on that page they were still standing.",
+      "icon": [
+        "...........",
+        "####...####",
+        "#..##.#...#",
+        "#....##...#",
+        "#.##..#.#.#",
+        "#....##.###",
+        "#.##..#.#.#",
+        "#....##...#",
+        "####..#...#",
+        "...##.#####",
+        ".....#....."
+      ]
+    },
+    {
+      "name": "The End",
+      "clip": "ultimate",
+      "kind": "Ultimate",
+      "cooldown": 7,
+      "text": "The floor was a book all along. The enemies get a forest, a castle, a sea and a dragon; then he closes it. Hits all enemies 4 times and once more when it shuts. That last hit cannot be resisted or blocked, and enemies below 20% Health are simply not mentioned again.",
+      "icon": [
+        "#....#....#",
+        "##..###..##",
+        "###.###.###",
+        ".#..###..#.",
+        ".#..###..#.",
+        "###########",
+        "#.........#",
+        "#.#######.#",
+        "#.........#",
+        "###########",
+        ".....#....."
+      ]
+    },
+    {
+      "name": "Unfinished",
+      "kind": "Passive",
+      "text": "The first time each ally would fall, they do not: it says nothing about that on the page he wears. They stay at 1 Health until their next turn. While any of his debuffs are on the field, he cannot be the first to be attacked. He finds that comfortable.",
+      "icon": [
+        ".....#.....",
+        "....###....",
+        "...#####...",
+        "..#######..",
+        ".#########.",
+        "###########",
+        "#.........#",
+        "###########",
+        "...........",
+        ".##.##.##..",
+        "..........."
+      ]
+    }
+  ],
+  "labels": {
+    "hit": "Hit",
+    "death": "Death",
+    "victory": "Victory"
+  },
+  "views": {
+    "full": {
+      "az": 16,
+      "el": 3,
+      "dist": 47,
+      "y": 4.6,
+      "x": 0,
+      "fov": 29
+    },
+    "close": {
+      "az": 12,
+      "el": 1,
+      "dist": 18,
+      "y": 5.9,
+      "x": 0,
+      "fov": 28
+    },
+    "back": {
+      "az": 192,
+      "el": 6,
+      "dist": 47,
+      "y": 4.6,
+      "x": 0,
+      "fov": 29
+    }
+  },
+  "portrait": {
+    "clip": "idle",
+    "t": 3.2,
+    "az": 12,
+    "el": -3,
+    "dist": 12.4,
+    "y": 5.55,
+    "x": -0.1,
+    "fov": 31
+  },
+  "banner": {
+    "clip": "ultimate",
+    "t": 5.7,
+    "az": 70,
+    "el": -5,
+    "dist": 37,
+    "y": 7,
+    "z": 7.5,
+    "fov": 42
+  },
+  "render": {
+    "emissiveStrength": 1.5
+  },
+  "design": {
+    "palette": [
+      {
+        "name": "Lapis",
+        "hex": "#233e96"
+      },
+      {
+        "name": "Vermilion",
+        "hex": "#c8361f"
+      },
+      {
+        "name": "Gold leaf",
+        "hex": "#d6a63c"
+      },
+      {
+        "name": "Parchment",
+        "hex": "#e6d6b2"
+      },
+      {
+        "name": "Ink",
+        "hex": "#1c1c26"
+      },
+      {
+        "name": "Empty page",
+        "hex": "#fff4d8"
+      }
+    ],
+    "proportions": "Seven slim heads and a hat. He stands in front of his open book like its frontispiece; the book is almost as wide as he is tall, and the quill is longer than he is.",
+    "techniques": [
+      "Painted to the elbow: lapis, vermilion and gold leaf run out on his left side, and what is left there is ink and bare parchment",
+      "The book is part of him: covers, leaves, written lines and ribbon are bones, and the quill really writes each line from its first letter to its last",
+      "The marginalia live on the edge of the book and mind their own business: a snail, a knight and a cat",
+      "The gown is a closed sheet of fourteen strips of page that never comes apart",
+      "He dies as an illustration: pressed flat into the picture in his own book, and the cat sits on the cover",
+      "Words as architecture: the NO is set from single lead types, and the O is as wide as he needs it to be",
+      "For one ability the whole site becomes an ink drawing, and only red survives",
+      "The pop-up scene is one mesh with one fold for each layer"
+    ],
+    "feedback": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+ "voice": {
+  "name": "Cotswold Calm",
+  "id": "bZOiovivKA2Bl3lLvbC6",
+  "model": "eleven_v4",
+  "level": -16
+ },
+ "quote": "v_greet",
+ "lines": {
+  "greet": { "say": "[dry] [pleased] Ah, there you are. Just as written." },
+  "hit": { "say": "[grunts] Ugh!", "cut": [ 0.78, 1.7 ] },
+  "death": { "say": "[alarmed] No, no! That's not how it—" },
+  "victory": { "say": "[softly] The end. [pause] [curious] No. One more page." }
+ },
+ "sounds": {
+  "air": { "seconds": 8, "prompt": "Old library at night, a quill scratching slowly on parchment, soft paper rustle", "loop": true, "level": -35 },
+  "step": { "seconds": 1.5, "prompt": "Soft leather slipper step on stone, long paper robe rustling", "vary": 0.06, "level": -25 },
+  "leaf": { "seconds": 1.5, "prompt": "One large parchment page turned, crisp", "level": -27 },
+  "cat": { "seconds": 1.5, "prompt": "One small curious cat meow", "level": -22 },
+  "box": { "seconds": 5, "prompt": "Old music box playing a short storybook ending phrase in C major, ends clearly", "level": -17 }
+ },
+ "mixes": {
+  "slash": { "level": -14, "room": "stone", "wet": -12, "tail": 0.6, "layers": [ { "use": "brush", "rate": 0.75 }, { "use": "brush", "db": -2, "rate": 1.1, "at": 0.05, "pan": 0.5 }, { "use": "kit/whoosh", "db": -3, "rate": 0.85 }, { "use": "sheet", "db": -5, "rate": 1.5, "dur": 0.5 }, { "use": "splat", "db": -5, "at": 0.12, "rate": 1.15, "dur": 0.6 }, { "sub": { "from": 104, "to": 46, "dur": 0.5 }, "db": -3, "wet": false } ] },
+  "stab": { "level": -8.6, "room": "stone", "wet": -9, "tail": 1.7, "layers": [ { "rise": { "dur": 0.22 }, "db": -13, "until": -0.06 }, { "crack": { "tone": 3000 }, "db": -1 }, { "use": "nib", "rate": 0.9 }, { "use": "splat", "db": -1, "rate": 0.8 }, { "use": "splat", "db": -4, "at": 0.07, "rate": 1.1, "pan": -0.5 }, { "use": "kit/cannon", "db": -2, "rate": 0.95 }, { "use": "kit/slab", "db": -3, "rate": 0.9 }, { "use": "kit/blast", "db": -5, "rate": 0.9 }, { "sub": { "from": 128, "to": 34, "dur": 1.4 }, "db": 1, "wet": false } ] },
+  "setting": { "level": -14, "room": "stone", "wet": -11, "tail": 0.05, "lead": 1.7, "layers": [ { "use": "type", "until": -0.03, "dur": 1.6, "fade": [ 0.4, 0.02 ], "bend": [ 0.8, 1.25 ] }, { "use": "type", "db": -3, "until": -0.03, "dur": 1.3, "fade": [ 0.4, 0.02 ], "rate": 0.7, "pan": 0.7 }, { "use": "riffle", "db": -3, "until": -0.5, "dur": 1.2, "fade": [ 0.15, 0.3 ] }, { "use": "kit/quake", "db": -10, "until": -0.03, "dur": 1.2, "fade": [ 0.6, 0.02 ] }, { "rise": { "dur": 0.9 }, "db": -13, "until": -0.06 } ] },
+  "stands": { "level": -12.5, "room": "stone", "wet": -10, "tail": 0.6, "layers": [ { "use": "lead", "db": -1, "dur": 0.5, "fade": [ 0.001, 0.3 ], "rate": 1.1 }, { "use": "kit/slab", "rate": 0.8 }, { "use": "kit/taiko", "db": -2, "rate": 0.9 }, { "use": "clasp", "db": -6 }, { "sub": { "from": 104, "to": 44, "dur": 0.6 }, "db": -1, "wet": false } ] },
+  "poke": { "level": -21, "room": "stone", "wet": -9, "tail": 0.3, "layers": [ { "use": "kit/slab", "rate": 1.7, "dur": 0.3 }, { "use": "kit/taiko", "db": -3, "rate": 1.5 } ] },
+  "tips": { "level": -14.5, "room": "stone", "wet": -12, "tail": 0.05, "lead": 0.55, "layers": [ { "use": "tip", "until": -0.07, "dur": 0.45, "fade": [ 0.08, 0.02 ], "rate": 1.1 }, { "use": "kit/hull", "db": -3, "until": -0.07, "dur": 0.42, "fade": [ 0.1, 0.02 ], "rate": 0.9 }, { "use": "kit/gust", "db": -2, "until": -0.07, "dur": 0.42, "fade": [ 0.15, 0.02 ] }, { "rise": { "dur": 0.4 }, "db": -9, "until": -0.06 } ] },
+  "falls": { "level": -7.4, "room": "stone", "wet": -7, "tail": 2.9, "layers": [ { "crack": { "tone": 1000 }, "db": 0 }, { "use": "lead", "rate": 0.72 }, { "use": "lead", "db": -3, "at": 0.06, "rate": 1, "pan": -0.6 }, { "use": "kit/blast", "rate": 0.58, "boom": 4 }, { "use": "kit/cannon", "db": -1, "rate": 0.7 }, { "use": "kit/slab", "db": -2, "rate": 0.55 }, { "use": "type", "db": -10, "at": 0.35, "rate": 0.9, "dur": 1.6, "fade": [ 0.05, 1 ] }, { "use": "kit/avalanche", "db": -6, "at": 0.06 }, { "use": "kit/rubble", "db": -11, "at": 0.5, "dur": 1.6 }, { "sub": { "from": 140, "to": 25, "dur": 2.9 }, "db": 3, "wet": false } ] },
+  "turning": { "level": -15, "room": "stone", "wet": -11, "tail": 0.05, "lead": 1.3, "layers": [ { "use": "sheet", "until": -0.04, "dur": 1.25, "fade": [ 0.5, 0.02 ], "rate": 0.62 }, { "use": "anthesis/sail", "db": -6, "until": -0.3, "dur": 0.8, "rate": 0.6 }, { "use": "kit/gust", "db": -3, "until": -0.04, "dur": 1.2, "fade": [ 0.6, 0.02 ], "rate": 0.7 }, { "use": "oriflamme/curtain", "db": -3, "until": -0.04, "dur": 1.2, "fade": [ 0.5, 0.02 ], "rate": 0.8 }, { "sub": { "from": 38, "to": 70, "dur": 1.1 }, "db": -8, "at": -1.2, "wet": false } ] },
+  "down": { "level": -11.5, "room": "stone", "wet": -10, "tail": 1.1, "layers": [ { "crack": { "tone": 1500 }, "db": -5 }, { "use": "slap", "rate": 0.6 }, { "use": "slap", "db": -2, "rate": 0.9, "at": 0.02 }, { "use": "oriflamme/flagsnap", "db": -4, "rate": 0.7 }, { "use": "kit/slab", "db": -3, "rate": 0.75 }, { "use": "kit/blast", "db": -6, "rate": 0.9 }, { "sub": { "from": 112, "to": 36, "dur": 1 }, "db": 0, "wet": false } ] },
+  "sketched": { "level": -20, "room": "void", "wet": -9, "tail": 2.35, "layers": [ { "use": "pencil", "hit": false, "dur": 2.35, "fade": [ 0.35, 0.03 ] }, { "use": "pencil", "db": -2, "hit": false, "at": 0.5, "rate": 0.8, "dur": 1.85, "fade": [ 0.2, 0.03 ], "pan": -0.8 }, { "use": "pencil", "db": -2, "hit": false, "at": 0.9, "rate": 1.25, "dur": 1.45, "fade": [ 0.2, 0.03 ], "pan": 0.8 } ] },
+  "colours": { "level": -8.8, "room": "cathedral", "wet": -7, "tail": 3.2, "layers": [ { "crack": { "tone": 4200 }, "db": -9 }, { "use": "anthesis/bloom" }, { "use": "anthesis/gliss", "db": -2, "rate": 1 }, { "use": "anthesis/spring", "db": -1, "hit": false, "dur": 3.2, "fade": [ 0.02, 1.4 ] }, { "use": "riffle", "db": -6, "hit": false, "dur": 0.8, "fade": [ 0.02, 0.4 ] }, { "use": "perigee/tamtam", "db": -5, "dur": 3, "fade": [ 0.01, 1.6 ] }, { "use": "kit/blast", "db": -8, "rate": 0.8 }, { "sub": { "from": 54, "to": 98, "dur": 1 }, "db": -3, "wet": false } ] },
+  "rises": { "level": -15, "room": "valley", "wet": -10, "tail": 0.1, "lead": 0.65, "layers": [ { "use": "kit/quake", "until": 0, "dur": 0.6, "fade": [ 0.25, 0.05 ] }, { "use": "perigee/boulder", "db": -1, "until": 0, "dur": 0.6, "fade": [ 0.2, 0.05 ], "rate": 1.1 }, { "use": "open", "db": -6, "until": 0, "dur": 0.5, "fade": [ 0.2, 0.05 ] } ] },
+  "opens": { "level": -9.8, "room": "valley", "wet": -9, "tail": 1.3, "layers": [ { "use": "kit/gust", "db": -5, "until": -0.05, "dur": 0.4, "fade": [ 0.2, 0.02 ] }, { "crack": { "tone": 1200 }, "db": -3 }, { "use": "open", "rate": 0.72 }, { "use": "open", "db": -3, "rate": 1, "at": 0.03 }, { "use": "kit/slab", "db": -1, "rate": 0.65 }, { "use": "kit/cannon", "db": -2, "rate": 0.8 }, { "use": "kit/blast", "db": -4, "rate": 0.75 }, { "use": "riffle", "db": -9, "at": 0.12, "dur": 0.9, "fade": [ 0.03, 0.4 ] }, { "sub": { "from": 126, "to": 32, "dur": 1.3 }, "db": 1, "wet": false } ] },
+  "forest": { "level": -15, "room": "meadow", "wet": -9, "tail": 1, "layers": [ { "use": "popup" }, { "use": "popup", "db": -2, "at": 0.1, "rate": 0.85, "pan": 0.8 }, { "use": "anthesis/roots", "db": -5, "dur": 0.9, "rate": 1.2 }, { "use": "anthesis/dawn", "db": -7, "hit": false, "dur": 1.2, "fade": [ 0.1, 0.5 ] }, { "sub": { "from": 90, "to": 52, "dur": 0.4 }, "db": -6, "wet": false } ] },
+  "castle": { "level": -12.5, "room": "cathedral", "wet": -9, "tail": 1.5, "layers": [ { "use": "popup", "rate": 0.7 }, { "use": "popup", "db": -3, "at": 0.12, "rate": 0.9, "pan": -0.6 }, { "use": "kit/slab", "db": -1, "rate": 0.8 }, { "use": "kit/slab", "db": -4, "at": 0.14, "rate": 1, "pan": 0.6 }, { "use": "fanfare", "db": -2, "hit": false, "at": 0.05, "dur": 1.8, "fade": [ 0.02, 0.7 ] }, { "sub": { "from": 108, "to": 44, "dur": 0.7 }, "db": -2, "wet": false } ] },
+  "sea": { "level": -13, "room": "valley", "wet": -9, "tail": 1.1, "layers": [ { "use": "popup", "db": -1, "rate": 0.9 }, { "use": "popup", "db": -3, "at": 0.17, "rate": 1.05, "pan": 0.7 }, { "use": "diapason/breaker", "dur": 1.4, "fade": [ 0.05, 0.6 ] }, { "use": "kit/hull", "db": -5, "at": 0.15, "rate": 1, "dur": 0.8 }, { "sub": { "from": 92, "to": 46, "dur": 0.7 }, "db": -4, "wet": false } ] },
+  "dragon": { "level": -10.6, "room": "valley", "wet": -8, "tail": 1.7, "layers": [ { "crack": { "tone": 1400 }, "db": -7 }, { "use": "popup", "db": -2, "rate": 0.55 }, { "use": "dragon", "rate": 0.85 }, { "use": "thuban-awakened/roar", "db": -3, "rate": 1.1, "dur": 1.8, "fade": [ 0.01, 0.8 ] }, { "use": "kit/cannon", "db": -2, "rate": 0.85 }, { "use": "diapason/splash", "db": -6, "dur": 1.2 }, { "sub": { "from": 120, "to": 36, "dur": 1 }, "db": 0, "wet": false } ] },
+  "fire": { "level": -13.5, "room": "valley", "wet": -10, "tail": 1.35, "layers": [ { "use": "thuban-awakened/breath", "hit": false, "dur": 1.3, "fade": [ 0.06, 0.35 ] }, { "use": "vorhelion/furnace", "db": -2, "hit": false, "dur": 1.3, "fade": [ 0.1, 0.4 ], "pan": -0.5 }, { "sub": { "from": 60, "to": 44, "dur": 1 }, "db": -7, "wet": false } ] },
+  "closing": { "level": -13.5, "room": "valley", "wet": -10, "tail": 0.05, "lead": 0.65, "layers": [ { "use": "sheet", "until": -0.07, "dur": 0.5, "fade": [ 0.2, 0.02 ], "rate": 0.8 }, { "use": "kit/riser", "db": -4, "until": -0.07 }, { "use": "kit/gust", "db": -1, "until": -0.07, "dur": 0.5, "fade": [ 0.25, 0.02 ] }, { "use": "popup", "db": -4, "until": -0.07, "dur": 0.4, "reverse": true }, { "rise": { "dur": 0.5 }, "db": -8, "until": -0.06 } ] },
+  "shuts": { "level": -7, "room": "valley", "wet": -6, "tail": 3.6, "layers": [ { "crack": { "tone": 1100 }, "db": 1 }, { "use": "shut", "db": 1, "rate": 0.8 }, { "use": "shut", "db": -1, "rate": 0.55, "at": 0.01 }, { "use": "ostiary/slam", "db": -2, "rate": 0.85 }, { "use": "kit/blast", "rate": 0.52, "boom": 4 }, { "use": "kit/cannon", "rate": 0.66 }, { "use": "kit/thunder", "db": -5, "rate": 0.65 }, { "use": "clasp", "db": -6, "at": 0.16, "rate": 0.6 }, { "use": "kit/avalanche", "db": -8, "at": 0.15 }, { "use": "riffle", "db": -13, "at": 0.5, "dur": 1.8, "fade": [ 0.3, 1 ] }, { "sub": { "from": 146, "to": 24, "dur": 3.6 }, "db": 3, "wet": false } ] },
+  "topples": { "level": -10, "room": "valley", "wet": -8, "tail": 1.7, "layers": [ { "crack": { "tone": 1200 }, "db": -6 }, { "use": "drop", "rate": 0.5 }, { "use": "kit/slab", "db": -1, "rate": 0.55 }, { "use": "kit/blast", "db": -3, "rate": 0.7 }, { "use": "slap", "db": -4, "rate": 0.6 }, { "use": "kit/rubble", "db": -10, "at": 0.2, "dur": 1.1 }, { "sub": { "from": 122, "to": 30, "dur": 1.5 }, "db": 1, "wet": false } ] },
+  "struck": { "level": -16, "room": "stone", "wet": -13, "tail": 0.5, "lead": 0.03, "layers": [ { "use": "slap", "db": -1, "rate": 1.2, "dur": 0.4 }, { "use": "riffle", "db": -4, "hit": false, "dur": 0.35, "fade": [ 0.01, 0.15 ] }, { "use": "kit/slab", "db": -2, "rate": 1.3 }, { "sub": { "from": 95, "to": 55, "dur": 0.3 }, "db": -7, "wet": false } ] },
+  "inhaled": { "level": -15, "room": "void", "wet": -9, "tail": 0.25, "lead": 0.6, "layers": [ { "use": "vorhelion/vacuum", "db": -2, "until": 0, "dur": 0.55, "rate": 1.2 }, { "use": "sheet", "until": 0, "dur": 0.5, "fade": [ 0.2, 0.02 ], "rate": 1.1 }, { "use": "riffle", "db": -3, "until": 0, "dur": 0.5, "fade": [ 0.2, 0.02 ] }, { "use": "slap", "db": -5, "rate": 1.3, "dur": 0.25 } ] },
+  "closed": { "level": -10.5, "room": "stone", "wet": -9, "tail": 1.1, "layers": [ { "crack": { "tone": 1800 }, "db": -4 }, { "use": "shut", "rate": 1.1, "dur": 1.2, "fade": [ 0.001, 0.6 ] }, { "use": "drop", "db": -3, "rate": 0.85 }, { "use": "clasp", "db": -3, "at": 0.14 }, { "use": "kit/cannon", "db": -5, "rate": 1 }, { "sub": { "from": 118, "to": 40, "dur": 0.9 }, "db": 0, "wet": false } ] },
+  "edge": { "level": -14.5, "room": "stone", "wet": -10, "tail": 0.5, "layers": [ { "use": "drop", "rate": 1.05, "dur": 0.5 }, { "use": "kit/slab", "db": -4, "rate": 1 }, { "sub": { "from": 95, "to": 50, "dur": 0.35 }, "db": -4, "wet": false } ] },
+  "flat": { "level": -12, "room": "stone", "wet": -9, "tail": 1, "layers": [ { "use": "drop", "rate": 0.8 }, { "use": "slap", "db": -3, "rate": 0.8 }, { "use": "kit/slab", "db": -3, "rate": 0.8 }, { "sub": { "from": 105, "to": 40, "dur": 0.7 }, "db": -2, "wet": false } ] },
+  "sticks": { "level": -18, "room": "stone", "wet": -10, "tail": 0.6, "layers": [ { "use": "nib", "rate": 1.15, "dur": 0.7 }, { "use": "splat", "db": -7, "rate": 1.3, "dur": 0.4 } ] },
+  "knight": { "level": -28, "room": "stone", "wet": -8, "tail": 2.7, "layers": [ { "use": "vorhelion/step", "ats": [ 0, 0.33, 0.66, 0.99, 1.32, 1.65, 1.98, 2.31, 2.64 ], "rates": [ 2, 2.15, 2, 2.15, 2, 2.15, 2, 2.15, 2 ], "dbs": [ 0, 0, -1, -1, -2, -3, -4, -5, -7 ], "pan": [ -0.2, -0.9 ], "dur": 0.25, "fade": [ 0.001, 0.1 ] } ] },
+  "staff": { "level": -13, "room": "stone", "wet": -10, "tail": 0.9, "layers": [ { "crack": { "tone": 2600 }, "db": -6 }, { "use": "nib" }, { "use": "kit/slab", "db": -2, "rate": 0.95 }, { "use": "splat", "db": -5, "rate": 0.95 }, { "sub": { "from": 108, "to": 44, "dur": 0.7 }, "db": -2, "wet": false } ] },
+  "leaves": { "level": -20, "room": "stone", "wet": -12, "tail": 0.9, "layers": [ { "use": "riffle", "hit": false, "dur": 0.85, "fade": [ 0.08, 0.15 ] }, { "use": "leaf", "db": -2, "at": 0.8 } ] }
+ },
+ "clips": {
+  "walk": [ { "t": 0.02, "play": "step", "dur": 0.6, "gain": 0.8 }, { "t": 0.82, "play": "step", "rate": 0.94, "dur": 0.6, "gain": 0.8 }
+  ],
+  "run": [ { "t": 0.02, "play": "step", "rate": 1.1, "dur": 0.4 }, { "t": 0.47, "play": "step", "rate": 1.02, "dur": 0.4 }
+  ],
+  "attack": [ { "t": 0.72, "play": "slash" }, { "t": 1.3, "play": "stab" }
+  ],
+  "ability1": [ { "t": 0.58, "play": "leaf" }, { "t": 2.44, "play": "setting" }, { "t": 2.44, "play": "stands" }, { "t": 3.03, "play": "poke" }, { "t": 3.52, "play": "tips" }, { "t": 3.52, "play": "falls" }
+  ],
+  "ability2": [ { "t": 0.76, "play": "leaf", "rate": 0.8 }, { "t": 1.94, "play": "turning" }, { "t": 1.94, "play": "down" }, { "t": 1.25, "play": "sketched", "hit": false }, { "t": 3.62, "play": "colours" }
+  ],
+  "ultimate": [ { "t": 1.2, "play": "rises" }, { "t": 1.72, "play": "opens" }, { "t": 1.95, "play": "box", "hit": false, "gain": 0.55 }, { "t": 2.5, "play": "forest" }, { "t": 3.24, "play": "castle" }, { "t": 3.92, "play": "sea" }, { "t": 4.74, "play": "dragon" }, { "t": 5.06, "play": "fire", "hit": false, "gain": 0.85 }, { "t": 7.45, "play": "closing" }, { "t": 7.45, "play": "shuts" }, { "t": 8.86, "play": "topples" }, { "t": 9.55, "play": "leaf" }
+  ],
+  "hit": [ { "t": 0.03, "play": "struck" }, { "t": 0.07, "play": "v_hit" }
+  ],
+  "death": [ { "t": 0.03, "play": "struck", "gain": 0.7 }, { "t": 1.92, "play": "inhaled" }, { "t": 0.74, "play": "v_death" }, { "t": 3.02, "play": "closed" }, { "t": 3.52, "play": "edge" }, { "t": 4.24, "play": "flat" }, { "t": 4.3, "play": "sticks" }, { "t": 4.7, "play": "knight", "hit": false }, { "t": 5.5, "play": "cat" }, { "t": 6.62, "play": "leaf", "gain": 0.7 }
+  ],
+  "victory": [ { "t": 0.94, "play": "staff" }, { "t": 2.15, "play": "leaf", "gain": 0.7 }, { "t": 2.3, "play": "box", "hit": false, "gain": 0.6 }, { "t": 2.75, "play": "v_victory" }, { "t": 5.3, "play": "leaves", "hit": false }
+  ]
+ },
+ "sources": {
+  "brush": { "seconds": 2, "prompt": "Huge wet paintbrush swept hard across canvas, wet splatter" },
+  "nib": { "seconds": 2, "prompt": "Giant steel pen nib stabbed into stone, sharp crack and ring" },
+  "splat": { "seconds": 2, "prompt": "Large bucket of thick ink splattering on stone floor" },
+  "riffle": { "seconds": 3, "prompt": "Pages of a huge old book riffled very fast, loud flutter" },
+  "type": { "seconds": 3, "prompt": "Hundreds of heavy metal printing letters falling into place, rapid clacking" },
+  "lead": { "seconds": 4, "prompt": "Tons of lead blocks crashing onto stone, massive heavy clatter" },
+  "tip": { "seconds": 2, "prompt": "Enormous wooden wall tipping over, long deep creak" },
+  "sheet": { "seconds": 3, "prompt": "Gigantic sheet of parchment swung through the air, deep flapping whoosh" },
+  "slap": { "seconds": 2, "prompt": "Enormous heavy sheet of paper slapping down flat on the floor" },
+  "pencil": { "seconds": 3, "prompt": "Charcoal pencil hatching fast on rough paper, close" },
+  "open": { "seconds": 3, "prompt": "Gigantic old leather book falling open, spine cracking, deep thud" },
+  "shut": { "seconds": 4, "prompt": "Gigantic heavy book slammed shut, enormous deep boom, echo" },
+  "popup": { "seconds": 2, "prompt": "Stiff cardboard pop-up unfolding quickly, creaks and snaps" },
+  "fanfare": { "seconds": 3, "prompt": "Short medieval trumpet fanfare in C major, one phrase" },
+  "dragon": { "seconds": 3, "prompt": "Dragon roaring and breathing fire, close" },
+  "drop": { "seconds": 2, "prompt": "Thick leather book dropped on stone floor, echo" },
+  "clasp": { "seconds": 1.5, "prompt": "Brass book clasps snapping shut, two clicks" }
+ }
+}

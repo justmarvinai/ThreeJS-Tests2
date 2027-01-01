@@ -1,0 +1,230 @@
+{
+  "name": "Kentledge",
+  "title": "The Way Down",
+  "rarity": "legendary",
+  "faction": "drowned-choir",
+  "roles": [
+    "defense",
+    "control"
+  ],
+  "style": "salt-stave",
+  "tagline": "Things fall because she lets them.",
+  "tags": [
+    "anchor",
+    "gravity",
+    "sailor",
+    "iron",
+    "sea floor",
+    "chain",
+    "defense"
+  ],
+  "added": "2027-01-01",
+  "stage": "soundings",
+  "quote": "Feet on the ground? Good. You're welcome.",
+  "lore": [
+    "When the cathedral ship went under, somebody had to go after the anchor. It was her job; she looked after the ballast. She found it a long way below the bottom of the sea, stuck fast in something, and it took her a week to work it loose. What it was stuck in was Down. There is only one, and it came up with the anchor.",
+    "She has carried it ever since. Whatever is not near it drifts off, so she walks about a good deal, and sets it down in the evenings so that people can lie in their beds. Nobody has thanked her. She has an apple she has been trying to eat for eleven years."
+  ],
+  "stats": {
+    "Health": 22400,
+    "Attack": 980,
+    "Defense": 1540,
+    "Speed": 94,
+    "Crit rate": 15,
+    "Crit damage": 50,
+    "Accuracy": 70
+  },
+  "abilities": [
+    {
+      "name": "Put It Down",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "She puts it down. Everybody notices. Hits one enemy, damage based on Defense, and throws up everything around it. What goes up lands a moment later: a second hit on all enemies for 40% of the damage.",
+      "icon": [
+        "....###....",
+        "....#.#....",
+        "....###....",
+        ".#########.",
+        ".....#.....",
+        ".....#.....",
+        "#....#....#",
+        "##...#...##",
+        ".##..#..##.",
+        "..#######..",
+        "....###...."
+      ]
+    },
+    {
+      "name": "Look Up",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "She throws it up. It takes its time. Hits all enemies, damage based on Defense, with a 75% chance to Stun for 1 turn. It comes down larger than it went up: ignores Shields.",
+      "icon": [
+        ".....#.....",
+        ".....#.....",
+        ".....#.....",
+        "..#..#..#..",
+        "#.#..#..#.#",
+        "#..#####..#",
+        "#....#....#",
+        ".....#.....",
+        "...........",
+        "#..#...#..#",
+        ".##.###.##."
+      ]
+    },
+    {
+      "name": "Hold This",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "For a moment down is above her head, and everything falls there. Takes 2 buffs from every enemy, then throws the lot back at them, damage based on Defense. Provokes all enemies for 1 turn and shields her for 25% of her Health.",
+      "icon": [
+        "...#####...",
+        "..##.####..",
+        ".###.##.##.",
+        ".#.#######.",
+        ".####.####.",
+        "..###.###..",
+        "...#####...",
+        "..#.....#..",
+        "..##...##..",
+        "...#####...",
+        "....###...."
+      ]
+    },
+    {
+      "name": "Let Go",
+      "clip": "ultimate",
+      "kind": "Ultimate",
+      "cooldown": 7,
+      "text": "She picks it up, properly. There is no Down any more, and everything that ever sank remembers the way. Then she puts it back. Hits all enemies 5 times with what was up there, damage based on Defense, sets their turn meters to 0 and places Decrease Attack for 2 turns.",
+      "icon": [
+        "#....#....#",
+        "##...#...##",
+        ".#########.",
+        "..#######..",
+        "...#####...",
+        "...........",
+        "..#..#..#..",
+        "..#..#..#..",
+        "#.#.###.#.#",
+        ".#...#...#.",
+        "###########"
+      ]
+    },
+    {
+      "name": "Ballast",
+      "kind": "Passive",
+      "text": "Her turn meter cannot be lowered and nothing moves her. While she stands, allies take 15% less damage. Whenever an ally is hit, she gains 5% turn meter. Apples are immune to her.",
+      "icon": [
+        "...........",
+        "...#####...",
+        "...#.#.#...",
+        "...#####...",
+        "...........",
+        ".####.####.",
+        ".#.##.#.##.",
+        ".####.####.",
+        "...........",
+        "###########",
+        "..#######.."
+      ]
+    }
+  ],
+  "labels": {
+    "hit": "Hit",
+    "death": "Death",
+    "victory": "Victory"
+  },
+  "views": {
+    "full": {
+      "az": 18,
+      "el": 3,
+      "dist": 50,
+      "y": 5.1,
+      "x": 0,
+      "fov": 29
+    },
+    "close": {
+      "az": 14,
+      "el": 1,
+      "dist": 19,
+      "y": 5.8,
+      "x": 0,
+      "fov": 28
+    },
+    "back": {
+      "az": 190,
+      "el": 6,
+      "dist": 50,
+      "y": 5,
+      "x": 0,
+      "fov": 29
+    }
+  },
+  "portrait": {
+    "clip": "idle",
+    "t": 3,
+    "az": 16,
+    "el": -5,
+    "dist": 14.2,
+    "y": 6.9,
+    "x": 0.1,
+    "fov": 31
+  },
+  "banner": {
+    "clip": "ultimate",
+    "t": 3.5,
+    "az": 22,
+    "el": -7,
+    "dist": 31,
+    "y": 9,
+    "x": -0.6,
+    "fov": 47
+  },
+  "render": {
+    "emissiveStrength": 1.6
+  },
+  "design": {
+    "palette": [
+      {
+        "name": "Rusted iron",
+        "hex": "#93441f"
+      },
+      {
+        "name": "Gansey navy",
+        "hex": "#1e2e4c"
+      },
+      {
+        "name": "Rope",
+        "hex": "#b08446"
+      },
+      {
+        "name": "Bone-white locs",
+        "hex": "#e0e5e3"
+      },
+      {
+        "name": "Starboard green",
+        "hex": "#1ad684"
+      },
+      {
+        "name": "Port red",
+        "hex": "#d3402f"
+      }
+    ],
+    "proportions": "Six and a half heads of broad shoulders. The anchor is as tall as she is and a good deal wider, and she stands inside it like the shank.",
+    "techniques": [
+      "The anchor is a limb: on her shoulders in the idle, a hammer, a board to surf on, a seat, and the thing that holds her when she dies",
+      "Nothing on her hangs down that is not tied down: the locs, the sash, the apple and the chain all float upward",
+      "Anchor and both hands are solved together, so the stock always lies in her grip",
+      "What floats around her fell up over the years: an apple, a bottle, a toy boat, a carrot",
+      "A port lamp and a starboard lamp on the stock are the only coloured light she carries",
+      "For once the floor is the effect: it dents under her, comes up, and is put back",
+      "The second ability is filmed upside down, because for these seconds that is where down is",
+      "She dies upward and stays moored by one ankle"
+    ],
+    "feedback": []
+  }
+}

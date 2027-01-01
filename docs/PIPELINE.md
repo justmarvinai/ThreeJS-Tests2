@@ -119,13 +119,29 @@ A Mythic is two asset folders. The second one has `formOf: "<id of the first>"`;
 | `twister` | Tornado with things in it | `height`, `r0`, `r1`, `reach`, `path`, `spin`, `lean`, `things` (house, cottage, barrel, door, wheel, sheep, tree), `dust`, `colors`, `soil`, `grow`, `out` |
 | `thunderhead` | Storm cloud over the whole stage, turning, lit from inside | `radius`, `height`, `drop`, `gather`, `spin`, `flashes`, `colors` |
 | `rainbow` | A bow of solid cells | `radius`, `width`, `cells`, `draw`, `strength`, `pos`, `yaw` |
+| `anchor` | An anchor of any size that falls out of the sky with its chain, sticks, and is pulled out again | `size`, `from` (metres it falls), `fall`, `sink`, `yaw`, `tilt`, `links`, `slack`, `pull: { at, dur, h }`, `heat`, `colors`, `lamp` |
+| `chain` | A chain between two points, or from a bone to one | `from`, `to` or `toPos`, `size` (one link), `sag`, `reach`, `shake`, `lit` |
+| `uplift` | The floor: blocks that come loose, hang in the air and come down | `radius` [in, out], `arc`, `turn`, `count`, `size`, `height`, `lift` [[second, 0..1]], `stagger`, `wave`, `drop` with `span` and `fall`, `bob`, `flat` |
+| `clump` | Everything that lies about falls to one point and becomes a ball that can be thrown and bursts | `path`, `pathIn`, `pathDur`, `radius`, `from` [in, out], `count`, `size`, `gather`, `fly`, `turn`, `burst`, `force`, `throw` |
+| `fleet` | Wrecks that rise and rain down | `ships` (list of `[x, height, z, size, direction, second it lands, x, z]`) or `count`, `radius`, `height`, `rain`; `rise`, `delay`, `g`, `haze` |
+| `dent` | Floor slabs pressed down around somebody | `radius`, `depth` [[second, metres]], `pulse`, `follow` |
+| `stroke` | A brush stroke through the air that drips and drops | `from`, `to`, `via`, `width`, `draw`, `normal` (the side it is painted on), `run`, `fall`, `color`, `dark` |
+| `blot` | A blot of ink with a crown | `radius`, `grow`, `crown`, `seed` |
+| `letters` | A word of lead type that flies together, stands, and can fall over | `text` (`0` is an extra wide O), `size`, `face` (1: read from the front), `from`, `gather`, `fly`, `tip` [second, seconds, degrees], `deep` |
+| `page` | A page as large as the stage, turned over everybody | `width`, `length`, `turn` [[second, degrees]], `curl`, `side`, `hole` (metres around the champion that stay free), `tone` |
+| `popup` | A pop-up book in the floor: castle, wood, sea, ship, dragon, sun | `size`, `length`, `yaw`, `rise`, `open`, `rows` (eight seconds, one for each layer), `stand`, `shut`, `fall` |
 | `warp`, `ink` | A lens wave through the picture; a hard two-colour frame at the moment of impact | `pos`, `r1`, `amp`; `dark`, `color` (`dur` .1 is enough) |
 | `flash` | Point light, and screen flash with `screen` | `intensity`, `distance`, `screen` |
 | `world`, `emissive`, `time` | Darken or tint the stage, turn it to another time of day, brighten the body, slow time | `dim`, `tint` with `amount`, `sky: { top, mid, horizon, fog, cloud, stars, sun, gain, key, rim, ambient, density }`; `to`; `scale`. The turning sky: `heaven` (0..1, how much of it is visible), `expo` (length of the star trails in turns, .004 = points), `spin` (turns a second), `skyAmount`. The whole stage: `turn` [[second, degrees]], `axis`, `pivot` (height). Colour: `drain` [[second, 0..1]] takes it out of the picture within `drainR` metres of `pos` (0 = everywhere), `keep` is the one colour that stays |
 | `camera`, `shake` | Ability shot, camera shake | `az`, `el`, `dist`, `at` `[x, y, z]` (or just `y` and `x`, as in `views`; left out it is 1.7 m), `fov`, `roll`; `amp` |
 
+`world` can also turn the whole picture into an ink drawing on parchment: `sketch` [[second, 0..1]], `sketchR` (how many metres around `pos` it has reached, 0 = everywhere), `sketchHole` (metres around `pos` where the colours are back). Only red stays coloured. It costs nothing while it is off.
+
 Easy to get wrong:
 
+- A camera with `roll: 180` is allowed when the champion turns the world over (Kentledge). Go there and back in one move of .3 to .5 s, and keep what matters in the middle.
+- A word has to be read from where the camera is. Put it behind the champion facing front (`face: 1`), or it is mirrored.
+- Paper burns out first. Pages need `tone` .5 and `lit` .1 on a bright stage.
 - `expo` above .02 turns every star into a line. Fine for a second, tiring for a whole ability.
 - `world.turn` turns floor, columns and sky around the champion, who stays. Keep the camera within 10 degrees of the front (or of the back), or the floor passes between the lens and the champion. Give the stage `under`, or it looks like paper from below.
 - In a `world` event with `sky`, `gain` lights the set, `key`, `rim` and `ambient` light the champion. A low `key` in front of a bright sky makes a silhouette. `sun: 0` takes the stage's own sun away. `gain`, `key`, `rim` and `ambient` are numbers; a colour there makes the whole picture black.
@@ -206,7 +222,7 @@ Prices: the launch discount ended on 2027-01-01. Sounds 3.33 credits per second,
 - `quote` is the line that belongs to the quote on the page. It is spoken once, when the champion stands there for the first time.
 - `asset:check` warns when a clip is silent, a sound is never played, or one champion has more than 1 MB.
 
-**On the site** (`src/viewer/audio.ts`): sound is on, the button and the key M turn it off for good. Browsers allow no sound before the first click or key, so on a page opened directly the greeting waits for that. The player changes nothing about loudness: files come finished, a limiter and a soft ceiling only catch the moments when two blows meet. If the picture stutters while something builds up, the sound goes back by as much, so the blow is still heard when it is seen. Slow motion in a clip is taken into account; slow playback lowers sounds but not voices. Files are fetched after the model, and freed when leaving (about 20 MB decoded per champion). No sound costs graphics time. All sounds of the seven figures together are 5.7 MB.
+**On the site** (`src/viewer/audio.ts`): sound is on, the button and the key M turn it off for good. Browsers allow no sound before the first click or key, so on a page opened directly the greeting waits for that. The player changes nothing about loudness: files come finished, a limiter and a soft ceiling only catch the moments when two blows meet. If the picture stutters while something builds up, the sound goes back by as much, so the blow is still heard when it is seen. Slow motion in a clip is taken into account; slow playback lowers sounds but not voices. Files are fetched after the model, and freed when leaving (about 20 MB decoded per champion). No sound costs graphics time. All sounds of the eleven figures together are 9.5 MB; one visitor loads only those of the champion they look at.
 
 I cannot listen (Claude). What was checked are loudness, bass, width, pictures of the sound, the timing against the picture, and the words with a speech recogniser. Whether it *feels* right is for the user to say.
 
@@ -224,6 +240,7 @@ I cannot listen (Claude). What was checked are loudness, bass, width, pictures o
 - `ao: 'none'` on a bone keeps scarves, lanterns and upper arms free of baked shadow.
 - `F.rig({ edged: true })`: the weapon's +Z is the striking side and never turns round. `rw: 1` in a pose keeps a weapon where it is while the body leans; use it for staffs and long weapons.
 - Rig options: `grip` is the distance from the left wrist to the middle of the grip (3.2 k for `F.fist`). `grip2Bone` lets the left hand hold a moving part of the weapon, such as the second half of a pair of shears.
+- A chain with `off: ['death']` is not simulated in these clips: the clip moves its bones itself (Kentledge's anchor chain is pulled taut and holds her).
 - Cloth: chains with the same `sheet` hold together. `closed: true` joins the last strip to the first (a skirt), `stretch` is how far neighbours may spread (1.24 for a wide skirt). `F.legCaps(x, hip, knee, ankle, r1, r2)` makes the leg colliders it hangs on.
 - Motion helpers: `F.mix(pose, change)` for small variations, `F.track([[t, v], …])` for one value over time, `F.spin(keys)` to turn on the spot, `F.topple(keys, axis, pivot)` to fall or roll as one stiff body, `F.carry(fn)` for anything in between. All three take the planted feet along.
 - More or fewer legs than two: give `F.rig` `limbs: { name: { bones: [upper, lower, end], pole } }` and set where each foot stands with `x: { name: [x, y, z] }` in a pose. `xr` turns the foot. `xw` is 1 while the foot is planted and 0 when the limb hangs free and `r` turns its bones. `on: 'chest'` makes a limb follow a bone (a third arm); `xg: 1` keeps it in place in the world instead. `F.scuttle(length, { legs, duty, stride, lift, dir })` walks them, also sideways. `legs: {}` and `arms: {}` switch the standard ones off. Examples: Ambry, Carronade, Ottavo, Withy, Tarantelle.
@@ -277,13 +294,13 @@ Per champion, measured 2026-12-30 with `load.mjs`: Vorhelion 20 %, Ottilie 19 %,
 
 Thuban, 2026-12-31, with two forms in memory: Base Form 17 % standing still, 16 to 17 % in every ability; Awakened Form 18 % standing still, 15 to 18 % in every ability (Vorhelion in the same session: 19 %). A game and a Java program ran at the same time.
 
-Oriflamme and Brontide, 2027-01-01: 15 % standing still, walking and during the ultimate (Vorhelion in the same session: 19 %). Readings below 50 fps are worthless, repeat them.
+Oriflamme and Brontide, 2027-01-01: 15 % standing still, walking and during the ultimate (Vorhelion in the same session: 19 %). Kentledge and Colophon, 2027-01-01: 12 to 17 % and 12 to 17 %, whatever they do, at 60 fps. Readings below 50 fps are worthless, repeat them.
 
 Other programs were running, so compare the shares rather than the watts.
 
 ## Stages
 
-One JSON file per environment in `library/stages/`. Copy one, change it, and it shows up in the switcher (`order` sorts it, the neutral Gallery is last). Each legendary has a stage of its own: Zenith, Moonless, Ebb, Whiteout, Thaw, Armistice, Squall. Mythics too: True North. Last Noon was Vorhelion's first one and now belongs to everybody. `under` puts that many layers of rock below the floor, for stages that get turned over. `set` places pieces of the stage kit (`dais`, `column`, `column_broken`, `sunring`, `rubble`, `brazier`, `banner`, `slab_a`, `slab_b`). Limits: 3 `lights`, 2 `points`. More would cost every visitor frame rate.
+One JSON file per environment in `library/stages/`. Copy one, change it, and it shows up in the switcher (`order` sorts it, the neutral Gallery is last). Each legendary has a stage of its own: Zenith, Moonless, Ebb, Whiteout, Thaw, Armistice, Squall, Soundings, Flyleaf. Mythics too: True North. Last Noon was Vorhelion's first one and now belongs to everybody. `under` puts that many layers of rock below the floor, for stages that get turned over. `set` places pieces of the stage kit (`dais`, `column`, `column_broken`, `sunring`, `rubble`, `brazier`, `banner`, `slab_a`, `slab_b`). Limits: 3 `lights`, 2 `points`. More would cost every visitor frame rate.
 
 The kit is a Blockbench model too: `library/environments/_stage-kit/`. Folders that start with `_` are never listed on the site.
 

@@ -30,6 +30,11 @@
     { "date": "2027-01-01", "id": "oriflamme", "credits": 269, "what": "23 sounds, 80.5 s" },
     { "date": "2027-01-01", "id": "brontide", "credits": 147, "what": "voice, 4 lines" },
     { "date": "2027-01-01", "id": "brontide", "credits": 257, "what": "23 sounds, 77 s" },
-    { "date": "2027-01-01", "id": "meter", "credits": 175, "what": "account went up 1011, the prices given add up to 836" }
+    { "date": "2027-01-01", "id": "meter", "credits": 175, "what": "account went up 1011, the prices given add up to 836" },
+    { "date": "2027-01-01", "id": "kentledge", "credits": 135, "what": "voice, 4 lines" },
+    { "date": "2027-01-01", "id": "kentledge", "credits": 237, "what": "21 sounds, 71 s" },
+    { "date": "2027-01-01", "id": "colophon", "credits": 154, "what": "voice, 4 lines" },
+    { "date": "2027-01-01", "id": "colophon", "credits": 207, "what": "22 sounds, 62 s" },
+    { "date": "2027-01-01", "id": "meter", "credits": 1, "what": "account went up 734, the prices given add up to 733" }
   ]
 }

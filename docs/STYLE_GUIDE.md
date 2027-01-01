@@ -114,7 +114,7 @@ The twelve epics, so the next ones stay different:
 
 **Legendaries are holding the one thing the world is missing.** An epic took something from somebody. A legendary has something that there was only one of, and since then everybody does without: noon, the moon, the tide, home, spring. Their basic attack uses a spoonful of it, the ultimate lets all of it out for ten seconds, and then they take it back. The first five stand one per faction and one per role; from the sixth on, faction and role may repeat as long as the silhouette and the thing they hold do not.
 
-The seven legendaries, so the next ones stay different:
+The nine legendaries, so the next ones stay different:
 
 | Legendary | What they hold | Silhouette | How they move | What the ultimate does to the stage |
 | --- | --- | --- | --- | --- |
@@ -125,6 +125,8 @@ The seven legendaries, so the next ones stay different:
 | Anthesis | Spring | A lotus three times as wide as her shoulders, ferns above | Ballet; the flower repeats what she does a moment later | The whole platform blooms, she stands there bare |
 | Oriflamme | War (the last one) | A flag as large as she is on a pike half as high again, five captured standards behind her, feathered antennae | On parade. Nothing moves except the cloth and the antennae | All colour drains out of the world except red, and her dead army charges past her |
 | Brontide | Storms (the last one) | A small old man under a cloud that is wider than he is tall, with a village on top | Walks it like a very large dog, and it pulls | He lets go of the rope: a tornado with the village in it, then a rainbow |
+| Kentledge | Down (there is only one) | Broad shoulders with an anchor across them that is as tall as she is and wider; white locs, sash and chain that all float *upward* | Heavy and unhurried. To run, she stands on the anchor and surfs | She picks the anchor up: floor and a fleet of wrecks go up, stay there in silence, and all of it comes back |
+| Colophon | The ending (the last page) | A slim figure in front of an open book almost as wide as he is tall, a page for a hat, a quill longer than he is | A nervous conductor: small quick hands, then one huge gesture. The book answers | The floor is a book: forest, castle, sea and dragon unfold, and then he shuts it |
 
 What made them work, in order of effect:
 - **The body does the ability.** The pipes open like wings, the doors in the chest open, the flower closes around her. The effect only continues what the model already does.
@@ -133,6 +135,8 @@ What made them work, in order of effect:
 - **Rest before and after.** One quiet shot after the climax (Anthesis bare in the field, Diapason breathing out) does more than a second explosion.
 - **The world changes**: sky colour, darkness, ground. A legendary's ultimate takes over the stage.
 - Look at every shot for things standing in the way. Big effects grow into the lens.
+- **Look at the face from two metres away, with effects on.** A small light that never stops, half a metre in front of a face, bleaches it; from twenty metres nobody notices (Colophon, 2027-01-01). At least 2.5 m away, or none.
+- **Use what everybody takes for granted as the effect**: the floor, the direction of down, the fact that the world has colours. It costs little and looks bigger than any explosion (Kentledge, Colophon).
 
 **A Mythic is the reason it went missing.** An epic took something from somebody, a legendary holds the one thing the world is missing. Behind all of that is somebody who let go, once, long before. So a Mythic explains the pool instead of adding to it, and the older champions become part of their story.
 
@@ -150,7 +154,7 @@ What a Mythic needs, on top of everything a legendary has (user, 2026-12-31: "ev
 
 Only legendary and mythic have floating parts. Below epic, an effect that never stops is at most a small light and a few drops.
 
-Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). The rares: deep cyan (Maren), cobalt and coloured glass (Lancet), noon gold (Ambry), live coal (Olibane), lamplit skin (Rackett), lantern yellow (Mawkin), window lamp (Quern), shell green (Dodman), wisp turquoise (Withy), honey (Hyssop), powder flash (Carronade), ring blue (Ottavo), lock violet (Lucan), lamp red (Pipette), dew white (Tarantelle). The epics have two tiers of light, often from two owners: rose (Velisande), stolen noon and starlight (Armilla), hearth fire through a seam (Nan), warm bulbs over embers (Fairlie), marsh gas (Turbary), gill peach (Amadou), a turning lighthouse over a tide pool (Skerry), plankton blue in the skull and a lamp in the chest (Baleen), lead that is still hot (Corbel), footlights and a sea-green voice (Esca), mantis green (Orison), window teal (Tymbal). Above them the legendaries: solar orange (Vorhelion), white moonlight (Perigee), tide teal (Diapason), a warm window (Ostiary), pollen gold (Anthesis), lightning in a jam jar (Brontide). Oriflamme has none: she has one red instead, and takes the other colours away. At the top, Thuban has no colour of her own but the light of all stars: violet blue `#4a46e6` that ends in white.
+Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). The rares: deep cyan (Maren), cobalt and coloured glass (Lancet), noon gold (Ambry), live coal (Olibane), lamplit skin (Rackett), lantern yellow (Mawkin), window lamp (Quern), shell green (Dodman), wisp turquoise (Withy), honey (Hyssop), powder flash (Carronade), ring blue (Ottavo), lock violet (Lucan), lamp red (Pipette), dew white (Tarantelle). The epics have two tiers of light, often from two owners: rose (Velisande), stolen noon and starlight (Armilla), hearth fire through a seam (Nan), warm bulbs over embers (Fairlie), marsh gas (Turbary), gill peach (Amadou), a turning lighthouse over a tide pool (Skerry), plankton blue in the skull and a lamp in the chest (Baleen), lead that is still hot (Corbel), footlights and a sea-green voice (Esca), mantis green (Orison), window teal (Tymbal). Above them the legendaries: solar orange (Vorhelion), white moonlight (Perigee), tide teal (Diapason), a warm window (Ostiary), pollen gold (Anthesis), lightning in a jam jar (Brontide), a port and a starboard lamp, red and green (Kentledge). Colophon has none: he is the only one who is *painted*, lapis, vermilion and gold leaf, and his light is the colour of an empty page. Oriflamme has none: she has one red instead, and takes the other colours away. At the top, Thuban has no colour of her own but the light of all stars: violet blue `#4a46e6` that ends in white.
 
 ## Sound
 
@@ -176,6 +180,8 @@ Status of the voices: **Approved** on 2027-01-01 ("Great"). The first effects we
 | Anthesis | Young, Irish, cheeky | Leaves, petals, bees, earth | The flower opening |
 | Oriflamme | Low, smoky, tired, never loud | Heavy cloth, boots, steel, arrows. Her army makes no sound with its mouth | The flag snapping, and a bugle in the silence after the charge |
 | Brontide | Old, Scottish, amused | Thunder, rain on stone, rope, jam jars, a village in a tornado (bell, sheep) | Three taps on a raindrop, then the thunder |
+| Kentledge | Deep, dry, unimpressed | Iron on stone, chain under load, stone slabs, hulls that groan, and in the middle of the ultimate almost nothing: pressure, a whale, three bubbles | The anchor striking, and its long ring. In victory a tuba |
+| Colophon | Older English gentleman, dry, easily alarmed | Paper in every size, a wet brush, a nib, lead type, a cover that shuts like a castle gate | A music box that goes on until the book is shut |
 | Thuban, Base Form | Calm, cold, far away, a faint echo | One needle on stone, stars like small bells | The pin going into the ground |
 | Thuban, Awakened Form | The same woman with two deeper voices under hers | Claws, wings, torn air, a dragon's roar | The roar |
 
@@ -307,7 +313,21 @@ Status: **Approved** with Constance (uncommon), 2026-12-30: "Perfect". First use
 - **Uncommons** (Constance, approved 2026-12-30): painted ship's carving with chipped colour over grey wood, gilt only on carved edges, one glass lantern. Water is built from boxes with flat streaks and a foam cap; noise makes it look like ice.
 - **Rares** (Carronade, 2026-12-30, not yet judged): the cargo has become the captain. Black and ochre hull stripes on a red crab, iron guns, one flag.
 - **Epics** (Skerry, Baleen, 2026-12-30, not yet judged): the coast itself. Six-sided basalt, whalebone, oilskin and shingles; a working lamp each, and an animal or a lodger who does not care about any of it.
+- **Legendary** (Kentledge, 2027-01-01, not yet judged): the ballast of the lost ship. Rusted iron `#93441f` as the largest thing in the picture, gansey navy `#1e2e4c`, a rope collar `#b08446`, bone-white locs `#e0e5e3`, and one green and one red ship's lamp. Everything loose on her points up; that one rule tells the whole story before she moves. Small things float around her and she ignores them (an apple, a bottle, a toy boat, a carrot). Stage: the bottom of the sea without the sea, teal, with one bright band behind her shoulders.
 - **Avoid**: bronze and glowing helmets (that is Tidebound), barnacles that look like dice, green everywhere.
+
+### Marginalia (`marginalia`)
+
+Status: **proposed** with Colophon (legendary), not yet approved by the user.
+
+- **Idea**: an illuminated manuscript that got up. Somebody is still colouring it in, and has not got very far.
+- **Palette**: lapis `#233e96`, vermilion `#c8361f`, gold leaf `#d6a63c`, parchment `#e6d6b2`, ink `#1c1c26`; `#fff4d8` only where a page is still empty. Green is for small animals and plants.
+- **Proportions**: seven slim heads, long hands, a flat book as the largest shape behind him.
+- **Techniques**: ink outlines along the edges of pale boxes, hatching instead of shade where the colour has run out, a border of colour that stops half way down a sleeve or a skirt. Ornament in rows (vines, squares, lombards), never as noise. Written lines are real bones that grow letter by letter. Marginal animals that take no notice of the battle.
+- **Effects**: paper, ink, lead type and folded card. Nothing glows that could be painted. For one ability the whole picture turns into an ink drawing in which only red keeps its colour.
+- **Stage**: dusk with a gold horizon and a lapis sky, so that parchment is the brightest thing. Columns stand far back: a page is wide.
+- **Avoid**: white paper in full light (tone .5 and lit .1, or it burns out), letters that are seen from behind, more than one book in the front row, script that is small enough to flicker.
+- **Vary it with**: another trade of the workshop (gilder, binder, censor), another kind of book (ledger, atlas, hymnal), another border.
 
 ### Threadbare (`threadbare`)
 

@@ -161,7 +161,7 @@
 
   // ------------------------------------------------------------------ cloth chains (verlet spring bones) + lagging floaters
   const makeSim = (clip) => {
-    const { C, B } = F.R; const chains = C.chains.map(ch => ({ ...ch, seg: ch.bones.map((n, i) => { const b = B[n]; const tail = i < ch.bones.length - 1 ? V(B[ch.bones[i + 1]].pivot) : V(ch.end); const loc = tail.sub(V(b.pivot)); return { b, loc, len: loc.length(), dir: loc.clone().normalize(), p: null, pp: null }; }) }));
+    const { C, B } = F.R; const chains = C.chains.filter(ch => !(ch.off || []).includes(clip.name) /* off: ['death'] leaves the bones of this chain to the clip */).map(ch => ({ ...ch, seg: ch.bones.map((n, i) => { const b = B[n]; const tail = i < ch.bones.length - 1 ? V(B[ch.bones[i + 1]].pivot) : V(ch.end); const loc = tail.sub(V(b.pivot)); return { b, loc, len: loc.length(), dir: loc.clone().normalize(), p: null, pp: null }; }) }));
     chains.filter(c => c.sheet).forEach(c => { const g = chains.filter(x => x.sheet === c.sheet), j = g.indexOf(c); c.seg.forEach((s, i) => { const tw = x => x.seg[i].loc.clone().applyMatrix4(x.seg[i].b.restW); const me = tw(c), n = g.length, nx = c.closed ? (j + 1) % n : Math.min(n - 1, j + 1), pv = c.closed ? (j + n - 1) % n : Math.max(0, j - 1); s.gap = nx !== j ? tw(g[nx]).distanceTo(me) : 0; const lat = tw(g[nx]).sub(tw(g[pv])); const y = me.clone().sub(s.b.restWP).normalize().multiplyScalar(-1), x = lat.addScaledVector(y, -lat.dot(y)).normalize(), z = x.clone().cross(y); s.sheetRest = basis(x, y, z).invert().multiply(s.b.restWQ); }); });
     const lags = C.lag.map(l => ({ ...l, b: B[l.bone], x: null, v: new T.Vector3(), q: null }));
     const cols = C.colliders.map(c => ({ ...c, b: B[c.bone] }));
