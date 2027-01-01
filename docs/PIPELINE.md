@@ -147,41 +147,60 @@ Easy to get wrong:
 
 ## Audio
 
-The user's rule (2026-12-31): every legendary and mythic has a voice and sounds, made with the ElevenLabs MCP. Nobody else has. **Never more than 10,000 credits for the whole project, now and later.** The list of what was spent is `library/audio-credits.json`; `asset:check` fails above the cap.
+The user's rules. 2026-12-31: every legendary and mythic has a voice and sounds, made with the ElevenLabs MCP. Nobody else has. **Never more than 10,000 credits for the whole project, now and later.** 2027-01-01: **nobody speaks while they act** (basic attack, abilities, ultimate, Transform, arrival), because five champions fight side by side and would talk into each other. The effects carry the picture alone. What was spent is in `library/audio-credits.json`; `asset:check` fails above the cap, and when somebody speaks in the wrong clip.
+
+**How a big sound is built.** One generated recording is never enough: it has no bass, no tail, hardly any width, and its loudest moment is not much louder than the rest. So recordings are raw material, and the sound of an ability is a **mix** of six to fifteen layers that the builder puts together, for free and as often as you like:
+
+1. something builds up (`rise`, `vacuum`, a run-up that gets faster) and **stops** 50 to 100 ms before the blow,
+2. the crack, a few milliseconds (`crack`),
+3. the body: what the champion is made of (glass, gates, roots, organ pipes), several layers at different speeds,
+4. the drop: a tone that falls to 25 to 40 Hz (`sub`),
+5. the room, and things that come down afterwards (rubble, glass rain, leaves).
 
 **Order of work**
 
-1. Write `audio.json` (format below): eight lines (a mythic form nine) and 12 to 16 sounds. Leave `clips` empty for now.
-2. `node tools/pipeline/credits.mjs book <id> <credits> "<what>"` **before** generating. It refuses what does not fit: 450 for a legendary, 900 for both forms of a mythic, 300 for the page itself. Without arguments it shows the state; `fix <line> <credits>` corrects a booking to the real price.
-3. Generate everything in one flow, as lists: `creative_add_flow_list_node` (all lines, or all sound prompts of one length) + `creative_add_flow_node` (speech: `eleven_v4` with a `voice_id` from `creative_list_voices`; sounds: `eleven_text_to_sound_v3` with `{"duration_seconds": n, "prompt_influence": 0.5}`, `"loop": true` for the ambience) + `creative_connect_flow_list` + `creative_run_flow_nodes`, first with `estimate_only`. Always one take (`generations_count: 1`). Never repeat a call that has started, it charges again. A node refused with 429 did not start and costs nothing: run that one again later.
-4. Save the answer of `creative_get_flow_run_status` to a file, then `node tools/pipeline/pull-audio.mjs <file>`. It finds out by the text which recording is which, downloads them and prints the real price.
-5. `npm run asset:audio -- <id> --look` cuts, levels and compresses, and draws every sound to `.shots/a/<id>.jpg`. Free, run it as often as needed. Look at the picture: a "single knock" is often five of them (use `cut`), and a growl may come before the word.
-6. Fill in `clips`. The times are those of the `shake` and `ink` events in `vfx.json`.
-7. `node tools/pipeline/listen.mjs <id>` plays every clip on the real page, records what comes out and compares it with the picture.
+1. Write `audio.json` (format below): four lines (greet, hit, death, victory), about 8 `sounds` that are used as they are (steps, ambience, small things, music) and 15 to 20 `sources` for the mixes. The shared kit has blasts, thunder, cannon, rubble, quake, whoosh, taiko, whip, avalanche, slab, hull, riser, gust, rocket, grit: **do not generate those again**.
+2. `node tools/pipeline/credits.mjs book <id> <credits> "<what>"` **before** generating. It refuses what does not fit: 450 for a legendary, 900 for both forms of a mythic, 300 for the page and the kit. Without arguments it shows the state; `fix <line> <credits>` corrects a booking to the real price.
+3. Generate everything in one flow, as lists: `creative_add_flow_list_node` (all lines, or all sound prompts of one length) + `creative_add_flow_node` (speech: `eleven_v4` with a `voice_id` from `creative_list_voices`; sounds: `eleven_text_to_sound_v3` with `{"duration_seconds": n, "prompt_influence": 0.5}`, `"loop": true` for the ambience) + `creative_connect_flow_list` + `creative_run_flow_nodes`. Always one take (`generations_count: 1`). Never repeat a call that has started, it charges again. A node refused with 429 did not start and costs nothing: run that one again later. Prompts: **one concrete thing per recording** ("Large glass dome shattering violently, thousands of shards"), its material and size, no words for pictures or moods, no "then". Ask for musical things in a key.
+4. Save the answer of `creative_get_flow_run_status` to a file, then `node tools/pipeline/pull-audio.mjs <file>`. It finds out by the text which recording is which, downloads them and prints the real price. A finished one without a link: `creative_get_generations`.
+5. Write `mixes` and `clips`. The times are those of the `shake` and `ink` events in `vfx.json`.
+6. `npm run asset:audio -- <id>` builds everything (`--look` draws every sound to `.shots/a/<id>.jpg`), then `node tools/pipeline/hear.mjs <id>` plays all clips into one picture, `.shots/a/hear-<id>.jpg`, in a few seconds and without a browser. `--before HEAD` draws the old version above the new one, `--wav` writes files to listen to. Repeat until it is right.
+7. `node tools/pipeline/listen.mjs <id>` plays every clip on the real page, records what comes out and compares it with the picture. Three champions at a time, not more.
 
-Prices seen on 2026-12-31: speech 0.5 credits per character including the stage directions, sounds 1.7 per second, music 12.5 per second (not used). These include a 50 % discount for the MCP that can end; then a champion costs about twice as much and still fits its share. Measured: a legendary 210 to 240, one without a voice 90, a mythic 442.
+Aim for, in `hear.mjs`: a hero impact at -8 to -10 LUFS with its peak at -1 dB, at least 6 dB over the middle of the clip, bass -3 to -6 dB (more is inaudible on small speakers), width 0.7 to 0.95, dying away in 2 to 4 seconds. Loudest where the picture is biggest.
+
+Prices: the launch discount ended on 2027-01-01. Sounds 3.33 credits per second, speech about 1 per character including the stage directions (until then half of both). A legendary with 15 sources costs about 350 to 400.
 
 **audio.json**
 
 ```json
-{ "voice": { "name": "…", "id": "…", "model": "eleven_v4", "fx": "optional ffmpeg filter for every line" },
+{ "voice": { "name": "…", "id": "…", "model": "eleven_v4", "fx": "optional ffmpeg filter for every line", "level": -16 },
   "shares": "thuban", "quote": "v_greet",
-  "lines":  { "greet": { "say": "[softly] What is said." } },
-  "sounds": { "slam": { "seconds": 2, "prompt": "…", "level": -12.5, "hit": 0.3, "cut": [0.1, 1.8], "vary": 0.07 }, "hum": { "seconds": 8, "prompt": "…", "loop": true, "level": -35 } },
-  "clips":  { "attack": [ { "t": 1.04, "play": "slam", "gain": 0.8, "rate": 0.9 }, { "t": 1.6, "play": "clang", "n": 5, "gap": 0.09, "rates": [0.9, 1, 1.1] } ] } }
+  "lines":   { "greet": { "say": "[softly] What is said." } },
+  "sounds":  { "step": { "seconds": 1, "prompt": "…", "level": -27, "vary": 0.07 }, "hum": { "seconds": 8, "prompt": "…", "loop": true, "level": -35 } },
+  "sources": { "fireball": { "seconds": 3, "prompt": "…" } },
+  "mixes":   { "cleft": { "level": -10.5, "room": "stone", "wet": -9, "tail": 2.6, "layers": [
+    { "rise": { "dur": 0.45 }, "db": -14, "until": -0.07 },
+    { "crack": { "tone": 2200 }, "db": -4 },
+    { "use": "fireball", "db": -1 }, { "use": "kit/cannon", "db": -2, "rate": 0.85 },
+    { "sub": { "from": 115, "to": 36, "dur": 1.4 }, "db": -1, "wet": false } ] } },
+  "clips":   { "attack": [ { "t": 1.04, "play": "cleft", "gain": 0.8 }, { "t": 1.6, "play": "clang", "n": 5, "gap": 0.09, "rates": [0.9, 1, 1.1] } ] } }
 ```
 
-- `lines`: greet, attack, ability1, ability2, ultimate, hit, death, victory. A mythic form says arrive and transform instead of greet. In `clips` a line is called `v_<name>`.
-- `hit` is the moment of impact inside the recording, found automatically (the first time it is half as loud as it ever gets) unless given. Set it by hand for things that swell, like an intake of breath. An event at `t` starts that much **earlier**, so the impact meets the picture. `"hit": false` on an event starts the recording at `t` instead, for textures and phrases.
-- `rate` changes speed and pitch, `dur` ends an event early, `n`, `gap` and `rates` repeat it. One recording gives a whole family: Diapason's scale of sixteen pipes is one note.
-- `level` is loudness in LUFS: voice -15, big impacts -12.5, normal ones -16, small ones -18, phrases of music -19, textures -20, steps -24, ambience -35. `vary` makes every step a little different; never on anything with a tone.
+- **Layers** (`mixes`): `use` is a source or sound of this champion, `kit/<name>`, or `<other champion>/<name>`. All are made equally loud first, so `db` is the real balance. They meet at 0, the blow, each with its own loudest moment: `at` moves one away from it, `until` lets it end there instead. `dur`, `cut`, `fade` [in, out] shorten; `rate` changes speed and pitch, `bend` [from, to] changes it on the way; `low`, `high`, `boom`, `air` colour it; `pan`, `spread` place it; `reverse`, `drive`. `n` + `gap` or `ats` repeat it, with `rates`, `pans`, `dbs`, `ramp`. `wet` says how much of it goes into the room. `lead` is how much may be heard before the blow (0.05 s if the mix has a crack).
+- **The mix**: `level` in LUFS (hero impact -7 to -9, normal blow -10 to -13, build-up -14 to -18), `room` (stone, cathedral, valley, snow, meadow, deep, sky, void) with `wet`, `tail` in seconds, `width`, `punch` (how far the first instant stands out).
+- **Layers that are in a key must be tuned to each other.** Diapason is in C, Thuban's singing bowl was made C with `rate` 1.0389.
+- `lines`: greet, hit, death, victory. A mythic form says arrive instead of greet, and it is heard when the champion stands there, not during the clip. `hit` is a grunt without words. In `clips` a line is called `v_<name>`. `spare` keeps the lines for abilities that were recorded before the rule; they are not shipped.
+- `hit` is the moment of impact inside a recording, found automatically (the first time it is half as loud as it ever gets) unless given. An event at `t` starts that much **earlier**, so the impact meets the picture. `"hit": false` on an event starts the recording at `t` instead, for textures and phrases.
+- On an event `rate` changes speed and pitch, `dur` ends it early, `n`, `gap` and `rates` repeat it. `vary` makes every step a little different; never on anything with a tone.
+- `level` of single sounds: voice -16, phrases of music -17, textures -20, steps -27, ambience -35.
 - `shares`: the second form of a mythic uses the sounds of the first, so they are made only once. Without a loop of its own it also keeps the first form's ambience.
-- `quote` is the line that belongs to the quote on the page. A champion without `arrive` says it when the page opens.
+- `quote` is the line that belongs to the quote on the page. It is spoken once, when the champion stands there for the first time.
 - `asset:check` warns when a clip is silent, a sound is never played, or one champion has more than 1 MB.
 
-**On the site** (`src/viewer/audio.ts`): sound is on, the button and the key M turn it off for good. Browsers allow no sound before the first click or key, so on a page opened directly the greeting waits for that. Slow motion in a clip is taken into account; slow playback lowers sounds but not voices. Repeating a clip does not repeat a sentence within eight seconds. Files are fetched after the model, and freed when leaving (about 15 MB decoded per champion). No sound costs graphics time. All sounds of the seven figures together are 4.6 MB.
+**On the site** (`src/viewer/audio.ts`): sound is on, the button and the key M turn it off for good. Browsers allow no sound before the first click or key, so on a page opened directly the greeting waits for that. The player changes nothing about loudness: files come finished, a limiter and a soft ceiling only catch the moments when two blows meet. If the picture stutters while something builds up, the sound goes back by as much, so the blow is still heard when it is seen. Slow motion in a clip is taken into account; slow playback lowers sounds but not voices. Files are fetched after the model, and freed when leaving (about 20 MB decoded per champion). No sound costs graphics time. All sounds of the seven figures together are 5.7 MB.
 
-I cannot listen (Claude). What was checked are loudness, pictures of the sound, the timing against the picture, and the words with a speech recogniser. Whether a voice *fits* is for the user to say.
+I cannot listen (Claude). What was checked are loudness, bass, width, pictures of the sound, the timing against the picture, and the words with a speech recogniser. Whether it *feels* right is for the user to say.
 
 ## Blockbench toolkit notes
 

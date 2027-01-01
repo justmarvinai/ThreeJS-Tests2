@@ -16,6 +16,15 @@
     { "date": "2026-12-31", "id": "thuban", "credits": 94, "what": "16 sounds, 56 s" },
     { "date": "2026-12-31", "id": "thuban-awakened", "credits": 45, "what": "8 sounds, 27 s" },
     { "date": "2026-12-31", "id": "vorhelion", "credits": 5, "what": "ember again, 2.5 s" },
-    { "date": "2026-12-31", "id": "site", "credits": 12, "what": "2 sounds for the entrance of a Mythic, 7 s" }
+    { "date": "2026-12-31", "id": "site", "credits": 12, "what": "2 sounds for the entrance of a Mythic, 7 s" },
+    { "date": "2027-01-01", "id": "site", "credits": 164, "what": "shared sound kit, 15 layers, 49 s" },
+    { "date": "2027-01-01", "id": "vorhelion", "credits": 94, "what": "9 heavy layers, 28 s" },
+    { "date": "2027-01-01", "id": "perigee", "credits": 104, "what": "9 heavy layers, 31 s" },
+    { "date": "2027-01-01", "id": "diapason", "credits": 127, "what": "10 heavy layers, 38 s" },
+    { "date": "2027-01-01", "id": "ostiary", "credits": 100, "what": "10 heavy layers, 30 s" },
+    { "date": "2027-01-01", "id": "anthesis", "credits": 114, "what": "10 heavy layers, 34 s" },
+    { "date": "2027-01-01", "id": "thuban", "credits": 117, "what": "11 heavy layers, 35 s" },
+    { "date": "2027-01-01", "id": "thuban-awakened", "credits": 94, "what": "7 heavy layers, 28 s" },
+    { "date": "2027-01-01", "id": "site", "credits": 5, "what": "sound kit: grit, 1.5 s, to see the price" }
   ]
 }

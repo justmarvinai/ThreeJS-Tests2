@@ -1,3 +1,12 @@
 {
- "ember": { "generation": "Z2RBp8Cr3GkxqaymZgPW", "model": "eleven_text_to_sound_v3", "seconds": 2.48, "credits": 4.17 }
+ "bladefly": { "generation": "WAEjdsDRcsuFbR09otbO", "model": "eleven_text_to_sound_v3", "seconds": 2, "credits": 6.67 },
+ "cleave": { "generation": "QovJPHkYnyMMpFg1G6cN", "model": "eleven_text_to_sound_v3", "seconds": 2, "credits": 6.67 },
+ "ember": { "generation": "Z2RBp8Cr3GkxqaymZgPW", "model": "eleven_text_to_sound_v3", "seconds": 2.48, "credits": 4.17 },
+ "fireball": { "generation": "scbemI5plf2wsCqbtJHM", "model": "eleven_text_to_sound_v3", "seconds": 3, "credits": 10 },
+ "furnace": { "generation": "pcqFVVgrwX6dh2iJnJt4", "model": "eleven_text_to_sound_v3", "seconds": 3, "credits": 10 },
+ "gong": { "generation": "ymqWwfpd36kRSur6vJft", "model": "eleven_text_to_sound_v3", "seconds": 5, "credits": 16.67 },
+ "lava": { "generation": "kFLubx2F63iAT9dEZyGM", "model": "eleven_text_to_sound_v3", "seconds": 4, "credits": 13.33 },
+ "meteor": { "generation": "5BdQoYHwR6MKATKGpPp4", "model": "eleven_text_to_sound_v3", "seconds": 4, "credits": 13.33 },
+ "stab": { "generation": "VDihx82D561uGBW26tVW", "model": "eleven_text_to_sound_v3", "seconds": 2, "credits": 6.67 },
+ "vacuum": { "generation": "BquCKWXCoe0gP2GNZznI", "model": "eleven_text_to_sound_v3", "seconds": 3, "credits": 10 }
 }

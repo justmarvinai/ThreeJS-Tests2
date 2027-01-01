@@ -1,108 +1,214 @@
 {
- "voice": {"name":"Daniel, The Gruff Old British Wizard","id":"htZQqY7WtacRNV7s62Iy","model":"eleven_v4"},
+ "voice": {"name":"Daniel, The Gruff Old British Wizard","id":"htZQqY7WtacRNV7s62Iy","model":"eleven_v4","level":-16},
  "quote": "v_greet",
  "lines": {
   "greet": {"say":"[gruff] [warmly] Wipe your feet."},
-  "attack": {"say":"[dryly] Knock, knock."},
-  "ability1": {"say":"[warmly] Come in, come in! There is soup."},
-  "ability2": {"say":"[deadpan] Mind the draught."},
-  "ultimate": {"say":"[determined] [shouting] Nobody sleeps outside. Not TONIGHT!"},
   "hit": {"say":"[grunts] Oof!","cut":[0.8,1.6]},
   "death": {"say":"[tired] [gently] Leave a light on... would you?"},
   "victory": {"say":"[content sigh] There. Everybody is in."}
  },
  "sounds": {
   "hearth": {"seconds":8,"prompt":"Fireplace crackling in a small room heard through a wooden door, soft wind outside","loop":true,"level":-35},
-  "step": {"seconds":1.5,"prompt":"Heavy boot step in deep snow, wooden furniture creak, keys jingling","level":-24,"vary":0.07,"cut":[0.8,1.5]},
-  "knock": {"seconds":1.5,"prompt":"Single enormous knock on a thick wooden door, deep, resonant","level":-16,"cut":[0.83,1.5]},
-  "open": {"seconds":1.5,"prompt":"Old wooden front door swings open quickly, latch click, hinge creak","level":-18,"vary":0.04},
-  "shut": {"seconds":1.5,"prompt":"Heavy wooden front door slammed shut, loud, frame rattle","level":-16},
-  "crack": {"seconds":1.5,"prompt":"Wooden beam hit by a heavy blow, window panes rattle","level":-18,"vary":0.04},
-  "keys": {"seconds":1.5,"prompt":"Big iron key ring jingling","level":-20},
-  "gale": {"seconds":3,"prompt":"Howling blizzard wind bursting through an open door, icy, violent","level":-16},
-  "frost": {"seconds":3,"prompt":"Ice freezing rapidly, crackling frost spreading, sharp","level":-20},
-  "room": {"seconds":3,"prompt":"Warm tavern room, cheerful people laughing softly, fireplace, cups","level":-20},
-  "slam": {"seconds":3,"prompt":"Hundreds of heavy wooden doors slamming shut at once, thunderous boom","level":-12.5},
-  "street": {"seconds":5,"prompt":"Dozens of wooden doors rising out of the frozen ground one after another, rumbling, creaking","level":-16},
-  "settle": {"seconds":5,"prompt":"Old wooden house creaking and collapsing slowly, beams and roof tiles falling, then quiet","level":-20},
-  "fiddle": {"seconds":5,"prompt":"Warm folk fiddle and accordion phrase, slow, cozy, resolving","level":-19}
+  "step": {"seconds":1.5,"prompt":"Heavy boot step in deep snow, wooden furniture creak, keys jingling","vary":0.07,"cut":[0.8,1.5],"level":-24},
+  "open": {"seconds":1.5,"prompt":"Old wooden front door swings open quickly, latch click, hinge creak","vary":0.04,"level":-18},
+  "shut": {"seconds":1.5,"prompt":"Heavy wooden front door slammed shut, loud, frame rattle","level":-15},
+  "keys": {"seconds":1.5,"prompt":"Big iron key ring jingling","level":-24},
+  "room": {"seconds":3,"prompt":"Warm tavern room, cheerful people laughing softly, fireplace, cups","level":-22},
+  "settle": {"seconds":5,"prompt":"Old wooden house creaking and collapsing slowly, beams and roof tiles falling, then quiet","level":-21},
+  "fiddle": {"seconds":5,"prompt":"Warm folk fiddle and accordion phrase, slow, cozy, resolving","level":-18}
+ },
+ "mixes": {
+  "knock1": { "level": -13, "room": "stone", "wet": -9, "tail": 1, "layers": [
+   {"crack":{"tone":1200},"db":-9},
+   {"use":"ram","cut":[0,0.5]},
+   {"use":"knock"},
+   {"use":"kit/taiko","db":-4},
+   {"sub":{"from":95,"to":44,"dur":0.7},"db":-2,"wet":false}
+  ] },
+  "burstdoor": { "level": -10, "room": "stone", "wet": -9, "tail": 2, "layers": [
+   {"use":"hinge","db":-10,"until":-0.02,"dur":0.2},
+   {"crack":{"tone":1500},"db":-4},
+   {"use":"gate"},
+   {"use":"splinter","db":-2},
+   {"use":"kit/cannon","db":-3},
+   {"use":"shut","db":-3,"rate":0.8},
+   {"sub":{"from":115,"to":36,"dur":1.3},"wet":false}
+  ] },
+  "doorfalls": { "level": -12.5, "room": "snow", "wet": -9, "tail": 2.2, "layers": [
+   {"use":"gate","cut":[0,1],"ats":[0,0.12,0.29,0.46,0.63,0.8],"rates":[0.85,1.1,0.95,1.15,1,0.8],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9]},
+   {"use":"kit/slab","db":-4,"ats":[0,0.12,0.29,0.46,0.63,0.8],"rates":[0.7,0.9,0.8,0.95,0.85,0.6],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9]},
+   {"sub":{"from":95,"to":42,"dur":0.45},"db":-3,"wet":false,"ats":[0,0.29,0.46,0.63,0.8]}
+  ] },
+  "welcome": { "level": -11, "room": "stone", "wet": -7, "tail": 2.6, "layers": [
+   {"use":"hinge","db":-9,"until":0,"dur":0.5},
+   {"use":"open","db":-3,"ats":[0,0.08,0.17,0.25],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9],"rates":[1,1.1,0.9,1.05]},
+   {"use":"bonfire","db":1,"boom":4},
+   {"use":"vorhelion/furnace","db":-9,"low":2500},
+   {"use":"kit/taiko","db":-3,"rate":0.8},
+   {"use":"anthesis/gliss","db":-10,"low":5000},
+   {"sub":{"from":90,"to":36,"dur":1.8},"db":-3,"wet":false}
+  ] },
+  "closing": { "level": -13, "room": "snow", "wet": -9, "tail": 1.4, "layers": [
+   {"use":"gate","cut":[0,1],"ats":[0,0.06,0.13],"rates":[0.9,1.05,0.8],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9]},
+   {"use":"doors","db":-3},
+   {"sub":{"from":90,"to":40,"dur":0.7},"db":-2,"wet":false}
+  ] },
+  "tearopen": { "level": -10.5, "room": "snow", "wet": -9, "tail": 1.96, "layers": [
+   {"use":"hinge","db":-6,"until":-0.02,"dur":0.35},
+   {"crack":{"tone":1300},"db":-5},
+   {"use":"gate","rate":1.1},
+   {"use":"splinter","db":-4},
+   {"use":"kit/gust","db":1},
+   {"use":"blizzard","at":0.15,"hit":false},
+   {"use":"gale","db":-2,"hit":false},
+   {"use":"kit/thunder","db":-11,"low":900},
+   {"sub":{"from":95,"to":32,"dur":1.6},"wet":false}
+  ] },
+  "freeze": { "level": -12, "room": "sky", "wet": -9, "tail": 1.5, "layers": [
+   {"crack":{"tone":4000},"db":-6},
+   {"use":"glacier"},
+   {"use":"brittle","db":-1,"hit":false},
+   {"use":"kit/whip","db":-6,"rate":0.8},
+   {"use":"perigee/glassblast","db":-9,"rate":1.3},
+   {"sub":{"from":85,"to":45,"dur":0.5},"db":-5,"wet":false}
+  ] },
+  "bar": { "level": -10.5, "room": "snow", "wet": -9, "tail": 1.9, "layers": [
+   {"crack":{"tone":1000},"db":-6},
+   {"use":"gate","rate":0.8},
+   {"use":"kit/cannon","db":-4,"rate":0.8},
+   {"use":"kit/slab","db":-4,"rate":0.65},
+   {"sub":{"from":110,"to":34,"dur":1.3},"wet":false}
+  ] },
+  "worldknock": { "level": -10.5, "room": "valley", "wet": -7, "tail": 2.4, "layers": [
+   {"crack":{"tone":900},"db":-7},
+   {"use":"ram","cut":[0,0.6],"rate":0.8},
+   {"use":"knock","rate":0.8},
+   {"use":"kit/taiko","db":1,"rate":0.7},
+   {"use":"kit/blast","db":-5,"rate":0.6},
+   {"use":"kit/quake","db":-14,"at":0.5,"dur":1.4},
+   {"sub":{"from":110,"to":31,"dur":2},"db":2,"wet":false}
+  ] },
+  "street": { "level": -13, "room": "valley", "wet": -9, "tail": 3.7, "layers": [
+   {"use":"timber","hit":false,"fade":[0.3,0.8]},
+   {"use":"kit/quake","db":-1,"hit":false,"fade":[0.3,0.8]},
+   {"use":"gate","db":-5,"cut":[0,0.9],"ats":[0.3,0.8,1.25,1.6,2,2.3,2.65,2.9],"rates":[0.8,1,0.9,1.15,0.95,1.1,0.85,1],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9]},
+   {"use":"kit/slab","db":-5,"ats":[0.3,0.8,1.25,1.6,2,2.3,2.65,2.9],"rates":[0.6,0.8,0.7,0.9],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9]},
+   {"use":"kit/avalanche","db":-11,"at":0,"hit":false,"dur":3.2,"fade":[0.8,0.8]}
+  ] },
+  "allshut": { "level": -7, "room": "valley", "wet": -6.5, "tail": 4.6, "layers": [
+   {"use":"blizzard","db":-6,"until":-0.1,"dur":1,"fade":[0.5,0.03]},
+   {"rise":{"dur":1},"db":-7,"until":-0.1},
+   {"use":"kit/riser","db":-9,"until":-0.1},
+   {"crack":{"tone":1000},"db":-2},
+   {"use":"slam"},
+   {"use":"gate","db":1,"rate":0.6},
+   {"use":"gate","db":-2,"at":0.03,"rate":0.85,"pan":-0.6},
+   {"use":"gate","db":-2,"at":0.06,"rate":0.75,"pan":0.6},
+   {"use":"kit/blast","rate":0.5,"boom":4},
+   {"use":"kit/thunder","db":-4,"rate":0.6},
+   {"use":"kit/taiko","db":-2,"rate":0.55},
+   {"use":"doors","db":-9,"ats":[0.18,0.33,0.47,0.66,0.9,1.2],"rates":[1,1.2,0.9,1.1,1.3,1],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9],"ramp":-1.5},
+   {"sub":{"from":135,"to":25,"dur":3.5},"db":3,"wet":false}
+  ] },
+  "struck": { "level": -16, "room": "stone", "wet": -13, "lead": 0.03, "tail": 0.7, "layers": [
+   {"use":"splinter","rate":1.1},
+   {"use":"crack","db":-2},
+   {"sub":{"from":95,"to":50,"dur":0.3},"db":-6,"wet":false}
+  ] },
+  "housefall": { "level": -14, "room": "snow", "wet": -9, "tail": 2.8, "layers": [
+   {"use":"gate","cut":[0,0.9],"ats":[0,0.3,0.73,1.02],"rates":[0.9,1.1,0.8,0.65],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9]},
+   {"use":"splinter","db":-5,"at":0.1},
+   {"use":"timber","db":-6,"hit":false,"fade":[0.2,0.8],"dur":2.6},
+   {"sub":{"from":85,"to":40,"dur":0.5},"db":-4,"wet":false,"ats":[0,0.73,1.02]}
+  ] }
  },
  "clips": {
   "idle": [
    {"t":2.9,"play":"open","gain":0.5},
-   {"t":5.3,"play":"shut","gain":0.3},
-   {"t":7.98,"play":"knock","gain":0.3},
-   {"t":8.26,"play":"knock","gain":0.3}
+   {"t":5.3,"play":"shut","gain":0.25},
+   {"t":7.98,"play":"knock1","gain":0.25},
+   {"t":8.26,"play":"knock1","gain":0.25}
   ],
   "walk": [
    {"t":0.03,"play":"step"},
    {"t":1.03,"play":"step"},
-   {"t":0.6,"play":"keys","gain":0.35}
+   {"t":0.6,"play":"keys","gain":0.6}
   ],
   "run": [
    {"t":0.03,"play":"step","gain":1.1},
    {"t":0.53,"play":"step","gain":1.1},
-   {"t":0.3,"play":"keys","gain":0.4}
+   {"t":0.3,"play":"keys","gain":0.7}
   ],
   "attack": [
-   {"t":0.02,"play":"v_attack"},
-   {"t":0.7,"play":"knock","gain":0.9},
-   {"t":1.24,"play":"knock","gain":1.1,"rate":0.85},
-   {"t":1.34,"play":"open"},
-   {"t":1.54,"play":"shut"},
-   {"t":2.22,"play":"shut","gain":0.5,"rate":1.1}
+   {"t":0.7,"play":"knock1","gain":0.9},
+   {"t":1.24,"play":"knock1","gain":1.1,"rate":0.88},
+   {"t":1.36,"play":"open"},
+   {"t":1.54,"play":"burstdoor"},
+   {"t":2.22,"play":"shut","gain":0.6}
   ],
   "ability1": [
-   {"t":0.9,"play":"knock"},
-   {"t":1.02,"play":"shut","gain":0.4,"n":5,"gap":0.17,"rates":[1,1.08,0.94,1.12,0.9]},
-   {"t":2.32,"play":"open","gain":0.8,"rate":1},
-   {"t":2.42,"play":"open","gain":0.8,"rate":1.1},
-   {"t":2.52,"play":"open","gain":0.8,"rate":0.92},
-   {"t":2.3,"play":"v_ability1"},
-   {"t":2.5,"play":"room","hit":false},
-   {"t":4.5,"play":"shut","gain":0.8},
-   {"t":5.7,"play":"shut","gain":0.4,"rate":0.9}
+   {"t":0.9,"play":"doorfalls"},
+   {"t":2.32,"play":"welcome"},
+   {"t":2.8,"play":"room","hit":false},
+   {"t":4.5,"play":"closing"},
+   {"t":5.7,"play":"shut","gain":0.5,"rate":0.9}
   ],
   "ability2": [
-   {"t":0,"play":"v_ability2"},
-   {"t":1.1,"play":"open","rate":0.85},
-   {"t":1.3,"play":"gale","hit":false,"dur":1.8},
-   {"t":2.1,"play":"frost"},
-   {"t":3.3,"play":"shut","gain":1.1},
+   {"t":1.32,"play":"tearopen"},
+   {"t":2.1,"play":"freeze"},
+   {"t":3.3,"play":"bar"},
    {"t":4.16,"play":"step","gain":1.3}
   ],
   "ultimate": [
-   {"t":1,"play":"knock","rate":1},
-   {"t":1.7,"play":"knock","rate":0.92},
-   {"t":2.5,"play":"knock","rate":0.8},
-   {"t":2.5,"play":"slam","gain":0.45},
-   {"t":3,"play":"street"},
-   {"t":3.4,"play":"v_ultimate"},
-   {"t":4.2,"play":"room","gain":0.6,"hit":false},
-   {"t":6.6,"play":"slam"},
-   {"t":6.66,"play":"shut","gain":0.6,"n":6,"gap":0.07,"rates":[1,1.1,0.9,1.05,0.95,0.85]},
-   {"t":6.8,"play":"gale","gain":0.3,"hit":false},
-   {"t":9.7,"play":"shut","gain":0.45}
+   {"t":1,"play":"worldknock","gain":0.6,"rate":1.06},
+   {"t":1.7,"play":"worldknock","gain":0.78,"rate":1},
+   {"t":2.5,"play":"worldknock","rate":0.9},
+   {"t":2.75,"play":"street","hit":false},
+   {"t":3.72,"play":"welcome","gain":0.5},
+   {"t":4.4,"play":"room","gain":0.7,"hit":false},
+   {"t":6.6,"play":"allshut"},
+   {"t":9.7,"play":"shut","gain":0.5}
   ],
   "hit": [
-   {"t":0.03,"play":"crack"},
+   {"t":0.03,"play":"struck"},
    {"t":0.03,"play":"v_hit"}
   ],
   "death": [
-   {"t":0.03,"play":"crack"},
+   {"t":0.03,"play":"struck","gain":0.8},
    {"t":2,"play":"settle","hit":false},
-   {"t":2.15,"play":"shut","gain":0.35,"rate":0.9},
-   {"t":2.45,"play":"shut","gain":0.35,"rate":1.1},
-   {"t":2.88,"play":"shut","gain":0.35,"rate":0.95},
-   {"t":3.17,"play":"shut","gain":0.35,"rate":0.8},
-   {"t":4.7,"play":"v_death"}
+   {"t":2.15,"play":"housefall"},
+   {"t":4.9,"play":"v_death"}
   ],
   "victory": [
-   {"t":0.8,"play":"knock","gain":0.6},
+   {"t":0.8,"play":"knock1","gain":0.7},
    {"t":1.76,"play":"open"},
-   {"t":1.9,"play":"room","gain":0.5,"hit":false},
+   {"t":1.95,"play":"welcome","gain":0.4},
    {"t":2,"play":"fiddle","hit":false},
-   {"t":2.6,"play":"v_victory"}
+   {"t":2.9,"play":"v_victory"}
   ]
+ },
+ "sources": {
+  "ram": {"seconds":2,"prompt":"Battering ram hitting a castle gate once, deep wooden boom"},
+  "gate": {"seconds":3,"prompt":"Castle gate slamming shut in a stone hall, huge wooden boom, iron rattle, echo"},
+  "splinter": {"seconds":2,"prompt":"Thick wooden planks smashed and splintering"},
+  "hinge": {"seconds":2,"prompt":"Heavy iron hinges creaking open, deep"},
+  "blizzard": {"seconds":4,"prompt":"Blizzard wind howling violently, close"},
+  "glacier": {"seconds":3,"prompt":"Glacier ice cracking, sharp loud crack and deep groan"},
+  "brittle": {"seconds":3,"prompt":"Ice freezing and crackling quickly, brittle"},
+  "timber": {"seconds":5,"prompt":"Large wooden ship hull creaking and rumbling under strain"},
+  "bonfire": {"seconds":3,"prompt":"Large bonfire igniting, warm deep whoomp"},
+  "doors": {"seconds":3,"prompt":"Many heavy wooden doors slamming one after another, fast"},
+  "knock": {"seconds":1.5,"prompt":"Single enormous knock on a thick wooden door, deep, resonant","cut":[0.83,1.5]},
+  "crack": {"seconds":1.5,"prompt":"Wooden beam hit by a heavy blow, window panes rattle"},
+  "gale": {"seconds":3,"prompt":"Howling blizzard wind bursting through an open door, icy, violent"},
+  "frost": {"seconds":3,"prompt":"Ice freezing rapidly, crackling frost spreading, sharp"},
+  "slam": {"seconds":3,"prompt":"Hundreds of heavy wooden doors slamming shut at once, thunderous boom"},
+  "street": {"seconds":5,"prompt":"Dozens of wooden doors rising out of the frozen ground one after another, rumbling, creaking"}
+ },
+ "spare": {
+  "attack": {"say":"[dryly] Knock, knock."},
+  "ability1": {"say":"[warmly] Come in, come in! There is soup."},
+  "ability2": {"say":"[deadpan] Mind the draught."},
+  "ultimate": {"say":"[determined] [shouting] Nobody sleeps outside. Not TONIGHT!"}
  }
 }

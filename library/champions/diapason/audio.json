@@ -2,84 +2,180 @@
  "voice": {"name":"none","about":"Holds their breath since the tide came in, and never says a word. The organ speaks instead."},
  "quote": "greet",
  "sounds": {
-  "deep": {"seconds":8,"prompt":"Muffled underwater rumble inside a flooded cathedral, slow bubbles, distant low organ pipe","loop":true,"level":-35,"cut":[3.1,8]},
-  "step": {"seconds":1.5,"prompt":"Heavy diver boot step under water, dull thud with small bubbles","level":-24,"vary":0.07},
-  "fork": {"seconds":1.5,"prompt":"Large tuning fork struck once, pure clear metallic ring","level":-16},
-  "pipe": {"seconds":1.5,"prompt":"Single short low organ pipe note, breathy attack, resonant","level":-18},
-  "grunt": {"seconds":1.5,"prompt":"Muffled grunt with closed mouth, holding breath, short","level":-18,"vary":0.04},
-  "pop": {"seconds":1.5,"prompt":"Glass resonating and bursting from a sonic pulse, short","level":-16},
-  "bubbles": {"seconds":1.5,"prompt":"A few large air bubbles rising underwater","level":-20},
-  "swirl": {"seconds":3,"prompt":"Whirlpool, rushing underwater current swirling around","level":-16},
-  "splash": {"seconds":3,"prompt":"Huge column of water crashing down, heavy splash","level":-16},
-  "gasp": {"seconds":3,"prompt":"Very long deep breath in through the mouth, air rushing into giant organ bellows","level":-20},
-  "greet": {"seconds":3,"prompt":"Soft low pipe organ chord swelling, mysterious, calm","level":-19},
-  "chord": {"seconds":5,"prompt":"Full pipe organ playing one enormous major chord, cathedral reverb, powerful","level":-16},
-  "choir": {"seconds":5,"prompt":"Massive mixed choir singing one long open vowel chord, fortissimo, with pipe organ, cathedral","level":-12.5},
-  "wave": {"seconds":5,"prompt":"Gigantic tidal wave roaring and crashing, deep water thunder","level":-16},
-  "wheeze": {"seconds":5,"prompt":"Pipe organ running out of air, notes sagging down in pitch, wheezing, dying","level":-20},
-  "fanfare": {"seconds":5,"prompt":"Short joyful pipe organ fanfare, bright, cathedral","level":-19}
+  "deep": {"seconds":8,"prompt":"Muffled underwater rumble inside a flooded cathedral, slow bubbles, distant low organ pipe","loop":true,"cut":[3.1,8],"level":-35},
+  "step": {"seconds":1.5,"prompt":"Heavy diver boot step under water, dull thud with small bubbles","vary":0.07,"level":-24},
+  "grunt": {"seconds":1.5,"prompt":"Muffled grunt with closed mouth, holding breath, short","vary":0.04,"level":-17},
+  "bubbles": {"seconds":1.5,"prompt":"A few large air bubbles rising underwater","level":-22},
+  "swirl": {"seconds":3,"prompt":"Whirlpool, rushing underwater current swirling around","level":-24},
+  "gasp": {"seconds":3,"prompt":"Very long deep breath in through the mouth, air rushing into giant organ bellows","level":-17},
+  "greet": {"seconds":3,"prompt":"Soft low pipe organ chord swelling, mysterious, calm","level":-18},
+  "wheeze": {"seconds":5,"prompt":"Pipe organ running out of air, notes sagging down in pitch, wheezing, dying","level":-19},
+  "fanfare": {"seconds":5,"prompt":"Short joyful pipe organ fanfare, bright, cathedral","level":-16}
+ },
+ "mixes": {
+  "strikefork": { "level": -12.5, "room": "cathedral", "wet": -9, "tail": 1.6, "layers": [
+   {"crack":{"tone":3000},"db":-8},
+   {"use":"bell"},
+   {"use":"fork","db":-5,"rate":0.8802},
+   {"use":"kit/slab","db":-6},
+   {"sub":{"from":85,"to":41,"dur":0.9},"db":-3,"wet":false}
+  ] },
+  "aim": { "level": -18, "room": "deep", "wet": -12, "tail": 0.3, "layers": [
+   {"use":"fork","rate":1.1749,"until":0,"reverse":true,"dur":0.5},
+   {"rise":{"dur":0.4},"db":-9,"until":0}
+  ] },
+  "sonic": { "level": -10, "room": "deep", "wet": -9, "tail": 2.2, "layers": [
+   {"crack":{"tone":1600},"db":-5},
+   {"use":"depth"},
+   {"use":"kit/cannon","db":-2,"rate":0.9},
+   {"use":"bell","db":-6,"rate":0.5},
+   {"use":"pop","db":-6},
+   {"use":"kit/whip","db":-8},
+   {"sub":{"from":115,"to":33,"dur":1.5},"wet":false}
+  ] },
+  "unfold": { "level": -17, "room": "cathedral", "wet": -10, "tail": 0.7, "layers": [
+   {"use":"kit/hull","rate":0.8},
+   {"use":"steam","db":-8,"dur":0.9},
+   {"use":"kit/slab","db":-5,"rate":0.8}
+  ] },
+  "voxhumana": { "level": -8.5, "room": "cathedral", "wet": -7, "tail": 3.6, "layers": [
+   {"use":"run","db":-5,"cut":[0,1.82],"rate":1,"until":-0.03,"fade":[0.05,0.06]},
+   {"use":"tutti","db":1},
+   {"use":"pedal","rate":0.98,"boom":5,"hit":false},
+   {"use":"choir","db":-2,"rate":0.8006,"hit":false,"at":-0.05},
+   {"use":"bell","db":-6},
+   {"use":"kit/thunder","db":-12,"low":400},
+   {"crack":{"tone":1400},"db":-8},
+   {"sub":{"from":72,"to":65.4,"dur":2.6},"db":-6,"wet":false},
+   {"sub":{"from":40,"to":32.7,"dur":2.6},"db":-6,"wet":false}
+  ] },
+  "maelstrom": { "level": -15, "room": "deep", "wet": -9, "tail": 0.8, "layers": [
+   {"use":"torrent","bend":[0.6,1.1],"until":-0.02,"dur":2.2,"fade":[0.5,0.05]},
+   {"use":"swirl","db":-2,"until":-0.02,"rate":0.8,"dur":2.2,"fade":[0.5,0.03]},
+   {"use":"whale","db":-5,"until":-0.1,"dur":2.3,"fade":[0.4,0.05]},
+   {"use":"kit/quake","db":-8,"until":-0.02,"dur":1.8,"fade":[0.6,0.05]},
+   {"rise":{"dur":1.9},"db":-11,"until":-0.02}
+  ] },
+  "surge": { "level": -9, "room": "deep", "wet": -8, "tail": 3.4, "layers": [
+   {"use":"depth","ats":[0,0.28,0.46,0.66],"rates":[1,1.15,0.95,0.7],"pans":[-0.5,0.5,-0.3,0],"dbs":[-2,-3,-2,2]},
+   {"use":"splash","db":-4,"dur":1.6,"ats":[0,0.28,0.46,0.66],"rates":[1,1.15,1.05,0.8]},
+   {"use":"kit/cannon","db":-6,"ats":[0,0.28,0.46,0.66],"rates":[1,1.1,0.95,0.7]},
+   {"crack":{"tone":1100},"db":-4,"ats":[0,0.28,0.46,0.66]},
+   {"sub":{"from":105,"to":40,"dur":0.6},"db":-4,"wet":false,"ats":[0,0.28,0.46]},
+   {"sub":{"from":120,"to":29,"dur":2.4},"db":-1,"wet":false,"at":0.66},
+   {"use":"breaker","db":-4,"at":0.7}
+  ] },
+  "valveturn": { "level": -17, "room": "cathedral", "wet": -11, "tail": 0.4, "layers": [
+   {"use":"valve","ats":[-0.9,-0.35],"rates":[0.9,0.8]},
+   {"use":"kit/hull","db":-4,"rate":0.7,"until":-0.03,"dur":1,"fade":[0.3,0.03]},
+   {"use":"steam","db":-6,"until":-0.03,"dur":0.9,"fade":[0.7,0.02]},
+   {"rise":{"dur":0.9},"db":-10,"until":-0.03}
+  ] },
+  "exhale": { "level": -8.5, "room": "cathedral", "wet": -6.5, "tail": 3.2, "layers": [
+   {"crack":{"tone":900},"db":-7},
+   {"use":"tutti","db":1,"rate":0.7492},
+   {"use":"pedal","db":1,"rate":0.7342,"boom":5,"hit":false},
+   {"use":"choir","db":-1,"rate":0.8006,"hit":false,"at":-0.05},
+   {"use":"kit/blast","db":-6,"rate":0.6},
+   {"use":"torrent","db":-9,"at":1.2},
+   {"sub":{"from":62,"to":49,"dur":3},"db":-3,"wet":false}
+  ] },
+  "tsunami": { "level": -7, "room": "deep", "wet": -7, "tail": 4.6, "layers": [
+   {"use":"torrent","db":-3,"bend":[0.5,1.3],"until":-0.1,"fade":[1,0.04]},
+   {"use":"kit/avalanche","db":-5,"until":-0.1,"dur":2,"fade":[1.2,0.04]},
+   {"rise":{"dur":1.9},"db":-7,"until":-0.1},
+   {"crack":{"tone":800},"db":-3},
+   {"use":"depth","db":1,"rate":0.55,"boom":3},
+   {"use":"breaker","hit":1.3,"cut":[0.9,4.6]},
+   {"use":"splash","db":-1,"rate":0.7},
+   {"use":"kit/thunder","db":-3,"rate":0.6},
+   {"use":"kit/blast","db":-1,"rate":0.5},
+   {"use":"torrent","db":-9,"at":1.6},
+   {"sub":{"from":130,"to":25,"dur":3.8},"db":3,"wet":false}
+  ] },
+  "shutvalve": { "level": -14, "room": "cathedral", "wet": -8, "tail": 1.3, "layers": [
+   {"use":"valve","db":-3,"at":-0.12},
+   {"use":"kit/slab","rate":0.6},
+   {"use":"pedal","db":-8,"dur":0.7,"rate":0.98},
+   {"sub":{"from":85,"to":36,"dur":0.9},"db":-1,"wet":false}
+  ] },
+  "pipesfall": { "level": -13, "room": "cathedral", "wet": -7, "tail": 3.6, "layers": [
+   {"use":"bell","db":-2,"cut":[0,0.8],"n":8,"gap":0.17,"rates":[1,0.9439,0.8409,0.7492,0.6674,0.63,0.5612,0.5],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9]},
+   {"use":"kit/slab","db":-1,"n":8,"gap":0.17,"rates":[1.1,1,1.05,0.9,0.95,0.8,0.85,0.6],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9],"ramp":0.5},
+   {"sub":{"from":85,"to":40,"dur":0.4},"db":-5,"wet":false,"n":8,"gap":0.17},
+   {"use":"kit/rubble","db":-14,"at":0.8,"dur":2}
+  ] },
+  "struck": { "level": -17, "room": "deep", "wet": -12, "tail": 0.7, "layers": [
+   {"use":"kit/slab","rate":0.9},
+   {"use":"bell","db":-8,"rate":0.7492,"dur":0.5},
+   {"sub":{"from":90,"to":50,"dur":0.3},"db":-5,"wet":false}
+  ] }
  },
  "clips": {
   "idle": [
-   {"t":5.1,"play":"bubbles","gain":0.8}
+   {"t":5.1,"play":"bubbles"}
   ],
   "walk": [
    {"t":0.04,"play":"step"},
    {"t":1.24,"play":"step"}
   ],
   "run": [
-   {"t":0.3,"play":"swirl","gain":0.35,"rate":1.4,"dur":0.5},
-   {"t":1.1,"play":"swirl","gain":0.35,"rate":1.5,"dur":0.5}
+   {"t":0.3,"play":"swirl","gain":0.6,"rate":1.4,"dur":0.5},
+   {"t":1.1,"play":"swirl","gain":0.6,"rate":1.5,"dur":0.5}
   ],
   "attack": [
-   {"t":0.62,"play":"fork"},
-   {"t":0.62,"play":"pipe","gain":0.6,"rate":0.5},
-   {"t":1.12,"play":"fork","gain":0.7,"rate":1.5},
-   {"t":1.48,"play":"pop"},
-   {"t":1.48,"play":"pipe","gain":0.6,"rate":0.75}
+   {"t":0.62,"play":"strikefork"},
+   {"t":1.12,"play":"aim"},
+   {"t":1.48,"play":"sonic"}
   ],
   "ability1": [
-   {"t":1,"play":"swirl","gain":0.35},
-   {"t":1.32,"play":"pipe","gain":0.34,"dur":0.12,"n":16,"gap":0.1,"rates":[0.5,0.561,0.63,0.667,0.749,0.841,0.944,1,1.122,1.26,1.335,1.498,1.682,1.888,2,2.245]},
-   {"t":3,"play":"chord"},
-   {"t":3.02,"play":"choir","gain":0.9}
+   {"t":1.05,"play":"unfold"},
+   {"t":3,"play":"voxhumana"}
   ],
   "ability2": [
-   {"t":1,"play":"swirl","gain":0.6},
-   {"t":1.5,"play":"bubbles","gain":0.6},
-   {"t":2.9,"play":"wave","gain":0.7,"rate":1.1,"dur":2.2},
-   {"t":3.12,"play":"splash","gain":1.2},
-   {"t":3.3,"play":"splash","rate":1.12},
-   {"t":3.5,"play":"splash","gain":1.1,"rate":0.85}
+   {"t":2.8,"play":"maelstrom"},
+   {"t":2.84,"play":"surge"}
   ],
   "ultimate": [
-   {"t":1,"play":"pipe","gain":0.7,"rate":0.4},
-   {"t":1.2,"play":"bubbles","gain":0.7,"rate":1},
-   {"t":1.6,"play":"bubbles","gain":0.7,"rate":1.15},
-   {"t":2.12,"play":"choir"},
-   {"t":2.12,"play":"chord","gain":0.7},
-   {"t":3.6,"play":"wave","gain":0.65},
-   {"t":5.52,"play":"splash","gain":1.4,"rate":0.8},
-   {"t":5.52,"play":"chord","gain":0.6,"rate":0.75},
-   {"t":6.6,"play":"gasp","gain":1.1,"hit":false,"rate":1.5},
-   {"t":8.36,"play":"pipe","gain":0.7,"rate":0.4},
-   {"t":8.36,"play":"step","gain":1.4}
+   {"t":2.1,"play":"valveturn"},
+   {"t":2.12,"play":"exhale"},
+   {"t":5.52,"play":"tsunami"},
+   {"t":6.7,"play":"gasp","hit":false,"rate":1.5},
+   {"t":8.36,"play":"shutvalve"}
   ],
   "hit": [
    {"t":0.03,"play":"grunt"},
-   {"t":0.03,"play":"pipe","gain":0.5,"rate":0.8,"dur":0.25}
+   {"t":0.03,"play":"struck"}
   ],
   "death": [
    {"t":0.03,"play":"grunt"},
    {"t":1.6,"play":"wheeze","hit":false},
-   {"t":2.8,"play":"bubbles","gain":0.6},
-   {"t":3.3,"play":"pipe","gain":0.4,"dur":0.25,"n":8,"gap":0.17,"rates":[1,0.94,0.89,0.84,0.75,0.67,0.6,0.5]},
-   {"t":3.32,"play":"step","gain":0.8,"n":8,"gap":0.17}
+   {"t":2.8,"play":"bubbles"},
+   {"t":3.3,"play":"pipesfall"}
   ],
   "victory": [
    {"t":1.16,"play":"fanfare","hit":false,"dur":1.55},
-   {"t":1.2,"play":"choir","gain":0.4,"dur":1.5},
-   {"t":4.7,"play":"bubbles","gain":0.7}
+   {"t":1.16,"play":"strikefork","gain":0.6},
+   {"t":4.7,"play":"bubbles"}
   ]
+ },
+ "sources": {
+  "pedal": {"seconds":5,"prompt":"Pipe organ holding one very low C pedal note, floor shaking, cathedral"},
+  "tutti": {"seconds":5,"prompt":"Pipe organ playing one loud C major chord, all stops, cathedral"},
+  "run": {"seconds":3,"prompt":"Pipe organ playing a fast rising C major scale, loud, cathedral"},
+  "breaker": {"seconds":5,"prompt":"Massive ocean wave crashing on rocks close, deep boom and spray"},
+  "depth": {"seconds":3,"prompt":"Depth charge exploding under water, deep thump, water column erupting"},
+  "torrent": {"seconds":4,"prompt":"Dam burst, roaring torrent of water rushing past close"},
+  "steam": {"seconds":3,"prompt":"High pressure steam bursting from a valve"},
+  "valve": {"seconds":2,"prompt":"Rusty iron valve wheel turned, loud squeak and clunk"},
+  "whale": {"seconds":4,"prompt":"Whale call under water, one long deep moan"},
+  "bell": {"seconds":4,"prompt":"Large bronze church bell in C struck hard once, clear long ring"},
+  "fork": {"seconds":1.5,"prompt":"Large tuning fork struck once, pure clear metallic ring"},
+  "pipe": {"seconds":1.5,"prompt":"Single short low organ pipe note, breathy attack, resonant"},
+  "pop": {"seconds":1.5,"prompt":"Glass resonating and bursting from a sonic pulse, short"},
+  "splash": {"seconds":3,"prompt":"Huge column of water crashing down, heavy splash"},
+  "chord": {"seconds":5,"prompt":"Full pipe organ playing one enormous major chord, cathedral reverb, powerful"},
+  "choir": {"seconds":5,"prompt":"Massive mixed choir singing one long open vowel chord, fortissimo, with pipe organ, cathedral"},
+  "wave": {"seconds":5,"prompt":"Gigantic tidal wave roaring and crashing, deep water thunder"}
  }
 }

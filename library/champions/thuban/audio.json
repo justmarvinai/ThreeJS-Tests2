@@ -1,38 +1,153 @@
 {
- "voice": {"name":"Tessa, Wise Leader","id":"USEQXnsXRJlw2k9LUzG4","model":"eleven_v4","fx":"aecho=0.9:0.5:60|110:0.18|0.1"},
+ "voice": {"name":"Tessa, Wise Leader","id":"USEQXnsXRJlw2k9LUzG4","model":"eleven_v4","fx":"aecho=0.9:0.5:60|110:0.18|0.1","level":-16},
  "quote": "v_arrive",
  "lines": {
   "arrive": {"say":"[calm] [distant] I never moved. Everything else did."},
-  "attack": {"say":"[coldly] Here is north."},
-  "ability1": {"say":"[slowly] One night. All of it. Now."},
-  "ability2": {"say":"[softly] Under here, it is still night."},
-  "ultimate": {"say":"[calm] Five stars. You KNOW what they draw."},
-  "transform": {"say":"[darkly] I have held still long enough."},
-  "hit": {"say":"[sharp gasp] Hah!"},
+  "hit": {"say":"[sharp gasp] Hah!","cut":[0.39,1.59]},
   "death": {"say":"[faint] [whispers] And now... who holds it up?"},
   "victory": {"say":"[serene] And so, it turns."}
  },
  "sounds": {
   "space": {"seconds":8,"prompt":"Vast slow cosmic drone, deep space, faint singing glass harmonics","loop":true,"level":-35},
-  "step": {"seconds":1.5,"prompt":"Porcelain heel step on stone, clean, hard, small echo","level":-31,"vary":0.07},
-  "thrust": {"seconds":1.5,"prompt":"Needle sharp spear thrust, ultra fast metallic whoosh with piercing high ring","level":-16},
-  "pierce": {"seconds":1.5,"prompt":"Thin beam of light piercing stone, sharp crack, bright ring","level":-16},
-  "pin": {"seconds":1.5,"prompt":"Huge metal spike driven into solid rock, hard clank with deep thud","level":-16},
-  "star": {"seconds":1.5,"prompt":"Single bright crystal ping, pure tone with long shimmer","level":-18},
-  "chip": {"seconds":1.5,"prompt":"Porcelain plate cracked by a blow, hard sharp snap","level":-18,"vary":0.04},
-  "wings": {"seconds":3,"prompt":"Enormous wings unfolding, heavy fabric rush, clattering porcelain plates","level":-20,"hit":0.15},
-  "bite": {"seconds":3,"prompt":"Monstrous jaws snapping shut, crushing, massive","level":-12.5},
-  "dome": {"seconds":3,"prompt":"Heavy magical dome closing overhead, deep hush, low hum","level":-16},
-  "trails": {"seconds":5,"prompt":"Fast whirring spin accelerating, rapid ticking, rushing air, time lapse","level":-16},
-  "wyrm": {"seconds":5,"prompt":"Ethereal dragon roar made of glass and choir, huge, echoing","level":-12.5},
-  "ascend": {"seconds":5,"prompt":"Choir and deep strings rising cluster, cosmic tension, accelerating, sudden stop","level":-16,"hit":3.1},
-  "burst": {"seconds":5,"prompt":"Cosmic explosion, short implosion then enormous deep boom, crystal shards","level":-12.5},
+  "step": {"seconds":1.5,"prompt":"Porcelain heel step on stone, clean, hard, small echo","vary":0.07,"level":-37},
+  "star": {"seconds":1.5,"prompt":"Single bright crystal ping, pure tone with long shimmer","level":-19},
   "fade": {"seconds":5,"prompt":"Glass bells going out one after another, descending tones, dark","level":-19},
-  "vesper": {"seconds":5,"prompt":"Majestic solemn choir chord with bells, resolving","level":-19}
+  "vesper": {"seconds":5,"prompt":"Majestic solemn choir chord with bells, resolving","level":-17}
+ },
+ "mixes": {
+  "thrust1": { "level": -12.5, "room": "void", "wet": -11, "tail": 1, "layers": [
+   {"use":"kit/whoosh","db":-8,"rate":1.6,"at":-0.03},
+   {"crack":{"tone":4200},"db":-3},
+   {"use":"rail","cut":[0,0.8]},
+   {"use":"kit/whip","db":-3},
+   {"use":"thrust","db":-2},
+   {"use":"kit/cannon","db":-4,"rate":1.25},
+   {"sub":{"from":125,"to":50,"dur":0.5},"db":-2,"wet":false}
+  ] },
+  "north": { "level": -8.5, "room": "void", "wet": -8, "tail": 3, "layers": [
+   {"use":"bowl","db":-9,"rate":1.0389,"reverse":true,"until":-0.05,"dur":0.35},
+   {"rise":{"dur":0.35},"db":-8,"until":-0.05},
+   {"crack":{"tone":3600},"db":-1},
+   {"use":"rail","rate":0.75},
+   {"use":"spike","db":-1,"cut":[0,0.5]},
+   {"use":"kit/blast","rate":0.7,"boom":3},
+   {"use":"burst","db":-1},
+   {"use":"perigee/glassblast","db":-5,"rate":0.9},
+   {"use":"bowl","db":-7,"rate":0.5194},
+   {"sub":{"from":140,"to":29,"dur":2.6},"db":2,"wet":false}
+  ] },
+  "pinned": { "level": -11.5, "room": "void", "wet": -9, "tail": 1.4, "layers": [
+   {"crack":{"tone":2400},"db":-6},
+   {"use":"spike","cut":[0,0.5]},
+   {"use":"pin"},
+   {"use":"kit/slab","db":-3,"rate":0.7},
+   {"use":"kit/taiko","db":-4,"rate":0.9},
+   {"sub":{"from":105,"to":38,"dur":1},"db":-1,"wet":false}
+  ] },
+  "overnight": { "level": -14, "room": "void", "wet": -11, "tail": 0.5, "layers": [
+   {"use":"turbine","bend":[0.3,2],"until":-0.06,"dur":2.2,"fade":[0.8,0.02]},
+   {"use":"trails","until":-0.06,"dur":2.2,"fade":[0.4,0.02]},
+   {"use":"kit/riser","db":-6,"until":-0.06},
+   {"rise":{"dur":2.2},"db":-7,"until":-0.06},
+   {"use":"scrape","db":-9,"at":-2.2,"until":-0.06}
+  ] },
+  "starhits": { "level": -12, "room": "void", "wet": -10, "tail": 2, "layers": [
+   {"use":"pierce","db":-1,"ats":[0,0.24,0.46,0.66,0.84,1,1.16,1.3,1.44],"rates":[1,1.06,1.12,1.19,1.26,1.33,1.41,1.5,1.59],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9],"ramp":0.5},
+   {"use":"kit/cannon","db":-3,"cut":[0,0.7],"ats":[0,0.24,0.46,0.66,0.84,1,1.16,1.3,1.44],"rates":[1.1,1.2,1.15,1.25,1.2,1.3],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9],"ramp":0.5},
+   {"sub":{"from":110,"to":48,"dur":0.35},"db":-4,"wet":false,"ats":[0,0.24,0.46,0.66,0.84,1,1.16,1.3,1.44]}
+  ] },
+  "exposure": { "level": -7.5, "room": "void", "wet": -7, "tail": 4, "layers": [
+   {"crack":{"tone":3000},"db":0},
+   {"use":"burst"},
+   {"use":"kit/thunder","rate":0.8},
+   {"use":"kit/blast","rate":0.55,"boom":4},
+   {"use":"perigee/arc","db":-5},
+   {"use":"perigee/glassblast","db":-6,"rate":0.8},
+   {"use":"bowl","db":-5,"rate":0.5194},
+   {"use":"perigee/glassrain","db":-17,"at":1.2},
+   {"sub":{"from":135,"to":26,"dur":3.2},"db":3,"wet":false}
+  ] },
+  "nightwing": { "level": -10, "room": "void", "wet": -7.5, "tail": 3.2, "layers": [
+   {"use":"kit/gust","db":-6,"at":-0.15},
+   {"use":"canvas","db":1},
+   {"use":"wings","db":-2},
+   {"use":"kit/cannon","db":-2,"rate":0.65},
+   {"use":"plates","db":-10,"rate":0.8},
+   {"use":"dome","db":-4,"hit":false},
+   {"use":"cluster","db":-9,"hit":false,"at":0.1,"rate":0.933,"dur":2.6,"fade":[0.5,0.9]},
+   {"crack":{"tone":900},"db":-8},
+   {"sub":{"from":100,"to":32,"dur":2.2},"db":-2,"wet":false}
+  ] },
+  "deflect": { "level": -13, "room": "sky", "wet": -8, "tail": 1.4, "layers": [
+   {"crack":{"tone":5000},"db":-7},
+   {"use":"bowl","rate":1.0389},
+   {"use":"spike","db":-5,"cut":[0,0.5],"rate":1.3},
+   {"use":"rail","db":-8,"rate":1.6,"pan":[-0.5,0.9]},
+   {"sub":{"from":100,"to":55,"dur":0.3},"db":-7,"wet":false}
+  ] },
+  "nail": { "level": -12.5, "room": "void", "wet": -8, "tail": 1.3, "layers": [
+   {"crack":{"tone":3200},"db":-6},
+   {"use":"spike","cut":[0,0.5]},
+   {"use":"pin","db":-3},
+   {"use":"bowl","db":-3,"rate":1.0389},
+   {"use":"kit/taiko","db":-3},
+   {"sub":{"from":110,"to":42,"dur":0.8},"db":-2,"wet":false}
+  ] },
+  "lines": { "level": -19, "room": "sky", "wet": -8, "tail": 1.6, "layers": [
+   {"use":"bowl","db":-2,"dur":1,"n":5,"gap":0.12,"rates":[1.0389,1.1661,1.3089,1.5565,1.7471],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9]},
+   {"use":"perigee/arc","db":-9,"dur":0.7}
+  ] },
+  "dragon": { "level": -12.5, "room": "void", "wet": -7, "tail": 2.4, "layers": [
+   {"use":"wyrm"},
+   {"use":"thuban-awakened/beast","rate":0.7,"at":0.05},
+   {"use":"kit/avalanche","db":-10,"at":0,"hit":false,"dur":2.3,"fade":[0.5,0.7]},
+   {"use":"perigee/tamtam","db":-8,"rate":0.6},
+   {"sub":{"from":75,"to":34,"dur":2.6},"wet":false}
+  ] },
+  "worldbite": { "level": -7, "room": "void", "wet": -7, "tail": 5, "layers": [
+   {"use":"vorhelion/meteor","db":-6,"bend":[0.8,1.8],"until":-0.1,"dur":1.3,"fade":[0.6,0.03]},
+   {"use":"kit/riser","db":-7,"until":-0.1},
+   {"rise":{"dur":1.2},"db":-6,"until":-0.1},
+   {"crack":{"tone":1500},"db":0},
+   {"use":"trap"},
+   {"use":"trunk","rate":0.65},
+   {"use":"bite","db":1},
+   {"use":"kit/blast","db":1,"rate":0.5,"at":0.05,"boom":4},
+   {"use":"burst","db":-1,"at":0.06},
+   {"use":"kit/thunder","db":-3,"rate":0.55},
+   {"use":"perigee/glassblast","db":-4,"at":0.12,"rate":0.7},
+   {"use":"thuban-awakened/collapse","db":-7,"at":0.15,"rate":0.8},
+   {"use":"perigee/glassrain","db":-14,"at":1.3,"rate":0.9},
+   {"sub":{"from":150,"to":24,"dur":3.8},"db":3,"wet":false,"at":0.03}
+  ] },
+  "cocoon": { "level": -14, "room": "void", "wet": -11, "tail": 0.3, "layers": [
+   {"use":"heart","db":-1,"bend":[0.8,1.7],"until":-0.3,"dur":3},
+   {"use":"cluster","db":-4,"rate":0.933,"until":-0.02,"dur":3.2,"fade":[1.4,0.02]},
+   {"use":"turbine","db":-6,"bend":[0.25,1.8],"until":-0.02,"dur":3,"fade":[1.4,0.02]},
+   {"use":"ascend","db":-2,"rate":1.0668,"until":-0.02,"dur":2,"hit":false},
+   {"use":"kit/riser","db":-4,"until":-0.02},
+   {"rise":{"dur":2.2},"db":-7,"until":-0.02}
+  ] },
+  "land": { "level": -9, "room": "void", "wet": -8, "tail": 2.4, "layers": [
+   {"use":"vorhelion/meteor","db":-9,"bend":[1,1.8],"until":-0.04,"dur":0.5,"fade":[0.3,0.02]},
+   {"crack":{"tone":3000},"db":-2},
+   {"use":"spike","cut":[0,0.5]},
+   {"use":"pin","db":-1},
+   {"use":"kit/blast","rate":0.75},
+   {"use":"plates","db":-6},
+   {"use":"bowl","db":-5,"rate":0.5194},
+   {"use":"kit/slab","db":-4,"rate":0.6},
+   {"sub":{"from":130,"to":31,"dur":2},"db":1,"wet":false}
+  ] },
+  "struck": { "level": -15.5, "room": "void", "wet": -13, "lead": 0.03, "tail": 0.8, "layers": [
+   {"use":"plates","db":-1},
+   {"use":"chip"},
+   {"sub":{"from":110,"to":55,"dur":0.3},"db":-6,"wet":false}
+  ] }
  },
  "clips": {
   "idle": [
-   {"t":8.1,"play":"star","gain":0.5}
+   {"t":8.1,"play":"star","gain":0.6}
   ],
   "walk": [
    {"t":0.02,"play":"step"},
@@ -43,88 +158,93 @@
    {"t":0.5,"play":"step","gain":1.1}
   ],
   "arrive": [
-   {"t":0.56,"play":"pierce"},
-   {"t":0.58,"play":"burst","gain":0.5},
+   {"t":0.56,"play":"land"},
    {"t":1.06,"play":"star"},
-   {"t":1.38,"play":"pin"},
-   {"t":1.55,"play":"v_arrive"}
+   {"t":1.38,"play":"pinned","gain":0.7}
   ],
   "attack": [
-   {"t":0.08,"play":"v_attack"},
-   {"t":0.72,"play":"thrust","gain":0.8},
-   {"t":0.76,"play":"pierce","gain":0.6},
-   {"t":1.06,"play":"thrust","gain":0.8,"rate":1.08},
-   {"t":1.1,"play":"pierce","gain":0.6,"rate":1.1},
-   {"t":1.57,"play":"thrust","gain":1.1,"rate":0.85},
-   {"t":1.6,"play":"pierce","rate":0.8},
-   {"t":1.62,"play":"burst","gain":0.45},
-   {"t":2.76,"play":"pin","gain":0.7}
+   {"t":0.74,"play":"thrust1","gain":0.85},
+   {"t":1.08,"play":"thrust1","gain":0.95,"rate":1.06},
+   {"t":1.58,"play":"north"},
+   {"t":2.76,"play":"pinned","gain":0.45}
   ],
   "ability1": [
-   {"t":0.72,"play":"pin"},
-   {"t":0.9,"play":"v_ability1"},
-   {"t":1.86,"play":"trails","hit":false},
-   {"t":2.5,"play":"pierce","gain":0.35,"rate":1},
-   {"t":2.74,"play":"pierce","gain":0.35,"rate":1.06},
-   {"t":2.96,"play":"pierce","gain":0.35,"rate":1.12},
-   {"t":3.16,"play":"pierce","gain":0.35,"rate":1.19},
-   {"t":3.34,"play":"pierce","gain":0.35,"rate":1.26},
-   {"t":3.5,"play":"pierce","gain":0.35,"rate":1.33},
-   {"t":3.66,"play":"pierce","gain":0.35,"rate":1.41},
-   {"t":3.8,"play":"pierce","gain":0.35,"rate":1.5},
-   {"t":3.94,"play":"pierce","gain":0.35,"rate":1.59},
-   {"t":4.2,"play":"burst","gain":0.9},
-   {"t":5.5,"play":"pin","gain":0.7}
+   {"t":0.72,"play":"pinned"},
+   {"t":2.48,"play":"overnight","gain":0.7},
+   {"t":2.5,"play":"starhits"},
+   {"t":4.2,"play":"exposure"},
+   {"t":5.5,"play":"pinned","gain":0.45}
   ],
   "ability2": [
-   {"t":0.98,"play":"wings"},
-   {"t":0.98,"play":"dome"},
-   {"t":1.15,"play":"v_ability2"},
-   {"t":1.7,"play":"star","gain":0.55,"rate":1},
-   {"t":2.05,"play":"star","gain":0.55,"rate":1.122},
-   {"t":2.4,"play":"star","gain":0.55,"rate":0.891},
-   {"t":2.75,"play":"star","gain":0.55,"rate":1.26},
-   {"t":3.94,"play":"pin","gain":0.5}
+   {"t":0.98,"play":"nightwing"},
+   {"t":1.7,"play":"deflect","gain":0.8,"rate":1},
+   {"t":2.05,"play":"deflect","gain":0.85,"rate":1.1225},
+   {"t":2.4,"play":"deflect","gain":0.9,"rate":0.8909},
+   {"t":2.75,"play":"deflect","rate":1.2599},
+   {"t":3.94,"play":"pinned","gain":0.4}
   ],
   "ultimate": [
-   {"t":0.95,"play":"pin","gain":0.5,"rate":1},
-   {"t":1.35,"play":"pin","gain":0.5,"rate":1.04},
-   {"t":1.75,"play":"pin","gain":0.5,"rate":1.08},
-   {"t":2.15,"play":"pin","gain":0.5,"rate":1.12},
-   {"t":2.55,"play":"pin","gain":0.5,"rate":1.16},
-   {"t":0.97,"play":"star","gain":0.7,"rate":0.749},
-   {"t":1.37,"play":"star","gain":0.7,"rate":0.841},
-   {"t":1.77,"play":"star","gain":0.7,"rate":1},
-   {"t":2.17,"play":"star","gain":0.7,"rate":1.122},
-   {"t":2.57,"play":"star","gain":0.7,"rate":1.335},
-   {"t":2.7,"play":"v_ultimate"},
-   {"t":3.5,"play":"wyrm"},
-   {"t":5.96,"play":"bite"},
-   {"t":5.98,"play":"burst","gain":0.8},
-   {"t":7.8,"play":"star","gain":0.6},
-   {"t":7.8,"play":"pin","gain":0.4}
+   {"t":0.95,"play":"nail","gain":0.7,"rate":1},
+   {"t":1.35,"play":"nail","gain":0.76,"rate":1.1225},
+   {"t":1.75,"play":"nail","gain":0.83,"rate":1.2599},
+   {"t":2.15,"play":"nail","gain":0.91,"rate":1.4983},
+   {"t":2.55,"play":"nail","rate":1.6818},
+   {"t":2.8,"play":"lines"},
+   {"t":3.55,"play":"dragon"},
+   {"t":5.96,"play":"worldbite"},
+   {"t":7.8,"play":"pinned","gain":0.5},
+   {"t":7.82,"play":"star","gain":0.7}
   ],
   "transform": [
-   {"t":0.6,"play":"pin","gain":0.7},
-   {"t":0.85,"play":"v_transform"},
-   {"t":1.3,"play":"star","gain":0.7},
-   {"t":2.1,"play":"wings"},
-   {"t":4.5,"play":"ascend"}
+   {"t":0.6,"play":"pinned","gain":0.7},
+   {"t":2.1,"play":"nightwing","gain":0.6},
+   {"t":4.52,"play":"cocoon"}
   ],
   "hit": [
-   {"t":0.06,"play":"chip"},
+   {"t":0.06,"play":"struck"},
    {"t":0.02,"play":"v_hit"}
   ],
   "death": [
-   {"t":1.5,"play":"chip","gain":0.9,"rate":0.7},
+   {"t":1.5,"play":"struck","gain":0.8,"rate":0.8},
    {"t":1.5,"play":"fade","hit":false},
    {"t":2.2,"play":"v_death"}
   ],
   "victory": [
-   {"t":0.68,"play":"pin","gain":0.7},
-   {"t":2.4,"play":"burst","gain":0.35},
+   {"t":0.68,"play":"pinned","gain":0.7},
+   {"t":2.4,"play":"north","gain":0.4},
    {"t":2.4,"play":"vesper","hit":false},
-   {"t":2.8,"play":"v_victory"}
+   {"t":2.9,"play":"v_victory"}
   ]
+ },
+ "sources": {
+  "rail": {"seconds":2,"prompt":"Railgun shot, sharp supersonic crack with electric ring"},
+  "spike": {"seconds":2,"prompt":"Steel spike hammered into solid rock with one hard blow, ringing"},
+  "turbine": {"seconds":4,"prompt":"Turbine spinning up from low to screaming high"},
+  "bowl": {"seconds":3,"prompt":"Large crystal bowl struck once, pure long ring"},
+  "plates": {"seconds":3,"prompt":"Stack of porcelain plates smashed on a stone floor"},
+  "canvas": {"seconds":3,"prompt":"Gigantic canvas sail snapping open, heavy air blast"},
+  "scrape": {"seconds":5,"prompt":"Large gong scraped, eerie rising swell"},
+  "heart": {"seconds":4,"prompt":"Deep heartbeat, close, getting faster"},
+  "cluster": {"seconds":5,"prompt":"Low male choir humming a dark dissonant cluster, large hall"},
+  "trap": {"seconds":2,"prompt":"Huge bear trap snapping shut, hard metallic clack and crunch"},
+  "trunk": {"seconds":2,"prompt":"Large tree trunk snapped in two, dry loud crack"},
+  "thrust": {"seconds":1.5,"prompt":"Needle sharp spear thrust, ultra fast metallic whoosh with piercing high ring"},
+  "pierce": {"seconds":1.5,"prompt":"Thin beam of light piercing stone, sharp crack, bright ring"},
+  "pin": {"seconds":1.5,"prompt":"Huge metal spike driven into solid rock, hard clank with deep thud"},
+  "chip": {"seconds":1.5,"prompt":"Porcelain plate cracked by a blow, hard sharp snap"},
+  "wings": {"seconds":3,"prompt":"Enormous wings unfolding, heavy fabric rush, clattering porcelain plates","hit":0.15},
+  "bite": {"seconds":3,"prompt":"Monstrous jaws snapping shut, crushing, massive"},
+  "dome": {"seconds":3,"prompt":"Heavy magical dome closing overhead, deep hush, low hum"},
+  "trails": {"seconds":5,"prompt":"Fast whirring spin accelerating, rapid ticking, rushing air, time lapse"},
+  "wyrm": {"seconds":5,"prompt":"Ethereal dragon roar made of glass and choir, huge, echoing"},
+  "ascend": {"seconds":5,"prompt":"Choir and deep strings rising cluster, cosmic tension, accelerating, sudden stop"},
+  "burst": {"seconds":5,"prompt":"Cosmic explosion, short implosion then enormous deep boom, crystal shards"}
+ },
+ "spare": {
+  "attack": {"say":"[coldly] Here is north."},
+  "ability1": {"say":"[slowly] One night. All of it. Now."},
+  "ability2": {"say":"[softly] Under here, it is still night."},
+  "ultimate": {"say":"[calm] Five stars. You KNOW what they draw."},
+  "transform": {"say":"[darkly] I have held still long enough."}
  }
 }

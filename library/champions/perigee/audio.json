@@ -1,30 +1,111 @@
 {
- "voice": {"name":"Elariel X, Epic Ethereal Queen","id":"ksryVoNAGZT8GxWCTiVm","model":"eleven_v4"},
+ "voice": {"name":"Elariel X, Epic Ethereal Queen","id":"ksryVoNAGZT8GxWCTiVm","model":"eleven_v4","level":-16},
  "quote": "v_greet",
  "lines": {
   "greet": {"say":"[softly] [curious] You looked up so often. I thought it was only polite to come."},
-  "attack": {"say":"[gently] Catch."},
-  "ability1": {"say":"[warmly] Come, little ones. All of you."},
-  "ability2": {"say":"[whispers] Let go of the ground."},
-  "ultimate": {"say":"[calm] [powerful voice] This is as close as I have ever been."},
   "hit": {"say":"[gasps] Oh!","cut":[0.54,1.5]},
   "death": {"say":"[sad] [softly] It was so nice... to be talked to."},
   "victory": {"say":"[happy] [softly] Same time tomorrow?"}
  },
  "sounds": {
   "air": {"seconds":8,"prompt":"Soft glassy shimmering pad, gentle high harmonics, calm night air","loop":true,"level":-35},
-  "step": {"seconds":1.5,"prompt":"Soft glass bell tap with airy shimmer, delicate, high","level":-24,"vary":0.07},
-  "loose": {"seconds":1.5,"prompt":"Magic bow release, crisp string snap, airy whoosh flying upward","level":-16},
-  "chip": {"seconds":1.5,"prompt":"Porcelain cracked by a blow, sharp, small shards","level":-18,"vary":0.04},
-  "shatter": {"seconds":1.5,"prompt":"Crystal arrow impact, bright glass shatter with a deep thump","level":-16},
-  "draw": {"seconds":3,"prompt":"Glass bowstring drawn back slowly, rising crystalline tension","level":-20},
-  "moths": {"seconds":3,"prompt":"Thousands of moth wings fluttering, dry papery rustling swarm passing close","level":-20},
-  "float": {"seconds":3,"prompt":"Weightless low hum swelling upward, everything lifting, reverse swell","level":-16},
-  "crash": {"seconds":3,"prompt":"Huge heavy gravity impact, deep sub boom, stones falling","level":-12.5},
-  "moon": {"seconds":5,"prompt":"Enormous deep bell drone swelling slowly with soft wordless female choir, vast space","level":-16},
-  "beam": {"seconds":5,"prompt":"Gigantic beam fired, piercing crystalline roar, massive deep boom, long shimmering tail","level":-12.5},
-  "dust": {"seconds":5,"prompt":"Crystal statue slowly crumbling, glass dust falling, fading bell","level":-20},
+  "step": {"seconds":1.5,"prompt":"Soft glass bell tap with airy shimmer, delicate, high","vary":0.07,"level":-24},
+  "chip": {"seconds":1.5,"prompt":"Porcelain cracked by a blow, sharp, small shards","vary":0.04,"level":-18},
+  "dust": {"seconds":5,"prompt":"Crystal statue slowly crumbling, glass dust falling, fading bell","level":-22},
   "dream": {"seconds":5,"prompt":"Serene celesta and harp phrase, gentle, dreamy, resolving","level":-19}
+ },
+ "mixes": {
+  "loose": { "level": -12.5, "room": "sky", "wet": -11, "tail": 1.1, "layers": [
+   {"use":"draw","db":-7,"until":-0.03,"dur":0.5},
+   {"use":"bowsnap"},
+   {"use":"kit/whip","db":-5},
+   {"use":"loose","db":-1},
+   {"use":"arc","db":-13},
+   {"use":"kit/rocket","db":-11,"rate":1.5,"dur":0.7},
+   {"sub":{"from":100,"to":48,"dur":0.5},"db":-5,"wet":false}
+  ] },
+  "strike": { "level": -10.5, "room": "sky", "wet": -9, "tail": 2.2, "layers": [
+   {"use":"kit/whoosh","db":-12,"until":-0.03,"dur":0.22},
+   {"crack":{"tone":3600},"db":-4},
+   {"use":"glassblast","rate":1.1},
+   {"use":"kit/cannon","db":-3},
+   {"use":"shatter","db":-3},
+   {"use":"thuban/bowl","db":-9,"rate":1.5},
+   {"sub":{"from":120,"to":42,"dur":1.1},"db":-1,"wet":false}
+  ] },
+  "summon": { "level": -17.5, "room": "sky", "wet": -10, "tail": 1.2, "layers": [
+   {"use":"flock","rate":0.85,"ats":[-2.1,-1.5,-0.9],"pans":[-0.8,0.8,0],"ramp":2,"until":-0.02},
+   {"use":"moths","db":-4,"until":-0.02,"dur":2},
+   {"use":"bowed","db":-13,"rate":0.7937,"until":-0.02,"dur":2.2,"fade":[0.6,0.2]},
+   {"rise":{"dur":1.8},"db":-15,"until":-0.02},
+   {"use":"kit/whoosh","db":-2,"rate":0.8,"at":0.12},
+   {"use":"flock","db":2,"rate":1.15,"at":0.1,"pan":[-1,1]}
+  ] },
+  "dustfall": { "level": -11, "room": "sky", "wet": -8, "tail": 2.8, "layers": [
+   {"use":"glassblast","cut":[0,0.9],"ats":[0,0.16,0.32,0.5],"rates":[1.3,1.2,1.1,0.85],"pans":[-0.6,0.5,-0.3,0],"dbs":[-3,-2,-2,2]},
+   {"use":"kit/cannon","db":-5,"ats":[0,0.16,0.32,0.5],"rates":[1.4,1.3,1.2,0.8],"dbs":[-3,-2,-2,2]},
+   {"sub":{"from":105,"to":44,"dur":0.6},"db":-4,"wet":false,"ats":[0,0.16,0.32]},
+   {"sub":{"from":115,"to":34,"dur":1.5},"wet":false,"at":0.5},
+   {"use":"glassrain","db":-12,"at":0.8,"dur":2}
+  ] },
+  "lift": { "level": -15, "room": "void", "wet": -9, "tail": 0.8, "layers": [
+   {"use":"charge","rate":0.8,"until":0,"dur":2,"fade":[0.5,0.02]},
+   {"use":"float","db":-1,"until":0,"dur":2,"fade":[0.5,0.02]},
+   {"use":"kit/quake","db":-3,"until":0,"dur":1.7,"fade":[0.5,0.05]},
+   {"use":"boulder","db":-6,"bend":[0.6,1.5],"until":0,"dur":1.6,"fade":[0.4,0.05]},
+   {"rise":{"dur":1.6},"db":-8,"until":0}
+  ] },
+  "tide": { "level": -7.5, "room": "valley", "wet": -8, "tail": 4, "layers": [
+   {"crack":{"tone":1300},"db":-2},
+   {"use":"crash"},
+   {"use":"kit/blast","db":1,"rate":0.6,"boom":3},
+   {"use":"kit/slab","db":-2,"rate":0.55},
+   {"use":"thuban-awakened/collapse","db":-4,"rate":0.8},
+   {"use":"glassblast","db":-9,"rate":0.8},
+   {"use":"boulder","db":-9,"at":0.6},
+   {"use":"kit/rubble","db":-13,"at":0.6,"dur":2.2},
+   {"sub":{"from":140,"to":27,"dur":3.2},"db":3,"wet":false}
+  ] },
+  "moonpull": { "level": -13.5, "room": "void", "wet": -7, "tail": 3.4, "layers": [
+   {"use":"boulder","rate":0.6,"hit":false,"fade":[0.4,0.6],"boom":4},
+   {"use":"tamtam","db":-2,"rate":0.7},
+   {"use":"moon","db":-5,"hit":false},
+   {"use":"kit/hull","db":-6,"rate":0.5,"at":0.3},
+   {"use":"kit/quake","db":-8,"at":0.2,"hit":false},
+   {"sub":{"from":55,"to":38,"dur":2.6},"db":-2,"wet":false}
+  ] },
+  "bend": { "level": -14.5, "room": "sky", "wet": -12, "tail": 0.5, "layers": [
+   {"use":"charge","bend":[0.8,1.5],"until":0,"dur":1.3,"fade":[0.4,0.02]},
+   {"use":"draw","db":-2,"until":0,"dur":1},
+   {"use":"bowed","db":-8,"bend":[0.8,1.3],"until":0,"dur":1.4,"fade":[0.5,0.03]},
+   {"use":"kit/riser","db":-6,"until":0},
+   {"rise":{"dur":1.2},"db":-8,"until":0}
+  ] },
+  "moonbreak": { "level": -7, "room": "sky", "wet": -7, "tail": 5.6, "layers": [
+   {"crack":{"tone":2600},"db":-2},
+   {"use":"beam"},
+   {"use":"glassblast","rate":0.65},
+   {"use":"glassblast","db":-3,"at":0.14,"rate":1,"pan":-0.5},
+   {"use":"glassblast","db":-4,"at":0.3,"rate":0.8,"pan":0.5},
+   {"use":"kit/thunder","db":-2,"rate":0.7},
+   {"use":"kit/blast","db":1,"rate":0.55,"boom":4},
+   {"use":"thuban/rail","db":-6},
+   {"use":"tamtam","db":-8,"at":0.1,"rate":0.8},
+   {"use":"glassrain","db":-9,"at":0.9},
+   {"use":"glassrain","db":-13,"at":2,"rate":0.8},
+   {"sub":{"from":140,"to":26,"dur":3.6},"db":3,"wet":false}
+  ] },
+  "struck": { "level": -16, "room": "sky", "wet": -13, "lead": 0.03, "tail": 0.6, "layers": [
+   {"use":"thuban/plates","db":-3,"rate":1.1},
+   {"use":"chip"},
+   {"sub":{"from":110,"to":60,"dur":0.25},"db":-7,"wet":false}
+  ] },
+  "moonset": { "level": -15, "room": "sky", "wet": -6, "tail": 3.5, "layers": [
+   {"use":"tamtam","rate":0.6},
+   {"use":"kit/slab","db":-6,"rate":0.6},
+   {"use":"glassrain","db":-9,"at":0.2},
+   {"sub":{"from":70,"to":33,"dur":1.6},"db":-3,"wet":false}
+  ] }
  },
  "clips": {
   "walk": [
@@ -36,50 +117,61 @@
    {"t":1.02,"play":"step","rate":1.26}
   ],
   "attack": [
-   {"t":0.2,"play":"v_attack"},
-   {"t":0.95,"play":"draw","gain":0.9,"rate":1.4,"dur":0.55},
    {"t":1,"play":"loose"},
-   {"t":1.3,"play":"shatter"}
+   {"t":1.3,"play":"strike"}
   ],
   "ability1": [
-   {"t":0.35,"play":"v_ability1"},
-   {"t":1.7,"play":"moths","gain":0.7},
-   {"t":3.2,"play":"moths","gain":1.1,"rate":1.15},
-   {"t":3.2,"play":"shatter","gain":0.75,"rate":0.9},
-   {"t":3.36,"play":"shatter","gain":0.75,"rate":1},
-   {"t":3.52,"play":"shatter","gain":0.75,"rate":1.1},
-   {"t":3.7,"play":"shatter","gain":0.75,"rate":1.2}
+   {"t":2.7,"play":"summon"},
+   {"t":3.2,"play":"dustfall"}
   ],
   "ability2": [
-   {"t":0.2,"play":"v_ability2"},
-   {"t":0.9,"play":"float","hit":false,"dur":1.6},
-   {"t":2.86,"play":"crash"},
-   {"t":2.88,"play":"shatter","gain":0.5,"rate":0.8},
-   {"t":3.3,"play":"dust","gain":0.4,"hit":false}
+   {"t":2.52,"play":"lift"},
+   {"t":2.86,"play":"tide"}
   ],
   "ultimate": [
-   {"t":1.05,"play":"moon","gain":0.9,"hit":false},
-   {"t":0.95,"play":"v_ultimate"},
-   {"t":4.9,"play":"draw","dur":1.2},
-   {"t":5.2,"play":"loose","rate":0.8},
-   {"t":5.2,"play":"beam"},
-   {"t":5.26,"play":"crash","gain":0.8},
-   {"t":6.2,"play":"dust","gain":0.5,"hit":false}
+   {"t":1.1,"play":"moonpull"},
+   {"t":5.08,"play":"bend"},
+   {"t":5.2,"play":"moonbreak"}
   ],
   "hit": [
-   {"t":0.03,"play":"chip"},
+   {"t":0.03,"play":"struck"},
    {"t":0.03,"play":"v_hit"}
   ],
   "death": [
-   {"t":0.03,"play":"chip"},
+   {"t":0.03,"play":"struck","gain":0.6},
    {"t":1.9,"play":"chip","gain":0.8,"rate":0.7},
-   {"t":3.05,"play":"crash","gain":0.3,"rate":1.2},
-   {"t":3.1,"play":"dust","gain":0.9,"hit":false},
+   {"t":3.05,"play":"moonset"},
+   {"t":3.3,"play":"dust","hit":false},
    {"t":3.9,"play":"v_death"}
   ],
   "victory": [
    {"t":1.9,"play":"dream","hit":false},
    {"t":3.6,"play":"v_victory"}
   ]
+ },
+ "sources": {
+  "bowsnap": {"seconds":2,"prompt":"Heavy crossbow fired close, thick string snap with a hard thunk"},
+  "glassblast": {"seconds":3,"prompt":"Large glass dome shattering violently, thousands of shards"},
+  "glassrain": {"seconds":4,"prompt":"Glass shards raining down on stone, long tinkling decay"},
+  "flock": {"seconds":4,"prompt":"Hundreds of birds taking off at once, wings beating close"},
+  "bowed": {"seconds":4,"prompt":"Bowed crystal glass, pure high ringing tone swelling"},
+  "tamtam": {"seconds":5,"prompt":"Huge tam-tam gong struck softly, deep shimmering swell"},
+  "boulder": {"seconds":4,"prompt":"Giant boulder grinding slowly over stone, very deep"},
+  "arc": {"seconds":2,"prompt":"High voltage electric discharge, bright crackling arc"},
+  "charge": {"seconds":3,"prompt":"Low electric hum rising in pitch and volume, stops abruptly"},
+  "loose": {"seconds":1.5,"prompt":"Magic bow release, crisp string snap, airy whoosh flying upward"},
+  "shatter": {"seconds":1.5,"prompt":"Crystal arrow impact, bright glass shatter with a deep thump"},
+  "draw": {"seconds":3,"prompt":"Glass bowstring drawn back slowly, rising crystalline tension"},
+  "moths": {"seconds":3,"prompt":"Thousands of moth wings fluttering, dry papery rustling swarm passing close"},
+  "float": {"seconds":3,"prompt":"Weightless low hum swelling upward, everything lifting, reverse swell"},
+  "crash": {"seconds":3,"prompt":"Huge heavy gravity impact, deep sub boom, stones falling"},
+  "moon": {"seconds":5,"prompt":"Enormous deep bell drone swelling slowly with soft wordless female choir, vast space"},
+  "beam": {"seconds":5,"prompt":"Gigantic beam fired, piercing crystalline roar, massive deep boom, long shimmering tail"}
+ },
+ "spare": {
+  "attack": {"say":"[gently] Catch."},
+  "ability1": {"say":"[warmly] Come, little ones. All of you."},
+  "ability2": {"say":"[whispers] Let go of the ground."},
+  "ultimate": {"say":"[calm] [powerful voice] This is as close as I have ever been."}
  }
 }

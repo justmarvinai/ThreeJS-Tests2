@@ -1,34 +1,140 @@
 {
- "voice": {"name":"Jordan, Young Irish Woman","id":"cMnMwhoOlFYOQDBWBwU1","model":"eleven_v4"},
+ "voice": {"name":"Jordan, Young Irish Woman","id":"cMnMwhoOlFYOQDBWBwU1","model":"eleven_v4","level":-16},
  "quote": "v_greet",
  "lines": {
   "greet": {"say":"[playfully] Hold still. This is going to grow on you."},
-  "attack": {"say":"[teasing] Snip!"},
-  "ability1": {"say":"[excited] Up you get!"},
-  "ability2": {"say":"[sleepily] Closed. Come back at sunrise."},
-  "ultimate": {"say":"[breathless] [joyful] Oh, have it. Have ALL of it!"},
-  "hit": {"say":"[yelps] Ow!","cut":[0.72,1.28]},
+  "hit": {"say":"[yelps] Ow!","cut":[0.95,1.28]},
   "death": {"say":"[softly] [fading] One left... plant it somewhere nice."},
   "victory": {"say":"[cheerful] Six, seven, eight. All there!"}
  },
  "sounds": {
   "meadow": {"seconds":8,"prompt":"Sunny meadow, a few bees buzzing close, soft breeze in leaves","loop":true,"level":-35},
-  "step": {"seconds":1.5,"prompt":"Bare foot step on soft moss, tiny leaves sprouting","level":-24,"vary":0.07},
-  "snip": {"seconds":1.5,"prompt":"Giant garden shears snip once, crisp sharp metallic slice","level":-18,"vary":0.04,"cut":[0,0.4]},
-  "swish": {"seconds":1.5,"prompt":"Fast spinning dance whoosh, silk, airy","level":-18,"vary":0.04},
-  "stomp": {"seconds":1.5,"prompt":"Bare foot stomp on earth, deep thump, soil cracking","level":-16},
-  "fold": {"seconds":1.5,"prompt":"Giant flower petal folding shut, soft leathery whoosh and thump","level":-18,"vary":0.04},
-  "tear": {"seconds":1.5,"prompt":"Soft slap with torn leaves and petals rustling","level":-18,"vary":0.04},
-  "grow": {"seconds":3,"prompt":"Plants growing extremely fast, vines stretching and creaking, leaves unfurling","level":-16},
-  "bees": {"seconds":3,"prompt":"Swarm of bees rushing past, loud buzzing","level":-20},
-  "bloom": {"seconds":3,"prompt":"Huge soft explosion of petals, airy whoosh with bright chimes","level":-16},
-  "spring": {"seconds":5,"prompt":"Lush orchestral swell with harp, flutes and birdsong, joyful crescendo","level":-12.5},
-  "wither": {"seconds":5,"prompt":"Dry leaves withering, petals falling one by one, soft sighing wind","level":-20},
-  "jig": {"seconds":5,"prompt":"Playful pizzicato strings and flute phrase, spring, happy, ends clearly","level":-19}
+  "step": {"seconds":1.5,"prompt":"Bare foot step on soft moss, tiny leaves sprouting","vary":0.07,"level":-24},
+  "swish": {"seconds":1.5,"prompt":"Fast spinning dance whoosh, silk, airy","vary":0.04,"level":-19},
+  "bees": {"seconds":3,"prompt":"Swarm of bees rushing past, loud buzzing","level":-22},
+  "wither": {"seconds":5,"prompt":"Dry leaves withering, petals falling one by one, soft sighing wind","level":-21},
+  "jig": {"seconds":5,"prompt":"Playful pizzicato strings and flute phrase, spring, happy, ends clearly","level":-17}
+ },
+ "mixes": {
+  "deadhead": { "level": -11.5, "room": "meadow", "wet": -10, "tail": 1.2, "layers": [
+   {"rise":{"dur":0.35},"db":-14,"until":-0.03},
+   {"use":"kit/whoosh","db":-6,"at":-0.04,"rate":1.2},
+   {"crack":{"tone":3200},"db":-3},
+   {"use":"chop"},
+   {"use":"snip","db":-1},
+   {"use":"kit/whip","db":-4},
+   {"use":"vines","db":-6,"at":0.05},
+   {"use":"kit/cannon","db":-7,"rate":1.2},
+   {"sub":{"from":110,"to":46,"dur":0.7},"db":-2,"wet":false}
+  ] },
+  "flower": { "level": -12, "room": "meadow", "wet": -8, "tail": 2, "layers": [
+   {"use":"earthburst","db":-2},
+   {"use":"bloom"},
+   {"use":"kit/taiko","db":-4},
+   {"use":"gliss","db":-7,"rate":1.15},
+   {"use":"sail","db":-6},
+   {"sub":{"from":95,"to":40,"dur":1},"db":-2,"wet":false}
+  ] },
+  "stomp1": { "level": -10.5, "room": "valley", "wet": -9, "tail": 1.7, "layers": [
+   {"crack":{"tone":800},"db":-8},
+   {"use":"stomp"},
+   {"use":"kit/blast","db":-3,"rate":0.85},
+   {"use":"kit/slab","db":-6,"rate":0.7},
+   {"use":"earthburst","db":-3},
+   {"sub":{"from":115,"to":34,"dur":1.4},"wet":false}
+  ] },
+  "roots2": { "level": -14, "room": "meadow", "wet": -11, "tail": 0.5, "layers": [
+   {"use":"roots","db":1,"rate":0.9,"until":-0.04,"dur":1.7,"fade":[0.3,0.04]},
+   {"use":"kit/quake","db":-1,"until":-0.04,"dur":1.7,"fade":[0.6,0.04]},
+   {"use":"grow","db":-3,"until":-0.04,"dur":1.7},
+   {"use":"ostiary/timber","db":-7,"bend":[0.8,1.5],"until":-0.04,"dur":1.6,"fade":[0.5,0.04]},
+   {"rise":{"dur":1.5},"db":-9,"until":-0.04}
+  ] },
+  "jungle": { "level": -8, "room": "valley", "wet": -8, "tail": 3.6, "layers": [
+   {"crack":{"tone":900},"db":-3},
+   {"use":"kit/blast","db":1,"rate":0.65,"boom":3},
+   {"use":"treefall"},
+   {"use":"earthburst","rate":0.7},
+   {"use":"roots","db":-6,"at":0.25,"rate":1.2},
+   {"use":"vines","db":-5,"ats":[0.05,0.2,0.38],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9],"rates":[1,0.9,1.1]},
+   {"use":"leafstorm","db":-7,"at":0.5},
+   {"use":"kit/rubble","db":-17,"at":0.6,"dur":1.5},
+   {"sub":{"from":125,"to":29,"dur":2.8},"db":2,"wet":false}
+  ] },
+  "petal": { "level": -12.5, "room": "meadow", "wet": -10, "lead": 0.1, "tail": 0.9, "layers": [
+   {"use":"sail"},
+   {"use":"fold","db":-1},
+   {"use":"kit/slab","db":-6,"rate":0.7,"low":900},
+   {"use":"kit/taiko","db":-5},
+   {"sub":{"from":90,"to":42,"dur":0.6},"db":-2,"wet":false}
+  ] },
+  "pressure": { "level": -15, "room": "deep", "wet": -11, "tail": 0.3, "layers": [
+   {"use":"roots","bend":[0.8,1.4],"until":0,"dur":0.95,"fade":[0.3,0.02]},
+   {"use":"kit/hull","db":-3,"rate":1.1,"until":0,"dur":0.95,"fade":[0.4,0.02]},
+   {"use":"swarm","db":-9,"bend":[0.8,1.4],"until":0,"dur":0.9,"low":1500,"fade":[0.4,0.02]},
+   {"rise":{"dur":0.9},"db":-6,"until":0}
+  ] },
+  "backlash": { "level": -8, "room": "valley", "wet": -8, "tail": 3.2, "layers": [
+   {"crack":{"tone":1400},"db":-2},
+   {"use":"kit/blast","rate":0.7,"boom":3},
+   {"use":"earthburst"},
+   {"use":"bloom","db":-1},
+   {"use":"vines","db":-2,"n":6,"gap":0.07,"rates":[1,1.2,0.9,1.1,1.3,0.8],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9]},
+   {"use":"kit/whip","db":-6,"n":4,"gap":0.09,"rates":[1,0.85,1.1,0.9],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9]},
+   {"use":"treefall","db":-4},
+   {"use":"leafstorm","db":-7,"at":0.6},
+   {"sub":{"from":125,"to":30,"dur":2.6},"db":2,"wet":false}
+  ] },
+  "hush": { "level": -15, "room": "valley", "wet": -12, "tail": 0.3, "layers": [
+   {"use":"leafstorm","reverse":true,"until":0,"dur":1,"fade":[0.5,0.02]},
+   {"use":"kit/riser","db":-4,"until":0},
+   {"rise":{"dur":1},"db":-6,"until":0},
+   {"use":"roots","db":-8,"until":0,"dur":0.8,"fade":[0.3,0.02]}
+  ] },
+  "allspring": { "level": -7.5, "room": "valley", "wet": -6.5, "tail": 5, "layers": [
+   {"crack":{"tone":1000},"db":-3},
+   {"use":"kit/blast","rate":0.55,"boom":4},
+   {"use":"bloom","db":1,"rate":0.8},
+   {"use":"earthburst","rate":0.6},
+   {"use":"kit/taiko","db":1,"rate":0.65},
+   {"use":"gliss","db":-2},
+   {"use":"spring","hit":false,"at":0},
+   {"use":"treefall","db":-7,"at":0.05},
+   {"use":"kit/thunder","db":-8,"rate":0.6,"low":500},
+   {"use":"leafstorm","db":-7,"at":0.9},
+   {"use":"dawn","db":-12,"at":1.2,"hit":false,"fade":[0.8,1]},
+   {"sub":{"from":130,"to":26,"dur":3.4},"db":3,"wet":false}
+  ] },
+  "petalstorm": { "level": -13, "room": "valley", "wet": -9, "tail": 3.2, "layers": [
+   {"use":"leafstorm","hit":false,"pan":[-0.9,0.9],"fade":[0.1,0.8]},
+   {"use":"swarm","db":-5,"hit":false,"at":0.6,"pan":[0.9,-0.9]},
+   {"use":"kit/gust","db":-3},
+   {"use":"swish","db":-5,"n":4,"gap":0.2,"rates":[1,1.1,1.2,1.3],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9]}
+  ] },
+  "carpet": { "level": -10, "room": "valley", "wet": -7, "tail": 2.6, "layers": [
+   {"use":"earthburst"},
+   {"use":"bloom","db":1},
+   {"use":"kit/taiko","db":-1,"rate":0.75},
+   {"use":"gliss","db":-3,"rate":0.7492},
+   {"use":"kit/blast","db":-5,"rate":0.8},
+   {"sub":{"from":105,"to":33,"dur":1.8},"db":1,"wet":false}
+  ] },
+  "regrow": { "level": -16, "room": "meadow", "wet": -9, "tail": 1.4, "layers": [
+   {"use":"grow","until":0},
+   {"use":"roots","db":-5,"until":0,"dur":1.5,"fade":[0.5,0.05]},
+   {"use":"sail","db":-3},
+   {"use":"gliss","db":-3,"at":0.05,"rate":1.1892}
+  ] },
+  "struck": { "level": -16, "room": "meadow", "wet": -13, "lead": 0.03, "tail": 0.6, "layers": [
+   {"use":"vines","rate":1.2},
+   {"use":"tear"},
+   {"use":"chop","db":-5},
+   {"sub":{"from":95,"to":52,"dur":0.3},"db":-6,"wet":false}
+  ] }
  },
  "clips": {
   "idle": [
-   {"t":3,"play":"bees","gain":0.15,"hit":false,"dur":1}
+   {"t":3,"play":"bees","gain":0.4,"hit":false,"dur":1}
   ],
   "walk": [
    {"t":0.03,"play":"step"},
@@ -40,60 +146,79 @@
   ],
   "attack": [
    {"t":0.6,"play":"swish","hit":false},
-   {"t":0.72,"play":"v_attack"},
-   {"t":1.04,"play":"snip","gain":1.7},
-   {"t":1.34,"play":"bloom","gain":0.8}
+   {"t":1.04,"play":"deadhead"},
+   {"t":1.36,"play":"flower"}
   ],
   "ability1": [
-   {"t":0.92,"play":"stomp"},
-   {"t":1.25,"play":"v_ability1"},
-   {"t":2.4,"play":"grow","rate":1.3},
-   {"t":1.18,"play":"stomp","gain":0.35,"n":3,"gap":0.18,"rates":[1.1,1.2,1.3]},
-   {"t":3.02,"play":"bloom"},
-   {"t":3.3,"play":"swish","gain":0.6,"hit":false}
+   {"t":0.92,"play":"stomp1"},
+   {"t":1.18,"play":"struck","gain":0.5,"rate":0.9},
+   {"t":1.36,"play":"struck","gain":0.6,"rate":0.85},
+   {"t":1.54,"play":"struck","gain":0.7,"rate":0.8},
+   {"t":3,"play":"roots2"},
+   {"t":3.02,"play":"jungle"},
+   {"t":3.5,"play":"swish","gain":0.7,"hit":false}
   ],
   "ability2": [
-   {"t":0.1,"play":"v_ability2"},
-   {"t":0.98,"play":"fold","gain":1.2,"rate":1},
-   {"t":1.42,"play":"fold","gain":1.2,"rate":1.05},
-   {"t":1.86,"play":"fold","gain":1.2,"rate":1.1},
-   {"t":2.3,"play":"fold","gain":1.2,"rate":0.9},
-   {"t":1.42,"play":"tear","gain":0.5,"rate":1},
-   {"t":1.86,"play":"tear","gain":0.5,"rate":1.1},
-   {"t":2.3,"play":"tear","gain":0.5,"rate":0.9},
-   {"t":3.34,"play":"bloom","gain":1.2},
-   {"t":3.9,"play":"bees","gain":0.7},
-   {"t":3.86,"play":"stomp","gain":0.5}
+   {"t":0.98,"play":"petal","gain":0.75,"rate":1.05},
+   {"t":1.42,"play":"petal","gain":0.83,"rate":1},
+   {"t":1.86,"play":"petal","gain":0.91,"rate":0.94},
+   {"t":2.3,"play":"petal","rate":0.85},
+   {"t":3.28,"play":"pressure"},
+   {"t":3.34,"play":"backlash"},
+   {"t":3.86,"play":"stomp1","gain":0.35}
   ],
   "ultimate": [
-   {"t":0.8,"play":"stomp","gain":0.7,"rate":0.6},
-   {"t":1.28,"play":"stomp","gain":0.7,"rate":0.6},
-   {"t":1.7,"play":"stomp","gain":0.7,"rate":0.62},
-   {"t":1.95,"play":"fold","gain":1.2,"rate":0.8},
-   {"t":2.42,"play":"spring"},
-   {"t":2.42,"play":"bloom"},
-   {"t":2.7,"play":"v_ultimate"},
-   {"t":4,"play":"grow","gain":0.7},
-   {"t":4.66,"play":"swish","gain":0.4,"n":4,"gap":0.2,"rates":[1,1.1,1.2,1.3]},
-   {"t":5.42,"play":"bloom"},
-   {"t":6.2,"play":"bees","gain":0.5},
-   {"t":9.2,"play":"grow","gain":0.6}
+   {"t":0.8,"play":"stomp1","gain":0.4,"rate":1.1},
+   {"t":1.28,"play":"stomp1","gain":0.55,"rate":1},
+   {"t":1.7,"play":"stomp1","gain":0.7,"rate":0.92},
+   {"t":2.34,"play":"hush"},
+   {"t":2.42,"play":"allspring"},
+   {"t":4.66,"play":"petalstorm","hit":false},
+   {"t":5.42,"play":"carpet"},
+   {"t":6.3,"play":"bees","gain":0.8,"hit":false},
+   {"t":9.2,"play":"regrow"}
   ],
   "hit": [
-   {"t":0.03,"play":"tear"},
+   {"t":0.03,"play":"struck"},
    {"t":0.03,"play":"v_hit"}
   ],
   "death": [
-   {"t":0.03,"play":"tear"},
-   {"t":2.4,"play":"wither","hit":false},
+   {"t":0.03,"play":"struck","gain":0.7},
+   {"t":2.5,"play":"petal","gain":0.6,"rate":0.8},
+   {"t":2.6,"play":"wither","hit":false},
    {"t":4.2,"play":"v_death"}
   ],
   "victory": [
    {"t":0.45,"play":"jig","hit":false},
-   {"t":0.6,"play":"swish","gain":0.4,"hit":false},
-   {"t":1.4,"play":"swish","gain":0.4,"hit":false},
-   {"t":2.68,"play":"bloom","gain":0.8},
-   {"t":3.3,"play":"v_victory"}
+   {"t":0.6,"play":"swish","gain":0.5,"hit":false},
+   {"t":1.4,"play":"swish","gain":0.5,"hit":false},
+   {"t":2.68,"play":"carpet","gain":0.8},
+   {"t":3.5,"play":"v_victory"}
   ]
+ },
+ "sources": {
+  "treefall": {"seconds":5,"prompt":"Huge tree crashing to the ground, trunk cracking, branches snapping"},
+  "roots": {"seconds":4,"prompt":"Thick wooden roots twisting and creaking, tearing through soil"},
+  "earthburst": {"seconds":3,"prompt":"Ground bursting open, soil and stones thrown up, deep thump"},
+  "leafstorm": {"seconds":4,"prompt":"Strong gust of wind through a forest, leaves whirling close"},
+  "chop": {"seconds":2,"prompt":"Sharp machete cutting through thick plant stems, juicy chop"},
+  "vines": {"seconds":2,"prompt":"Thick vines whipping through the air, cracking"},
+  "sail": {"seconds":2,"prompt":"Heavy leather sail snapping tight in the wind, deep flap"},
+  "swarm": {"seconds":4,"prompt":"Large angry bee swarm flying past very close, loud"},
+  "dawn": {"seconds":5,"prompt":"Dawn chorus, many songbirds singing at once in a forest"},
+  "gliss": {"seconds":3,"prompt":"Harp glissando upward, bright and full"},
+  "snip": {"seconds":1.5,"prompt":"Giant garden shears snip once, crisp sharp metallic slice","cut":[0,0.4]},
+  "stomp": {"seconds":1.5,"prompt":"Bare foot stomp on earth, deep thump, soil cracking"},
+  "fold": {"seconds":1.5,"prompt":"Giant flower petal folding shut, soft leathery whoosh and thump"},
+  "tear": {"seconds":1.5,"prompt":"Soft slap with torn leaves and petals rustling"},
+  "grow": {"seconds":3,"prompt":"Plants growing extremely fast, vines stretching and creaking, leaves unfurling"},
+  "bloom": {"seconds":3,"prompt":"Huge soft explosion of petals, airy whoosh with bright chimes"},
+  "spring": {"seconds":5,"prompt":"Lush orchestral swell with harp, flutes and birdsong, joyful crescendo"}
+ },
+ "spare": {
+  "attack": {"say":"[teasing] Snip!"},
+  "ability1": {"say":"[excited] Up you get!"},
+  "ability2": {"say":"[sleepily] Closed. Come back at sunrise."},
+  "ultimate": {"say":"[breathless] [joyful] Oh, have it. Have ALL of it!"}
  }
 }

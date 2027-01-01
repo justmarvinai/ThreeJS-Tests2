@@ -1,0 +1,18 @@
+{
+ "avalanche": { "generation": "MU1fRrhEi568qrAONzEx", "model": "eleven_text_to_sound_v3", "seconds": 5, "credits": 16.67 },
+ "blast": { "generation": "coCOY3gx2dLVdJKDswUA", "model": "eleven_text_to_sound_v3", "seconds": 3, "credits": 10 },
+ "cannon": { "generation": "JsriP8PwUOVvqNrcTaYj", "model": "eleven_text_to_sound_v3", "seconds": 2, "credits": 6.67 },
+ "grit": { "generation": "Kln5yJsHUNHxP8rRDfCT", "model": "eleven_text_to_sound_v3", "seconds": 1.48, "credits": 5 },
+ "gust": { "generation": "Vtuzy2dRBZEItJEjMkoE", "model": "eleven_text_to_sound_v3", "seconds": 2, "credits": 6.67 },
+ "hull": { "generation": "h8fVSP8EQp4aupaxTKR7", "model": "eleven_text_to_sound_v3", "seconds": 4, "credits": 13.33 },
+ "quake": { "generation": "dUpkTXNUxNe0EDzmOb6Q", "model": "eleven_text_to_sound_v3", "seconds": 5, "credits": 16.67 },
+ "riser": { "generation": "1Tvn0HK5xdcgoT3cbpNK", "model": "eleven_text_to_sound_v3", "seconds": 3, "credits": 10 },
+ "rocket": { "generation": "84pvRWVEjs0MvtO0q2fB", "model": "eleven_text_to_sound_v3", "seconds": 3, "credits": 10 },
+ "rubble": { "generation": "lHvKWEQJhxPEtkRHkP6d", "model": "eleven_text_to_sound_v3", "seconds": 4, "credits": 13.33 },
+ "slab": { "generation": "mi43Dw1tLXNNhcgq2RXG", "model": "eleven_text_to_sound_v3", "seconds": 3, "credits": 10 },
+ "taiko": { "generation": "uuykfr3uUuRCr9ejuzYK", "model": "eleven_text_to_sound_v3", "seconds": 3, "credits": 10 },
+ "thunder": { "generation": "9iNDJDWKLqLI9d9c5Nvr", "model": "eleven_text_to_sound_v3", "seconds": 5, "credits": 16.67 },
+ "trickle": { "generation": "A9fGLNEw91AsMVYbtrhL", "model": "eleven_text_to_sound_v3", "seconds": 3, "credits": 10 },
+ "whip": { "generation": "crD0cXERNpg355eWua5E", "model": "eleven_text_to_sound_v3", "seconds": 2, "credits": 6.67 },
+ "whoosh": { "generation": "QWqhOeswqOsgWy62uDBX", "model": "eleven_text_to_sound_v3", "seconds": 2, "credits": 6.67 }
+}

@@ -154,11 +154,15 @@ Each champion so far has one light colour, and it gets rarer up the ladder: none
 
 Only legendary and mythic champions have a voice and sounds (user, 2026-12-31). That silence below is part of the ladder: the first time a champion speaks is a reward.
 
+Status of the voices: **Approved** on 2027-01-01 ("Great"). The first effects were "a bit too underwhelming for how amazing the abilities look"; the second version of the same day is **proposed**.
+
 **Rules**
 - **A champion sounds like what they are made of**, not like "magic". Stone and brass, organ pipes and water, doors and snow. No generic whoosh, laser or fantasy choir unless the body has one.
-- **Few words.** One to eight per line, in character, never the name of the ability. They speak before or after the impact, not over it.
+- **Silent in battle.** Nobody speaks during a basic attack, an ability, the ultimate, the Transform or the arrival: five of them fight side by side. Words are for the greeting, death and victory, one to eight per line, in character. A hit is a grunt.
+- **As big as it looks.** An effect that fills the stage fills the room: something builds up, stops, then crack, body, deep drop and a long tail. Small things stay small, or nothing is big.
 - **One signature** that can be recognised with closed eyes, and that returns in greeting and victory.
-- **Loud needs quiet.** Before the big hit things breathe in or stop; the impact stands alone; then something small falls down.
+- **Loud needs quiet.** Before the big hit things breathe in and stop for a tenth of a second; the impact stands alone; then something small falls down. The loudest moment is where the picture is biggest, once per ability.
+- **Avoid**: one recording for a whole ability, everything equally loud, thin sounds without bass, sounds from the middle only, lines over the action.
 - Everyone has a quiet sound of their own while they just stand there.
 
 | Champion | Voice | Made of | Signature |
@@ -171,7 +175,7 @@ Only legendary and mythic champions have a voice and sounds (user, 2026-12-31). 
 | Thuban, Base Form | Calm, cold, far away, a faint echo | One needle on stone, stars like small bells | The pin going into the ground |
 | Thuban, Awakened Form | The same woman with two deeper voices under hers | Claws, wings, torn air, a dragon's roar | The roar |
 
-Both forms of a Mythic are one person: the same voice, changed by what the form does to it. Status: **proposed**, waiting for the user's ear.
+Both forms of a Mythic are one person: the same voice, changed by what the form does to it.
 
 ## Named styles
 

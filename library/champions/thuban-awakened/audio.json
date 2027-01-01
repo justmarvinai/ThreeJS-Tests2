@@ -1,110 +1,240 @@
 {
- "voice": {"name":"Tessa, Wise Leader","id":"USEQXnsXRJlw2k9LUzG4","model":"eleven_v4","fx":"asplit=3[a][b][c];[b]asetrate=44100*0.8,aresample=44100,atempo=1.25,volume=0.85[d];[c]asetrate=44100*0.6,aresample=44100,atempo=1.6667,volume=0.5[e];[a][d][e]amix=inputs=3:normalize=0,bass=g=4:f=140,aecho=0.85:0.5:70|130:0.25|0.15"},
+ "voice": {"name":"Tessa, Wise Leader","id":"USEQXnsXRJlw2k9LUzG4","model":"eleven_v4","fx":"asplit=3[a][b][c];[b]asetrate=44100*0.8,aresample=44100,atempo=1.25,volume=0.85[d];[c]asetrate=44100*0.6,aresample=44100,atempo=1.6667,volume=0.5[e];[a][d][e]amix=inputs=3:normalize=0,bass=g=4:f=140,aecho=0.85:0.5:70|130:0.25|0.15","level":-16},
  "shares": "thuban",
  "quote": "v_arrive",
  "lines": {
   "arrive": {"say":"[powerful voice] [slowly] Hold on to something."},
-  "attack": {"say":"[snarling] Open!"},
-  "ability1": {"say":"[menacing] Count them."},
-  "ability2": {"say":"[ominous] The sky is coming down."},
-  "ultimate": {"say":"[shouting] [commanding] Now YOU turn!"},
-  "transform": {"say":"[tired] [calm] Enough. Be still."},
   "hit": {"say":"[growls] Hrrgh!","cut":[0.05,1.2]},
   "death": {"say":"[weak] [whispers] I was only... asleep."},
   "victory": {"say":"[dark chuckle] Look. Everything moved but me."}
  },
  "sounds": {
-  "claw": {"seconds":1.5,"prompt":"Huge clawed beast foot slams on stone, heavy, talons scraping","level":-20,"vary":0.07},
-  "whistle": {"seconds":1.5,"prompt":"Fast descending whistle, then sharp impact into stone","level":-20,"hit":1.3},
-  "rip": {"seconds":3,"prompt":"The air ripped open, huge tearing sound, deep and wet","level":-16},
-  "flap": {"seconds":3,"prompt":"One gigantic dragon wing beat, heavy air blast","level":-16},
-  "growl": {"seconds":3,"prompt":"Huge dragon breathing in, deep rumbling growl in the chest","level":-16},
-  "roar": {"seconds":5,"prompt":"Colossal ancient dragon roar, deep, layered, terrifying, echo","level":-12.5},
-  "breath": {"seconds":5,"prompt":"Dragon breathing a continuous roaring stream of energy, deep, crackling","level":-12.5},
-  "turn": {"seconds":5,"prompt":"Whole mountain turning over, gigantic stone grinding, deep metal groan","level":-12.5}
+  "claw": {"seconds":1.5,"prompt":"Huge clawed beast foot slams on stone, heavy, talons scraping","vary":0.07,"level":-28}
+ },
+ "mixes": {
+  "hatch": { "level": -9, "room": "void", "wet": -8, "tail": 2, "layers": [
+   {"crack":{"tone":2600},"db":-2},
+   {"use":"thuban/plates","db":-1,"rate":0.8},
+   {"use":"perigee/glassblast","db":-2},
+   {"use":"kit/blast","rate":0.7,"boom":3},
+   {"use":"rag","db":-4},
+   {"use":"thuban/burst","db":-2},
+   {"sub":{"from":130,"to":31,"dur":1.8},"db":1,"wet":false}
+  ] },
+  "roar1": { "level": -8.5, "room": "valley", "wet": -7.5, "tail": 3.6, "layers": [
+   {"use":"roar"},
+   {"use":"beast","db":1,"at":0.05},
+   {"use":"beast","db":-3,"rate":0.7,"at":0.1},
+   {"use":"bark","db":-2},
+   {"use":"kit/thunder","db":-12,"low":1200},
+   {"use":"kit/gust","db":-6},
+   {"sub":{"from":75,"to":33,"dur":2.8},"db":-4,"wet":false}
+  ] },
+  "rake": { "level": -11, "room": "void", "wet": -11, "tail": 1, "layers": [
+   {"use":"kit/whoosh","db":-5,"at":-0.05,"rate":1.1},
+   {"crack":{"tone":2600},"db":-3},
+   {"use":"rag","cut":[0,0.5],"rate":1.25,"ats":[0,0.03,0.06],"pans":[-0.5,0,0.5]},
+   {"use":"claw"},
+   {"use":"bark","db":-3},
+   {"use":"kit/whip","db":-5,"rate":0.8},
+   {"use":"kit/cannon","db":-3},
+   {"sub":{"from":120,"to":42,"dur":0.8},"wet":false}
+  ] },
+  "rift": { "level": -8.5, "room": "void", "wet": -7.5, "tail": 2.8, "layers": [
+   {"rise":{"dur":0.35},"db":-8,"until":-0.05},
+   {"use":"growl","db":-7,"until":-0.05,"dur":0.4},
+   {"crack":{"tone":1800},"db":-1},
+   {"use":"rip","rate":0.85},
+   {"use":"rag","db":1,"rate":0.6},
+   {"use":"kit/thunder","rate":0.8},
+   {"use":"kit/blast","rate":0.6,"boom":3},
+   {"use":"thuban/burst","db":-4},
+   {"use":"thuban/scrape","db":-10,"at":0.4,"rate":0.8},
+   {"sub":{"from":135,"to":27,"dur":2.8},"db":2,"wet":false}
+  ] },
+  "drawbreath": { "level": -13.5, "room": "void", "wet": -12, "tail": 0.3, "layers": [
+   {"use":"growl","db":1,"until":-0.05,"dur":1.1},
+   {"use":"vorhelion/vacuum","db":-1,"until":-0.05,"dur":1.2,"fade":[0.3,0.02]},
+   {"use":"kit/riser","db":-8,"until":-0.05},
+   {"rise":{"dur":1.1},"db":-7,"until":-0.05}
+  ] },
+  "breath7": { "level": -10.5, "room": "void", "wet": -9, "tail": 2.3, "layers": [
+   {"crack":{"tone":1500},"db":-4},
+   {"use":"kit/rocket","db":1,"dur":1.6},
+   {"use":"plasma","rate":0.8,"hit":false},
+   {"use":"breath","hit":false},
+   {"use":"kit/blast","db":-3,"rate":0.7},
+   {"use":"perigee/arc","db":-12,"at":0.3},
+   {"use":"kit/avalanche","db":-8,"hit":false},
+   {"sub":{"from":95,"to":42,"dur":2.4},"db":1,"wet":false}
+  ] },
+  "seven": { "level": -8, "room": "void", "wet": -7.5, "tail": 3.4, "layers": [
+   {"use":"kit/blast","n":7,"gap":0.085,"rates":[1.1,0.95,1.05,0.9,1,0.8,0.55],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9],"dbs":[-3,-3,-2,-2,-1,-1,3]},
+   {"use":"perigee/glassblast","db":-7,"cut":[0,1],"n":7,"gap":0.085,"rates":[1.3,1.1,1.2,1,1.15,0.9,0.7],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9]},
+   {"crack":{"tone":2200},"db":-5,"n":7,"gap":0.085},
+   {"sub":{"from":115,"to":42,"dur":0.4},"db":-2,"wet":false,"n":6,"gap":0.085},
+   {"sub":{"from":130,"to":27,"dur":2.6},"db":3,"wet":false,"at":0.51},
+   {"use":"kit/thunder","db":-5,"at":0.55,"rate":0.7}
+  ] },
+  "takeoff": { "level": -11, "room": "void", "wet": -9, "tail": 1.6, "layers": [
+   {"use":"thuban/canvas","db":1,"rate":0.8},
+   {"use":"flap"},
+   {"use":"kit/gust","db":-1},
+   {"use":"kit/cannon","db":-6,"rate":0.6},
+   {"use":"kit/trickle","db":-14,"at":0.3},
+   {"sub":{"from":95,"to":36,"dur":1.2},"db":1,"wet":false}
+  ] },
+  "wingbeat": { "level": -15, "room": "void", "wet": -11, "lead": 0.3, "tail": 0.9, "layers": [
+   {"use":"flap"},
+   {"use":"thuban/canvas","db":-3,"rate":0.9},
+   {"sub":{"from":80,"to":42,"dur":0.5},"db":-3,"wet":false}
+  ] },
+  "bombard": { "level": -10.5, "room": "valley", "wet": -9, "tail": 2.5, "layers": [
+   {"use":"mortar","db":-2,"hit":false,"at":-0.3},
+   {"use":"kit/cannon","cut":[0,0.8],"n":13,"gap":0.135,"rates":[1,0.85,1.1,0.8,1.15,0.9,1.05],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9],"dbs":[0,-3,-1,-2,0,-3,-1]},
+   {"use":"kit/blast","db":-2,"cut":[0,1],"n":5,"gap":0.34,"rates":[0.9,0.8,1,0.75,0.85],"pans":[-0.8,0.6,-0.3,0.8,0]},
+   {"use":"kit/slab","db":-7,"n":7,"gap":0.25,"rates":[0.9,1,0.8],"pans":[-0.7,0.7,-0.35,0.35,-0.9,0.9]},
+   {"sub":{"from":105,"to":42,"dur":0.45},"db":-2,"wet":false,"n":7,"gap":0.27}
+  ] },
+  "skyfall": { "level": -7, "room": "valley", "wet": -7, "tail": 4.4, "layers": [
+   {"use":"vorhelion/meteor","db":-4,"bend":[1,2],"until":-0.07,"dur":0.7,"fade":[0.35,0.02]},
+   {"rise":{"dur":0.6},"db":-6,"until":-0.07},
+   {"crack":{"tone":1000},"db":0},
+   {"use":"kit/blast","db":1,"rate":0.5,"boom":4},
+   {"use":"kit/slab","db":-1,"rate":0.5},
+   {"use":"collapse","db":1},
+   {"use":"kit/thunder","db":-2,"rate":0.6},
+   {"use":"thuban/burst","db":-3},
+   {"use":"beast","db":-8,"at":0.6,"rate":0.8},
+   {"use":"kit/rubble","db":-13,"at":0.8,"dur":2.5},
+   {"sub":{"from":145,"to":24,"dur":3.6},"db":3,"wet":false}
+  ] },
+  "worldturn": { "level": -14, "room": "void", "wet": -9, "tail": 0.4, "layers": [
+   {"use":"turn","db":1,"until":0,"hit":false},
+   {"use":"tectonic","rate":0.8,"until":0,"dur":3.4,"fade":[1,0.03],"boom":3},
+   {"use":"kit/hull","db":-3,"bend":[0.4,0.9],"until":0,"dur":3.2,"fade":[1,0.03]},
+   {"use":"kit/quake","db":-3,"until":0,"dur":3,"fade":[1.2,0.03]},
+   {"use":"thuban/turbine","db":-9,"bend":[0.25,1.3],"until":0,"dur":2.4,"fade":[1,0.03]},
+   {"rise":{"dur":2.4},"db":-6,"until":0},
+   {"use":"kit/riser","db":-5,"until":0}
+  ] },
+  "worldfall": { "level": -6.5, "room": "valley", "wet": -6.5, "tail": 5.2, "layers": [
+   {"crack":{"tone":1100},"db":0},
+   {"use":"collapse","db":1},
+   {"use":"collapse","db":-2,"rate":0.6,"at":0.1},
+   {"use":"kit/blast","db":2,"rate":0.45,"boom":4},
+   {"use":"vorhelion/fall"},
+   {"use":"kit/slab","rate":0.45},
+   {"use":"kit/thunder","db":-2,"rate":0.5},
+   {"use":"perigee/glassblast","db":-8,"rate":0.6},
+   {"use":"kit/avalanche","db":-9,"at":0.5,"hit":false,"fade":[0.3,1.5]},
+   {"use":"kit/rubble","db":-11,"at":0.7},
+   {"use":"tectonic","db":-11,"at":1.5},
+   {"sub":{"from":155,"to":23,"dur":4.2},"db":4,"wet":false}
+  ] },
+  "grasp": { "level": -14.5, "room": "void", "wet": -9, "tail": 1.2, "layers": [
+   {"use":"growl"},
+   {"use":"kit/hull","db":-4,"rate":0.6},
+   {"use":"kit/slab","db":-4,"rate":0.6},
+   {"sub":{"from":85,"to":34,"dur":1.2},"wet":false}
+  ] },
+  "tearstar": { "level": -11, "room": "sky", "wet": -7, "tail": 1.8, "layers": [
+   {"crack":{"tone":4200},"db":-4},
+   {"use":"thuban/spike","db":-2,"cut":[0,0.5]},
+   {"use":"thuban/bowl","rate":1.0389},
+   {"use":"thuban/plates","db":-5},
+   {"use":"kit/cannon","db":-4,"rate":0.8},
+   {"sub":{"from":110,"to":36,"dur":1.2},"db":-1,"wet":false}
+  ] },
+  "struck": { "level": -15, "room": "void", "wet": -13, "lead": 0.03, "tail": 0.7, "layers": [
+   {"use":"claw","db":-2},
+   {"use":"thuban/plates","rate":0.7},
+   {"sub":{"from":100,"to":48,"dur":0.4},"db":-4,"wet":false}
+  ] }
  },
  "clips": {
   "idle": [
-   {"t":4.4,"play":"growl","gain":0.35},
-   {"t":6.6,"play":"flap","gain":0.4}
+   {"t":6.6,"play":"wingbeat","gain":0.4}
   ],
   "walk": [
-   {"t":0.02,"play":"claw","gain":0.6},
-   {"t":0.97,"play":"claw","gain":0.6}
+   {"t":0.02,"play":"claw"},
+   {"t":0.97,"play":"claw"}
   ],
   "run": [
-   {"t":0.02,"play":"claw","gain":0.7},
-   {"t":0.52,"play":"claw","gain":0.7}
+   {"t":0.02,"play":"claw","gain":1.15},
+   {"t":0.52,"play":"claw","gain":1.15}
   ],
   "arrive": [
-   {"t":0.48,"play":"burst"},
-   {"t":0.52,"play":"rip","gain":0.8},
-   {"t":1.02,"play":"claw","gain":1.6},
-   {"t":1.3,"play":"roar"},
-   {"t":2.5,"play":"v_arrive"}
+   {"t":0.48,"play":"hatch"},
+   {"t":1.02,"play":"claw","gain":3},
+   {"t":1.3,"play":"roar1"}
   ],
   "attack": [
-   {"t":0.78,"play":"v_attack"},
-   {"t":0.64,"play":"rip","gain":0.7,"rate":1.3,"dur":0.45},
-   {"t":0.64,"play":"claw","gain":1.2},
-   {"t":1.16,"play":"rip","gain":0.7,"rate":1.2,"dur":0.45},
-   {"t":1.16,"play":"claw","gain":1.2,"rate":0.92},
-   {"t":1.9,"play":"rip","gain":1.1,"rate":0.85},
-   {"t":1.98,"play":"burst","gain":0.5}
+   {"t":0.64,"play":"rake","gain":0.9},
+   {"t":1.16,"play":"rake","rate":0.92},
+   {"t":1.9,"play":"rift"}
   ],
   "ability1": [
-   {"t":0.05,"play":"v_ability1"},
-   {"t":0.55,"play":"growl","hit":false,"dur":1},
-   {"t":1.6,"play":"claw","gain":1.5},
-   {"t":1.7,"play":"breath","hit":false,"dur":2.25},
-   {"t":2.36,"play":"star","gain":0.5,"n":7,"gap":0.15,"rates":[0.749,0.841,1,1.122,1.335,1.498,1.682]},
-   {"t":4.02,"play":"burst","gain":0.9},
-   {"t":4.02,"play":"pierce","gain":0.6,"n":7,"gap":0.085,"rates":[1,0.92,1.08,0.88,1.12,0.96,0.8]}
+   {"t":1.68,"play":"drawbreath"},
+   {"t":1.6,"play":"claw","gain":3.4},
+   {"t":1.72,"play":"breath7"},
+   {"t":4.02,"play":"seven"}
   ],
   "ability2": [
-   {"t":1.02,"play":"flap"},
-   {"t":1.15,"play":"v_ability2"},
-   {"t":2.2,"play":"whistle","gain":0.7,"rate":1},
-   {"t":2.6,"play":"whistle","gain":0.7,"rate":1.1},
-   {"t":3.01,"play":"whistle","gain":0.7,"rate":0.92},
-   {"t":3.42,"play":"whistle","gain":0.7,"rate":1.15},
-   {"t":2.2,"play":"pierce","gain":0.4,"n":13,"gap":0.135,"rates":[1,0.92,1.08,0.85,1.12,0.96,0.8]},
-   {"t":4.28,"play":"burst"},
-   {"t":4.28,"play":"claw","gain":2},
-   {"t":4.5,"play":"dome","gain":0.4,"hit":false}
+   {"t":1.02,"play":"takeoff"},
+   {"t":2.2,"play":"bombard"},
+   {"t":4.28,"play":"skyfall"}
   ],
   "ultimate": [
-   {"t":1.14,"play":"roar"},
-   {"t":2,"play":"v_ultimate"},
-   {"t":2.6,"play":"turn"},
-   {"t":2.2,"play":"trails","gain":0.35,"hit":false},
-   {"t":5.5,"play":"burst"},
-   {"t":5.52,"play":"rip","gain":0.8,"rate":0.8},
-   {"t":5.5,"play":"claw","gain":2,"rate":0.8},
-   {"t":7.24,"play":"growl","gain":0.4}
+   {"t":1.14,"play":"roar1","gain":0.6},
+   {"t":2.1,"play":"grasp"},
+   {"t":5.32,"play":"worldturn"},
+   {"t":5.5,"play":"worldfall"},
+   {"t":7.24,"play":"wingbeat","gain":0.6}
   ],
   "transform": [
-   {"t":0.9,"play":"flap"},
-   {"t":1.56,"play":"star"},
-   {"t":1.56,"play":"burst","gain":0.35},
-   {"t":1.75,"play":"v_transform"},
-   {"t":4.3,"play":"ascend"}
+   {"t":0.9,"play":"wingbeat"},
+   {"t":1.56,"play":"tearstar"},
+   {"t":4.32,"play":"cocoon"}
   ],
   "hit": [
-   {"t":0.06,"play":"chip","gain":1.1,"rate":0.7},
+   {"t":0.06,"play":"struck"},
    {"t":0.02,"play":"v_hit"}
   ],
   "death": [
-   {"t":0.3,"play":"growl","rate":0.8},
-   {"t":1.5,"play":"claw","gain":1.6},
-   {"t":2.9,"play":"burst","gain":0.4},
-   {"t":2.95,"play":"fade","hit":false},
-   {"t":3,"play":"v_death"}
+   {"t":0.06,"play":"struck","gain":0.8},
+   {"t":0.4,"play":"grasp","gain":0.8},
+   {"t":1.5,"play":"claw","gain":3.4},
+   {"t":2.9,"play":"hatch","gain":0.5},
+   {"t":3.1,"play":"v_death"}
   ],
   "victory": [
-   {"t":1.06,"play":"roar"},
-   {"t":1.1,"play":"rip","gain":0.25,"dur":0.3,"n":6,"gap":0.16,"rates":[1,1.1,0.9,1.2,0.85,1]},
-   {"t":2.4,"play":"v_victory"}
+   {"t":1.06,"play":"roar1"},
+   {"t":2.3,"play":"wingbeat","gain":0.7},
+   {"t":3.1,"play":"v_victory"}
   ]
+ },
+ "sources": {
+  "beast": {"seconds":5,"prompt":"Deep monstrous roar, lion and elephant blended, long and close"},
+  "bark": {"seconds":3,"prompt":"Short furious growling bark of a huge beast"},
+  "rag": {"seconds":3,"prompt":"Thick canvas ripped apart violently, close"},
+  "plasma": {"seconds":5,"prompt":"Flamethrower burning continuously, roaring, close"},
+  "mortar": {"seconds":3,"prompt":"Mortar shells whistling down and exploding, several"},
+  "tectonic": {"seconds":5,"prompt":"Deep rock grinding and cracking in a cave"},
+  "collapse": {"seconds":4,"prompt":"Concrete building collapsing, massive crash and rubble"},
+  "whistle": {"seconds":1.5,"prompt":"Fast descending whistle, then sharp impact into stone","hit":1.3},
+  "rip": {"seconds":3,"prompt":"The air ripped open, huge tearing sound, deep and wet"},
+  "flap": {"seconds":3,"prompt":"One gigantic dragon wing beat, heavy air blast"},
+  "growl": {"seconds":3,"prompt":"Huge dragon breathing in, deep rumbling growl in the chest"},
+  "roar": {"seconds":5,"prompt":"Colossal ancient dragon roar, deep, layered, terrifying, echo"},
+  "breath": {"seconds":5,"prompt":"Dragon breathing a continuous roaring stream of energy, deep, crackling"},
+  "turn": {"seconds":5,"prompt":"Whole mountain turning over, gigantic stone grinding, deep metal groan"}
+ },
+ "spare": {
+  "attack": {"say":"[snarling] Open!"},
+  "ability1": {"say":"[menacing] Count them."},
+  "ability2": {"say":"[ominous] The sky is coming down."},
+  "ultimate": {"say":"[shouting] [commanding] Now YOU turn!"},
+  "transform": {"say":"[tired] [calm] Enough. Be still."}
  }
 }
