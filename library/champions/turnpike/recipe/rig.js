@@ -1,0 +1,9 @@
+/* Motion rig for Turnpike. Loose: the greatcoat (one sheet, open in front), two ends of scarf, the lamp on the bar and the end of the road he wears as a cloak. The signpost sways after him. Rolls, coach, boards, lane, penny and setts are placed by the clips. */
+(function () {
+  const F = Forge, G = window.TURNPIKE, D = Math.PI / 180, S = Math.sin, C = Math.cos, chains = [];
+  G.sk.forEach(([k, a], i) => chains.push({ bones: ['a', 'b', 'c'].map(q => 'sk' + i + q), end: G.ske(k, a), stiff: [420, 280, 190], grav: 210, drag: .12, radius: 1.1, hits: ['leg'], push: [S(a * D) * k, 0, -C(a * D)], windK: .5, max: [46, 36, 34], vmax: 320, sheet: 'coat', stretch: 1.1, floor: .9 }));
+  ['r', 'l'].forEach(n => chains.push({ bones: ['a', 'b', 'c'].map(q => 'sf_' + n + q), end: G['sf_' + n], stiff: [70, 44, 30], grav: 240, drag: .09, radius: 1, hits: ['body', 'leg'], push: [0, 0, -1], windK: 1, max: [90, 50, 50], vmax: 380, floor: 1 }));
+  chains.push({ bones: [0, 1, 2, 3, 4].map(j => 'rd' + j), end: G.rde, stiff: [240, 170, 120, 100, 90], grav: 260, drag: .16, lateral: .28, radius: 1.6, hits: ['leg', 'heel'], push: [0, 0, 1], windK: .14, max: [40, 30, 30, 36, 40], vmax: 260, floor: 1.9 });
+  chains.push({ bones: ['lp'], end: G.lp, stiff: 4, grav: 320, drag: .05, radius: 1, hits: [], windK: .16, max: 178, vmax: 420, floor: 1.6 });
+  F.rig({ edged: true, wrist: 86, grip: 5, grip2: [0, -18, 0], fists: { l: { fg_l: [0, 0, 84] } }, pauldronFollow: .34, chains, colliders: [...F.legCaps(6, 60, 33.6, 8, 5.6, 5), { bone: 'chest', a: [0, 88, 0], b2: [0, 64, 0], r: 8.2, tag: 'body' }, ...[1, -1].flatMap(k => { const s = k > 0 ? 'r' : 'l'; return [{ bone: 'thigh_' + s, a: [k * 6, 60, 0], b2: [k * 6, 33.6, 0], r: 6, wide: 13, tag: 'heel' }, { bone: 'shin_' + s, a: [k * 6, 33.6, 0], b2: [k * 6, 5, 1], r: 7, wide: 13, tag: 'heel' }]; })], lag: [{ bone: 'sp', freq: 3.2, damp: .34, max: 2.2, rot: 13 }] });
+})();

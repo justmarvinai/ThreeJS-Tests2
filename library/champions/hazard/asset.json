@@ -1,0 +1,231 @@
+{
+  "name": "Hazard",
+  "title": "All the Luck",
+  "rarity": "legendary",
+  "faction": "moth-court",
+  "roles": [
+    "attack",
+    "control"
+  ],
+  "style": "green-baize",
+  "tagline": "She won all the luck there was. Nobody else has had any since.",
+  "tags": [
+    "gambler",
+    "cards",
+    "roulette",
+    "dice",
+    "moth",
+    "croupier",
+    "wings",
+    "attack"
+  ],
+  "added": "2027-01-01",
+  "stage": "smallhours",
+  "quote": "Pick a card, darling. Oh, what a pity.",
+  "lore": [
+    "The Moth Court used to play for lamplight, a candle a hand. One evening she sat down with a borrowed candle and did not lose. By midnight she had the lamps, by two the chandelier. Towards morning there was nothing left on the table, so somebody staked their luck. Then everybody did.",
+    "She won it. All of it, everybody’s. Since then bread falls butter side down in every village of the realm, coins land on their edge, and nobody has found a four-leaved clover, because she wears it. She keeps the lot in a pearl the size of a cherry, and it runs round and round her hat. She says she would give it back to anyone who beats her. That is true. Ask her what the odds are."
+  ],
+  "stats": {
+    "Health": 16900,
+    "Attack": 1620,
+    "Defense": 980,
+    "Speed": 111,
+    "Crit rate": 35,
+    "Crit damage": 95,
+    "Accuracy": 70
+  },
+  "abilities": [
+    {
+      "name": "Rake It In",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "She stakes a handful, and then rakes in rather more. Hits one enemy, and once more on the way back for everyone who stood next to them. Each critical hit steals 5% of the target’s turn meter.",
+      "icon": [
+        ".......####",
+        ".......#..#",
+        "......##..#",
+        ".....######",
+        "....##.....",
+        "...##......",
+        "..##.......",
+        ".##..###...",
+        "##..#...#..",
+        "....#.#.#..",
+        ".....###..."
+      ]
+    },
+    {
+      "name": "Boxcars",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Two dice, rather larger than one is used to. Hits all enemies twice. The second die stops on its edge and she helps it over: a double six is always a critical hit, and Stuns each enemy for 1 turn with a 70% chance.",
+      "icon": [
+        "#####......",
+        "#.#.#......",
+        "#...#......",
+        "#.#.#......",
+        "#####.#####",
+        "......#.#.#",
+        "......#...#",
+        "......#.#.#",
+        "......#...#",
+        "......#.#.#",
+        "......#####"
+      ]
+    },
+    {
+      "name": "House of Cards",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "She builds the enemies a house, five floors, very pretty. Then she needs one of the cards back. Places Decrease Defense and Weaken on all enemies for 2 turns, then hits them with the house: 10% more damage for every debuff inside.",
+      "icon": [
+        ".....#.....",
+        "....#.#....",
+        "....#.#....",
+        "...#####...",
+        "...#.#.#...",
+        "..#.#.#.#..",
+        "..#######..",
+        "..#.#.#.#..",
+        ".#.#.#.#.#.",
+        ".#########.",
+        "#.#.#.#.#.#"
+      ]
+    },
+    {
+      "name": "No More Bets",
+      "clip": "ultimate",
+      "kind": "Ultimate",
+      "cooldown": 7,
+      "text": "Her hat is a roulette wheel, and the floor is no longer a floor. The ball may roll where it likes; it falls into zero. Hits all enemies, ignores half their Defense and takes away every buff they had staked. All allies get a third of it as a Shield, and Increase Crit Rate for 2 turns.",
+      "icon": [
+        "...#####...",
+        "..#..#..#..",
+        ".#...#...#.",
+        "#.#..#..#.#",
+        "#..#.#.#..#",
+        "#####.#####",
+        "#..#.#.#..#",
+        "#.#..#..#.#",
+        ".#...#..##.",
+        "..#..#.###.",
+        "...#####..."
+      ]
+    },
+    {
+      "name": "The House Wins",
+      "kind": "Passive",
+      "text": "Each hit on an ally has a 15% chance to miss, and nobody can say why. Every miss raises her Crit Damage by 5%, up to 60%. Her dice have never shown less than a six. They have been examined.",
+      "icon": [
+        ".###...###.",
+        "#####.#####",
+        "####.#.####",
+        ".###.#.###.",
+        "....###....",
+        ".###.#.###.",
+        "####.#.####",
+        "#####.#####",
+        ".###..####.",
+        "......#....",
+        ".....##...."
+      ]
+    }
+  ],
+  "views": {
+    "full": {
+      "az": -16,
+      "el": 3,
+      "dist": 45,
+      "y": 4.5,
+      "x": 0,
+      "fov": 29
+    },
+    "close": {
+      "az": -12,
+      "el": 1,
+      "dist": 18,
+      "y": 6.1,
+      "x": 0,
+      "fov": 28
+    },
+    "back": {
+      "az": 190,
+      "el": 6,
+      "dist": 45,
+      "y": 4.5,
+      "x": 0,
+      "fov": 29
+    }
+  },
+  "portrait": {
+    "clip": "idle",
+    "t": 2,
+    "az": -14,
+    "el": -3,
+    "dist": 12.6,
+    "y": 6.1,
+    "x": 0,
+    "fov": 31
+  },
+  "banner": {
+    "clip": "ultimate",
+    "t": 3.4,
+    "az": 15,
+    "el": 7,
+    "dist": 18.5,
+    "y": 5,
+    "x": 0,
+    "z": 4.5,
+    "fov": 42
+  },
+  "render": {
+    "emissiveStrength": 1.5
+  },
+  "design": {
+    "palette": [
+      {
+        "name": "Green baize",
+        "hex": "#1d6a48"
+      },
+      {
+        "name": "Oxblood",
+        "hex": "#84182a"
+      },
+      {
+        "name": "Playing card",
+        "hex": "#f2ebd6"
+      },
+      {
+        "name": "Black lacquer",
+        "hex": "#211c2b"
+      },
+      {
+        "name": "Brass",
+        "hex": "#cc963d"
+      },
+      {
+        "name": "Opal (luck)",
+        "hex": "#ffc4e4"
+      }
+    ],
+    "proportions": "Seven slim heads and a hat as wide as her shoulders. Four wings, each a hand of cards, make her almost as wide as she is tall; below them the coat tails fall to the ground like a table laid for a game.",
+    "techniques": [
+      "Her wings are two fans of real playing cards, ace to ten and nine to seven: every card is a bone of its own, so she can riffle, spread and deal herself",
+      "Turned over, the same cards carry a moth’s eyespots on the back",
+      "The hat is a working roulette wheel with the numbers in the right order; it turns one way and the pearl with all the luck in it the other",
+      "The coat is cut from a card table, betting layout outside and oxblood lining inside, in nine tails that move like cloth",
+      "A croupier’s rake instead of a staff, with her winnings on it; buttons, earrings and spurs are dice, and all of them show six",
+      "No two clips use the cards the same way: she flies on them, fans herself, loses them one by one when she dies",
+      "Her dice, her card house and the wheel are effects that any later gambler can use: one number says how many quarter turns a die still has to roll, and it may stop on a half"
+    ],
+    "feedback": []
+  },
+  "labels": {
+    "hit": "Hit",
+    "death": "Death",
+    "victory": "Victory"
+  }
+}

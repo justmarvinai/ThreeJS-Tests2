@@ -1,0 +1,231 @@
+{
+  "name": "Turnpike",
+  "title": "The Long Way Round",
+  "rarity": "legendary",
+  "faction": "sallow-fen",
+  "roles": [
+    "vitality",
+    "control"
+  ],
+  "style": "fen-wicker",
+  "tagline": "No penny, no road.",
+  "tags": [
+    "toll keeper",
+    "road",
+    "signpost",
+    "mail coach",
+    "sheep",
+    "lantern",
+    "wayfarer",
+    "vitality"
+  ],
+  "added": "2027-01-01",
+  "stage": "byway",
+  "quote": "That’ll be a penny.",
+  "lore": [
+    "He had the toll bar on the causeway, at the wet end. One penny a traveller, it said so on the board: NO PENNY, NO ROAD. In nineteen years nobody paid. They went round it through the reeds, or jumped it, and one of them waved. He was not angry. He read the board again, and then he did what it said.",
+    "He took the road by its near end and rolled it up. It turned out to be joined on to all the others. So now he has every road there is on his back, the mail coach is still on one of them, and nobody gets anywhere except by the fields. He would put them all back for a penny each. He has the box with him. It is quite empty, and he shakes it now and then to be sure."
+  ],
+  "stats": {
+    "Health": 23800,
+    "Attack": 1010,
+    "Defense": 1340,
+    "Speed": 97,
+    "Crit rate": 15,
+    "Crit damage": 55,
+    "Resistance": 60
+  },
+  "abilities": [
+    {
+      "name": "Mind the Kerb",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "He kicks out a length of lane, which finds the enemy, and pulls it in again with them on it. Hits one enemy twice. The second hit has a 50% chance to put them at the back of the queue: lowers their turn meter by 20%.",
+      "icon": [
+        "...........",
+        "..####.....",
+        ".#....#....",
+        "#..##..#...",
+        "#.#..#.#...",
+        "#.#.##.#...",
+        "#..#...#...",
+        ".#...#####.",
+        "..#####.#.#",
+        "......#####",
+        "..........."
+      ]
+    },
+    {
+      "name": "Toll",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "The bar comes down in front of everybody, and it is a long bar. Takes one buff from each enemy as toll and gives it to the ally who needs it most. Whoever had none to pay with does not get past: Stuns them for 1 turn.",
+      "icon": [
+        "##.......##",
+        "##.......##",
+        "###########",
+        "#.##..##..#",
+        "###########",
+        "##..#.#..##",
+        "##..###..##",
+        "##.#####.##",
+        "##.##.##.##",
+        "##.#####.##",
+        "##..###..##"
+      ]
+    },
+    {
+      "name": "Holloway",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "An old lane, so deep and green that nobody finds you in it. Heals all allies by 30% of his Health, places a Shield on them for 3 turns, and hides them for 1: enemies can only attack him.",
+      "icon": [
+        "...#####...",
+        ".#########.",
+        "####...####",
+        "###.....###",
+        "##...#...##",
+        "##..###..##",
+        "#....#....#",
+        "##..#.#..##",
+        "##.......##",
+        "###.....###",
+        "###########"
+      ]
+    },
+    {
+      "name": "All Roads",
+      "clip": "ultimate",
+      "kind": "Ultimate",
+      "cooldown": 7,
+      "text": "He lets go of all of them at once, and there has been a lot of traffic waiting. Hits all enemies 5 times, with carts, coaches and a flock of sheep, and once more with the night mail. Then he reels everything in and takes half of each enemy’s turn meter along with it.",
+      "icon": [
+        "#....#....#",
+        ".#...#...#.",
+        "..#..#..#..",
+        "...#.#.#...",
+        "....###....",
+        "######.####",
+        "....###....",
+        "...#.#.#...",
+        "..#..#..#..",
+        ".#...#...#.",
+        "#....#....#"
+      ]
+    },
+    {
+      "name": "The Long Way Round",
+      "kind": "Passive",
+      "text": "Whoever wants to hit him has to walk: each attacker loses 10% turn meter first. He likes walking. At the start of each of his turns he heals himself by 6% of his Health, and twice as much if nobody has hit him since the last one.",
+      "icon": [
+        "....###....",
+        "...#...#...",
+        "..#.....#..",
+        "..#..#..#..",
+        "...#...#...",
+        "....#.#....",
+        ".....#.....",
+        "#.........#",
+        ".##..#..##.",
+        "...##.##...",
+        "..........."
+      ]
+    }
+  ],
+  "views": {
+    "full": {
+      "az": 16,
+      "el": 3,
+      "dist": 48,
+      "y": 4.7,
+      "x": 0,
+      "fov": 29
+    },
+    "close": {
+      "az": 12,
+      "el": 1,
+      "dist": 19,
+      "y": 6,
+      "x": 0,
+      "fov": 28
+    },
+    "back": {
+      "az": 192,
+      "el": 6,
+      "dist": 48,
+      "y": 4.7,
+      "x": 0,
+      "fov": 29
+    }
+  },
+  "portrait": {
+    "clip": "idle",
+    "t": 2,
+    "az": 12,
+    "el": -3,
+    "dist": 13,
+    "y": 5.7,
+    "x": 0,
+    "fov": 31
+  },
+  "banner": {
+    "clip": "ultimate",
+    "t": 4.7,
+    "az": -52,
+    "el": 1,
+    "dist": 16.5,
+    "y": 6.3,
+    "x": 0,
+    "z": 3.4,
+    "fov": 46
+  },
+  "render": {
+    "emissiveStrength": 1.5
+  },
+  "design": {
+    "palette": [
+      {
+        "name": "Coat green",
+        "hex": "#4a5c34"
+      },
+      {
+        "name": "Sett stone",
+        "hex": "#6b727b"
+      },
+      {
+        "name": "Turf",
+        "hex": "#4d7828"
+      },
+      {
+        "name": "Barrier red",
+        "hex": "#a83222"
+      },
+      {
+        "name": "Mail coach",
+        "hex": "#7a1a1c"
+      },
+      {
+        "name": "Carriage lamp",
+        "hex": "#ffe6a0"
+      }
+    ],
+    "proportions": "A lanky lad of seven heads under a load twice his width: two rolls of paved road across his back, one of them with a mail coach still on it, and a signpost that is taller than he is.",
+    "techniques": [
+      "The pack is the whole idea: real paving with setts, ruts, kerbs and a grass verge, wound up in two rolls that turn when he walks",
+      "The loose end of the road is his cloak: five hinged lengths that drag, flap and crack",
+      "The mail coach on the big roll never stops. It has four wheels that turn and two horses, and it is late",
+      "His left shoulder is a dry-stone wall, his right one a piece of turf with a milestone and a sheep",
+      "The signpost has four boards that turn by themselves and point where he wants to go; when he falls they drop off one after another",
+      "A rolled-up lane follows him about like a dog: it sleeps, fetches, and lies down beside him when he dies",
+      "The roads in his effects are one mesh that is either flat or still in the roll, worked out row by row on the graphics card"
+    ],
+    "feedback": []
+  },
+  "labels": {
+    "hit": "Hit",
+    "death": "Death",
+    "victory": "Victory"
+  }
+}

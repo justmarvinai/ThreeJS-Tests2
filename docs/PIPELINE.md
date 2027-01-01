@@ -130,6 +130,15 @@ A Mythic is two asset folders. The second one has `formOf: "<id of the first>"`;
 | `letters` | A word of lead type that flies together, stands, and can fall over | `text` (`0` is an extra wide O), `size`, `face` (1: read from the front), `from`, `gather`, `fly`, `tip` [second, seconds, degrees], `deep` |
 | `page` | A page as large as the stage, turned over everybody | `width`, `length`, `turn` [[second, degrees]], `curl`, `side`, `hole` (metres around the champion that stay free), `tone` |
 | `popup` | A pop-up book in the floor: castle, wood, sea, ship, dragon, sun | `size`, `length`, `yaw`, `rise`, `open`, `rows` (eight seconds, one for each layer), `stand`, `shut`, `fall` |
+| `dice` | A die as tall as a house that rolls edge over edge and can stop on one | `bone` or `pos` (the hand), `to` [x, z], `dir`, `size`, `small`, `fly`, `roll`, `turns` (quarter turns), `hop`, `edge: { until, dur }`, `home: { at, dur, bone }`, `lit`, `colors` |
+| `cards` | Playing cards: a house that is built and falls, a ring, a fan dealt over the floor | `form` (house, ring, fan), `storeys` and `at` with `build`, or `count`, `radius`, `arc`; `card` (width), `from`, `fly`, `pull: { at, bone, fly }`, `shake`, `fall` with `span` and `push`, `back`, `tone`, `lit` |
+| `coins` | Coins and chips that fly, settle in a heap and go home | `bone` or `pos`, `count`, `size`, `over`, `to`, `radius`, `arc`, `rise` or `rain`, `heap`, `chips` (0..1), `back`, `colors`, `lit` |
+| `roulette` | A roulette wheel as wide as the stage; the ball always lies in zero at the end | `size`, `from`, `to`, `spin` and `ball` (`{ from, to, turns, pow }`), `born`, `drop`, `hops`, `land`, `face`, `pearl`, `win`, `chase`, `colors` |
+| `road` | A paved road along any line, also through the air, that unrolls and is wound in again | `path` (corner points), `width`, `unroll` [[second, 0..1]], `thick`, `pull: { at, dur, ease }`, `wave: { at, speed, h, w }`, `lamps`, `line`, `rut`, `flat`, `colors` |
+| `traffic` | What comes along it and bends with it | `kind` (coach, cart, milk, sheep, cycle), `path` (the same as the road's), `count`, `gap`, `size`, `speed` or `run` [[second, metres]], `side`, `spread`, `lift`, `grey` (share of grey horses), `fadeIn`, `fadeOut`, `colors` |
+| `lane` | A sunken green lane that grows around somebody and closes overhead | `length`, `width`, `height`, `bank`, `turn`, `open`, `close`, `pulse: { at, speed }`, `gap` (left open overhead), `lit`, `colors` |
+| `tollgate` | Two stone piers and a bar as long as a house | `size` (1 = 15 m), `yaw`, `rise`, `bar` [[second, degrees]], `slam`, `hot`, `colors` |
+| `signs` | Signposts that spin and then make up their minds | `at` [[x, z], …], `size`, `up`, `spin`, `aim` with `target`, `colors` |
 | `warp`, `ink` | A lens wave through the picture; a hard two-colour frame at the moment of impact | `pos`, `r1`, `amp`; `dark`, `color` (`dur` .1 is enough) |
 | `flash` | Point light, and screen flash with `screen` | `intensity`, `distance`, `screen` |
 | `world`, `emissive`, `time` | Darken or tint the stage, turn it to another time of day, brighten the body, slow time | `dim`, `tint` with `amount`, `sky: { top, mid, horizon, fog, cloud, stars, sun, gain, key, rim, ambient, density }`; `to`; `scale`. The turning sky: `heaven` (0..1, how much of it is visible), `expo` (length of the star trails in turns, .004 = points), `spin` (turns a second), `skyAmount`. The whole stage: `turn` [[second, degrees]], `axis`, `pivot` (height). Colour: `drain` [[second, 0..1]] takes it out of the picture within `drainR` metres of `pos` (0 = everywhere), `keep` is the one colour that stays |
@@ -141,6 +150,7 @@ Easy to get wrong:
 
 - A camera with `roll: 180` is allowed when the champion turns the world over (Kentledge). Go there and back in one move of .3 to .5 s, and keep what matters in the middle.
 - A word has to be read from where the camera is. Put it behind the champion facing front (`face: 1`), or it is mirrored.
+- Anything that runs along a road takes the same `path` as the road. Signposts, lamps and gates stand in front of cameras sooner than you think: shoot every ability shot once after placing them.
 - Paper burns out first. Pages need `tone` .5 and `lit` .1 on a bright stage.
 - `expo` above .02 turns every star into a line. Fine for a second, tiring for a whole ability.
 - `world.turn` turns floor, columns and sky around the champion, who stays. Keep the camera within 10 degrees of the front (or of the back), or the floor passes between the lens and the champion. Give the stage `under`, or it looks like paper from below.
@@ -193,6 +203,8 @@ The user's rules. 2026-12-31: every legendary and mythic has a voice and sounds,
 
 Aim for, in `hear.mjs`: a hero impact at -8 to -10 LUFS with its peak at -1 dB, at least 6 dB over the middle of the clip, bass -3 to -6 dB (more is inaudible on small speakers), width 0.7 to 0.95, dying away in 2 to 4 seconds. Loudest where the picture is biggest.
 
+Size: about 1 MB of sound per champion, `asset:check` warns above it. Mixes are stored at 112 kbit/s, quiet ones (`level` under -14) at 96, loops at 72. Long soft tails are the first thing to shorten: nobody hears them under the next sound.
+
 Prices: the launch discount ended on 2027-01-01. Sounds 3.33 credits per second, speech about 1 per character including the stage directions (until then half of both). A legendary with 15 sources costs about 350 to 400.
 
 **audio.json**
@@ -242,6 +254,7 @@ I cannot listen (Claude). What was checked are loudness, bass, width, pictures o
 - Rig options: `grip` is the distance from the left wrist to the middle of the grip (3.2 k for `F.fist`). `grip2Bone` lets the left hand hold a moving part of the weapon, such as the second half of a pair of shears.
 - A chain with `off: ['death']` is not simulated in these clips: the clip moves its bones itself (Kentledge's anchor chain is pulled taut and holds her).
 - Cloth: chains with the same `sheet` hold together. `closed: true` joins the last strip to the first (a skirt), `stretch` is how far neighbours may spread (1.24 for a wide skirt). `F.legCaps(x, hip, knee, ankle, r1, r2)` makes the leg colliders it hangs on.
+- A broad panel on a single chain (a road, a banner that drags) is hit by legs at its edges, not only in the middle: give the leg colliders `wide` (units to each side) and the chain `lateral`, or it fans apart and the boots go through (Turnpike's `rig.js`).
 - Motion helpers: `F.mix(pose, change)` for small variations, `F.track([[t, v], …])` for one value over time, `F.spin(keys)` to turn on the spot, `F.topple(keys, axis, pivot)` to fall or roll as one stiff body, `F.carry(fn)` for anything in between. All three take the planted feet along.
 - More or fewer legs than two: give `F.rig` `limbs: { name: { bones: [upper, lower, end], pole } }` and set where each foot stands with `x: { name: [x, y, z] }` in a pose. `xr` turns the foot. `xw` is 1 while the foot is planted and 0 when the limb hangs free and `r` turns its bones. `on: 'chest'` makes a limb follow a bone (a third arm); `xg: 1` keeps it in place in the world instead. `F.scuttle(length, { legs, duty, stride, lift, dir })` walks them, also sideways. `legs: {}` and `arms: {}` switch the standard ones off. Examples: Ambry, Carronade, Ottavo, Withy, Tarantelle.
 - Limbs around a ring (skirt, sleeves, spider legs): rotate the bones at rest and use `F.mix` with a function of the angle, not eight written poses.
@@ -294,13 +307,13 @@ Per champion, measured 2026-12-30 with `load.mjs`: Vorhelion 20 %, Ottilie 19 %,
 
 Thuban, 2026-12-31, with two forms in memory: Base Form 17 % standing still, 16 to 17 % in every ability; Awakened Form 18 % standing still, 15 to 18 % in every ability (Vorhelion in the same session: 19 %). A game and a Java program ran at the same time.
 
-Oriflamme and Brontide, 2027-01-01: 15 % standing still, walking and during the ultimate (Vorhelion in the same session: 19 %). Kentledge and Colophon, 2027-01-01: 12 to 17 % and 12 to 17 %, whatever they do, at 60 fps. Readings below 50 fps are worthless, repeat them.
+Oriflamme and Brontide, 2027-01-01: 15 % standing still, walking and during the ultimate (Vorhelion in the same session: 19 %). Kentledge and Colophon, 2027-01-01: 12 to 17 % and 12 to 17 %, whatever they do, at 60 fps. Hazard and Turnpike, the same evening: 11 to 15 % and 13 to 19 % (most in Holloway, all leaves), Colophon next to them 11 %. Readings below 50 fps are worthless, repeat them.
 
 Other programs were running, so compare the shares rather than the watts.
 
 ## Stages
 
-One JSON file per environment in `library/stages/`. Copy one, change it, and it shows up in the switcher (`order` sorts it, the neutral Gallery is last). Each legendary has a stage of its own: Zenith, Moonless, Ebb, Whiteout, Thaw, Armistice, Squall, Soundings, Flyleaf. Mythics too: True North. Last Noon was Vorhelion's first one and now belongs to everybody. `under` puts that many layers of rock below the floor, for stages that get turned over. `set` places pieces of the stage kit (`dais`, `column`, `column_broken`, `sunring`, `rubble`, `brazier`, `banner`, `slab_a`, `slab_b`). Limits: 3 `lights`, 2 `points`. More would cost every visitor frame rate.
+One JSON file per environment in `library/stages/`. Copy one, change it, and it shows up in the switcher (`order` sorts it, the neutral Gallery is last). Each legendary has a stage of its own: Zenith, Moonless, Ebb, Whiteout, Thaw, Armistice, Squall, Soundings, Flyleaf, Small Hours, Byway. Mythics too: True North. Last Noon was Vorhelion's first one and now belongs to everybody. `under` puts that many layers of rock below the floor, for stages that get turned over. `set` places pieces of the stage kit (`dais`, `column`, `column_broken`, `sunring`, `rubble`, `brazier`, `banner`, `slab_a`, `slab_b`). Limits: 3 `lights`, 2 `points`. More would cost every visitor frame rate.
 
 The kit is a Blockbench model too: `library/environments/_stage-kit/`. Folders that start with `_` are never listed on the site.
 

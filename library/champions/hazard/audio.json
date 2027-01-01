@@ -1,0 +1,100 @@
+{
+ "voice": {
+  "name": "Ingrid F",
+  "id": "SS2U4vq6kgD4fTNVtd4k",
+  "model": "eleven_v4",
+  "level": -16
+ },
+ "quote": "v_greet",
+ "lines": {
+  "greet": { "say": "[playful] Pick a card, darling. [amused] [softly] Oh, what a pity." },
+  "hit": { "say": "[grunts] Ngh!", "cut": [ 0.93, 1.58 ] },
+  "death": { "say": "[surprised] Ah. [softly] So that's what it feels like." },
+  "victory": { "say": "[amused] Same time tomorrow?" }
+ },
+ "sounds": {
+  "air": { "seconds": 8, "prompt": "Empty casino hall at night, roulette ball rolling softly far away, a few chips clinking", "loop": true, "level": -35 },
+  "step": { "seconds": 1.5, "prompt": "Elegant high heel step on stone, small coins jingling", "vary": 0.06, "level": -25 },
+  "chip": { "seconds": 1.5, "prompt": "One casino chip flicked into the air with a thumb, ringing", "level": -22 },
+  "tune": { "seconds": 5, "prompt": "Old fairground organ playing a short winning jingle in C major, ends clearly", "level": -17 }
+ },
+ "mixes": {
+  "rakeout": { "level": -13.5, "room": "stone", "wet": -11, "tail": 0.6, "layers": [ { "use": "kit/whoosh", "db": -2, "rate": 0.8 }, { "use": "rake", "rate": 1.05, "dur": 0.6, "fade": [ 0.01, 0.2 ] }, { "use": "kit/whip", "db": -5, "rate": 0.8 }, { "use": "kit/taiko", "db": -3, "rate": 0.9 }, { "sub": { "from": 98, "to": 44, "dur": 0.5 }, "db": -4, "wet": false } ] },
+  "rakein": { "level": -8.8, "room": "stone", "wet": -9, "tail": 1.9, "layers": [ { "rise": { "dur": 0.28 }, "db": -13, "until": -0.06 }, { "crack": { "tone": 1900 }, "db": -1 }, { "use": "kit/slab", "db": -1, "rate": 0.8 }, { "use": "rake", "db": -1, "rate": 0.8 }, { "use": "chips", "at": 0.02, "rate": 0.9 }, { "use": "chips", "db": -4, "at": 0.08, "rate": 1.15, "pan": -0.6 }, { "use": "kit/cannon", "db": -2, "rate": 0.85 }, { "use": "coins", "db": -9, "at": 0.1, "dur": 1.5, "fade": [ 0.03, 0.8 ] }, { "sub": { "from": 126, "to": 34, "dur": 1.5 }, "db": 1, "wet": false } ] },
+  "hometrick": { "level": -13, "room": "stone", "wet": -11, "tail": 0.95, "layers": [ { "use": "rake", "rate": 0.7, "dur": 0.8, "fade": [ 0.02, 0.25 ] }, { "use": "chips", "db": -1, "rate": 1.1, "dur": 0.9, "fade": [ 0.02, 0.4 ] }, { "use": "kit/gust", "db": -5, "rate": 0.8, "dur": 0.6 }, { "sub": { "from": 88, "to": 48, "dur": 0.4 }, "db": -6, "wet": false } ] },
+  "shaking": { "level": -17, "room": "stone", "wet": -12, "tail": 0.65, "layers": [ { "use": "shake", "dur": 0.62, "fade": [ 0.05, 0.08 ] }, { "use": "shake", "db": -5, "at": 0.02, "rate": 0.72, "dur": 0.6, "fade": [ 0.05, 0.08 ], "pan": 0.5 } ] },
+  "throwdice": { "level": -14, "room": "stone", "wet": -11, "tail": 0.5, "layers": [ { "use": "kit/whoosh", "rate": 0.7 }, { "use": "disc", "db": -4, "rate": 0.9, "dur": 0.5, "fade": [ 0.02, 0.2 ] }, { "use": "kit/gust", "db": -4, "rate": 0.7, "dur": 0.6 }, { "sub": { "from": 92, "to": 44, "dur": 0.5 }, "db": -4, "wet": false } ] },
+  "diehit": { "level": -11.2, "room": "stone", "wet": -8, "tail": 1.6, "layers": [ { "crack": { "tone": 1100 }, "db": -1 }, { "use": "dieland", "rate": 0.82 }, { "use": "kit/slab", "db": -1, "rate": 0.62 }, { "use": "kit/cannon", "db": -1, "rate": 0.72 }, { "use": "kit/blast", "db": -4, "rate": 0.75 }, { "use": "kit/rubble", "db": -12, "at": 0.2, "dur": 1 }, { "sub": { "from": 130, "to": 30, "dur": 1.5 }, "db": 2, "wet": false } ] },
+  "dieroll": { "level": -13, "room": "stone", "wet": -9, "tail": 0.9, "layers": [ { "use": "dieland", "ats": [ 0, 0.16, 0.27 ], "rates": [ 0.95, 1.05, 1.15 ], "dbs": [ 0, -3, -6 ], "pans": [ -0.3, 0.2, 0.5 ], "dur": 0.7, "fade": [ 0.001, 0.3 ] }, { "use": "dieroll", "db": -4, "rate": 0.85, "dur": 1, "fade": [ 0.02, 0.4 ] }, { "use": "kit/taiko", "db": -3, "ats": [ 0, 0.16 ], "rates": [ 0.75, 0.9 ] }, { "sub": { "from": 96, "to": 44, "dur": 0.5 }, "db": -3, "wet": false } ] },
+  "teeter": { "level": -21, "room": "stone", "wet": -8, "tail": 1.5, "layers": [ { "use": "ostiary/hinge", "hit": false, "rate": 0.8, "dur": 1.5, "fade": [ 0.2, 0.3 ] }, { "use": "dieroll", "db": -6, "hit": false, "rate": 0.5, "dur": 1.5, "fade": [ 0.2, 0.3 ] }, { "use": "ball", "db": -10, "hit": false, "rate": 0.6, "dur": 1.5, "fade": [ 0.3, 0.3 ] } ] },
+  "kiss": { "level": -22, "room": "stone", "wet": -6, "tail": 0.9, "layers": [ { "use": "pluck", "db": -6, "rate": 1.6, "dur": 0.2 }, { "use": "anthesis/gliss", "rate": 1.5, "dur": 0.9, "fade": [ 0.01, 0.5 ] } ] },
+  "boxcars": { "level": -7.2, "room": "cathedral", "wet": -7, "tail": 3, "layers": [ { "crack": { "tone": 900 }, "db": 0 }, { "use": "dieland", "rate": 0.66 }, { "use": "kit/blast", "rate": 0.6, "boom": 4 }, { "use": "kit/cannon", "db": -1, "rate": 0.68 }, { "use": "kit/slab", "db": -3, "rate": 0.55 }, { "use": "coins", "db": -3, "at": 0.03 }, { "use": "jackpot", "db": -9, "at": 0.05, "dur": 2.2, "fade": [ 0.02, 1 ] }, { "use": "perigee/tamtam", "db": -5, "dur": 2.8, "fade": [ 0.01, 1.5 ] }, { "sub": { "from": 138, "to": 26, "dur": 2.8 }, "db": 3, "wet": false } ] },
+  "dicehome": { "level": -16, "room": "stone", "wet": -11, "tail": 0.65, "layers": [ { "use": "disc", "rate": 1.1, "dur": 0.5, "fade": [ 0.1, 0.1 ] }, { "use": "shake", "db": -3, "at": 0.38, "dur": 0.25, "rate": 1.1 }, { "use": "kit/gust", "db": -4, "rate": 1, "dur": 0.5 } ] },
+  "wingsnap": { "level": -14.5, "room": "stone", "wet": -11, "tail": 0.6, "layers": [ { "crack": { "tone": 2600 }, "db": -8 }, { "use": "oriflamme/flagsnap", "db": -2, "rate": 1 }, { "use": "cardset", "rate": 0.8 }, { "use": "cardfly", "dur": 0.8, "fade": [ 0.01, 0.4 ] }, { "use": "kit/gust", "db": -5, "rate": 0.9, "dur": 0.6 } ] },
+  "storey": { "level": -13.5, "room": "stone", "wet": -10, "tail": 0.55, "lead": 0.3, "layers": [ { "use": "cardfly", "db": -4, "until": 0.02, "dur": 0.3, "fade": [ 0.15, 0.03 ], "rate": 1.2 }, { "use": "cardset", "rate": 0.72 }, { "use": "cardset", "db": -3, "at": 0.05, "rate": 0.9, "pan": 0.6 }, { "use": "kit/slab", "db": -3, "rate": 1.05, "dur": 0.4 }, { "use": "kit/taiko", "db": -2, "rate": 0.85 }, { "sub": { "from": 98, "to": 50, "dur": 0.4 }, "db": -4, "wet": false } ] },
+  "pulled": { "level": -19, "room": "void", "wet": -8, "tail": 0.4, "layers": [ { "use": "pluck", "dur": 0.5, "fade": [ 0.03, 0.1 ], "rate": 0.85 }, { "use": "pluck", "db": -5, "dur": 0.5, "fade": [ 0.03, 0.1 ], "rate": 0.6, "pan": -0.5 } ] },
+  "tremble": { "level": -16, "room": "void", "wet": -9, "tail": 0.05, "lead": 0.5, "layers": [ { "use": "cardset", "db": -2, "ats": [ -0.42, -0.3, -0.19, -0.1 ], "rates": [ 1.1, 1.2, 1.3, 1.4 ], "pans": [ -0.6, 0.5, -0.4, 0.6 ], "dbs": [ -6, -4, -2, 0 ], "hit": false }, { "use": "kit/quake", "db": -1, "until": -0.03, "dur": 0.5, "fade": [ 0.3, 0.02 ] }, { "rise": { "dur": 0.45 }, "db": -10, "until": -0.06 } ] },
+  "collapse": { "level": -7.4, "room": "stone", "wet": -7, "tail": 3, "layers": [ { "crack": { "tone": 1300 }, "db": 0 }, { "use": "cardfall", "rate": 0.78 }, { "use": "cardfall", "db": -3, "at": 0.05, "rate": 1.05, "pan": -0.6 }, { "use": "cardfly", "db": -4, "at": 0.05, "rate": 0.8 }, { "use": "kit/blast", "rate": 0.62, "boom": 4 }, { "use": "kit/cannon", "db": -1, "rate": 0.72 }, { "use": "kit/slab", "db": -3, "rate": 0.6 }, { "use": "kit/avalanche", "db": -7, "at": 0.05 }, { "sub": { "from": 138, "to": 26, "dur": 2.7 }, "db": 3, "wet": false } ] },
+  "crumble": { "level": -14, "room": "stone", "wet": -10, "tail": 0.5, "layers": [ { "use": "cardfall", "rate": 1.1, "dur": 0.5, "fade": [ 0.02, 0.08 ] }, { "use": "cardset", "db": -2, "n": 4, "gap": 0.11, "rates": [ 1, 1.1, 0.9, 1.2 ], "pans": [ -0.5, 0.5, -0.3, 0.4 ] }, { "use": "kit/gust", "db": -4, "rate": 0.7, "dur": 0.5 } ] },
+  "cardshome": { "level": -15, "room": "stone", "wet": -11, "tail": 1.35, "layers": [ { "use": "cardfly", "hit": false, "dur": 0.85, "fade": [ 0.1, 0.1 ], "rate": 1.15 }, { "use": "shuffle", "at": 0.6, "rate": 1.1, "dur": 0.7, "fade": [ 0.03, 0.2 ] }, { "use": "kit/gust", "db": -6, "hit": false, "dur": 0.8 } ] },
+  "tap": { "level": -16.5, "room": "stone", "wet": -10, "tail": 0.5, "layers": [ { "use": "kit/slab", "db": -2, "rate": 1.15, "dur": 0.4 }, { "use": "kit/taiko", "rate": 0.95 }, { "use": "chips", "db": -9, "dur": 0.3, "fade": [ 0.005, 0.15 ], "rate": 1.2 }, { "sub": { "from": 88, "to": 46, "dur": 0.35 }, "db": -5, "wet": false } ] },
+  "hatthrow": { "level": -12.5, "room": "stone", "wet": -10, "tail": 0.9, "layers": [ { "use": "disc", "rate": 0.7 }, { "use": "kit/whoosh", "db": -1, "rate": 0.6 }, { "use": "kit/gust", "db": -3, "rate": 0.6 }, { "use": "diapason/wave", "db": -8, "dur": 0.9, "fade": [ 0.05, 0.4 ] }, { "sub": { "from": 100, "to": 40, "dur": 0.7 }, "db": -3, "wet": false } ] },
+  "growing": { "level": -15, "room": "valley", "wet": -9, "tail": 0.05, "lead": 0.5, "layers": [ { "use": "wheel", "until": -0.04, "dur": 0.4, "fade": [ 0.2, 0.02 ], "rate": 1.2 }, { "use": "kit/riser", "db": -3, "until": -0.05 }, { "use": "kit/gust", "db": -2, "until": -0.05, "dur": 0.4, "fade": [ 0.2, 0.02 ] }, { "rise": { "dur": 0.4 }, "db": -8, "until": -0.06 } ] },
+  "wheeldown": { "level": -7.5, "room": "valley", "wet": -7, "tail": 2.6, "layers": [ { "crack": { "tone": 850 }, "db": 0 }, { "use": "kit/hull", "rate": 0.7 }, { "use": "ostiary/slam", "db": -1, "rate": 0.8 }, { "use": "kit/blast", "rate": 0.58, "boom": 4 }, { "use": "kit/cannon", "db": -1, "rate": 0.66 }, { "use": "kit/slab", "db": -2, "rate": 0.55 }, { "use": "chips", "db": -7, "at": 0.05 }, { "use": "kit/quake", "db": -6 }, { "sub": { "from": 140, "to": 24, "dur": 2.6 }, "db": 3, "wet": false } ] },
+  "spinning": { "level": -15.5, "room": "stone", "wet": -10, "tail": 3.8, "layers": [ { "use": "wheel", "hit": false, "dur": 3.8, "fade": [ 0.3, 1.2 ], "rate": 0.9, "bend": [ 1.1, 0.7 ] }, { "use": "ball", "db": -1, "hit": false, "dur": 3.8, "fade": [ 0.1, 0.4 ], "rate": 1.1, "bend": [ 1.15, 0.85 ], "spread": 0.9 }, { "use": "vorhelion/vacuum", "db": -10, "hit": false, "dur": 3.6, "fade": [ 0.8, 0.8 ], "rate": 0.7 } ] },
+  "hopping": { "level": -13, "room": "stone", "wet": -9, "tail": 0.4, "layers": [ { "use": "dieland", "rate": 1.5, "dur": 0.35, "fade": [ 0.001, 0.2 ] }, { "use": "hops", "db": -3, "dur": 0.3, "fade": [ 0.005, 0.15 ], "rate": 0.9 }, { "use": "kit/taiko", "db": -2, "rate": 1.1 }, { "use": "kit/slab", "db": -5, "rate": 1.4, "dur": 0.3 }, { "sub": { "from": 104, "to": 56, "dur": 0.3 }, "db": -4, "wet": false } ] },
+  "settled": { "level": -12, "room": "void", "wet": -9, "tail": 0.3, "layers": [ { "use": "hops", "dur": 0.25, "fade": [ 0.005, 0.1 ], "rate": 0.75 }, { "use": "kit/slab", "db": -1, "rate": 1.1, "dur": 0.3 }, { "sub": { "from": 90, "to": 50, "dur": 0.3 }, "db": -3, "wet": false } ] },
+  "jackpot": { "level": -7.2, "room": "cathedral", "wet": -7, "tail": 3.4, "layers": [ { "crack": { "tone": 900 }, "db": 0 }, { "use": "kit/blast", "rate": 0.58, "boom": 4 }, { "use": "kit/cannon", "db": -1, "rate": 0.66 }, { "use": "coins", "rate": 0.95 }, { "use": "coins", "db": -2, "at": 0.25, "rate": 1.15, "pan": -0.7, "dur": 3 }, { "use": "chips", "db": -4, "at": 0.15, "rate": 0.85, "pan": 0.6 }, { "use": "jackpot", "db": -6, "at": 0.02, "dur": 3, "fade": [ 0.01, 1.2 ] }, { "use": "anthesis/bloom", "db": -5 }, { "use": "perigee/tamtam", "db": -4, "dur": 3.2, "fade": [ 0.01, 1.8 ] }, { "sub": { "from": 142, "to": 25, "dur": 3.2 }, "db": 3, "wet": false } ] },
+  "rainmore": { "level": -12.5, "room": "cathedral", "wet": -9, "tail": 1.3, "layers": [ { "use": "coins", "dur": 1.3, "fade": [ 0.15, 0.5 ], "rate": 0.85, "hit": false }, { "use": "coins", "db": -3, "dur": 1.3, "fade": [ 0.15, 0.5 ], "rate": 1.2, "pan": 0.7, "hit": false }, { "use": "jackpot", "db": -7, "dur": 1.2, "fade": [ 0.1, 0.5 ], "rate": 1.06, "hit": false } ] },
+  "allin": { "level": -14, "room": "stone", "wet": -10, "tail": 0.1, "lead": 0.6, "layers": [ { "use": "coins", "until": -0.02, "dur": 0.55, "fade": [ 0.15, 0.02 ], "reverse": true }, { "use": "chips", "db": -2, "until": -0.02, "dur": 0.5, "fade": [ 0.1, 0.02 ], "rate": 1.3 }, { "use": "kit/gust", "db": -2, "until": -0.02, "dur": 0.5, "fade": [ 0.2, 0.02 ] } ] },
+  "hatback": { "level": -14, "room": "stone", "wet": -11, "tail": 0.6, "lead": 0.75, "layers": [ { "use": "disc", "db": -1, "until": 0.02, "dur": 0.7, "fade": [ 0.4, 0.03 ], "rate": 1 }, { "use": "kit/whoosh", "db": -4, "until": 0.02, "dur": 0.5, "rate": 1 }, { "use": "cardset", "rate": 0.75 }, { "use": "kit/taiko", "db": -2, "rate": 1 }, { "use": "chips", "db": -9, "dur": 0.4, "fade": [ 0.01, 0.2 ] } ] },
+  "struck": { "level": -16, "room": "stone", "wet": -13, "tail": 0.5, "lead": 0.03, "layers": [ { "use": "cardset", "db": -1, "rate": 0.9 }, { "use": "chips", "db": -3, "dur": 0.45, "fade": [ 0.005, 0.25 ] }, { "use": "kit/slab", "db": -2, "rate": 1 }, { "sub": { "from": 95, "to": 50, "dur": 0.3 }, "db": -6, "wet": false } ] },
+  "rundown": { "level": -19, "room": "stone", "wet": -8, "tail": 1.5, "layers": [ { "use": "ball", "hit": false, "dur": 1.5, "fade": [ 0.05, 0.3 ], "bend": [ 0.95, 0.45 ] }, { "use": "wheel", "db": -3, "hit": false, "dur": 1.5, "fade": [ 0.05, 0.4 ], "bend": [ 0.9, 0.5 ] } ] },
+  "chipsfall": { "level": -18, "room": "stone", "wet": -9, "tail": 1.2, "layers": [ { "use": "chips", "dur": 1.3, "fade": [ 0.02, 0.7 ], "rate": 0.9 }, { "use": "cardfly", "db": -5, "at": 0.45, "hit": false, "dur": 1, "fade": [ 0.1, 0.5 ], "rate": 0.7 } ] },
+  "sits": { "level": -17, "room": "stone", "wet": -10, "tail": 0.8, "layers": [ { "use": "kit/hull", "db": -4, "rate": 1.1, "dur": 0.5 }, { "use": "cardfall", "db": -3, "dur": 0.7, "fade": [ 0.01, 0.4 ], "rate": 1.1 }, { "use": "kit/slab", "db": -3, "rate": 0.95 }, { "sub": { "from": 84, "to": 42, "dur": 0.5 }, "db": -4, "wet": false } ] },
+  "hatfall": { "level": -19, "room": "stone", "wet": -8, "tail": 2.3, "layers": [ { "use": "kit/hull", "db": -1, "rate": 1.4, "dur": 0.4 }, { "use": "disc", "db": -4, "ats": [ 0.2, 0.6, 0.95, 1.25, 1.5, 1.7, 1.86 ], "rates": [ 0.7, 0.75, 0.82, 0.9, 1, 1.1, 1.25 ], "dbs": [ 0, -1, -2, -3, -4, -5, -6 ], "dur": 0.4, "fade": [ 0.1, 0.15 ], "pans": [ -0.4, 0.4, -0.3, 0.3, -0.2, 0.2, 0 ] }, { "use": "chip", "db": -6, "at": 2.02, "rate": 0.8 } ] },
+  "luckgone": { "level": -22, "room": "cathedral", "wet": -3, "tail": 2.9, "layers": [ { "use": "lost", "hit": false, "rate": 0.9 }, { "use": "anthesis/gliss", "db": -9, "hit": false, "at": 0.3, "rate": 0.5, "dur": 2.3, "fade": [ 0.5, 1 ] } ] },
+  "riffling": { "level": -17, "room": "stone", "wet": -10, "tail": 1.05, "layers": [ { "use": "shuffle", "dur": 1, "fade": [ 0.03, 0.15 ], "rate": 0.9 }, { "use": "shuffle", "db": -3, "at": 0.5, "dur": 0.5, "fade": [ 0.03, 0.2 ], "rate": 1.15, "pan": 0.5 }, { "use": "cardfly", "db": -6, "hit": false, "dur": 0.9, "fade": [ 0.1, 0.4 ] } ] },
+  "raining": { "level": -15.5, "room": "stone", "wet": -8, "tail": 2.4, "layers": [ { "use": "coins", "hit": false, "dur": 2.5, "fade": [ 0.3, 1 ], "rate": 1 }, { "use": "chips", "db": -4, "hit": false, "at": 0.4, "dur": 1.6, "fade": [ 0.2, 0.7 ], "rate": 1.05, "pan": -0.6 } ] },
+  "gliding": { "level": -22, "room": "stone", "wet": -12, "tail": 1, "layers": [ { "use": "cardfly", "hit": false, "dur": 1, "fade": [ 0.15, 0.15 ], "rate": 0.8 }, { "use": "kit/gust", "db": -3, "hit": false, "dur": 1, "fade": [ 0.2, 0.2 ], "rate": 0.9 }, { "use": "chips", "db": -13, "hit": false, "dur": 0.9, "fade": [ 0.2, 0.3 ] } ] }
+ },
+ "clips": {
+  "walk": [ { "t": 0.06, "play": "step" }, { "t": 0.66, "play": "step", "rate": 0.94 }
+  ],
+  "run": [ { "t": 0, "play": "gliding", "hit": false }
+  ],
+  "attack": [ { "t": 0.74, "play": "rakeout" }, { "t": 1.16, "play": "rakein" }, { "t": 1.5, "play": "hometrick", "gain": 0.8 }, { "t": 1.94, "play": "tap", "gain": 0.7 }
+  ],
+  "ability1": [ { "t": 0.36, "play": "shaking" }, { "t": 1.44, "play": "throwdice" }, { "t": 1.86, "play": "diehit" }, { "t": 2.11, "play": "dieroll" }, { "t": 2.84, "play": "tap", "gain": 0.5, "rate": 0.8 }, { "t": 2.5, "play": "teeter", "hit": false }, { "t": 3.74, "play": "kiss" }, { "t": 4.24, "play": "boxcars" }, { "t": 4.86, "play": "dicehome" }
+  ],
+  "ability2": [ { "t": 0.72, "play": "wingsnap" }, { "t": 1.34, "play": "storey" }, { "t": 1.76, "play": "storey", "rate": 1.06 }, { "t": 2.18, "play": "storey", "rate": 1.12 }, { "t": 2.6, "play": "storey", "rate": 1.19 }, { "t": 3.02, "play": "storey", "rate": 1.26 }, { "t": 3.3, "play": "pulled" }, { "t": 3.86, "play": "tremble", "gain": 0.9 }, { "t": 3.86, "play": "crumble" }, { "t": 4.3, "play": "collapse" }, { "t": 5.26, "play": "cardshome" }
+  ],
+  "ultimate": [ { "t": 1.5, "play": "hatthrow" }, { "t": 2.3, "play": "growing" }, { "t": 2.32, "play": "wheeldown" }, { "t": 2.6, "play": "spinning", "hit": false }, { "t": 6.28, "play": "hopping", "rate": 0.9, "gain": 0.7 }, { "t": 6.66, "play": "hopping" }, { "t": 6.95, "play": "hopping", "rate": 1.1, "gain": 0.9 }, { "t": 7.2, "play": "hopping", "rate": 1.2, "gain": 0.8 }, { "t": 7.42, "play": "hopping", "rate": 1.3, "gain": 0.7 }, { "t": 7.58, "play": "settled", "gain": 0.9 }, { "t": 7.64, "play": "jackpot" }, { "t": 8.7, "play": "rainmore", "hit": false, "gain": 0.7 }, { "t": 9.44, "play": "allin" }, { "t": 10.28, "play": "hatback" }, { "t": 10.74, "play": "tap" }
+  ],
+  "hit": [ { "t": 0.03, "play": "struck" }, { "t": 0.06, "play": "v_hit" }
+  ],
+  "death": [ { "t": 0.03, "play": "struck", "gain": 0.7 }, { "t": 0.1, "play": "rundown", "hit": false }, { "t": 1.56, "play": "chipsfall" }, { "t": 1.72, "play": "v_death" }, { "t": 3.1, "play": "sits" }, { "t": 3.9, "play": "hatfall" }, { "t": 4.7, "play": "luckgone", "hit": false }
+  ],
+  "victory": [ { "t": 0.62, "play": "riffling" }, { "t": 2.1, "play": "shaking", "gain": 0.6, "dur": 0.3 }, { "t": 2.3, "play": "v_victory" }, { "t": 2.6, "play": "raining", "hit": false, "gain": 0.7 }, { "t": 4, "play": "tune", "hit": false, "gain": 0.8 }, { "t": 4.4, "play": "chip" }
+  ]
+ },
+ "sources": {
+  "rake": { "seconds": 2, "prompt": "Wooden croupier rake sweeping a big pile of chips fast across a table" },
+  "chips": { "seconds": 3, "prompt": "Hundreds of heavy casino chips cascading and clattering down" },
+  "coins": { "seconds": 4, "prompt": "Enormous avalanche of gold coins pouring onto a stone floor, bright and metallic" },
+  "shake": { "seconds": 2, "prompt": "Two dice shaken in closed hands, rattling, close" },
+  "dieland": { "seconds": 2, "prompt": "Gigantic hollow ivory block crashing onto stone floor, one heavy thud" },
+  "dieroll": { "seconds": 3, "prompt": "Huge heavy cube tumbling over stone floor, several hollow knocks" },
+  "shuffle": { "seconds": 2, "prompt": "Deck of playing cards riffled and bridged, crisp, close" },
+  "cardfly": { "seconds": 3, "prompt": "Hundreds of playing cards flying through the air, fast flutter" },
+  "cardset": { "seconds": 1.5, "prompt": "Large stiff cards snapping against each other, two crisp clacks" },
+  "cardfall": { "seconds": 3, "prompt": "Gigantic house of cards collapsing, thousands of stiff cards crashing down" },
+  "pluck": { "seconds": 1.5, "prompt": "One single card pulled slowly out of a tight stack, dry slide" },
+  "wheel": { "seconds": 4, "prompt": "Gigantic wooden roulette wheel spinning fast, deep bearing hum" },
+  "ball": { "seconds": 5, "prompt": "Roulette ball racing round the wooden track, fast rolling, close" },
+  "hops": { "seconds": 3, "prompt": "Roulette ball bouncing between metal frets, rattling, then settling with a click" },
+  "jackpot": { "seconds": 3, "prompt": "Old slot machine jackpot bell ringing wildly" },
+  "lost": { "seconds": 3, "prompt": "Slow descending glass chimes, sad, fading away" },
+  "disc": { "seconds": 2, "prompt": "Large spinning disc flying past, humming whoosh" }
+ }
+}

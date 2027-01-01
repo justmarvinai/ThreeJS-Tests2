@@ -12,7 +12,9 @@ import { backOut, bell, boxes, inst, many, ringOf, seeded, setC, sq, whole, yawe
 import { Breath, Constellation, Night, Orbit, Rift, Starfall } from './polar';
 import { Blades, Loops, Scar, Sun } from './solar';
 import { Anchor, Chain, Clump, Dent, Fleet, Uplift } from './gravity';
+import { Cards, Coins, Dice, Roulette } from './luck';
 import { Blot, Letters, Page, Popup, Stroke } from './paper';
+import { Lane, Road, Signs, Tollgate, Traffic } from './roads';
 import { Banner, Legion, Volley, prepareFlags } from './war';
 import { Bolt, Rain, Rainbow, Thunderhead, Twister } from './weather';
 import { envelope, hex, outCubic, outExpo, place, sat, smooth, type Ctx, type V3 } from './util';
@@ -330,7 +332,7 @@ export class Seal extends Shape {
 /** Drawings are made before the champion appears, not in the middle of an ability */
 export const prepare = (list: VfxEvent[]) => { prepareFlags(list); list.forEach(e => { if (e.type === 'seal' && e.art) seal(e.art); }); };
 
-export const HERO: Record<string, new (ev: VfxEvent, p: ShapePool, i?: number, n?: number) => Shape> = { garden: Garden, sea: Sea, swarm: Swarm, doors: Doors, moon: Moon, ghost: Ghost, shaft: Shaft, dome: Dome, lines: Lines, ribbon: Ribbon, seal: Seal, sun: Sun, blades: Blades, loops: Loops, scar: Scar, orbit: Orbit, constellation: Constellation, rift: Rift, night: Night, breath: Breath, starfall: Starfall, legion: Legion, volley: Volley, banner: Banner, bolt: Bolt, rain: Rain, twister: Twister, thunderhead: Thunderhead, rainbow: Rainbow, anchor: Anchor, chain: Chain, uplift: Uplift, clump: Clump, fleet: Fleet, dent: Dent, stroke: Stroke, blot: Blot, letters: Letters, page: Page, popup: Popup };
+export const HERO: Record<string, new (ev: VfxEvent, p: ShapePool, i?: number, n?: number) => Shape> = { garden: Garden, sea: Sea, swarm: Swarm, doors: Doors, moon: Moon, ghost: Ghost, shaft: Shaft, dome: Dome, lines: Lines, ribbon: Ribbon, seal: Seal, sun: Sun, blades: Blades, loops: Loops, scar: Scar, orbit: Orbit, constellation: Constellation, rift: Rift, night: Night, breath: Breath, starfall: Starfall, legion: Legion, volley: Volley, banner: Banner, bolt: Bolt, rain: Rain, twister: Twister, thunderhead: Thunderhead, rainbow: Rainbow, anchor: Anchor, chain: Chain, uplift: Uplift, clump: Clump, fleet: Fleet, dent: Dent, stroke: Stroke, blot: Blot, letters: Letters, page: Page, popup: Popup, dice: Dice, cards: Cards, coins: Coins, roulette: Roulette, road: Road, traffic: Traffic, lane: Lane, tollgate: Tollgate, signs: Signs };
 /** The pool an event draws from, for warming up */
-export const poolOf = (e: VfxEvent) => e.type === 'garden' ? 'garden-' + (e.kind ?? 'anemone') : e.type === 'swarm' ? 'swarm-' + (e.kind ?? 'moth') : e.type === 'orbit' ? 'orbit-' + (e.kind === 'stone' ? 'stone' : 'star') : e.type;
+export const poolOf = (e: VfxEvent) => e.type === 'garden' ? 'garden-' + (e.kind ?? 'anemone') : e.type === 'traffic' ? 'traffic-' + (e.kind ?? 'coach') : e.type === 'swarm' ? 'swarm-' + (e.kind ?? 'moth') : e.type === 'orbit' ? 'orbit-' + (e.kind === 'stone' ? 'stone' : 'star') : e.type;
 void If;

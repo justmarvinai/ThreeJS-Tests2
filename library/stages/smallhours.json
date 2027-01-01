@@ -1,0 +1,227 @@
+{
+  "name": "Small Hours",
+  "order": 15,
+  "about": "The card room at four in the morning: burgundy velvet, champagne light from the door, and nobody who would dare to leave now",
+  "swatch": [
+    "#5a1830",
+    "#ffc890"
+  ],
+  "exposure": 1,
+  "sky": {
+    "top": "#1c0a1c",
+    "mid": "#54203a",
+    "horizon": "#eaa878",
+    "ground": "#1c0e16",
+    "stars": 0.25,
+    "sun": {
+      "dir": [
+        -0.62,
+        0.26,
+        -1
+      ],
+      "size": 0.05,
+      "color": "#ffe0c0",
+      "eclipse": false,
+      "power": 0.7
+    },
+    "clouds": {
+      "color": "#7c3650",
+      "amount": 0.46,
+      "scale": 1.3
+    }
+  },
+  "fog": {
+    "color": "#5c303e",
+    "density": 0.011
+  },
+  "hemi": {
+    "sky": "#f0c0c0",
+    "ground": "#5a3c38",
+    "intensity": 0.8
+  },
+  "key": {
+    "color": "#fff0da",
+    "intensity": 4.4,
+    "pos": [
+      4.4,
+      7.8,
+      6
+    ]
+  },
+  "lights": [
+    {
+      "color": "#ffb0bc",
+      "intensity": 2.8,
+      "pos": [
+        -5.4,
+        5,
+        -6
+      ]
+    },
+    {
+      "color": "#ffc070",
+      "intensity": 5.4,
+      "pos": [
+        6,
+        4,
+        -5
+      ]
+    },
+    {
+      "color": "#ffd8b8",
+      "intensity": 1.8,
+      "pos": [
+        -5,
+        2.6,
+        6
+      ]
+    }
+  ],
+  "points": [
+    {
+      "color": "#ffb0dc",
+      "intensity": 7,
+      "pos": [
+        -3.2,
+        0.7,
+        -1.4
+      ],
+      "distance": 6
+    }
+  ],
+  "env": [
+    {
+      "color": "#fff0dc",
+      "intensity": 5,
+      "pos": [
+        6,
+        8,
+        6
+      ],
+      "size": [
+        4,
+        6
+      ]
+    },
+    {
+      "color": "#ffa8d4",
+      "intensity": 4.4,
+      "pos": [
+        -7,
+        4,
+        -7
+      ],
+      "size": [
+        5,
+        7
+      ]
+    },
+    {
+      "color": "#ffc878",
+      "intensity": 4.4,
+      "pos": [
+        8,
+        3,
+        -5
+      ],
+      "size": [
+        5,
+        7
+      ]
+    },
+    {
+      "color": "#ffe4dc",
+      "intensity": 1.8,
+      "pos": [
+        0,
+        11,
+        0
+      ],
+      "size": [
+        10,
+        10
+      ]
+    }
+  ],
+  "envAmbient": "#3a1626",
+  "envIntensity": 0.85,
+  "stone": "#a8887c",
+  "floor": 5,
+  "set": [
+    {
+      "piece": "column",
+      "pos": [
+        -11.4,
+        -10.6
+      ],
+      "rot": 20,
+      "scale": 1.3
+    },
+    {
+      "piece": "column",
+      "pos": [
+        11.4,
+        -10.6
+      ],
+      "rot": 70,
+      "scale": 1.3
+    },
+    {
+      "piece": "banner",
+      "pos": [
+        -7.4,
+        -13
+      ],
+      "rot": 12,
+      "scale": 1.3
+    },
+    {
+      "piece": "banner",
+      "pos": [
+        7.4,
+        -13
+      ],
+      "rot": -12,
+      "scale": 1.3
+    },
+    {
+      "piece": "brazier",
+      "pos": [
+        -9.6,
+        -4.4
+      ],
+      "rot": 20,
+      "scale": 1.1
+    },
+    {
+      "piece": "brazier",
+      "pos": [
+        9.6,
+        -4.4
+      ],
+      "rot": 0,
+      "scale": 1.1
+    }
+  ],
+  "motes": {
+    "count": 240,
+    "colors": [
+      "#ffd890",
+      "#ffc4e4",
+      "#fff0e0"
+    ],
+    "size": [
+      0.018,
+      0.045
+    ],
+    "rise": 0.4,
+    "glow": 1.2
+  },
+  "dais": 1.3,
+  "bloom": {
+    "strength": 0.42,
+    "radius": 0.6,
+    "threshold": 1.1
+  },
+  "stoneGain": 1
+}

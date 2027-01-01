@@ -114,7 +114,7 @@ The twelve epics, so the next ones stay different:
 
 **Legendaries are holding the one thing the world is missing.** An epic took something from somebody. A legendary has something that there was only one of, and since then everybody does without: noon, the moon, the tide, home, spring. Their basic attack uses a spoonful of it, the ultimate lets all of it out for ten seconds, and then they take it back. The first five stand one per faction and one per role; from the sixth on, faction and role may repeat as long as the silhouette and the thing they hold do not.
 
-The nine legendaries, so the next ones stay different:
+The eleven legendaries, so the next ones stay different:
 
 | Legendary | What they hold | Silhouette | How they move | What the ultimate does to the stage |
 | --- | --- | --- | --- | --- |
@@ -127,6 +127,8 @@ The nine legendaries, so the next ones stay different:
 | Brontide | Storms (the last one) | A small old man under a cloud that is wider than he is tall, with a village on top | Walks it like a very large dog, and it pulls | He lets go of the rope: a tornado with the village in it, then a rainbow |
 | Kentledge | Down (there is only one) | Broad shoulders with an anchor across them that is as tall as she is and wider; white locs, sash and chain that all float *upward* | Heavy and unhurried. To run, she stands on the anchor and surfs | She picks the anchor up: floor and a fleet of wrecks go up, stay there in silence, and all of it comes back |
 | Colophon | The ending (the last page) | A slim figure in front of an open book almost as wide as he is tall, a page for a hat, a quill longer than he is | A nervous conductor: small quick hands, then one huge gesture. The book answers | The floor is a book: forest, castle, sea and dragon unfold, and then he shuts it |
+| Hazard | Luck (all of it) | Four wings that are fans of playing cards, a hat that is a roulette wheel, a croupier's rake | Like a hostess: never in a hurry, always looking at whoever is losing | The floor becomes a roulette wheel, the ball drops into zero, and the bank pays out |
+| Turnpike | Every road there was | A lanky lad under two rolls of paved road, with a signpost taller than he is | A postman's stride, and he whistles for his lane like for a dog | All roads roll out at once with everything that had been waiting on them, and the night mail comes down from the sky |
 
 What made them work, in order of effect:
 - **The body does the ability.** The pipes open like wings, the doors in the chest open, the flower closes around her. The effect only continues what the model already does.
@@ -137,6 +139,8 @@ What made them work, in order of effect:
 - Look at every shot for things standing in the way. Big effects grow into the lens.
 - **Look at the face from two metres away, with effects on.** A small light that never stops, half a metre in front of a face, bleaches it; from twenty metres nobody notices (Colophon, 2027-01-01). At least 2.5 m away, or none.
 - **Use what everybody takes for granted as the effect**: the floor, the direction of down, the fact that the world has colours. It costs little and looks bigger than any explosion (Kentledge, Colophon).
+- **Let the viewer wait.** A die that stands on its edge for two seconds, a ball that hops five times before it drops: everybody knows what comes next and still looks. The sound goes almost silent for it (Hazard, 2027-01-01).
+- **Many small funny things beat one large one**, as long as each is readable for a second: a hay cart, two penny-farthings, a flock of sheep, a milk float, a stagecoach, one after another, and the biggest one last (Turnpike, 2027-01-01). Keep them matt and a step darker than they look right alone.
 
 **A Mythic is the reason it went missing.** An epic took something from somebody, a legendary holds the one thing the world is missing. Behind all of that is somebody who let go, once, long before. So a Mythic explains the pool instead of adding to it, and the older champions become part of their story.
 
@@ -154,7 +158,7 @@ What a Mythic needs, on top of everything a legendary has (user, 2026-12-31: "ev
 
 Only legendary and mythic have floating parts. Below epic, an effect that never stops is at most a small light and a few drops.
 
-Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). The rares: deep cyan (Maren), cobalt and coloured glass (Lancet), noon gold (Ambry), live coal (Olibane), lamplit skin (Rackett), lantern yellow (Mawkin), window lamp (Quern), shell green (Dodman), wisp turquoise (Withy), honey (Hyssop), powder flash (Carronade), ring blue (Ottavo), lock violet (Lucan), lamp red (Pipette), dew white (Tarantelle). The epics have two tiers of light, often from two owners: rose (Velisande), stolen noon and starlight (Armilla), hearth fire through a seam (Nan), warm bulbs over embers (Fairlie), marsh gas (Turbary), gill peach (Amadou), a turning lighthouse over a tide pool (Skerry), plankton blue in the skull and a lamp in the chest (Baleen), lead that is still hot (Corbel), footlights and a sea-green voice (Esca), mantis green (Orison), window teal (Tymbal). Above them the legendaries: solar orange (Vorhelion), white moonlight (Perigee), tide teal (Diapason), a warm window (Ostiary), pollen gold (Anthesis), lightning in a jam jar (Brontide), a port and a starboard lamp, red and green (Kentledge). Colophon has none: he is the only one who is *painted*, lapis, vermilion and gold leaf, and his light is the colour of an empty page. Oriflamme has none: she has one red instead, and takes the other colours away. At the top, Thuban has no colour of her own but the light of all stars: violet blue `#4a46e6` that ends in white.
+Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). The rares: deep cyan (Maren), cobalt and coloured glass (Lancet), noon gold (Ambry), live coal (Olibane), lamplit skin (Rackett), lantern yellow (Mawkin), window lamp (Quern), shell green (Dodman), wisp turquoise (Withy), honey (Hyssop), powder flash (Carronade), ring blue (Ottavo), lock violet (Lucan), lamp red (Pipette), dew white (Tarantelle). The epics have two tiers of light, often from two owners: rose (Velisande), stolen noon and starlight (Armilla), hearth fire through a seam (Nan), warm bulbs over embers (Fairlie), marsh gas (Turbary), gill peach (Amadou), a turning lighthouse over a tide pool (Skerry), plankton blue in the skull and a lamp in the chest (Baleen), lead that is still hot (Corbel), footlights and a sea-green voice (Esca), mantis green (Orison), window teal (Tymbal). Above them the legendaries: solar orange (Vorhelion), white moonlight (Perigee), tide teal (Diapason), a warm window (Ostiary), pollen gold (Anthesis), lightning in a jam jar (Brontide), a port and a starboard lamp, red and green (Kentledge). Colophon has none: he is the only one who is *painted*, lapis, vermilion and gold leaf, and his light is the colour of an empty page. Hazard's is opal pink `#ffc4e4`, the one pearl that runs round her hat. Turnpike's is a carriage lamp, `#ffe6a0`, and he has a whole row of them. Oriflamme has none: she has one red instead, and takes the other colours away. At the top, Thuban has no colour of her own but the light of all stars: violet blue `#4a46e6` that ends in white.
 
 ## Sound
 
@@ -182,6 +186,8 @@ Status of the voices: **Approved** on 2027-01-01 ("Great"). The first effects we
 | Brontide | Old, Scottish, amused | Thunder, rain on stone, rope, jam jars, a village in a tornado (bell, sheep) | Three taps on a raindrop, then the thunder |
 | Kentledge | Deep, dry, unimpressed | Iron on stone, chain under load, stone slabs, hulls that groan, and in the middle of the ultimate almost nothing: pressure, a whale, three bubbles | The anchor striking, and its long ring. In victory a tuba |
 | Colophon | Older English gentleman, dry, easily alarmed | Paper in every size, a wet brush, a nib, lead type, a cover that shuts like a castle gate | A music box that goes on until the book is shut |
+| Hazard | Low, sweet, a little sorry for you | Chips, cards, two heavy dice, an ivory ball on wood, coins by the bucket | The ball slowing down, and a small three-note tune when somebody wins |
+| Turnpike | Young, Yorkshire, cheerful, out of breath | Setts on setts, a ratchet, hooves, sheep, milk bottles, bicycle bells, a post horn | The road being wound in like a tape measure, and one copper penny |
 | Thuban, Base Form | Calm, cold, far away, a faint echo | One needle on stone, stars like small bells | The pin going into the ground |
 | Thuban, Awakened Form | The same woman with two deeper voices under hers | Claws, wings, torn air, a dragon's roar | The roar |
 
@@ -243,6 +249,7 @@ Status: **Approved** with Sedge (uncommon), 2026-12-30: "Perfect".
 - **Rares** (Dodman, Withy, Hyssop, 2026-12-30, not yet judged): the wickerwork is the body: a stag you can see through, a beehive with a face, a snail in a jousting harness. Pewter and brass as the one metal. A single saturated colour (caparison green, hunting red, hyssop violet) keeps straw and willow from turning into porridge.
 - **Epics** (Amadou, 2026-12-30, not yet judged): fungus in and on old steel. The armour is empty and shows it; caps and brackets are painted ring by ring.
 - **Legendary** (Anthesis, 2026-12-31, not yet judged): the only one in full colour, because she has all of it. Lotus pink `#f2408c` against fern green `#3f8a34`, wisteria `#8258ba` for the hair, wicker only as stays and shin guards. Pale green skin has to be paler than it looks right in Blockbench, the site darkens and greens it. The outside of petals needs its own light tone or it turns brown.
+- **Legendary** (Turnpike, 2027-01-01, not yet judged): not wicker but what the fen grew over: lanes. Coat green `#4a5c34`, sett stone `#6b727b`, turf `#4d7828`, and one signal red `#a83222` on the barrier, which finds him in any crowd. A wall on one shoulder, a meadow on the other. Stage: Byway, a clear evening in teal and straw. Mist makes him pale; keep it far back.
 - **Vary it with**: another carrier for the light (jar, gourd, fish trap), another animal to pretend to be.
 - **Avoid**: hiding the face under the brim, more than one light.
 
@@ -328,6 +335,19 @@ Status: **proposed** with Colophon (legendary), not yet approved by the user.
 - **Stage**: dusk with a gold horizon and a lapis sky, so that parchment is the brightest thing. Columns stand far back: a page is wide.
 - **Avoid**: white paper in full light (tone .5 and lit .1, or it burns out), letters that are seen from behind, more than one book in the front row, script that is small enough to flicker.
 - **Vary it with**: another trade of the workshop (gilder, binder, censor), another kind of book (ledger, atlas, hymnal), another border.
+
+### Green Baize (`green-baize`)
+
+Status: **proposed** with Hazard (legendary), not yet approved by the user.
+
+- **Idea**: the gaming room of the Moth Court at four in the morning. She is the table, the cards, the wheel and the bank.
+- **Palette**: baize `#1d6a48`, oxblood `#84182a`, playing card `#f2ebd6`, black lacquer `#211c2b`, brass `#cc963d`, and opal pink `#ffc4e4` for luck itself, nowhere else.
+- **Proportions**: seven slim heads, wings as wide as she is tall, coat tails to the floor.
+- **Techniques**: real printed cards (all fifty-two, the back is a moth's eyespot), every card a bone of its own. The betting layout of the table is the pattern of the coat. Numbers on the wheel are in the right order. Jokes that only show when you look: every die she wears shows six.
+- **Effects**: things from the table, grown to the size of houses. Dice of ivory, houses of cards, coins. They are lit from outside and hardly glow themselves.
+- **Stage**: Small Hours, plum and candle light. Ivory and cards are the brightest things in it.
+- **Avoid**: glowing cards or a glowing wheel (they burn out at once; roughness .58 and less light), gold everywhere (brass is an edge), real casino names or chip designs.
+- **Vary it with**: another game (dominoes, billiards, a fairground stall), another person at the table (the one who loses, the one who cheats).
 
 ### Threadbare (`threadbare`)
 

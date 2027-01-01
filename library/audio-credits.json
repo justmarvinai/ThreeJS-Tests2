@@ -35,6 +35,11 @@
     { "date": "2027-01-01", "id": "kentledge", "credits": 237, "what": "21 sounds, 71 s" },
     { "date": "2027-01-01", "id": "colophon", "credits": 154, "what": "voice, 4 lines" },
     { "date": "2027-01-01", "id": "colophon", "credits": 207, "what": "22 sounds, 62 s" },
-    { "date": "2027-01-01", "id": "meter", "credits": 1, "what": "account went up 734, the prices given add up to 733" }
+    { "date": "2027-01-01", "id": "meter", "credits": 1, "what": "account went up 734, the prices given add up to 733" },
+    { "date": "2027-01-01", "id": "hazard", "credits": 161, "what": "voice, 4 lines" },
+    { "date": "2027-01-01", "id": "hazard", "credits": 210, "what": "21 sounds, 63 s" },
+    { "date": "2027-01-01", "id": "turnpike", "credits": 108, "what": "voice, 4 lines" },
+    { "date": "2027-01-01", "id": "turnpike", "credits": 252, "what": "25 sounds, 75.5 s" },
+    { "date": "2027-01-01", "id": "meter", "credits": 11, "what": "account went up 742, the prices given add up to 731" }
   ]
 }

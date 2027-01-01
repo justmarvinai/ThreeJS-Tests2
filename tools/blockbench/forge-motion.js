@@ -174,7 +174,7 @@
       });
     };
     const step = (dt, t, amt) => {
-      const caps = cols.map(c => { const inv = c.b.o.matrixWorld; const L = p => V(p).sub(V(c.b.pivot)).applyMatrix4(inv); return { a: L(c.a), b: L(c.b2), r: c.r, tag: c.tag }; });
+      const caps = cols.map(c => { const inv = c.b.o.matrixWorld; const L = p => V(p).sub(V(c.b.pivot)).applyMatrix4(inv); return { a: L(c.a), b: L(c.b2), r: c.r, tag: c.tag, wide: c.wide /* a broad panel on one chain: this leg holds it off over so many units to each side */ }; });
       const solve = (ch, ci, s, i) => {
         const par = s.b.o.parent; const pq = wq(par), rest = s.b.restQ; const head = wp(s.b.o); const rd = s.dir.clone().applyQuaternion(rest).applyQuaternion(pq);
         if (!s.p) { s.p = head.clone().addScaledVector(rd, s.len); s.pp = s.p.clone(); }
