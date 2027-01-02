@@ -29,6 +29,6 @@ export interface Ctx {
   /** 0..1, how far a bone is scaled up: light sitting on a part that a clip hides shrinks away with it */
   size(bone: string | undefined): number;
   rnd(): number; range(r: number | [number, number]): number;
-  scene: THREE.Object3D; ground: number; /** the model's current glow level, followed by effects marked `body` */ bodyGlow: number; /** the champion's own skinned mesh, for after-images */ body: THREE.SkinnedMesh | null;
+  scene: THREE.Object3D; ground: number; /** the model's current glow level, followed by effects marked `body` */ bodyGlow: number; /** the champion's own skinned mesh, for after-images */ body: THREE.SkinnedMesh | null; /** asks for the picture of this very moment, for an effect that breaks it */ freeze?(): void;
 }
 export interface Effect { ev: VfxEvent; age: number; dur: number; /** returns false once finished */ update(dt: number, c: Ctx): boolean; face?(cam: THREE.Camera): void; end(): void; /** begin fading out now */ release(): void }

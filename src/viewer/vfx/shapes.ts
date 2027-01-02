@@ -110,7 +110,7 @@ export class ShapePool {
   grow(need: Map<string, number>) { const out: THREE.Object3D[] = []; for (const [k, n] of need) if (makers[k]) { const had = this.pools.get(k)?.length ?? 0, its: Item[] = []; for (let i = 0; i < n; i++) its.push(this.take(k)); its.forEach(i => this.free(i)); for (const it of this.pools.get(k)!.slice(had)) out.push(it.obj); } return out; }
   each(kind: string, f: (it: Item) => void) { this.pools.get(kind)?.forEach(f); }
   /** Build and show one of each so the renderer can compile them before the first frame */
-  warm(kinds: Iterable<string>) { const its = [...kinds].filter(k => makers[k]).map(k => this.take(k)); return () => its.forEach(i => this.free(i)); }
+  warm(kinds: Iterable<string>) { const items = [...kinds].filter(k => makers[k]).map(kind => ({ kind, it: this.take(kind) })); return { items, undo: () => items.forEach(i => this.free(i.it)) }; }
 }
 
 export const setCol = (u: U, ev: VfxEvent, def = '#ff8a22') => { const g = ev.glow ?? 3; (u.c.value as THREE.Color).copy(hex(ev.color ?? def)).multiplyScalar(g); (u.hot.value as THREE.Color).copy(hex(ev.hot ?? '#fff0c0')).multiplyScalar(g * 1.2); };

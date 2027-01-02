@@ -1,0 +1,99 @@
+{
+ "voice": {
+  "name": "Leven, Scottish Storyteller",
+  "id": "ZW2iR8xltP21BKVP7eHH",
+  "model": "eleven_v4",
+  "level": -16
+ },
+ "quote": "v_greet",
+ "lines": {
+  "greet": { "say": "[whispers] Shh. [whispers] She’s only just gone off." },
+  "hit": { "say": "[muffled grunt] Mmph!", "cut": [ 0.18, 0.68 ] },
+  "death": { "say": "[yawns] [very sleepy] Five… more… minutes." },
+  "victory": { "say": "[whispers excitedly] We won! [pause] [whispers] Shh. We won." }
+ },
+ "sounds": {
+  "air": { "seconds": 8, "prompt": "Quiet bedroom at night, slow ticking clock, crickets far away outside", "loop": true, "level": -35 },
+  "step": { "seconds": 1.5, "prompt": "Soft slipper step on stone, old wooden bed frame creaking", "vary": 0.06, "level": -25 },
+  "lullaby": { "seconds": 6, "prompt": "Music box playing a slow gentle lullaby in C major, ends clearly", "level": -18 },
+  "kiss": { "seconds": 1.5, "prompt": "One soft kiss on a forehead, close microphone", "level": -22 }
+ },
+ "sources": {
+  "cry": { "seconds": 6, "prompt": "Baby crying as loud as possible, long wails, close microphone" },
+  "pan": { "seconds": 4, "prompt": "Large copper pan struck hard once like a gong, long ringing" },
+  "snore": { "seconds": 4, "prompt": "Big man snoring deeply and slowly, two breaths" },
+  "feathers": { "seconds": 3, "prompt": "Pillow bursting open, many feathers puffing and fluttering down" },
+  "growl": { "seconds": 3, "prompt": "Huge furry monster growling very low, deep chest rumble" },
+  "sob": { "seconds": 3, "prompt": "Baby sobbing softly and calming down, small hiccups" },
+  "purr": { "seconds": 3, "prompt": "Giant cat purring deeply and slowly" },
+  "dogs": { "seconds": 3, "prompt": "Several dogs barking far away at night, one after another" },
+  "windows": { "seconds": 3, "prompt": "All windows of a house rattling and bursting from a shock wave" },
+  "thump": { "seconds": 2.5, "prompt": "Giant feather mattress dropped from high up, one deep soft heavy thump" },
+  "quilt": { "seconds": 2.5, "prompt": "Heavy quilt blanket shaken out with one big snap, thick cloth flapping" },
+  "creak": { "seconds": 2.5, "prompt": "Old wooden four poster bed creaking loudly under weight" },
+  "drag": { "seconds": 2.5, "prompt": "Heavy mattress and blankets dragged fast across a stone floor" },
+  "dozing": { "seconds": 2.5, "prompt": "Baby sleeping peacefully, tiny soft breaths" },
+  "giggle": { "seconds": 2.5, "prompt": "Baby giggling happily, short" },
+  "bedknock": { "seconds": 1.5, "prompt": "One knock on a hollow wooden bed frame, close microphone" },
+  "squeak": { "seconds": 1.5, "prompt": "Rubber toy squeaked once, close microphone" },
+  "gasp": { "seconds": 1.5, "prompt": "Baby taking one long shaky breath in" },
+  "grunt": { "seconds": 1.5, "prompt": "Huge furry monster grunting once, short and content" }
+ },
+ "mixes": {
+  "swingpan": { "level": -17, "room": "stone", "wet": -12, "tail": 0.4, "layers": [ { "use": "kit/whoosh", "rate": 0.7 }, { "use": "creak", "db": -4, "dur": 0.5, "fade": [ 0.05, 0.15 ], "rate": 1.2 } ] },
+  "bonk": { "level": -8.4, "room": "stone", "wet": -9, "tail": 2.1, "layers": [ { "crack": { "tone": 1500 }, "db": 0 }, { "use": "pan", "rate": 0.8 }, { "use": "pan", "db": -3, "rate": 0.6, "pan": 0.4 }, { "use": "bedknock", "db": -3, "rate": 0.7 }, { "use": "kit/cannon", "db": -2, "rate": 0.85 }, { "use": "kit/blast", "db": -4, "rate": 0.8 }, { "use": "perigee/tamtam", "db": -6, "dur": 2, "fade": [ 0.01, 1.2 ] }, { "sub": { "from": 126, "to": 36, "dur": 1.5 }, "db": 2, "wet": false } ] },
+  "wobbling": { "level": -15, "room": "stone", "wet": -9, "tail": 0.9, "layers": [ { "use": "pan", "ats": [ 0, 0.11, 0.22, 0.33, 0.44 ], "rates": [ 0.8, 0.82, 0.8, 0.82, 0.8 ], "dbs": [ 0, -2, -4, -6, -8 ], "pans": [ -0.6, 0.6, -0.6, 0.6, -0.6 ], "dur": 0.3, "fade": [ 0.02, 0.2 ] } ] },
+  "listening": { "level": -23, "room": "void", "wet": -12, "tail": 0.9, "layers": [ { "use": "dozing", "hit": false, "dur": 0.9, "fade": [ 0.1, 0.3 ] } ] },
+  "pointing": { "level": -18, "room": "stone", "wet": -12, "tail": 0.6, "layers": [ { "use": "quilt", "rate": 1.2, "dur": 0.5 }, { "use": "kit/gust", "db": -3, "dur": 0.6 } ] },
+  "falling": { "level": -14.5, "room": "valley", "wet": -9, "tail": 0.05, "lead": 0.65, "layers": [ { "use": "kit/gust", "until": -0.05, "dur": 0.6, "fade": [ 0.35, 0.02 ], "rate": 0.7 }, { "use": "kit/riser", "db": -5, "until": -0.05, "dur": 0.55 }, { "use": "quilt", "db": -5, "until": -0.05, "dur": 0.5, "fade": [ 0.3, 0.02 ], "rate": 0.7 } ] },
+  "pillowland": { "level": -7.3, "room": "valley", "wet": -8, "tail": 2.3, "layers": [ { "crack": { "tone": 600 }, "db": -2 }, { "use": "thump", "db": 1, "rate": 0.75 }, { "use": "thump", "db": -2, "at": 0.03, "rate": 1.05, "pan": 0.5 }, { "use": "kit/blast", "db": -1, "rate": 0.6, "boom": 4 }, { "use": "kit/cannon", "db": -1, "rate": 0.68 }, { "use": "kit/avalanche", "db": -7, "at": 0.05, "dur": 1.6, "fade": [ 0.05, 0.8 ] }, { "use": "feathers", "db": -3, "at": 0.05, "rate": 0.85 }, { "use": "squeak", "db": -8, "at": 0.02, "rate": 0.7 }, { "use": "kit/quake", "db": -6 }, { "sub": { "from": 138, "to": 25, "dur": 2.6 }, "db": 3, "wet": false } ] },
+  "hopping": { "level": -15, "room": "valley", "wet": -10, "tail": 0.7, "layers": [ { "use": "thump", "ats": [ 0, 0.27 ], "rates": [ 1.2, 1.4 ], "dbs": [ 0, -5 ] }, { "use": "creak", "db": -5, "dur": 0.4 }, { "sub": { "from": 90, "to": 48, "dur": 0.3 }, "db": -5, "wet": false } ] },
+  "snowing": { "level": -20, "room": "valley", "wet": -8, "tail": 1.5, "layers": [ { "use": "feathers", "hit": false, "rate": 0.9, "dur": 1.7, "fade": [ 0.2, 0.7 ] }, { "use": "kit/gust", "db": -5, "hit": false, "dur": 1.4, "fade": [ 0.3, 0.6 ] } ] },
+  "tuckin": { "level": -16, "room": "meadow", "wet": -7, "tail": 1.7, "layers": [ { "use": "lullaby", "dur": 1.7, "fade": [ 0.02, 0.7 ], "hit": false }, { "use": "amalgam/chime", "db": -7, "ats": [ 0, 0.14, 0.28 ], "rates": [ 0.7758, 0.9774, 1.1623 ], "pans": [ -0.5, 0, 0.5 ] }, { "use": "feathers", "db": -8, "rate": 1.2 }, { "use": "kit/gust", "db": -6, "dur": 0.8 } ] },
+  "turnbed": { "level": -15.5, "room": "stone", "wet": -10, "tail": 0.8, "layers": [ { "use": "creak", "dur": 0.7, "rate": 0.9 }, { "use": "drag", "db": -4, "dur": 0.6, "fade": [ 0.05, 0.2 ] }, { "use": "bedknock", "db": -3, "at": 0.5 } ] },
+  "knockbed": { "level": -14, "room": "void", "wet": -11, "tail": 0.5, "layers": [ { "crack": { "tone": 1400 }, "db": -9 }, { "use": "bedknock", "rate": 0.85 }, { "use": "kit/taiko", "db": -4, "rate": 0.9, "dur": 0.3 }, { "sub": { "from": 100, "to": 56, "dur": 0.3 }, "db": -4, "wet": false } ] },
+  "reaching": { "level": -14, "room": "stone", "wet": -9, "tail": 0.05, "lead": 0.45, "layers": [ { "use": "growl", "until": -0.05, "dur": 0.4, "rate": 1.1, "fade": [ 0.15, 0.02 ] }, { "use": "kit/quake", "db": -3, "until": -0.05, "dur": 0.35, "fade": [ 0.2, 0.02 ] } ] },
+  "armslam": { "level": -7.7, "room": "stone", "wet": -8, "tail": 2.1, "layers": [ { "crack": { "tone": 900 }, "db": 0 }, { "use": "grunt", "rate": 0.6 }, { "use": "growl", "db": -1, "at": 0.05, "rate": 0.7 }, { "use": "kit/blast", "rate": 0.62, "boom": 4 }, { "use": "kit/cannon", "db": -1, "rate": 0.7 }, { "use": "kit/slab", "db": -1, "rate": 0.6 }, { "use": "thump", "db": -2, "rate": 0.8 }, { "use": "kit/rubble", "db": -9, "at": 0.15, "dur": 1.2 }, { "sub": { "from": 136, "to": 27, "dur": 2.2 }, "db": 3, "wet": false } ] },
+  "groping": { "level": -17, "room": "stone", "wet": -9, "tail": 0.7, "layers": [ { "use": "growl", "rate": 0.9, "dur": 0.8, "fade": [ 0.1, 0.3 ] }, { "use": "drag", "db": -5, "dur": 0.6, "rate": 0.8, "fade": [ 0.1, 0.2 ] } ] },
+  "pullback": { "level": -8.5, "room": "stone", "wet": -8, "tail": 1.9, "lead": 0.5, "layers": [ { "use": "drag", "db": -1, "until": 0.02, "dur": 0.5, "fade": [ 0.25, 0.05 ], "rate": 1.2 }, { "crack": { "tone": 1100 }, "db": -1 }, { "use": "quilt", "rate": 0.75 }, { "use": "kit/whip", "db": -4, "rate": 0.7 }, { "use": "kit/slab", "db": -2, "rate": 0.65 }, { "use": "kit/cannon", "db": -2, "rate": 0.75 }, { "use": "kit/blast", "db": -3, "rate": 0.7 }, { "use": "grunt", "db": -3, "rate": 0.75, "at": 0.05 }, { "sub": { "from": 128, "to": 32, "dur": 1.7 }, "db": 2, "wet": false } ] },
+  "waving": { "level": -18, "room": "stone", "wet": -9, "tail": 0.9, "layers": [ { "use": "grunt", "rate": 0.85 }, { "use": "purr", "db": -3, "dur": 0.9, "fade": [ 0.1, 0.4 ] }, { "use": "amalgam/chime", "db": -10, "ats": [ 0, 0.2 ], "rates": [ 1.1623, 0.7758 ], "dur": 0.6, "fade": [ 0.001, 0.4 ] } ] },
+  "toy": { "level": -15, "room": "void", "wet": -8, "tail": 0.7, "layers": [ { "use": "squeak" }, { "use": "squeak", "db": -9, "at": 0.08, "rate": 0.5 } ] },
+  "oneeye": { "level": -18, "room": "void", "wet": -7, "tail": 0.8, "layers": [ { "use": "kit/taiko", "rate": 0.7 }, { "sub": { "from": 70, "to": 50, "dur": 0.5 }, "db": -2, "wet": false } ] },
+  "inhaling": { "level": -12.5, "room": "void", "wet": -8, "tail": 0.05, "lead": 1.1, "layers": [ { "use": "gasp", "until": -0.06, "rate": 0.9, "dur": 1, "fade": [ 0.3, 0.03 ] }, { "use": "gasp", "db": -3, "until": -0.06, "rate": 0.5, "dur": 1, "fade": [ 0.3, 0.03 ], "pan": -0.5 }, { "use": "vorhelion/vacuum", "db": -4, "until": -0.06, "dur": 1, "fade": [ 0.5, 0.03 ] }, { "use": "kit/gust", "db": -3, "reverse": true, "until": -0.06, "dur": 1, "fade": [ 0.5, 0.03 ] }, { "rise": { "dur": 0.9 }, "db": -9, "until": -0.06 } ] },
+  "cry": { "level": -8.2, "room": "valley", "wet": -9, "tail": 3.7, "layers": [ { "crack": { "tone": 1200 }, "db": 0 }, { "use": "cry", "db": 1, "dur": 3.5, "fade": [ 0.02, 0.3 ] }, { "use": "cry", "rate": 0.5, "dur": 3.5, "fade": [ 0.02, 0.3 ], "pan": -0.3 }, { "use": "cry", "db": -5, "rate": 0.75, "dur": 3.5, "fade": [ 0.02, 0.3 ], "pan": 0.6 }, { "use": "kit/blast", "rate": 0.6, "boom": 4 }, { "use": "kit/cannon", "db": -1, "rate": 0.66 }, { "use": "windows", "db": -2, "at": 0.05 }, { "use": "windows", "db": -6, "at": 1.1, "rate": 0.8, "pan": -0.6 }, { "use": "kit/quake", "db": -5, "dur": 3, "fade": [ 0.02, 0.8 ] }, { "use": "thuban-awakened/roar", "db": -7, "at": 0.05, "rate": 0.8, "dur": 3, "fade": [ 0.05, 0.8 ] }, { "sub": { "from": 132, "to": 27, "dur": 2.4 }, "db": 3, "wet": false } ] },
+  "pulse": { "level": -13, "room": "valley", "wet": -11, "tail": 0.35, "layers": [ { "use": "kit/cannon", "rate": 0.9, "dur": 0.35 }, { "use": "kit/taiko", "db": -1, "rate": 0.8, "dur": 0.35 }, { "use": "windows", "db": -7, "dur": 0.3, "fade": [ 0.01, 0.15 ] }, { "sub": { "from": 96, "to": 44, "dur": 0.32 }, "db": 0, "wet": false } ] },
+  "waking": { "level": -6.4, "room": "valley", "wet": -7.5, "tail": 2.9, "layers": [ { "crack": { "tone": 900 }, "db": 1 }, { "use": "cry", "db": -4, "rate": 0.62, "dur": 0.6, "fade": [ 0.01, 0.3 ] }, { "use": "kit/blast", "rate": 0.55, "boom": 5 }, { "use": "kit/cannon", "db": -1, "rate": 0.62 }, { "use": "windows", "db": -1, "rate": 0.75 }, { "use": "kit/avalanche", "db": -6, "at": 0.05, "dur": 2.2, "fade": [ 0.02, 1 ] }, { "use": "pan", "db": -7, "rate": 0.4 }, { "use": "perigee/tamtam", "db": -5, "dur": 2.8, "fade": [ 0.01, 1.7 ] }, { "sub": { "from": 145, "to": 23, "dur": 3 }, "db": 4, "wet": false } ] },
+  "sobbing": { "level": -18, "room": "meadow", "wet": -9, "tail": 1.7, "layers": [ { "use": "sob", "hit": false, "dur": 1.9, "fade": [ 0.05, 0.5 ] } ] },
+  "farmdogs": { "level": -26, "room": "valley", "wet": -3, "tail": 2.5, "layers": [ { "use": "dogs", "hit": false, "rate": 0.9, "low": 2200 } ] },
+  "snoozing": { "level": -21, "room": "void", "wet": -12, "tail": 2, "layers": [ { "use": "dozing", "hit": false, "dur": 2.2, "fade": [ 0.2, 0.6 ] } ] },
+  "struck": { "level": -15.5, "room": "stone", "wet": -12, "tail": 0.6, "lead": 0.03, "layers": [ { "use": "thump", "rate": 1.15 }, { "use": "bedknock", "db": -2, "rate": 0.8 }, { "use": "feathers", "db": -6, "dur": 0.6 }, { "use": "kit/slab", "db": -4, "rate": 1.1, "dur": 0.4 }, { "sub": { "from": 98, "to": 50, "dur": 0.3 }, "db": -4, "wet": false } ] },
+  "beddown": { "level": -11.5, "room": "stone", "wet": -9, "tail": 1.1, "layers": [ { "crack": { "tone": 900 }, "db": -5 }, { "use": "creak", "db": -2, "dur": 0.8 }, { "use": "bedknock", "db": -1, "rate": 0.6 }, { "use": "kit/hull", "db": -2 }, { "use": "thump", "rate": 0.9 }, { "use": "kit/slab", "db": -2, "rate": 0.75 }, { "sub": { "from": 112, "to": 38, "dur": 0.9 }, "db": 1, "wet": false } ] },
+  "sinking": { "level": -18, "room": "stone", "wet": -11, "tail": 1, "layers": [ { "use": "drag", "hit": false, "dur": 1.1, "rate": 0.8, "fade": [ 0.2, 0.4 ] }, { "use": "creak", "db": -6, "hit": false, "dur": 0.9, "fade": [ 0.2, 0.3 ], "rate": 0.8 } ] },
+  "caught": { "level": -16, "room": "stone", "wet": -10, "tail": 0.8, "layers": [ { "use": "thump", "db": -2, "rate": 1.3 }, { "use": "grunt", "rate": 0.85 }, { "use": "pan", "db": -10, "rate": 0.8, "dur": 0.5 } ] },
+  "tucking": { "level": -19, "room": "void", "wet": -12, "tail": 0.6, "layers": [ { "use": "quilt", "rate": 0.85, "dur": 0.6, "fade": [ 0.05, 0.25 ] } ] },
+  "snoring": { "level": -20, "room": "void", "wet": -11, "tail": 3.2, "layers": [ { "use": "snore", "hit": false, "dur": 3.4, "fade": [ 0.1, 0.6 ] }, { "use": "dozing", "db": -9, "hit": false, "pan": 0.4 } ] },
+  "hooray": { "level": -19, "room": "void", "wet": -12, "tail": 1.4, "layers": [ { "use": "quilt", "db": -2, "ats": [ 0.05, 0.5, 1 ], "rates": [ 1.2, 1.3, 1.15 ], "dur": 0.4, "fade": [ 0.02, 0.15 ] }, { "use": "creak", "db": -5, "ats": [ 0.25, 0.75 ], "dur": 0.35, "fade": [ 0.03, 0.15 ], "rates": [ 1.3, 1.45 ] } ] },
+  "uhoh": { "level": -16.5, "room": "void", "wet": -9, "tail": 0.8, "layers": [ { "use": "creak", "rate": 0.8, "dur": 0.8 }, { "use": "kit/taiko", "db": -6, "rate": 0.8 } ] },
+  "happy": { "level": -21, "room": "void", "wet": -12, "tail": 1.7, "layers": [ { "use": "giggle", "hit": false, "dur": 1.9, "fade": [ 0.05, 0.5 ], "rate": 1.03 } ] }
+ },
+ "clips": {
+  "walk": [ { "t": 0.3, "play": "step" }, { "t": 1.4, "play": "step", "rate": 0.94 }
+  ],
+  "run": [ { "t": 0.05, "play": "step", "rate": 1.1 }, { "t": 0.47, "play": "step", "rate": 1.03 }
+  ],
+  "attack": [ { "t": 0.82, "play": "swingpan" }, { "t": 1, "play": "bonk" }, { "t": 1.12, "play": "wobbling", "gain": 0.8 }, { "t": 1.9, "play": "listening", "hit": false }
+  ],
+  "ability1": [ { "t": 0.5, "play": "pointing" }, { "t": 1.9, "play": "falling" }, { "t": 1.9, "play": "pillowland" }, { "t": 2.3, "play": "hopping" }, { "t": 2.3, "play": "snowing", "hit": false }, { "t": 3.9, "play": "tuckin" }
+  ],
+  "ability2": [ { "t": 0.5, "play": "turnbed" }, { "t": 1.36, "play": "knockbed", "gain": 0.8 }, { "t": 1.56, "play": "knockbed", "rate": 1.06 }, { "t": 1.8, "play": "reaching" }, { "t": 1.8, "play": "armslam" }, { "t": 2.36, "play": "groping" }, { "t": 3.08, "play": "pullback" }, { "t": 3.66, "play": "waving" }, { "t": 4.66, "play": "turnbed", "rate": 1.06, "gain": 0.8 }
+  ],
+  "ultimate": [ { "t": 0.5, "play": "step", "gain": 0.7 }, { "t": 1.05, "play": "step", "gain": 0.7, "rate": 0.94 }, { "t": 1.6, "play": "toy" }, { "t": 2.9, "play": "oneeye" }, { "t": 4.55, "play": "inhaling" }, { "t": 4.55, "play": "cry" }, { "t": 4.85, "play": "pulse", "n": 10, "gap": 0.3, "gain": 0.62, "rates": [ 1, 1.02, 1.04, 1.06, 1.08 ] }, { "t": 7.86, "play": "waking" }, { "t": 8.35, "play": "sobbing", "hit": false }, { "t": 8.3, "play": "lullaby", "hit": false }, { "t": 9.3, "play": "farmdogs", "hit": false }, { "t": 9.95, "play": "snoozing", "hit": false }
+  ],
+  "hit": [ { "t": 0.04, "play": "struck" }, { "t": 0.06, "play": "v_hit" }
+  ],
+  "death": [ { "t": 0.03, "play": "struck", "gain": 0.7 }, { "t": 1.3, "play": "beddown" }, { "t": 1.56, "play": "sinking", "hit": false }, { "t": 2.5, "play": "caught", "gain": 0.8 }, { "t": 2.9, "play": "v_death" }, { "t": 4.55, "play": "tucking" }, { "t": 4.9, "play": "lullaby", "hit": false, "gain": 0.7 }, { "t": 6.2, "play": "snoring", "hit": false }
+  ],
+  "victory": [ { "t": 0.5, "play": "hooray", "hit": false }, { "t": 1, "play": "v_victory" }, { "t": 2.38, "play": "uhoh" }, { "t": 3.9, "play": "kiss" }, { "t": 4, "play": "lullaby", "hit": false, "dur": 3, "gain": 0.8 }, { "t": 4.7, "play": "happy", "hit": false }
+  ]
+ }
+}

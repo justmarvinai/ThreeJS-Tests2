@@ -1,0 +1,231 @@
+{
+  "name": "Counterpane",
+  "title": "Five More Minutes",
+  "rarity": "legendary",
+  "faction": "hearthless",
+  "roles": [
+    "support",
+    "control"
+  ],
+  "style": "hearth-timber",
+  "tagline": "He has all the sleep there is. He just cannot put her down.",
+  "tags": [
+    "sleep",
+    "bed",
+    "father",
+    "pillow",
+    "quilt",
+    "lullaby",
+    "monster",
+    "support"
+  ],
+  "added": "2027-01-02",
+  "stage": "hush",
+  "quote": "Shh. She’s only just gone off.",
+  "lore": [
+    "When the sun went out, nobody in the villages knew any more when to go to bed. Sleep lay about everywhere, unused, in empty cradles and on kitchen benches. He could not see it go to waste, so he picked it up, folded it and put it in a pillow. That was very tidy of him. It was also all of it. Nobody has slept since.",
+    "He would give it back at once. But it is in the pillow, the pillow is in the bed, the bed is on his back, and on his arm is a child who has just, this minute, finally dropped off. So he fights on tiptoe, with one hand, in slippers. What lives under the bed came along. It is very fond of her."
+  ],
+  "stats": {
+    "Health": 24900,
+    "Attack": 880,
+    "Defense": 1230,
+    "Speed": 106,
+    "Crit rate": 15,
+    "Crit damage": 50,
+    "Accuracy": 85
+  },
+  "abilities": [
+    {
+      "name": "Lights Out",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "A brass warming pan, once, from the side. Hits one enemy and places Sleep for 1 turn with a 35% chance. The pan goes on ringing for a while, and he goes on holding his breath.",
+      "icon": [
+        "...####....",
+        "..#....#...",
+        ".#..##..#.#",
+        ".#.#..#.#..",
+        ".#.#..#.#.#",
+        ".#..##..#..",
+        "..#....#...",
+        "...####....",
+        ".....##....",
+        "......##...",
+        ".......##.."
+      ]
+    },
+    {
+      "name": "Feather Down",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "He measures the sky, beckons, and it comes: a pillow for everybody at once. Hits all enemies and places Decrease Speed for 2 turns. All allies get Continuous Heal for 2 turns and a nap they did not know they needed: 15% turn meter.",
+      "icon": [
+        ".....#.....",
+        ".....#.....",
+        "...#.#.#...",
+        "....###....",
+        ".....#.....",
+        "#.........#",
+        "###########",
+        ".#########.",
+        ".#########.",
+        "###########",
+        "#.........#"
+      ]
+    },
+    {
+      "name": "Something Under the Bed",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "He turns round and knocks twice. Hits all enemies through the quilt, then pulls them over: they lose 30% of their turn meter and are afraid for 1 turn. It waves afterwards. It has very good manners.",
+      "icon": [
+        "###########",
+        "#.........#",
+        "###########",
+        "#.........#",
+        "#.##...##.#",
+        "#.##...##.#",
+        "#.........#",
+        "#.#.#.#.#.#",
+        "#.#######.#",
+        "..#.#.#.#..",
+        "..#.#.#.#.."
+      ]
+    },
+    {
+      "name": "Now You’ve Woken Her",
+      "clip": "ultimate",
+      "kind": "Ultimate",
+      "cooldown": 7,
+      "text": "Somebody left a toy on the floor. Hits all enemies six times, more with every breath, and blows every buff off them. Then comes the lullaby, and everybody who can still hear it falls Asleep for 1 turn. Allies are healed by 30% and lose one debuff each.",
+      "icon": [
+        ".#########.",
+        "#.........#",
+        "#.##...##.#",
+        "#.........#",
+        "#.#.....#.#",
+        "#.#.###.#.#",
+        "#.#.###.#.#",
+        "#...###...#",
+        "#...###...#",
+        "#.........#",
+        ".#########."
+      ]
+    },
+    {
+      "name": "Shh",
+      "kind": "Passive",
+      "text": "As long as she sleeps, nothing wakes his side: allies are immune to Stun and Fear while he has more than half his Health. He himself cannot be put to Sleep. People have tried, and he has thanked them.",
+      "icon": [
+        ".....####..",
+        "....##.....",
+        "...##......",
+        "..##....###",
+        "..##.....#.",
+        "..##....###",
+        "..##.......",
+        "...##......",
+        "....##...#.",
+        ".....####..",
+        "..........."
+      ]
+    }
+  ],
+  "views": {
+    "full": {
+      "az": 16,
+      "el": 3,
+      "dist": 54.2,
+      "y": 4.95,
+      "x": -0.5,
+      "fov": 29
+    },
+    "close": {
+      "az": 12,
+      "el": 1,
+      "dist": 18,
+      "y": 5.9,
+      "x": 0,
+      "fov": 28
+    },
+    "back": {
+      "az": 166,
+      "el": 6,
+      "dist": 54.2,
+      "y": 4.8,
+      "x": 0.4,
+      "fov": 29
+    }
+  },
+  "portrait": {
+    "clip": "idle",
+    "t": 1,
+    "az": 14,
+    "el": -2,
+    "dist": 13,
+    "y": 6,
+    "x": 0.2,
+    "fov": 31
+  },
+  "banner": {
+    "clip": "ultimate",
+    "t": 5.2,
+    "az": -52,
+    "el": 6,
+    "dist": 17.5,
+    "y": 5.4,
+    "x": 0.2,
+    "z": 1.4,
+    "fov": 46
+  },
+  "render": {
+    "emissiveStrength": 1.5
+  },
+  "design": {
+    "palette": [
+      {
+        "name": "Washed rose",
+        "hex": "#b65a60"
+      },
+      {
+        "name": "Good cotton",
+        "hex": "#e4d9c0"
+      },
+      {
+        "name": "Night sky",
+        "hex": "#192a52"
+      },
+      {
+        "name": "Mustard patch",
+        "hex": "#d8a034"
+      },
+      {
+        "name": "Warming-pan brass",
+        "hex": "#cc963d"
+      },
+      {
+        "name": "Glows in the dark",
+        "hex": "#b6ffc4"
+      }
+    ],
+    "proportions": "Six and a half heads, tall, tired and round-shouldered, one arm full of child. He wears a four-poster bed like a rucksack: canopy over his head, curtains down both sides, and a dressing gown that is a quilt to the floor.",
+    "techniques": [
+      "The bed is the back piece, and it is complete: headboard, curtains, pillows, washing line, a night’s worth of bedtime stories, a cat on top, and eyes underneath",
+      "Inside the canopy there are stars that glow in the dark. They are the only light he has",
+      "The child has three faces, asleep, awake and very awake, and holds a rabbit that she lends him when he dies",
+      "He walks on tiptoe. Every clip has one moment where he looks whether she heard that",
+      "The thing under the bed has paws that hold on to the edge, duck when she cries, clap when he wins, and catch the pan before it can hit the floor",
+      "The dressing gown is a quilt of thirty cloth panels; no two patches next to each other have the same pattern",
+      "New effects that any later champion can use: a quilt with things moving under it, a pillow as big as a house, arms made of fur, a cot mobile, and a cry you can see"
+    ],
+    "feedback": []
+  },
+  "labels": {
+    "hit": "Hit",
+    "death": "Death",
+    "victory": "Victory"
+  }
+}

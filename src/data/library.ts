@@ -44,6 +44,9 @@ export const loadLibrary = () => (library ??= get<Library>('/library/index.json'
 const details = new Map<string, Promise<AssetDetail>>();
 export const loadDetail = (card: AssetCard) => { let p = details.get(card.id); if (!p) { p = get<AssetDetail>(card.detail).catch(e => { details.delete(card.id); throw e; }); details.set(card.id, p); } return p; };
 
+/** Somebody points at the button that opens a champion: start building them on the card that waits for the page */
+export const point = (card: AssetCard, lib: Library) => { warm(card, lib); void import('../viewer/shared').then(m => m.prime(lib, card)).catch(() => { warmed.delete(card.id); }); };
+
 /** Start fetching what the 3D page needs before it is opened. Results land in the HTTP cache (files are immutable), so nothing is downloaded twice */
 const warmed = new Set<string>();
 export function warm(card: AssetCard, lib: Library) {

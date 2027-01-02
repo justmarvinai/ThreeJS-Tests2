@@ -91,7 +91,7 @@ A Mythic is two asset folders. The second one has `formOf: "<id of the first>"`;
 | `orb` | Sun or black sun with corona | `radius` or `r0`/`r1`, `reach`, `dark`, `rays`, `front`, `pulse` |
 | `spikes` | Shards rising from the ground | `count`, `arc`, `radius`, `height`, `wave` |
 | `garden` | Up to 460 plants or crystals that grow outward from the middle, sway and wither | `kind` (anemone, spire, lily, grass, shard, poppy), `radius`, `inner`, `count`, `size`, `speed` (how fast the edge spreads), `fall` (seconds to wither at the very end, keep it near 1), `colors` (three), `innerColor`, `heart`, `stem`, `leaf`, `lit`, `sway`. `count: 1` with a big `size` is one giant flower |
-| `swarm` | Up to 640 small things that fly, on their own or in a shape | `kind` (moth, petal, fish, flake, streak, key), `radius` [in, out] growing to `radius1`, `height`, `spin`, `fall`, `wobble`, `path` (exactly three points: from, over, to) with `pathTime`, `lag`, `width`, `stagger: 0` (a school along a line), `form` with `formAt` (they build a picture), `to`, `gather` |
+| `swarm` | Up to 640 small things that fly, on their own or in a shape | `kind` (moth, petal, fish, flake, streak, key, feather, star, zed: the letter Z), `radius` [in, out] growing to `radius1`, `height`, `spin`, `fall`, `wobble`, `path` (exactly three points: from, over, to) with `pathTime`, `lag`, `width`, `stagger: 0` (a school along a line), `form` with `formAt` (they build a picture), `to`, `gather` |
 | `sea` | Water in cubes with foam, waves and a whirlpool | `level`, `radius`, `wave`, `swell`, `whirl`, `flow`, `ripple`, `edge` |
 | `doors` | Up to 14 painted doors that rise and open, with a lit room behind | `count`, `arc` and `radius`, or `gap` for a straight row (it turns with `turn`), `mirror` (hinges on the other side), `face`, `size`, `rise`, `stagger`, `openAt`, `openStagger`, `shutAt`, `colors`, `walls`, `light` |
 | `moon` | Cratered moon with phases that can break | `path`, `r0`, `r1`, `grow`, `phase` [from, to] in degrees, `phaseAt`, `crackAt`, `halo`, `reach` |
@@ -139,6 +139,15 @@ A Mythic is two asset folders. The second one has `formOf: "<id of the first>"`;
 | `lane` | A sunken green lane that grows around somebody and closes overhead | `length`, `width`, `height`, `bank`, `turn`, `open`, `close`, `pulse: { at, speed }`, `gap` (left open overhead), `lit`, `colors` |
 | `tollgate` | Two stone piers and a bar as long as a house | `size` (1 = 15 m), `yaw`, `rise`, `bar` [[second, degrees]], `slam`, `hot`, `colors` |
 | `signs` | Signposts that spin and then make up their minds | `at` [[x, z], …], `size`, `up`, `spin`, `aim` with `target`, `colors` |
+| `mirror` | A row of real mirrors in which the champion is seen from every side | `count`, `gap`, `yaw`, `size` (1 = 4.6 m high), `rise` [[second, 0..1]] with `stagger` and `order`, `cloth: { at, stagger }` (covered in black until then), `twin` (metres to a row opposite: seen again and again), `bounce` (up to 4), `glass` [[second, 0..1]], `shine`, `tint`, `colors` |
+| `ray` | A ray of light that goes from point to point, white inside, all colours at the edges | `path` (points, or `{ bone, pos }`), `draw` [[second, 0..1]], `tail`, `width`, `split` (0 one colour .. 1 rainbow), `color`, `hot`, `glow` |
+| `splinters` | Broken mirror: every piece shows the sky and the floor | `form` (burst, rain, grow, gather), `count`, `size`, `speed`, `up`, `g`, `cut`; `at` (list of [x, z, height, second]) and `small` for `grow`; `to`, `toSize`, `toYaw`, `fly` for `gather`; `pts`, `rainbow`, `lit`, `tint` |
+| `pane` | The picture itself is glass and breaks | `at` or `screen` [x, y], `crack` [[second, radius]], `freeze` (the picture stands still, the world behind it may change), `break`, `force`, `toward`, `mist` and `wipe` [[second, 0..1]] (breath on the glass), `frame`, `heal: { at, dur }` |
+| `quilt` | A patchwork quilt as wide as the stage that bends over whatever is under it | `size` [across, along], `patch`, `spread` and `back` [[second, metres]], `hole`, `lumps` (list of `{ path: [[second, x, z, radius, height], …] }`), `wave`, `night`, `glow`, `colors` (eight), `hem`, `stitch` |
+| `pillow` | A pillow the size of a house, or many | `size`, `from`, `to`, `fall`, `hops`, `squash`, `turn`, `tilt`, `burst`; or `list` with `height`; `colors`, `lit` |
+| `beast` | A shaggy arm as long as it has to be, with a paw that can grip | `path`, `bone`, `reach` and `grip` [[second, 0..1]], `roll`, `size`, `left`, `colors`, `lit` |
+| `mobile` | A cot mobile let down from the sky | `pos`, `height` [[second, metres]], `turn` or `speed`, `size`, `swing`, `colors`, `lit` |
+| `wail` | A cry that can be seen: rings of blocks that fly out of a mouth and grow | `bone`, `pos`, `dir`, `every`, `until`, `speed`, `r0`, `widen`, `life`, `width`, `jag`, `color`, `color2`, `color3` |
 | `warp`, `ink` | A lens wave through the picture; a hard two-colour frame at the moment of impact | `pos`, `r1`, `amp`; `dark`, `color` (`dur` .1 is enough) |
 | `flash` | Point light, and screen flash with `screen` | `intensity`, `distance`, `screen` |
 | `world`, `emissive`, `time` | Darken or tint the stage, turn it to another time of day, brighten the body, slow time | `dim`, `tint` with `amount`, `sky: { top, mid, horizon, fog, cloud, stars, sun, gain, key, rim, ambient, density }`; `to`; `scale`. The turning sky: `heaven` (0..1, how much of it is visible), `expo` (length of the star trails in turns, .004 = points), `spin` (turns a second), `skyAmount`. The whole stage: `turn` [[second, degrees]], `axis`, `pivot` (height). Colour: `drain` [[second, 0..1]] takes it out of the picture within `drainR` metres of `pos` (0 = everywhere), `keep` is the one colour that stays |
@@ -146,11 +155,17 @@ A Mythic is two asset folders. The second one has `formOf: "<id of the first>"`;
 
 `world` can also turn the whole picture into an ink drawing on parchment: `sketch` [[second, 0..1]], `sketchR` (how many metres around `pos` it has reached, 0 = everywhere), `sketchHole` (metres around `pos` where the colours are back). Only red stays coloured. It costs nothing while it is off.
 
+`world` can turn the picture into a kaleidoscope as well: `kaleido` [[second, 0..1]], `sectors` (wedges, even), `kaleidoTurn` (turns a second), `kaleidoAt` [x, y, degrees] (which piece of the picture is repeated). Nobody can tell where they are in it, so two seconds are enough. A stage whose sun is black (`eclipse`) needs `eclipse: false` in a `sky` that turns it to day.
+
 Easy to get wrong:
 
 - A camera with `roll: 180` is allowed when the champion turns the world over (Kentledge). Go there and back in one move of .3 to .5 s, and keep what matters in the middle.
 - A word has to be read from where the camera is. Put it behind the champion facing front (`face: 1`), or it is mirrored.
 - Anything that runs along a road takes the same `path` as the road. Signposts, lamps and gates stand in front of cameras sooner than you think: shoot every ability shot once after placing them.
+- Standing still is part of `pane`: from `freeze` to `break` the picture is a photograph. Move the camera and change the sky behind it in that time, nobody sees it, and the break opens on the new one.
+- A material that bends its geometry in the shader (fish, feathers, quilts) needs `flatShading = true`, or its contact shadows turn the far sides into black noise.
+- White things (feathers, pillows, cries) burn out. Give them a base colour a good step darker than they should look.
+- Floor blocks thrown up by `uplift` begin outside 4.6 m, or they stand in front of the champion.
 - Paper burns out first. Pages need `tone` .5 and `lit` .1 on a bright stage.
 - `expo` above .02 turns every star into a line. Fine for a second, tiring for a whole ability.
 - `world.turn` turns floor, columns and sky around the champion, who stays. Keep the camera within 10 degrees of the front (or of the back), or the floor passes between the lens and the champion. Give the stage `under`, or it looks like paper from below.
@@ -234,7 +249,7 @@ Prices: the launch discount ended on 2027-01-01. Sounds 3.33 credits per second,
 - `quote` is the line that belongs to the quote on the page. It is spoken once, when the champion stands there for the first time.
 - `asset:check` warns when a clip is silent, a sound is never played, or one champion has more than 1 MB.
 
-**On the site** (`src/viewer/audio.ts`): sound is on, the button and the key M turn it off for good. Browsers allow no sound before the first click or key, so on a page opened directly the greeting waits for that. The player changes nothing about loudness: files come finished, a limiter and a soft ceiling only catch the moments when two blows meet. If the picture stutters while something builds up, the sound goes back by as much, so the blow is still heard when it is seen. Slow motion in a clip is taken into account; slow playback lowers sounds but not voices. Files are fetched after the model, and freed when leaving (about 20 MB decoded per champion). No sound costs graphics time. All sounds of the eleven figures together are 9.5 MB; one visitor loads only those of the champion they look at.
+**On the site** (`src/viewer/audio.ts`): sound is on, the button and the key M turn it off for good. Browsers allow no sound before the first click or key, so on a page opened directly the greeting waits for that. The player changes nothing about loudness: files come finished, a limiter and a soft ceiling only catch the moments when two blows meet. If the picture stutters while something builds up, the sound goes back by as much, so the blow is still heard when it is seen. Slow motion in a clip is taken into account; slow playback lowers sounds but not voices. Files are fetched after the model, and freed when leaving (about 20 MB decoded per champion). No sound costs graphics time. All sounds of the 15 figures together are 13.2 MB; one visitor loads only those of the champion they look at.
 
 I cannot listen (Claude). What was checked are loudness, bass, width, pictures of the sound, the timing against the picture, and the words with a speech recogniser. Whether it *feels* right is for the user to say.
 
@@ -291,6 +306,9 @@ The user's PC got hot and loud, so the graphics load is a requirement, not a det
 - The sky's noise is baked once per stage (`src/viewer/sky.ts`). Do not put animated noise back into the sky shader.
 - Budget: at most 4 ms of graphics time per frame at 3440 x 1300 on the RTX 5060 Ti. At 60 fps that is a share of 24 %. Measure it with `node tools/pipeline/load.mjs vorhelion bobbin@ability1` (dev server running). `__viewer.gpuMs()` is only a rough hint: it reads far too low in a headless browser.
 - When the graphics card is slow for most of 90 frames, the site lowers its quality by itself. Single long frames while something loads do not count.
+- Loading: one viewer serves the whole site (`src/viewer/shared.ts`). It starts in a quiet moment on the library page, builds what all champions share, moves from page to page and is parked in between (nothing drawn, nothing heard). Pointing at "View in 3D" already builds that champion. Never make a second `Viewer` in a page.
+- Shaders are asked for in trial frames that draw nothing (`build()` in `viewer.ts`), so the driver builds them side by side. An effect whose material only appears later, in the middle of a clip, makes that clip stutter: everything has to exist in `warm()` or `need()`. `node tools/pipeline/late.mjs <id>` lists shaders that came too late; it has to end with 0.
+- Loading is measured with `node tools/pipeline/boot.mjs <address> <id>` (first visit with an empty browser, then a second one), best on a production build. Hazard, 2027-01-02: first visit by a direct link 5.9 s before, 2.6 to 3.1 s now; second visit 2.2 s before, 1.7 s now; from the library 3 to 6 s before, 1 s now; the same champion again at once. Most of what is left is the graphics driver, which needs about 1.7 s for a champion it has never seen.
 - Before an entrance starts, the viewer waits until the graphics driver has built every shader (`settle()`). Skipping that saves nothing: the driver then works through the queue during the first seconds, and they stutter.
 - Anything a model loads must be freed in `AssetModel.dispose()`. After switching through all champions twice, `__viewer.renderer.info.memory.textures` must not keep growing.
 
@@ -313,7 +331,7 @@ Other programs were running, so compare the shares rather than the watts.
 
 ## Stages
 
-One JSON file per environment in `library/stages/`. Copy one, change it, and it shows up in the switcher (`order` sorts it, the neutral Gallery is last). Each legendary has a stage of its own: Zenith, Moonless, Ebb, Whiteout, Thaw, Armistice, Squall, Soundings, Flyleaf, Small Hours, Byway. Mythics too: True North. Last Noon was Vorhelion's first one and now belongs to everybody. `under` puts that many layers of rock below the floor, for stages that get turned over. `set` places pieces of the stage kit (`dais`, `column`, `column_broken`, `sunring`, `rubble`, `brazier`, `banner`, `slab_a`, `slab_b`). Limits: 3 `lights`, 2 `points`. More would cost every visitor frame rate.
+One JSON file per environment in `library/stages/`. Copy one, change it, and it shows up in the switcher (`order` sorts it, the neutral Gallery is last). Each legendary has a stage of its own: Zenith, Moonless, Ebb, Whiteout, Thaw, Armistice, Squall, Soundings, Flyleaf, Small Hours, Byway, Vigil, Hush. Mythics too: True North. Last Noon was Vorhelion's first one and now belongs to everybody. `under` puts that many layers of rock below the floor, for stages that get turned over. `set` places pieces of the stage kit (`dais`, `column`, `column_broken`, `sunring`, `rubble`, `brazier`, `banner`, `slab_a`, `slab_b`). Limits: 3 `lights`, 2 `points`. More would cost every visitor frame rate.
 
 The kit is a Blockbench model too: `library/environments/_stage-kit/`. Folders that start with `_` are never listed on the site.
 

@@ -114,7 +114,7 @@ The twelve epics, so the next ones stay different:
 
 **Legendaries are holding the one thing the world is missing.** An epic took something from somebody. A legendary has something that there was only one of, and since then everybody does without: noon, the moon, the tide, home, spring. Their basic attack uses a spoonful of it, the ultimate lets all of it out for ten seconds, and then they take it back. The first five stand one per faction and one per role; from the sixth on, faction and role may repeat as long as the silhouette and the thing they hold do not.
 
-The eleven legendaries, so the next ones stay different:
+The thirteen legendaries, so the next ones stay different:
 
 | Legendary | What they hold | Silhouette | How they move | What the ultimate does to the stage |
 | --- | --- | --- | --- | --- |
@@ -129,6 +129,8 @@ The eleven legendaries, so the next ones stay different:
 | Colophon | The ending (the last page) | A slim figure in front of an open book almost as wide as he is tall, a page for a hat, a quill longer than he is | A nervous conductor: small quick hands, then one huge gesture. The book answers | The floor is a book: forest, castle, sea and dragon unfold, and then he shuts it |
 | Hazard | Luck (all of it) | Four wings that are fans of playing cards, a hat that is a roulette wheel, a croupier's rake | Like a hostess: never in a hurry, always looking at whoever is losing | The floor becomes a roulette wheel, the ball drops into zero, and the bank pays out |
 | Turnpike | Every road there was | A lanky lad under two rolls of paved road, with a signpost taller than he is | A postman's stride, and he whistles for his lane like for a dog | All roads roll out at once with everything that had been waiting on them, and the night mail comes down from the sky |
+| Amalgam | Everybody's reflection | A narrow black maid in front of a dressing mirror with five panels like a winged altar, a cap of splinters, a hand mirror taller than she is | A housemaid: curtseys, dusts, tuts. Nothing in a hurry, and never with her back to a mirror | She breathes on the picture you are looking through, wipes it, knocks, and breaks it. Behind it is the noon that never ended |
+| Counterpane | Sleep (and the child who has it) | A broad nightwatchman with a four-poster bed for a back, curtains and all, a brass warming pan, and a child asleep on his arm | On tiptoe. Everything is done so as not to wake her, also the fighting | The toy squeaks, one eye opens, and she cries: rings as high as houses tear up the floor. Then a mobile comes down and she drops off again |
 
 What made them work, in order of effect:
 - **The body does the ability.** The pipes open like wings, the doors in the chest open, the flower closes around her. The effect only continues what the model already does.
@@ -141,6 +143,9 @@ What made them work, in order of effect:
 - **Use what everybody takes for granted as the effect**: the floor, the direction of down, the fact that the world has colours. It costs little and looks bigger than any explosion (Kentledge, Colophon).
 - **Let the viewer wait.** A die that stands on its edge for two seconds, a ball that hops five times before it drops: everybody knows what comes next and still looks. The sound goes almost silent for it (Hazard, 2027-01-01).
 - **Many small funny things beat one large one**, as long as each is readable for a second: a hay cart, two penny-farthings, a flock of sheep, a milk float, a stagecoach, one after another, and the biggest one last (Turnpike, 2027-01-01). Keep them matt and a step darker than they look right alone.
+- **Break the rule that the picture is a picture.** Amalgam knows that somebody is looking at her through glass. One step over that line, once per champion and only in an ultimate, is worth more than any explosion on the stage (2027-01-02).
+- **A joke needs a straight face.** The soot on her nose is never explained in the picture, only seen, and wiped off in victory. Counterpane does nothing funny: he is a serious man in a nightcap who must not make a noise (2027-01-02).
+- **Somebody to look after makes a fighter readable.** With the child on his arm every pose tells what he wants, without a word (2027-01-02).
 
 **A Mythic is the reason it went missing.** An epic took something from somebody, a legendary holds the one thing the world is missing. Behind all of that is somebody who let go, once, long before. So a Mythic explains the pool instead of adding to it, and the older champions become part of their story.
 
@@ -158,7 +163,7 @@ What a Mythic needs, on top of everything a legendary has (user, 2026-12-31: "ev
 
 Only legendary and mythic have floating parts. Below epic, an effect that never stops is at most a small light and a few drops.
 
-Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). The rares: deep cyan (Maren), cobalt and coloured glass (Lancet), noon gold (Ambry), live coal (Olibane), lamplit skin (Rackett), lantern yellow (Mawkin), window lamp (Quern), shell green (Dodman), wisp turquoise (Withy), honey (Hyssop), powder flash (Carronade), ring blue (Ottavo), lock violet (Lucan), lamp red (Pipette), dew white (Tarantelle). The epics have two tiers of light, often from two owners: rose (Velisande), stolen noon and starlight (Armilla), hearth fire through a seam (Nan), warm bulbs over embers (Fairlie), marsh gas (Turbary), gill peach (Amadou), a turning lighthouse over a tide pool (Skerry), plankton blue in the skull and a lamp in the chest (Baleen), lead that is still hot (Corbel), footlights and a sea-green voice (Esca), mantis green (Orison), window teal (Tymbal). Above them the legendaries: solar orange (Vorhelion), white moonlight (Perigee), tide teal (Diapason), a warm window (Ostiary), pollen gold (Anthesis), lightning in a jam jar (Brontide), a port and a starboard lamp, red and green (Kentledge). Colophon has none: he is the only one who is *painted*, lapis, vermilion and gold leaf, and his light is the colour of an empty page. Hazard's is opal pink `#ffc4e4`, the one pearl that runs round her hat. Turnpike's is a carriage lamp, `#ffe6a0`, and he has a whole row of them. Oriflamme has none: she has one red instead, and takes the other colours away. At the top, Thuban has no colour of her own but the light of all stars: violet blue `#4a46e6` that ends in white.
+Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). The rares: deep cyan (Maren), cobalt and coloured glass (Lancet), noon gold (Ambry), live coal (Olibane), lamplit skin (Rackett), lantern yellow (Mawkin), window lamp (Quern), shell green (Dodman), wisp turquoise (Withy), honey (Hyssop), powder flash (Carronade), ring blue (Ottavo), lock violet (Lucan), lamp red (Pipette), dew white (Tarantelle). The epics have two tiers of light, often from two owners: rose (Velisande), stolen noon and starlight (Armilla), hearth fire through a seam (Nan), warm bulbs over embers (Fairlie), marsh gas (Turbary), gill peach (Amadou), a turning lighthouse over a tide pool (Skerry), plankton blue in the skull and a lamp in the chest (Baleen), lead that is still hot (Corbel), footlights and a sea-green voice (Esca), mantis green (Orison), window teal (Tymbal). Above them the legendaries: solar orange (Vorhelion), white moonlight (Perigee), tide teal (Diapason), a warm window (Ostiary), pollen gold (Anthesis), lightning in a jam jar (Brontide), a port and a starboard lamp, red and green (Kentledge). Colophon has none: he is the only one who is *painted*, lapis, vermilion and gold leaf, and his light is the colour of an empty page. Hazard's is opal pink `#ffc4e4`, the one pearl that runs round her hat. Turnpike's is a carriage lamp, `#ffe6a0`, and he has a whole row of them. Amalgam has none of her own: glass breaks the light of others, so hers is a white line with all colours at its edges. Counterpane's is the green of stars that glow on a nursery ceiling, `#b6ffc4`, and only inside the bed. Oriflamme has none: she has one red instead, and takes the other colours away. At the top, Thuban has no colour of her own but the light of all stars: violet blue `#4a46e6` that ends in white.
 
 ## Sound
 
@@ -188,6 +193,8 @@ Status of the voices: **Approved** on 2027-01-01 ("Great"). The first effects we
 | Colophon | Older English gentleman, dry, easily alarmed | Paper in every size, a wet brush, a nib, lead type, a cover that shuts like a castle gate | A music box that goes on until the book is shut |
 | Hazard | Low, sweet, a little sorry for you | Chips, cards, two heavy dice, an ivory ball on wood, coins by the bucket | The ball slowing down, and a small three-note tune when somebody wins |
 | Turnpike | Young, Yorkshire, cheerful, out of breath | Setts on setts, a ratchet, hooves, sheep, milk bottles, bicycle bells, a post horn | The road being wound in like a tape measure, and one copper penny |
+| Amalgam | Older English lady's maid, fond, a little vain about other people's faces | Thick glass and thin glass, gilt frames, silk, a finger on a window pane | A wet finger round the rim of a glass, and a waltz on a music box |
+| Counterpane | Scottish, whispering, endlessly patient. The child only cries, sobs and giggles | Brass pan, creaking bed, feathers, a growl under the bed, dogs in the next valley | The lullaby. And the silence after the toy squeaks |
 | Thuban, Base Form | Calm, cold, far away, a faint echo | One needle on stone, stars like small bells | The pin going into the ground |
 | Thuban, Awakened Form | The same woman with two deeper voices under hers | Claws, wings, torn air, a dragon's roar | The roar |
 
@@ -233,6 +240,7 @@ Status: **Approved** with Garrick (common), 2026-12-30: "Perfect".
 - **Epics** (Nan, Fairlie, 2026-12-30, not yet judged): whole buildings are carried now: a chimney, a merry-go-round. Fire is seen only through a gap. Brass, gilt boards and bulbs only on the fair.
 - **Legendary** (Ostiary, 2026-12-31, not yet judged): the houses themselves. Oak, greatcoat navy `#151d38`, one front-door red `#c23a2c`, brass, snow on everything that faces up, and warm rooms `#ffb048` that are only seen through a gap. Every door is painted differently and has a number. He stays a doorman: polite, tired, on duty.
 - **Legendary** (Brontide, 2027-01-01, not yet judged): weather as livestock. Oilskin yellow `#f4b416` below, storm indigo `#384478` above, ship's rope between them. The household is a whole village, and it stays small, lit and busy on top of the cloud. Lightning `#38b6ff` lives in jam jars with red lids. Jokes stay in the props (labels by year, a red boot, an umbrella for a shoulder plate); he himself is tender with the thing.
+- **Legendary** (Counterpane, 2027-01-02, not yet judged): the bedroom. Patchwork in worn colours over good cotton `#e4d9c0`, curtains in washed rose `#b65a60`, night sky `#192a52` inside the canopy, mustard `#d8a034`, oak, brass `#cc963d` only on the pan and the bed knobs. Soft things are padded and stitched, so they look heavy. The thing under the bed is violet, never black, and helps.
 - **Vary it with**: another trade, another object (cartwheel, church pew, washboard).
 - **Avoid**: anything polished, noble or magical.
 
@@ -371,6 +379,19 @@ Status: **proposed** with Thuban (mythic, both forms), not yet judged by the use
 - **Stage**: dark violet above, one warm rose band at the horizon behind the shoulders. White needs that band to stand out.
 - **Avoid**: long exposure at full strength behind her (thousands of white lines eat the silhouette; trails get thinner and fewer the longer they are), pure white effects (keep the outer colour violet), circles between her and the camera, more than one red thing.
 - **Vary it with**: another thing the heavens did (a comet that turned back, an eclipse that stayed), other glazes, another map drawn on the back.
+
+### Quicksilver (`quicksilver`)
+
+Status: **proposed** with Amalgam (legendary), not yet approved by the user.
+
+- **Idea**: a house in mourning with its mirrors covered. Outside everything is black and cold; behind the glass it is still the last blue day.
+- **Palette**: mourning crepe `#16131d`, gilt frame `#cc993f`, quicksilver `#bed2e2`, starched linen `#f6f5f6`, last daylight `#5aaee8` (only behind glass), red lead `#5a2620` on the backs.
+- **Proportions**: seven and a half heads, a waist as narrow as a bottle, everything wide belongs to the furniture.
+- **Techniques**: the mirrors are painted windows: in them stand the other champions, in the clothes of that day. Glass has a bevel in all colours, two bright diagonals and little else. Gilt is worn to red at the corners.
+- **Effects**: glass that shows what is around it: real mirrors, splinters with sky and floor on every side, light that is split at its edges. Never just white transparent triangles.
+- **Stage**: Vigil, an eclipse over grey stone and candles. The darker it is, the more the glass has to show.
+- **Avoid**: blue glow on glass, mirrors without a frame, splinters all of one size, black crepe without folds.
+- **Vary it with**: another house in mourning (stopped clocks, a veil, a closed piano), a glazier, somebody from the other side.
 
 ## Interface
 

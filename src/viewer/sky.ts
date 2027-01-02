@@ -8,14 +8,16 @@ import { Fn, If, abs, asin, atan, clamp, dot, exp, float, floor, fract, hash, le
 const CELLS = 11, SUN = 264, CLOUD = 512, REACH = 4.4; // grid cells per sun radius, sun texture size, cloud texture size, cloud plane half width
 const C = (h = '#000') => new THREE.Color(h), tmp = new THREE.Color();
 /** Another time of day, for effects that change the whole stage (`world` events, field `sky`). Colours of the sky, how bright the set and its lights get, and what is left of the stage's own sun */
-export type Daylight = { top: string; mid: string; horizon: string; fog?: string; cloud?: string; stars?: number; sun?: number; /** brightness of floor and set */ gain?: number; /** main light on the champion */ key?: number; /** lights from behind and the sides */ rim?: number; ambient?: number; density?: number };
+export type Daylight = { top: string; mid: string; horizon: string; fog?: string; cloud?: string; stars?: number; sun?: number; /** false: in this sky the sun is whole again (default: as on the stage) */ eclipse?: boolean; /** brightness of floor and set */ gain?: number; /** main light on the champion */ key?: number; /** lights from behind and the sides */ rim?: number; ambient?: number; density?: number };
+/** What the air looks like right now, for everything that reflects it (vfx/glass.ts): the colours of the sky, the floor, and where the light comes from */
+export const AIR = { top: uniform(C()), mid: uniform(C()), hor: uniform(C()), fog: uniform(C()), dim: uniform(1), floor: uniform(C('#444444')), key: uniform(new THREE.Vector3(.4, .7, .6)), keyCol: uniform(C('#ffffff')) };
 export class Sky {
   readonly mesh: THREE.Mesh;
   /** 1 = normal, 0 = black. Driven by "world" VFX. */
-  readonly dim = uniform(1);
+  readonly dim = AIR.dim;
   /** How much of the turning sky (firmament.ts) lies over the stage's own */
   readonly heaven = uniform(0); private hc = heavenColors();
-  private u = { top: uniform(C()), mid: uniform(C()), hor: uniform(C()), fog: uniform(C()), stars: uniform(0), sunDir: uniform(new THREE.Vector3(0, 0, -1)), sunSize: uniform(.1), sunCol: uniform(C()), sunPow: uniform(0), eclipse: uniform(0), own: uniform(1), cloudCol: uniform(C()), cloudAmt: uniform(0), cloudScale: uniform(1) };
+  private u = { top: AIR.top, mid: AIR.mid, hor: AIR.hor, fog: AIR.fog, stars: uniform(0), sunDir: uniform(new THREE.Vector3(0, 0, -1)), sunSize: uniform(.1), sunCol: uniform(C()), sunPow: uniform(0), eclipse: uniform(0), own: uniform(1), cloudCol: uniform(C()), cloudAmt: uniform(0), cloudScale: uniform(1) };
 
   private sunRT = new THREE.RenderTarget(SUN, SUN, { type: THREE.HalfFloatType, depthBuffer: false, magFilter: THREE.NearestFilter, minFilter: THREE.NearestFilter }); private cloudRT = new THREE.RenderTarget(CLOUD, CLOUD, { type: THREE.HalfFloatType, depthBuffer: false });
   private sunQuad = new THREE.QuadMesh(new THREE.NodeMaterial()); private cloudQuad = new THREE.QuadMesh(new THREE.NodeMaterial()); private cloudAge = 1e9;
@@ -68,11 +70,13 @@ export class Sky {
     const old = r.getRenderTarget(); if (this.u.sunPow.value > 0) { r.setRenderTarget(this.sunRT); this.sunQuad.render(r as any); }
     if (++this.cloudAge > 8 && this.u.cloudAmt.value > 0) { this.cloudAge = 0; r.setRenderTarget(this.cloudRT); this.cloudQuad.render(r as any); } r.setRenderTarget(old);
   }
+  /** The clouds have to be drawn again, because the last time their shader was not there yet */
+  stale() { this.cloudAge = 1e9; }
   private def: StageDef | null = null; private dayW = 0;
   /** Fades from the stage's own sky (0) to another one (1) */
   day(w: number, d: Daylight | null) {
     const s = this.def, u = this.u; if (!s || (w === 0 && this.dayW === 0)) return; this.dayW = w; const k = s.sky, to = (c: any, a: string, b?: string) => { (c.value as THREE.Color).set(a); if (d && b && w > 0) c.value.lerp(tmp.set(b), w); }, n = (a: number, b: number) => a + (b - a) * w;
-    to(u.top, k.top, d?.top); to(u.mid, k.mid, d?.mid); to(u.hor, k.horizon, d?.horizon); to(u.fog, s.fog.color, d?.fog ?? d?.horizon); to(u.cloudCol, k.clouds?.color ?? '#000', d?.cloud ?? d?.mid); u.stars.value = n(k.stars, d?.stars ?? 0); u.own.value = n(1, d?.sun ?? 0);
+    to(u.top, k.top, d?.top); to(u.mid, k.mid, d?.mid); to(u.hor, k.horizon, d?.horizon); to(u.fog, s.fog.color, d?.fog ?? d?.horizon); to(u.cloudCol, k.clouds?.color ?? '#000', d?.cloud ?? d?.mid); u.stars.value = n(k.stars, d?.stars ?? 0); u.own.value = n(1, d?.sun ?? 0); const ecl = k.sun?.eclipse ? 1 : 0; u.eclipse.value = d?.eclipse === undefined ? ecl : n(ecl, d.eclipse ? 1 : 0);
   }
   tint(d: HeavenDef = {}) { const n = heavenColors(d) as any, h = this.hc as any; for (const k in h) if (h[k].value.copy) h[k].value.copy(n[k].value); else h[k].value = n[k].value; }
   dispose() { this.sunRT.dispose(); this.cloudRT.dispose(); }

@@ -2,24 +2,25 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { Link, useLocation } from 'wouter';
 import { clipLabel, loadDetail, warm, type AssetDetail, type Library } from '../data/library';
 import { Viewer, type Quality, type ViewerState } from '../viewer/viewer';
+import { STAGE, shared, stageOf } from '../viewer/shared';
 import { Herald, type Act } from './Herald';
 import { Pix, Rank, foilVars } from './Pix';
 import { Timeline } from './Timeline';
 import './asset.css';
 
-const STAGE = 'viewer:stage', isPhone = () => matchMedia('(max-width: 900px)').matches;
+const isPhone = () => matchMedia('(max-width: 900px)').matches;
 type Tab = 'story' | 'stats' | 'making';
 
 export default function AssetPage({ lib, category, id }: { lib: Library; category: string; id: string }) {
-  const card = lib.assets.find(a => a.id === id && a.category === category), root0 = card?.formOf ? lib.assets.find(a => a.id === card.formOf) ?? card : card, forms = root0?.forms?.length ? root0.forms.flatMap(f => { const a = lib.assets.find(x => x.id === f.id); return a ? [{ ...a, label: f.label }] : []; }) : [], twin = forms.find(f => f.id !== id), grand = !!card && !!lib.taxonomy.rarities[card.rarity].foil, tax = lib.taxonomy, canvas = useRef<HTMLCanvasElement>(null), root = useRef<HTMLDivElement>(null);
+  const card = lib.assets.find(a => a.id === id && a.category === category), root0 = card?.formOf ? lib.assets.find(a => a.id === card.formOf) ?? card : card, forms = root0?.forms?.length ? root0.forms.flatMap(f => { const a = lib.assets.find(x => x.id === f.id); return a ? [{ ...a, label: f.label }] : []; }) : [], twin = forms.find(f => f.id !== id), grand = !!card && !!lib.taxonomy.rarities[card.rarity].foil, tax = lib.taxonomy, box = useRef<HTMLDivElement>(null), root = useRef<HTMLDivElement>(null);
   const [viewer, setViewer] = useState<Viewer | null>(null), [d, setD] = useState<AssetDetail | null>(null), [s, setS] = useState<ViewerState | null>(null), [load, setLoad] = useState(0), [err, setErr] = useState(''), [bare, setBare] = useState(false), [tab, setTab] = useState<Tab>('story'), [view, setView] = useState('full'), [menu, setMenu] = useState(false), [act, setAct] = useState<Act>(grand ? 'count' : 'over'), skip = useRef<() => void>(() => {}), [, go] = useLocation();
 
   // one viewer for the page, reused when stepping between assets
   const known = !!card;
   useEffect(() => {
-    if (!canvas.current) return; // unknown address: the notice is shown and there is no canvas
-    const q = new URLSearchParams(location.search), v = new Viewer(canvas.current!, { forceWebGL: q.has('webgl'), quality: (q.get('q') as Quality) || undefined }); let ok = true; const off = v.on('state', x => ok && setS(x)); if (matchMedia('(prefers-reduced-motion: reduce)').matches) v.set({ cinematic: false });
-    v.init(lib.kit).then(() => ok && setViewer(v), e => ok && setErr(String(e.message ?? e))); (window as any).__viewer = v; return () => { ok = false; off(); v.dispose(); };
+    if (!box.current) return; // unknown address: the notice is shown and there is no stage
+    const { v, up } = shared(lib); let ok = true; v.mount(box.current); v.canvas.setAttribute('aria-label', '3D view. Drag to turn, scroll to zoom.'); const off = v.on('state', x => ok && setS(x));
+    up.then(() => ok && setViewer(v), e => ok && setErr(String(e.message ?? e))); return () => { ok = false; off(); v.park(); };
   }, [lib, known]);
   useEffect(() => {
     if (!card) return; let ok = true; document.title = `${card.name}, Champion Library`; if ((window as any).__viewer?.current !== card.id) { setD(null); setLoad(0); setErr(''); setView('full'); setAct(grand ? 'count' : 'over'); if (grand) (window as any).__viewer?.sound.page(lib.sounds); } /* else the champion has just changed into this form and is already on the stage */ warm(root0!, lib); loadDetail(card).then(x => ok && setD(x), e => ok && setErr(String(e.message ?? e))); return () => { ok = false; };
@@ -31,7 +32,7 @@ export default function AssetPage({ lib, category, id }: { lib: Library; categor
     /* waits at least ms and until `work` is done, unless it is skipped */ const wait = (ms: number, work?: Promise<unknown>) => new Promise<void>(r => { const time = new Promise(t => { late = window.setTimeout(t, quick ? 0 : ms); }); Promise.all([time, quick ? 0 : work]).then(() => r()); skip.current = () => { clearTimeout(late); r(); }; });
     /* the entrance of the highest rarity: name first, then the dark parts. While the name stands there, the other form is made ready, so nothing has to be compiled during the arrival */
     const gate = async () => { if (!ok) return; setAct('name'); await wait(1750, ready()); if (!ok) return; setAct('open'); const done = () => { clearTimeout(late); if (ok) setAct('over'); }; late = window.setTimeout(done, 1300); skip.current = done; };
-    const want = sessionStorage.getItem(STAGE) ?? d.stage; viewer.setStage(lib.stages.find(x => x.id === want) ?? lib.stages[0]); viewer.setAsset(d, f => ok && setLoad(f), true, grand ? gate : undefined).then(() => { if (!ok) return; setLoad(1); if (!grand) ready(); }, e => { console.error(e); if (ok) { setAct('over'); setErr('This model could not be loaded. ' + (e.message ?? e)); } }); return () => { ok = false; };
+    viewer.setStage(stageOf(lib, d)); viewer.setAsset(d, f => ok && setLoad(f), true, grand ? gate : undefined).then(() => { if (!ok) return; setLoad(1); if (!grand) ready(); }, e => { console.error(e); if (ok) { setAct('over'); setErr('This model could not be loaded. ' + (e.message ?? e)); } }); return () => { ok = false; };
   }, [viewer, d, lib]);
 
   // keep the champion centred in the space the panels leave free
@@ -56,7 +57,7 @@ export default function AssetPage({ lib, category, id }: { lib: Library; categor
   return (
     <div className={`asset${d && !clips.length ? ' still' : ''}${bare ? ' bare' : ''}${ready ? ' ready' : ''}${grand ? ' grand' : ''}${act === 'over' ? '' : ' heralded'}`} ref={root} style={{ '--rarity': rar.color, '--faction': fac?.color ?? rar.color, ...foilVars(rar) } as CSSProperties}>
       {grand && !err && <Herald card={card} rar={rar} load={load} act={act} onSkip={() => skip.current()} onSound={(n, r) => (window as any).__viewer?.sound.chime(n, r)} />}
-      <div className="stage"><canvas ref={canvas} aria-label={`${card.name} in 3D. Drag to turn, scroll to zoom.`} />
+      <div className="stage" ref={box}>
         {!ready && !err && !grand && <div className="loading">{card.portrait && <img src={card.portrait} alt="" />}<p>Waking {card.name}</p><span className={`meter${load >= 1 ? ' busy' : ''}`}><i style={{ transform: `scaleX(${.08 + load * .92})` }} /></span></div>}
         {err && <div className="loading"><p>{err}</p><button className="btn" onClick={() => location.reload()}>Reload</button></div>}
       </div>

@@ -34,7 +34,7 @@ export class AssetModel {
     // texels marked as sky are holes: behind them the stars turn, wherever you look from (firmament.ts)
     let open: any = null; if (s.userData.sky && s.roughnessMap && s.map) { const h = heavenColors(this.sky), w = step(texture(s.roughnessMap).r, .5), tint = texture(s.map).rgb; m.colorNode = mix(tint, tint.mul(.04), w); m.roughnessNode = mix(texture(s.roughnessMap).g.mul(s.roughness), float(1), w); /* a hole has no shine */ open = heaven(normalize(positionWorld.sub(cameraPosition)), positionWorld.mul(.05), h.deep, h.arm, h.core, h.star, tint.mul(3.4).add(.25)).mul(h.gain).mul(w); }
     m.emissiveNode = Fn(() => (open ?? vec3(0)).add(lit.mul(s.emissiveIntensity).mul(this.glow)).add(vec3(1, .42, .08).mul(burn).mul(9)).add(vec3(1, .75, .5).mul(this.flash)).add(this.rim.mul(fres)))();
-    return m;
+    m.userData.emissive = { map: s.emissiveMap, gain: s.emissiveIntensity }; return m;
   }
 
   duration(clip = this.clip) { return this.clips.get(clip)?.duration ?? 0; }

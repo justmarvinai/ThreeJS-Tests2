@@ -1,0 +1,231 @@
+{
+  "name": "Amalgam",
+  "title": "The Other You",
+  "rarity": "legendary",
+  "faction": "ashen-meridian",
+  "roles": [
+    "defense",
+    "support"
+  ],
+  "style": "quicksilver",
+  "tagline": "Everybody’s reflection is still in there. She is the one who shut the curtain.",
+  "tags": [
+    "mirror",
+    "maid",
+    "glass",
+    "altar",
+    "reflection",
+    "shield",
+    "mourning",
+    "defense"
+  ],
+  "added": "2027-01-02",
+  "stage": "vigil",
+  "quote": "Hold still, dear. You have something on your nose. No… other side.",
+  "lore": [
+    "When the sun died, the Ashen Meridian did what one does in a house of mourning: they covered the mirrors. All of them, in one night, with black cloth. She was the maid who did it. She did it thoroughly, and with her back to the glass, as one must.",
+    "Nobody thought of the people on the other side. They are all still under there, in a day that never ended, looking out: your reflection too, in the clothes you wore that morning. They know her well by now. She polishes, she asks after their families, she lets them out for a minute if it is important. There is only one she has never met, and that is her own. She has soot on her nose, by the way. Nobody has dared to mention it."
+  ],
+  "stats": {
+    "Health": 23100,
+    "Attack": 940,
+    "Defense": 1560,
+    "Speed": 102,
+    "Crit rate": 15,
+    "Crit damage": 50,
+    "Resistance": 70
+  },
+  "abilities": [
+    {
+      "name": "Look at Yourself",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "One ray of the last daylight, round five corners. Hits one enemy and shows them what they look like while they do this: places Decrease Attack for 2 turns with a 60% chance. A critical hit splinters, and hits whoever stands next to them.",
+      "icon": [
+        "#..........",
+        ".#......###",
+        "..#.....#.#",
+        "...#....#.#",
+        "....#...###",
+        ".....#..#.#",
+        "......#.#.#",
+        ".......####",
+        "......#....",
+        "....##.....",
+        "..###......"
+      ]
+    },
+    {
+      "name": "Seven Years",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "She drops a mirror. Oh dear. Hits all enemies seven times, once for every year, and the seventh is the big one. Each of them is left with Bad Luck for 2 turns: their critical hits simply do not happen.",
+      "icon": [
+        ".....#.....",
+        ".....##....",
+        "....###....",
+        ".#..####...",
+        ".##.####...",
+        ".##.####.#.",
+        "###.####.##",
+        "###.####.##",
+        "###.####.##",
+        ".##.####.##",
+        "..#..##..#."
+      ]
+    },
+    {
+      "name": "Hall of Mirrors",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "Thirteen mirrors get up and lose their black cloth. All allies get a Shield of 25% of her Health and Reflect Damage for 2 turns. Whatever the enemies did in the last round is still in the glass, and comes back to them now.",
+      "icon": [
+        "#.........#",
+        "##.......##",
+        "###.....###",
+        "#.##...##.#",
+        "#.#.###.#.#",
+        "#.#.#.#.#.#",
+        "#.#.###.#.#",
+        "#.##...##.#",
+        "###.....###",
+        "##.......##",
+        "#.........#"
+      ]
+    },
+    {
+      "name": "The Other Side",
+      "clip": "ultimate",
+      "kind": "Ultimate",
+      "cooldown": 7,
+      "text": "She comes up close, breathes on the glass you are looking through, wipes it, and knocks. Then there is no glass. Hits all enemies, ignores their Shields and takes away all their buffs. Allies lose every debuff, because on the other side they never had any.",
+      "icon": [
+        "###########",
+        "#...#.....#",
+        "#....#..#.#",
+        "#.##.#.#..#",
+        "#...###...#",
+        "##########.",
+        "#...###...#",
+        "#..#.#.##.#",
+        "#.#..#....#",
+        "#...#.....#",
+        "###########"
+      ]
+    },
+    {
+      "name": "Not My Best Side",
+      "kind": "Passive",
+      "text": "The first debuff placed on an ally each round lands on their reflection instead, and the reflection returns it to whoever sent it. When an ally falls below 30% Health for the first time, the other one steps in for them for 1 turn. Nobody will step in for her. She has looked.",
+      "icon": [
+        "..#######..",
+        ".#.......#.",
+        "#..##.##..#",
+        "#.........#",
+        "#...#.#...#",
+        "#....#....#",
+        "#...###...#",
+        ".#.......#.",
+        "..#######..",
+        ".....#.....",
+        "....###...."
+      ]
+    }
+  ],
+  "views": {
+    "full": {
+      "az": 14,
+      "el": 3,
+      "dist": 50,
+      "y": 4.9,
+      "x": 0,
+      "fov": 29
+    },
+    "close": {
+      "az": 10,
+      "el": 1,
+      "dist": 18,
+      "y": 6.3,
+      "x": 0,
+      "fov": 28
+    },
+    "back": {
+      "az": 168,
+      "el": 6,
+      "dist": 50,
+      "y": 4.9,
+      "x": 0,
+      "fov": 29
+    }
+  },
+  "portrait": {
+    "clip": "idle",
+    "t": 0.2,
+    "az": 3,
+    "el": -2,
+    "dist": 13.4,
+    "y": 6.4,
+    "x": -0.2,
+    "fov": 31
+  },
+  "banner": {
+    "clip": "ability1",
+    "t": 4.7,
+    "az": 40,
+    "el": 3,
+    "dist": 21,
+    "y": 4.7,
+    "x": 0,
+    "z": 4.6,
+    "fov": 44
+  },
+  "render": {
+    "emissiveStrength": 1.6
+  },
+  "design": {
+    "palette": [
+      {
+        "name": "Mourning crepe",
+        "hex": "#16131d"
+      },
+      {
+        "name": "Last daylight",
+        "hex": "#5aaee8"
+      },
+      {
+        "name": "Gilt frame",
+        "hex": "#cc993f"
+      },
+      {
+        "name": "Quicksilver",
+        "hex": "#bed2e2"
+      },
+      {
+        "name": "Starched linen",
+        "hex": "#f6f5f6"
+      },
+      {
+        "name": "Red lead (the back of a mirror)",
+        "hex": "#5a2620"
+      }
+    ],
+    "proportions": "Seven heads and a half, narrow black waist, a maid’s cap that is a fan of splinters. Behind her stands a dressing mirror of five panels like a winged altar, as wide as she is tall; in her hand a looking glass as long as a halberd.",
+    "techniques": [
+      "It is still day in her mirrors, and the people looking out are other champions of this library, photographed in the viewer and drawn into the glass pixel by pixel",
+      "The altar has hinges: four wings that she runs with folded back, hides in, and falls into at the end",
+      "Her apron is a broken mirror mended with gold, her cap a fan of shards, her earrings and chatelaine small hand mirrors",
+      "Eight loose splinters are bones of their own. In her basic attack they fly to their places first, and the light goes round them",
+      "Seen from behind, a mirror is red lead and nails, with a bill of sale on it. She never shows you that side",
+      "The soot on her nose is a bone. In every clip somebody could tell her; she finds it herself when she wins",
+      "New effects that any later champion can use: mirrors that really reflect the champion and each other, rays that turn corners, splinters, a kaleidoscope, and a picture that hangs in a frame, steams up, cracks and breaks"
+    ],
+    "feedback": []
+  },
+  "labels": {
+    "hit": "Hit",
+    "death": "Death",
+    "victory": "Victory"
+  }
+}

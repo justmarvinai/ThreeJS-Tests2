@@ -16,6 +16,8 @@ import { Cards, Coins, Dice, Roulette } from './luck';
 import { Blot, Letters, Page, Popup, Stroke } from './paper';
 import { Lane, Road, Signs, Tollgate, Traffic } from './roads';
 import { Banner, Legion, Volley, prepareFlags } from './war';
+import { Mirror, Pane, Ray, Splinters } from './glass';
+import { Beast, Mobile, Pillow, Quilt, Wail } from './sleep';
 import { Bolt, Rain, Rainbow, Thunderhead, Twister } from './weather';
 import { envelope, hex, outCubic, outExpo, place, sat, smooth, type Ctx, type V3 } from './util';
 
@@ -98,12 +100,15 @@ const FLOCK: Record<string, { g: () => B9[]; tumble: number; flap: number }> = {
   fish: { tumble: 0, flap: .4, g: () => [[0, 0, .1, .15, .3, .6, 0], [0, .02, .44, .12, .2, .2, 2], [0, 0, -.32, .07, .16, .26, 0], [0, 0, -.52, .05, .4, .18, 2], [.12, -.02, .1, .18, .03, .16, 1], [-.12, -.02, .1, .18, .03, .16, -1], [0, .2, .06, .04, .14, .24, 2]] },
   flake: { tumble: 1, flap: 0, g: () => [[0, 0, 0, .3, .3, .3, 0]] },
   streak: { tumble: 0, flap: 0, g: () => [[0, 0, 0, .05, .05, 1.9, 0]] },
+  feather: { tumble: 1, flap: 0, g: () => [[0, 0, .02, .05, .05, 1.1, 2], [0, 0, .2, .34, .03, .5, 0], [0, 0, -.12, .26, .03, .3, 0], [0, .01, .5, .2, .03, .16, 0], [.1, .02, -.34, .14, .03, .2, 0]] },
+  star: { tumble: 1, flap: 0, g: () => [[0, 0, 0, .28, .28, .28, 0], [0, 0, 0, .9, .18, .18, 0], [0, 0, 0, .18, .9, .18, 0], [0, 0, 0, .18, .18, .9, 0]] },
+  zed: { tumble: 0, flap: 0, g: () => [[0, 0, .4, .8, .18, .2, 0], [0, 0, -.4, .8, .18, .2, 0], [.2, 0, .2, .24, .18, .22, 0], [0, 0, 0, .24, .18, .22, 0], [-.2, 0, -.2, .24, .18, .22, 0]] },
   key: { tumble: 1, flap: 0, g: () => [[0, 0, 0, .09, .09, .8, 0], [0, .1, -.24, .08, .2, .08, 0], [0, .1, -.38, .08, .24, .08, 0], [0, 0, .5, .08, .36, .08, 2], [0, .17, .62, .08, .08, .3, 2], [0, -.17, .62, .08, .08, .3, 2], [0, 0, .76, .08, .36, .08, 2]] },
 };
 for (const kind in FLOCK) makers['swarm-' + kind] = () => {
   const N = 640, D = FLOCK[kind], S = seeded(N, 4, 29), tgt = new Float32Array(N * 3), ta = new THREE.InstancedBufferAttribute(tgt, 3).setUsage(THREE.DynamicDrawUsage) as THREE.InstancedBufferAttribute, v3 = () => uniform(new THREE.Vector3());
   const u = { t: uniform(0), O: v3(), r0: uniform(1), r1: uniform(3), y0: uniform(0), y1: uniform(3), spin: uniform(.6), fall: uniform(0), drift: v3(), wob: uniform(.3), size: uniform(.2), a: uniform(1), path: uniform(0), A: v3(), M: v3(), Z: v3(), pd: uniform(1), lag: uniform(.5), pr: uniform(.6), form: uniform(0), F: v3(), beat: uniform(16), c1: col(), c2: col(), c3: col(), accent: col(), stag: uniform(.3), born: uniform(9) };
-  const I = inst(S, 4), G = instancedBufferAttribute(ta), part = attribute('part', 'float'), m = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, fog: false }); m.forceSinglePass = true;
+  const I = inst(S, 4), G = instancedBufferAttribute(ta), part = attribute('part', 'float'), m = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, fog: false }); m.forceSinglePass = true; (m as any).flatShading = true; /* for the contact shadows: they need to know how each one is turned */
   const at = Fn(([t]: any[]) => {
     const sgn = select(I.w.greaterThan(.86), float(-.6), float(1)), an = I.x.mul(TAU).add(t.mul(u.spin).mul(I.z.mul(.7).add(.65)).mul(sgn)), rad = mix(u.r0, u.r1, sqrt(I.y)), hh = u.y1.sub(u.y0), y = select(u.fall.equal(0), I.w.mul(17.7).fract().mul(hh), mod(I.w.mul(17.7).fract().mul(hh).sub(t.mul(u.fall).mul(I.z.mul(.5).add(.75))), max(hh, .01)));
     const w = vec3(sin(t.mul(2.1).add(I.x.mul(50))), sin(t.mul(2.7).add(I.y.mul(60))), cos(t.mul(1.9).add(I.z.mul(40)))).mul(u.wob), p = vec3(cos(an).mul(rad), y.add(u.y0), sin(an).mul(rad)).add(u.O).add(w).add(u.drift.mul(t)).toVar();
@@ -211,11 +216,13 @@ makers.ghost = () => {
   const pre = new THREE.MeshBasicNodeMaterial({ colorWrite: false, depthWrite: true, transparent: true }); m.depthFunc = THREE.LessEqualDepth;
   return { obj: new THREE.Group(), u, busy: false, extra: { m, pre, order: 5, mesh: null as THREE.SkinnedMesh | null, of: null as THREE.SkinnedMesh | null } };
 };
+/** Effects that show the champion's own body */
+export const WEARS = ['ghost', 'mirror'];
 /** Gives a pooled ghost the champion's mesh with a skeleton of its own that only moves when told to */
 export const dress = (it: Item, src: THREE.SkinnedMesh) => {
-  const x = it.extra; if (x.of === src) return; undress(it); const sk = src.skeleton.clone(); sk.update = () => { }; const g = new THREE.SkinnedMesh(src.geometry, x.m); g.bind(sk, src.bindMatrix.clone()); g.bindMode = THREE.DetachedBindMode; g.bindMatrixInverse.copy(src.bindMatrix).invert(); g.frustumCulled = false; g.matrixAutoUpdate = false; g.matrix.copy(src.bindMatrix); const d = new THREE.SkinnedMesh(src.geometry, x.pre); d.bind(sk, src.bindMatrix.clone()); d.bindMode = THREE.DetachedBindMode; d.bindMatrixInverse.copy(g.bindMatrixInverse); d.frustumCulled = false; d.matrixAutoUpdate = false; d.matrix.copy(src.bindMatrix); d.renderOrder = 4.5; g.renderOrder = 5; it.obj.add(d, g); x.mesh = g; x.of = src;
+  const x = it.extra; if (x.wear) return x.wear(src); if (x.of === src) return; undress(it); const sk = src.skeleton.clone(); sk.update = () => { }; const g = new THREE.SkinnedMesh(src.geometry, x.m); g.bind(sk, src.bindMatrix.clone()); g.bindMode = THREE.DetachedBindMode; g.bindMatrixInverse.copy(src.bindMatrix).invert(); g.frustumCulled = false; g.matrixAutoUpdate = false; g.matrix.copy(src.bindMatrix); const d = new THREE.SkinnedMesh(src.geometry, x.pre); d.bind(sk, src.bindMatrix.clone()); d.bindMode = THREE.DetachedBindMode; d.bindMatrixInverse.copy(g.bindMatrixInverse); d.frustumCulled = false; d.matrixAutoUpdate = false; d.matrix.copy(src.bindMatrix); d.renderOrder = 4.5; g.renderOrder = 5; it.obj.add(d, g); x.mesh = g; x.of = src;
 };
-export const undress = (it: Item) => { const x = it.extra; if (x.mesh) { it.obj.clear(); x.mesh.skeleton.dispose(); } x.mesh = x.of = null; };
+export const undress = (it: Item) => { const x = it.extra; if (x.wear) return x.wear(null); if (x.mesh) { it.obj.clear(); x.mesh.skeleton.dispose(); } x.mesh = x.of = null; };
 /** count and gap (several, one after the other), live (follows the champion), scale, pos (moves it), turn, color, hot, core (how solid) */
 export class Ghost extends Shape {
   constructor(ev: VfxEvent, p: ShapePool, private i = 0) { super(ev, p, 'ghost', .6); this.dur += i * (ev.gap ?? .06); }
@@ -332,7 +339,7 @@ export class Seal extends Shape {
 /** Drawings are made before the champion appears, not in the middle of an ability */
 export const prepare = (list: VfxEvent[]) => { prepareFlags(list); list.forEach(e => { if (e.type === 'seal' && e.art) seal(e.art); }); };
 
-export const HERO: Record<string, new (ev: VfxEvent, p: ShapePool, i?: number, n?: number) => Shape> = { garden: Garden, sea: Sea, swarm: Swarm, doors: Doors, moon: Moon, ghost: Ghost, shaft: Shaft, dome: Dome, lines: Lines, ribbon: Ribbon, seal: Seal, sun: Sun, blades: Blades, loops: Loops, scar: Scar, orbit: Orbit, constellation: Constellation, rift: Rift, night: Night, breath: Breath, starfall: Starfall, legion: Legion, volley: Volley, banner: Banner, bolt: Bolt, rain: Rain, twister: Twister, thunderhead: Thunderhead, rainbow: Rainbow, anchor: Anchor, chain: Chain, uplift: Uplift, clump: Clump, fleet: Fleet, dent: Dent, stroke: Stroke, blot: Blot, letters: Letters, page: Page, popup: Popup, dice: Dice, cards: Cards, coins: Coins, roulette: Roulette, road: Road, traffic: Traffic, lane: Lane, tollgate: Tollgate, signs: Signs };
+export const HERO: Record<string, new (ev: VfxEvent, p: ShapePool, i?: number, n?: number) => Shape> = { garden: Garden, sea: Sea, swarm: Swarm, doors: Doors, moon: Moon, ghost: Ghost, shaft: Shaft, dome: Dome, lines: Lines, ribbon: Ribbon, seal: Seal, sun: Sun, blades: Blades, loops: Loops, scar: Scar, orbit: Orbit, constellation: Constellation, rift: Rift, night: Night, breath: Breath, starfall: Starfall, legion: Legion, volley: Volley, banner: Banner, bolt: Bolt, rain: Rain, twister: Twister, thunderhead: Thunderhead, rainbow: Rainbow, anchor: Anchor, chain: Chain, uplift: Uplift, clump: Clump, fleet: Fleet, dent: Dent, stroke: Stroke, blot: Blot, letters: Letters, page: Page, popup: Popup, dice: Dice, cards: Cards, coins: Coins, roulette: Roulette, road: Road, traffic: Traffic, lane: Lane, tollgate: Tollgate, signs: Signs, mirror: Mirror, ray: Ray, splinters: Splinters, pane: Pane, quilt: Quilt, pillow: Pillow, beast: Beast, mobile: Mobile, wail: Wail };
 /** The pool an event draws from, for warming up */
 export const poolOf = (e: VfxEvent) => e.type === 'garden' ? 'garden-' + (e.kind ?? 'anemone') : e.type === 'traffic' ? 'traffic-' + (e.kind ?? 'coach') : e.type === 'swarm' ? 'swarm-' + (e.kind ?? 'moth') : e.type === 'orbit' ? 'orbit-' + (e.kind === 'stone' ? 'stone' : 'star') : e.type;
 void If;

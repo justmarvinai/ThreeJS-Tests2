@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link, useLocation } from 'wouter';
 import type { AssetCard, Library, Tax } from '../data/library';
-import { warm } from '../data/library';
+import { point } from '../data/library';
 import { Pix, Rank, foilVars } from './Pix';
 import './library.css';
 
@@ -19,6 +19,7 @@ export function LibraryPage({ lib }: { lib: Library }) {
   /* a champion with two forms is one entry: the second form is reached from the first */
   const { taxonomy: tax } = lib, assets = useMemo(() => lib.assets.filter(a => !a.formOf), [lib]), forms = (a: AssetCard) => (a.forms ?? []).flatMap(x => { const c = lib.assets.find(y => y.id === x.id); return c ? [{ ...c, label: x.label }] : []; }), [face, setFace] = useState(''), [f, setF] = useState(read), [open, setOpen] = useState<Facet | null>(null), [pick, setPick] = useState(() => sessionStorage.getItem(PICK) ?? ''), [, go] = useLocation(), bar = useRef<HTMLDivElement>(null);
   const set = (p: Partial<Filters>) => setF(o => ({ ...o, ...p })); useEffect(() => write(f), [f]); useEffect(() => { document.title = 'Champion Library'; }, []);
+  /* once the page has settled, the viewer gets ready behind it. Not for people who save data */ useEffect(() => { if ((navigator as any).connection?.saveData) return; let idle = 0; const w = window as any, go = () => void import('../viewer/shared').then(m => m.wake(lib)).catch(() => {}), t = setTimeout(() => { if (w.requestIdleCallback) idle = w.requestIdleCallback(go, { timeout: 3000 }); else go(); }, 900); return () => { clearTimeout(t); if (idle) w.cancelIdleCallback(idle); }; }, [lib]);
   useEffect(() => { if (!open) return; const h = (e: Event) => { if ((e as KeyboardEvent).key === 'Escape' || (e.type === 'pointerdown' && !bar.current?.contains(e.target as Node))) setOpen(null); }; addEventListener('keydown', h); addEventListener('pointerdown', h); return () => { removeEventListener('keydown', h); removeEventListener('pointerdown', h); }; }, [open]);
 
   /** Everything that passes all filters except one, so each menu can show what choosing an option would leave */
@@ -47,7 +48,7 @@ export function LibraryPage({ lib }: { lib: Library }) {
         {active.length > 0 && <div className="chips">{active.map(({ x, v }) => <button key={x.key + v} onClick={() => set({ [x.key]: f[x.key].filter(o => o !== v) } as any)}>{tax[x.tax][v]?.label ?? v}<Pix name="close" size={9} /></button>)}<button className="clear" onClick={clear}>Clear all</button></div>}
         {list.length ? (
           <ul className="grid">{list.map(a => { const r = tax.rarities[a.rarity], faces = r.foil ? forms(a) : []; return (
-            <li key={a.id} className={r.foil ? 'wide' : ''}><button className={`card r${r.rank}${r.foil ? ' holo' : ''}`} style={vars(a)} aria-pressed={sel?.id === a.id} aria-label={`${a.name}, ${r.label} ${tax.categories[a.category].singular}`} onClick={() => choose(a)} onPointerEnter={() => sel?.id === a.id && warm(a, lib)}>
+            <li key={a.id} className={r.foil ? 'wide' : ''}><button className={`card r${r.rank}${r.foil ? ' holo' : ''}`} style={vars(a)} aria-pressed={sel?.id === a.id} aria-label={`${a.name}, ${r.label} ${tax.categories[a.category].singular}`} onClick={() => choose(a)} onPointerEnter={() => sel?.id === a.id && point(a, lib)}>
               <span className="frame step"><span className="pic step">{faces.length > 1 ? faces.map((x, i) => x.portrait && <img key={x.id} className={i ? 'second' : 'first'} src={x.portrait} alt="" loading="lazy" />) : a.portrait ? <img src={a.portrait} alt="" loading="lazy" /> : <Pix name="sun" size={48} />}<span className="tag">{r.foil && <b className="foil">{a.name}</b>}<Rank rank={r.rank!} foil={r.foil} />{r.foil && <small>{r.label}</small>}</span></span></span><strong>{a.name}</strong><em>{a.roles.map(x => tax.roles[x].label).join(', ') || tax.categories[a.category].singular}</em>
             </button></li>); })}</ul>
         ) : <div className="empty"><p>Nothing matches these filters.</p><button className="btn" onClick={clear}>Clear filters</button></div>}
@@ -55,7 +56,7 @@ export function LibraryPage({ lib }: { lib: Library }) {
       {sel && <section className={`spot${two.length > 1 ? ' grand' : ''}`} style={vars(sel)} key={sel.id} aria-live="polite">
         <p className="spot-meta"><span className="rar"><Rank rank={tax.rarities[sel.rarity].rank!} foil={tax.rarities[sel.rarity].foil} />{tax.rarities[sel.rarity].label}</span>{sel.faction && <span>{tax.factions[sel.faction].label}</span>}{sel.roles.map(r => <span key={r}>{tax.roles[r].label}</span>)}</p>
         <h2 className={tax.rarities[sel.rarity].foil ? 'foil' : ''}>{sel.name}</h2>{shown?.title && <p className="spot-title">{shown.title}</p>}<p className="spot-line">{shown?.tagline}</p>
-        {two.length > 1 && <div className="switch" role="group" aria-label="Form">{two.map(x => <button key={x.id} aria-pressed={x.id === shown?.id} onClick={() => setFace(x.id)}>{x.portrait && <img src={x.portrait} alt="" />}<span>{x.label}</span></button>)}</div>}<Link className="btn" href={`/${sel.category}/${sel.id}`} onPointerEnter={() => warm(sel, lib)} onFocus={() => warm(sel, lib)}>View in 3D</Link>
+        {two.length > 1 && <div className="switch" role="group" aria-label="Form">{two.map(x => <button key={x.id} aria-pressed={x.id === shown?.id} onClick={() => setFace(x.id)}>{x.portrait && <img src={x.portrait} alt="" />}<span>{x.label}</span></button>)}</div>}<Link className="btn" href={`/${sel.category}/${sel.id}`} onPointerEnter={() => point(sel, lib)} onFocus={() => point(sel, lib)}>View in 3D</Link>
       </section>}
     </div>
   );

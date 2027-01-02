@@ -1,7 +1,7 @@
 /** Lights, floor, props and drifting motes for one stage preset. Light counts never change, so switching stages does not recompile shaders. */
 import * as THREE from 'three/webgpu';
 import type { StageDef } from '../data/library';
-import { Sky, type Daylight } from './sky';
+import { AIR, Sky, type Daylight } from './sky';
 import { bool, densityFogFactor, dot, floor, positionWorld, step, fog, instancedBufferAttribute, mix, positionLocal, sin, smoothstep, time, uniform, vec3, length, mod, hash } from './tsl';
 
 const DIRS = 3, POINTS = 2;
@@ -38,6 +38,9 @@ export class Scenery {
     });
   }
 
+  /** What the stage is made of, in pieces that can be built one after another */
+  parts(): THREE.Object3D[][] { return [[this.sky.mesh], [this.set]]; }
+
   apply(def: StageDef) {
     this.def = def; this.sky.set(def); this.fogCol.value.set(def.fog.color); this.fogDen.value = def.fog.density; this.stone.value.set(def.stone).multiplyScalar(def.stoneGain ?? 1);
     this.hemi.color.set(def.hemi.sky); this.hemi.groundColor.set(def.hemi.ground); this.key.color.set(def.key.color); this.key.position.set(...def.key.pos);
@@ -50,7 +53,7 @@ export class Scenery {
   dim(v: number, day = 0, to: Daylight | null = null) {
     const d = this.def; this.dimV = v; if (!d) return; const s = v * .94 + .06, lit = v * .3 + .7; this.sky.dim.value = v; this.setDim.value = v * .8 + .2; this.hemi.intensity = d.hemi.intensity * (v * .5 + .5); this.key.intensity = d.key.intensity * lit; this.scene.environmentIntensity = d.envIntensity * (v * .35 + .65);
     this.dirs.forEach(l => l.intensity = l.userData.i * (1.25 - v * .25)); this.fogCol.value.set(d.fog.color).multiplyScalar(s); this.kitGlow.value = v * .7 + .3;
-    if (day > 0 || this.dayV > 0) this.day(day, to, s, v); this.dayV = day;
+    if (day > 0 || this.dayV > 0) this.day(day, to, s, v); this.dayV = day; const a = AIR.floor.value as THREE.Color; a.copy(this.stone.value as THREE.Color).multiplyScalar(.3 * (this.setDim.value as number)); AIR.key.value.copy(this.key.position); (AIR.keyCol.value as THREE.Color).copy(this.key.color).multiplyScalar(Math.min(1.6, this.key.intensity / 4.2));
   }
   /** Another time of day on top of that: sky, haze, and how much light lies on the set and on the champion */
   private day(w: number, to: Daylight | null, s: number, v: number) {
@@ -92,7 +95,7 @@ export class Scenery {
   private buildMotes(m: NonNullable<StageDef['motes']>, y: number) {
     const n = m.count, a = new Float32Array(n * 4), c = new Float32Array(n * 3), col = new THREE.Color(); let s = 7; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
     for (let i = 0; i < n; i++) { const r = 2 + R() * 9, t = R() * 6.283; a.set([Math.cos(t) * r, R() * 8, Math.sin(t) * r, m.size[0] + R() * R() * (m.size[1] - m.size[0]) * 1.4], i * 4); col.set(m.colors[Math.floor(R() * m.colors.length)]).multiplyScalar(m.glow * (.5 + R())); c.set([col.r, col.g, col.b], i * 3); }
-    const A = instancedBufferAttribute(new THREE.InstancedBufferAttribute(a, 4)), Cc = instancedBufferAttribute(new THREE.InstancedBufferAttribute(c, 3)), mat = new THREE.MeshBasicNodeMaterial();
+    const A = instancedBufferAttribute(new THREE.InstancedBufferAttribute(a, 4)), Cc = instancedBufferAttribute(new THREE.InstancedBufferAttribute(c, 3)), mat = new THREE.MeshBasicNodeMaterial(); (mat as any).flatShading = true;
     const h = mod(A.y.add(time.mul(m.rise).mul(A.w.mul(14).add(.6))), 8), life = smoothstep(0, .8, h).mul(smoothstep(8, 6, h)), ph = A.x.mul(3).add(A.z), rot = time.mul(.6).add(ph), p = positionLocal.mul(A.w.mul(2)).mul(life), c1 = rot.cos(), s1 = rot.sin();
     mat.positionNode = vec3(p.x.mul(c1).sub(p.z.mul(s1)), p.y, p.x.mul(s1).add(p.z.mul(c1))).add(vec3(A.x.add(sin(time.mul(.4).add(ph)).mul(.35)), h.add(y), A.z.add(sin(time.mul(.31).add(ph.mul(1.7))).mul(.35)))); mat.colorNode = Cc.mul(this.sky.dim.mul(.8).add(.2));
     const mesh = new THREE.Mesh(new THREE.InstancedBufferGeometry().copy(new THREE.BoxGeometry(1, 1, 1) as any), mat); (mesh.geometry as THREE.InstancedBufferGeometry).instanceCount = n; mesh.frustumCulled = false; mesh.userData.own = true; return mesh;
