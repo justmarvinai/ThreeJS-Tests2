@@ -45,6 +45,9 @@
     { "date": "2027-01-02", "id": "amalgam", "credits": 229, "what": "21 sounds, 68.5 s" },
     { "date": "2027-01-02", "id": "counterpane", "credits": 175, "what": "voice, 4 lines" },
     { "date": "2027-01-02", "id": "counterpane", "credits": 234, "what": "23 sounds, 70 s" },
-    { "date": "2027-01-02", "id": "amalgam", "credits": 42, "what": "voice, victory line again, clearer" }
+    { "date": "2027-01-02", "id": "amalgam", "credits": 42, "what": "voice, victory line again, clearer" },
+    { "date": "2027-01-02", "id": "halcyon", "credits": 408, "what": "voice, 21 recordings" },
+    { "date": "2027-01-02", "id": "sibylla", "credits": 408, "what": "voice, 21 recordings" },
+    { "date": "2027-01-02", "id": "sibylla", "credits": 32, "what": "voice, victory line again, clearer" }
   ]
 }

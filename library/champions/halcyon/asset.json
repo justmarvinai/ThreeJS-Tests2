@@ -1,0 +1,204 @@
+{
+  "name": "Halcyon",
+  "title": "The Tidebreaker",
+  "rarity": "legendary",
+  "faction": "drowned-choir",
+  "roles": [
+    "defense",
+    "attack"
+  ],
+  "style": "heroic",
+  "tagline": "The knight who told the sea to wait.",
+  "tags": [
+    "knight",
+    "glaive",
+    "water",
+    "kingfisher",
+    "shield",
+    "sea",
+    "defense"
+  ],
+  "added": "2027-01-02",
+  "stage": "breakwater",
+  "quote": "The sea is calm. I asked it to be.",
+  "lore": [
+    "When the great wave came for the harbour, everybody ran up the hill except one knight, who walked down to the breakwater with a borrowed glaive. In the morning the town was still there and the sea lay flat as a table. It stayed that way for fourteen days, because a kingfisher had built her nest on the point of the blade, and he would not move it.",
+    "Sailors still call the calm days of winter after him. He wears her colours now. Where he plants the glaive, the water holds its breath. Where he swings it, it does not."
+  ],
+  "stats": {
+    "Health": 21600,
+    "Attack": 1040,
+    "Defense": 1480,
+    "Speed": 98,
+    "Crit rate": 15,
+    "Crit damage": 60,
+    "Accuracy": 60
+  },
+  "abilities": [
+    {
+      "name": "Break the Surface",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "A low sweep, a thrust, and the sea comes up where the blade went in. Hits one enemy twice, damage based on Defense. The second hit has a 40% chance to place Decrease Attack for 2 turns.",
+      "icon": [
+        ".....#.....",
+        "....###....",
+        "....###....",
+        "....###....",
+        ".....#.....",
+        "...#.#.#...",
+        "...#####...",
+        ".....#.....",
+        ".#...#...#.",
+        "###.###.###",
+        ".####.####."
+      ]
+    },
+    {
+      "name": "Three Breakers",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "They say every seventh wave is the big one. He does not like to wait. Hits all enemies 3 times, damage based on Defense. The third hit ignores 30% of their Defense and lowers turn meters by 20%.",
+      "icon": [
+        "..##...##..",
+        ".####.####.",
+        "#...###...#",
+        "...........",
+        "..##...##..",
+        ".####.####.",
+        "#...###...#",
+        "...........",
+        "..##...##..",
+        ".####.####.",
+        "###########"
+      ]
+    },
+    {
+      "name": "Still Water",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 5,
+      "text": "He plants the glaive, and the water stands up in front of his friends. Shields all allies for 25% of his Health and places Block Debuffs for 2 turns. Then he pushes: removes 1 buff from every enemy.",
+      "icon": [
+        ".#########.",
+        ".#.......#.",
+        ".#.......#.",
+        ".#..#.#..#.",
+        ".##.###.##.",
+        ".#########.",
+        ".#########.",
+        "..#######..",
+        "..#######..",
+        "...#####...",
+        ".....#....."
+      ]
+    },
+    {
+      "name": "The Kingfisher",
+      "clip": "ultimate",
+      "kind": "Ultimate",
+      "cooldown": 7,
+      "text": "You see a kingfisher twice: before the dive, and after it. Hits all enemies, damage based on Defense, and cannot miss. The water he throws up stays up for a moment: places Freeze for 1 turn. When it comes down it is only rain, and heals all allies for 20% of his Health.",
+      "icon": [
+        "#.........#",
+        "##...#...##",
+        "###.###.###",
+        ".#########.",
+        "..#######..",
+        "....###....",
+        "....###....",
+        ".....#.....",
+        ".....#.....",
+        "#..#...#..#",
+        ".##.###.##."
+      ]
+    },
+    {
+      "name": "Halcyon Days",
+      "kind": "Passive",
+      "text": "In the first 2 rounds of a battle, allies take 30% less damage. Once per battle, when an ally would fall, the water catches them: they stay at 1 Health and get a shield for 2 turns.",
+      "icon": [
+        ".....#.....",
+        ".#...#...#.",
+        "..#.....#..",
+        "....###....",
+        "...#####...",
+        "##.#####.##",
+        "...........",
+        "###########",
+        "...........",
+        "..#######..",
+        "....###...."
+      ]
+    }
+  ],
+  "labels": {
+    "hit": "Hit",
+    "death": "Death",
+    "victory": "Victory"
+  },
+  "portrait": {
+    "clip": "idle",
+    "t": 1,
+    "az": 22,
+    "el": -7,
+    "dist": 7.6,
+    "y": 4.95,
+    "x": 0.12,
+    "fov": 31
+  },
+  "banner": {
+    "clip": "victory",
+    "t": 2.85,
+    "az": 26,
+    "el": -9,
+    "dist": 9.9,
+    "y": 3.35,
+    "x": -0.55,
+    "fov": 44
+  },
+  "render": {
+    "emissiveStrength": 2.6
+  },
+  "design": {
+    "palette": [
+      {
+        "name": "Kingfisher blue",
+        "hex": "#126286"
+      },
+      {
+        "name": "Old gold",
+        "hex": "#c48a30"
+      },
+      {
+        "name": "Breast orange",
+        "hex": "#c8520f"
+      },
+      {
+        "name": "Blued steel",
+        "hex": "#243042"
+      },
+      {
+        "name": "White down",
+        "hex": "#ece7da"
+      },
+      {
+        "name": "Living water",
+        "hex": "#3cccea"
+      }
+    ],
+    "proportions": "Eight heads of a tall, broad knight with long legs. Two thirds of the silhouette are the feather crest, one big winged shoulder and the glaive; the rest is calm plate.",
+    "techniques": [
+      "One sentence is enough: a knight in kingfisher colours with a blade made of water",
+      "Built on the shared human body, so arms, chest, waist and hands are where a person has them",
+      "The crest, the beak of the visor and the long cape make the bird; nothing else says it",
+      "Ornament is drawn on the plates, not built on them: 205 blocks in all",
+      "One shoulder is a wave, the other is plain",
+      "Only the blade glows",
+      "The cape is one cloth with an emblem on it, lined in orange so that it flashes when he turns",
+      "In the ultimate the bird he is named after opens its wings behind him before they both dive"
+    ],
+    "feedback": []
+  }
+}

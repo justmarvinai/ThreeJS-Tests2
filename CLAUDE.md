@@ -23,6 +23,7 @@ Before building or changing an asset also read `docs/PIPELINE.md`.
 - The `.bbmodel` is the editable source and is always kept next to the exported `.glb`. `recipe/*.js` documents how it was built. Running a recipe replaces the `.bbmodel`, so if someone edited it by hand, ask before rebuilding.
 - One Blockbench build at a time. Wait until `window.BUILD_DONE` is a number before starting the next. Never close or overwrite Blockbench tabs that this toolkit did not create.
 - Champions look humanoid: two legs, two arms, head, shoulders, waist. The three creatures in the pool (Carronade, Paddock, Withy) stay, no new ones (`design.body: "creature"`, counted by `asset:check`).
+- New champions are fantasy heroes one understands in a second (Raid, Age of Magic, Infinite Magicraid, Void Hunters as the reference for the look, never copied): a human body, few big shapes, one twist, one glowing weapon. "The hero look" in the style guide comes before older rules; the user's example pictures are in `assets/raid_example_champions/`.
 - Commons, uncommons and rares stay simple: cube and height budgets are in `library/taxonomy.json`, the reasons under "Rarity ladder" in the style guide.
 - Every champion needs: idle, walk, run, attack, its abilities, hit, death, victory. A Mythic is two complete forms in two folders (`formOf`), each with a basic attack, 3 abilities and a Transform, plus the clips transform and arrive (`docs/PIPELINE.md`, Two forms).
 - Every legendary and mythic gets a voice and sounds from the ElevenLabs MCP, nobody else does. Nobody speaks during attacks, abilities, Transform or arrival (five fight side by side): words only in greeting, death and victory. Effects are mixed from layers and have to be as big as the picture. Never more than 10,000 credits for the whole project, ever: book in `library/audio-credits.json` with `tools/pipeline/credits.mjs` before generating (`docs/PIPELINE.md`, Audio). Never delete `audio/source/`.
@@ -47,6 +48,6 @@ npm run build                                 library + typecheck + production b
 ## Map
 
 - `library/<category>/<id>/`: one folder per asset. `library/taxonomy.json`: categories, factions, rarities, roles, styles. `library/stages/*.json`: environments and lighting.
-- `tools/blockbench/`: toolkit that runs inside Blockbench (`forge.js` modelling, `forge-motion.js` animation, `build.js` one-call build, `look.js` previews while you work).
+- `tools/blockbench/`: toolkit that runs inside Blockbench (`forge.js` modelling, `hero.js` human body and face, `forge-motion.js` animation, `build.js` one-call build, `look.js` previews while you work).
 - `tools/pipeline/`: Node scripts for export, validation, portraits and screenshots.
 - `src/viewer/`: three.js viewer (WebGPU with WebGL 2 fallback, TSL shaders). `src/ui/`: React pages.

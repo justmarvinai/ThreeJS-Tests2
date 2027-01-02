@@ -17,7 +17,7 @@
   // saving is async and shares one toolkit: a second build started too early would write into the first one's files
   if (window.BUILD_DONE === false && Date.now() - (window.BUILD_START || 0) < 60000) throw new Error('The previous build is still saving. Wait until BUILD_DONE is a number, then try again.');
   window.BUILD_START = Date.now(); window.BUILD_DONE = false; window.BUILD_REPORT = null; window.MODEL_BUILD = null;
-  run(tools + 'forge.js'); run(dir + '/recipe/model.js');
+  run(tools + 'forge.js'); run(tools + 'hero.js'); run(dir + '/recipe/model.js');
   if (Forge.name !== id) throw new Error('recipe/model.js calls F.begin("' + Forge.name + '"), expected "' + id + '"');
   let baked = [];
   if (has('anims.js')) {

@@ -208,7 +208,7 @@
           const o = g.map((c, j) => solve(c, j, c.seg[i], i));
           for (let it = 0; it < 6; it++) {
             for (let j = 0; j < g.length - (ring ? 0 : 1); j++) { const a = o[j].n, b = o[(j + 1) % g.length].n, d = b.clone().sub(a), L = d.length() || 1e-4, R = g[j].seg[i].gap; const mn = R * .82, mx = R * (g[j].stretch ?? 1.04); const e = L > mx ? L - mx : L < mn ? L - mn : 0; if (e) { d.multiplyScalar(e / L * .5); a.add(d); b.sub(d); } }
-            if (!ring) for (let j = 1; j < g.length - 1; j++) { const m = o[j - 1].n.clone().add(o[j + 1].n).multiplyScalar(.5); o[j].n.lerp(m, .12); } // resist creasing
+            if (!ring && !g[0].round /* a skirt that is open in front: ironing it flat would pull it inwards */) for (let j = 1; j < g.length - 1; j++) { const m = o[j - 1].n.clone().add(o[j + 1].n).multiplyScalar(.5); o[j].n.lerp(m, .12); } // resist creasing
             if (it > 2) o.forEach((q, j) => collide(g[j], caps, q.n, q.head));
             o.forEach((q, j) => { const d = q.n.clone().sub(q.head).normalize(); q.n.copy(q.head).addScaledVector(d, g[j].seg[i].len); });
           }

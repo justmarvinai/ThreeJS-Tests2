@@ -6,18 +6,39 @@ Read `FEEDBACK.md` first. Each asset's own palette, proportions and techniques a
 
 Dense voxel sculpture, not toy bricks. Bodies are built from many small overlapping boxes at one fixed pixel size, painted by hand-style ramps with baked occlusion, then lit like a film set. Everything the game draws, including fire, shockwaves, clouds and interface corners, sits on a pixel grid, so nothing looks pasted in.
 
+## The hero look (every champion from 2027-01-02 on)
+
+The user, 2027-01-02: "from now on, make them (visually) more oriented from games like Raid Shadow Legends, Age of Magic, Infinite Magicraid, Voidhunters etc. your current Champions all look extremely themed and partly "non-human" and extremely complex (the model)." Twelve pictures they picked are in `assets/raid_example_champions/`: look at them before designing. They are for the look only, nothing in them is copied. **Where this section and an older rule disagree, this section wins.** The champions made before stay as they are and are no example for body, theme or number of blocks; they stay the example for effects, animation, sound and finish.
+
+Halcyon and Sibylla are the first two. Style: Heroic (below).
+
+1. **One sentence a child would say.** "A knight with a blade of water." "A priestess with a snake." Knight, warlord, sorceress, hunter, oracle, demon, undead king, then *one* twist. If the sentence needs a "because", it is too themed. No furniture, buildings, books or vehicles as a body.
+2. **A human first.** `F.body` and `F.face` (`tools/blockbench/hero.js`): 7.5 to 8 heads, long legs, shoulders wider than hips, a waist, real hands, a face one can read at card size. Armour and cloth follow the body. Cover the face up to half, never all of it without a reason.
+3. **The headpiece makes the silhouette.** Tall crest, horns, crown, hood, antlers. Then one big shoulder, then the weapon. Three shapes, and the black outline is already somebody.
+4. **Few big shapes, calm surfaces.** 180 to 300 blocks for a legendary. Ornament is *drawn* on the plate (`draw`, `F.strokes`): thin gold edge, one emblem. Before adding a block ask whether a line would do.
+5. **Three colours and one metal.** One of the three is the bright one and sits where the eye should go: lining of the cape, sash, skirt.
+6. **One thing glows, and it is the weapon** (or what is in the hand). No hearts of light, no glowing seams.
+7. **Nothing floats.** What hangs, hangs from a belt or a shoulder and obeys gravity.
+8. **The two sides differ** in exactly one place, usually the shoulder.
+9. **A calm stance** with the weight on one leg, weapon low or planted, chin up. Somebody who does not have to prove anything.
+10. **The stage is a place to stand**: a round stone floor, two to five real things, and a soft, blurred, strongly coloured distance (`sky.far`) in the colour the champion does not have.
+11. **Clothes are armour or robes**, not lingerie. Strong and dignified, for everybody.
+12. Effects stay as big as before, but come from what the hero is (his water, her serpents), and leave body and face visible.
+
+The test: cover name and text. Would somebody who plays these games say "what a cool knight", or "what is that?" It has to be the first.
+
 ## Rules for every asset
 
 **Form**
 - **Champions are humanoid.** Upright on two legs, with a head, shoulders, two arms, a waist and hands that can be read in the black silhouette. Four-legged animals and creatures without a human body plan are the exception: three in the whole pool (Carronade, Paddock, Withy), no more. An animal idea becomes a person: its head or mask, its hide as armour, its wings as a cloak, its claw as a weapon. Monsters and bosses are free of this rule.
 - Design the silhouette first. It must be recognisable as a flat black shape from front, side and back.
-- One big idea per character, visible at thumbnail size. Vorhelion: a black sun in an open ribcage.
-- Layer: body, under-armour, plate, trim, then loose or floating parts. Overlap boxes by at least 0.3 units and offset faces so no two surfaces share a plane (flicker).
+- One big idea per character, visible at thumbnail size. Halcyon: a kingfisher's crest on a knight.
+- Layer: body, under-armour, plate, trim, then cloth that hangs. Overlap boxes by at least 0.3 units and offset faces so no two surfaces share a plane (flicker).
 - Break symmetry on purpose: one shoulder, one side of a mask, one horn.
 - Box sizes vary. Large calm plates next to small busy detail. Avoid even noise everywhere.
 
 **Texture**
-- 2 pixels per unit everywhere (32 per metre). Never mix densities on one model.
+- Heroes: 4 pixels per unit on a body of 80 units (5 m), so faces and drawn ornament are readable. Everything made before 2027-01-02: 2 pixels per unit (32 per metre). Never mix densities on one model.
 - Ramps of 6 to 8 colours, dark to light, with the hue shifting along the ramp (shadows cooler or redder, lights warmer).
 - Real maps: normal, metal, roughness, glow. Gold and steel come from metalness, not from yellow paint.
 - Emblems and trims are drawn as pixel bitmaps with bevels.
@@ -54,7 +75,7 @@ If everything glows, nothing does.
 | Uncommon | A person or a small creature, 90 to 150 cubes, up to 3.2 m. One distinctive piece (hat, shield, pack) | One accent metal | One small light |
 | Rare | Two arms, two legs, 140 to 200 cubes, up to 3.8 m. Layered armour and a signature weapon, **or** one unusual body part. Not both | Trim and an emblem | Accent glow, light cloth motion |
 | Epic | A person who has taken something, and it shows on one side. Cape, wings or a load, 5.5 to 8 m, 240 to 450 cubes | Two metals, patterned cloth | A second glow tier, simulated cloth, one quiet effect that never stops |
-| Legendary | Reads from any side, parts beyond the body outline, 450 to 650 cubes, 7 to 9 m | Full material set, story in the damage | Heart light, floating parts, ultimate with its own camera, kinds of effect nobody else has, its own stage |
+| Legendary | A hero with a headpiece one remembers, one big shoulder and one great weapon. 180 to 300 blocks, 5.5 to 7 m with crest and weapon (before 2027-01-02: 450 to 650 cubes, 7 to 9 m) | Full material set, drawn ornament | One glowing weapon, simulated cloth, ultimate with its own camera, kinds of effect nobody else has, its own stage |
 | Mythic | **Two complete forms**, each 600 to 900 cubes and 9 to 11 m, that change into each other. Readable from any side in both | One material nobody else has | The stage reacts to them all the time (their sky turns, stones circle). Effects move the whole world, not only its light. Own stage, own entrance on the site |
 
 **Keep the lower tiers simple** (user, 2026-12-30: "Some of the Rares already look like massive Champions which could easily be Epic or even Legendaries"). Everything made up to that day is above these budgets and is no example for size, only for ideas and finish.
@@ -112,9 +133,16 @@ The twelve epics, so the next ones stay different:
 | Orison | Nine husbands' neckties | A closed leaf, then a mantis | Rocks like a leaf, strikes in two frames |
 | Tymbal | Every clock in the house | A bell with two legs, a pillow | Sleepwalks |
 
-**Legendaries are holding the one thing the world is missing.** An epic took something from somebody. A legendary has something that there was only one of, and since then everybody does without: noon, the moon, the tide, home, spring. Their basic attack uses a spoonful of it, the ultimate lets all of it out for ten seconds, and then they take it back. The first five stand one per faction and one per role; from the sixth on, faction and role may repeat as long as the silhouette and the thing they hold do not.
+**From the fourteenth legendary on, they are heroes** (see "The hero look"). What sets them apart from an epic is not more parts but more presence: the better face, the better stance, the better cloth, and above all what happens when they move.
 
-The thirteen legendaries, so the next ones stay different:
+| Legendary | In one sentence | Silhouette | How they move | What the ultimate does to the stage |
+| --- | --- | --- | --- | --- |
+| Halcyon | A knight in kingfisher colours with a blade of water | Feather crest, one shoulder like a breaking wave, a long glaive, a cape with a burning orange lining | Still, then one clean line, then still again | He goes up, a kingfisher of light opens its wings behind him, both dive, and the splash stands frozen in the air before it rains |
+| Sibylla | An oracle with a live python and a cobra's hood for a crown | The open hood like a dark sun behind her head, a ring staff, a long pale skirt | Slow, from the hips; the python always looks where she does not | She bows, and a cobra as tall as a tower gets up behind her |
+
+**The thirteen before them are holding the one thing the world is missing** (older rule, still true for these thirteen, not for new ones). An epic took something from somebody. A legendary has something that there was only one of, and since then everybody does without: noon, the moon, the tide, home, spring. Their basic attack uses a spoonful of it, the ultimate lets all of it out for ten seconds, and then they take it back. The first five stand one per faction and one per role; from the sixth on, faction and role may repeat as long as the silhouette and the thing they hold do not.
+
+The thirteen:
 
 | Legendary | What they hold | Silhouette | How they move | What the ultimate does to the stage |
 | --- | --- | --- | --- | --- |
@@ -163,7 +191,7 @@ What a Mythic needs, on top of everything a legendary has (user, 2026-12-31: "ev
 
 Only legendary and mythic have floating parts. Below epic, an effect that never stops is at most a small light and a few drops.
 
-Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). The rares: deep cyan (Maren), cobalt and coloured glass (Lancet), noon gold (Ambry), live coal (Olibane), lamplit skin (Rackett), lantern yellow (Mawkin), window lamp (Quern), shell green (Dodman), wisp turquoise (Withy), honey (Hyssop), powder flash (Carronade), ring blue (Ottavo), lock violet (Lucan), lamp red (Pipette), dew white (Tarantelle). The epics have two tiers of light, often from two owners: rose (Velisande), stolen noon and starlight (Armilla), hearth fire through a seam (Nan), warm bulbs over embers (Fairlie), marsh gas (Turbary), gill peach (Amadou), a turning lighthouse over a tide pool (Skerry), plankton blue in the skull and a lamp in the chest (Baleen), lead that is still hot (Corbel), footlights and a sea-green voice (Esca), mantis green (Orison), window teal (Tymbal). Above them the legendaries: solar orange (Vorhelion), white moonlight (Perigee), tide teal (Diapason), a warm window (Ostiary), pollen gold (Anthesis), lightning in a jam jar (Brontide), a port and a starboard lamp, red and green (Kentledge). Colophon has none: he is the only one who is *painted*, lapis, vermilion and gold leaf, and his light is the colour of an empty page. Hazard's is opal pink `#ffc4e4`, the one pearl that runs round her hat. Turnpike's is a carriage lamp, `#ffe6a0`, and he has a whole row of them. Amalgam has none of her own: glass breaks the light of others, so hers is a white line with all colours at its edges. Counterpane's is the green of stars that glow on a nursery ceiling, `#b6ffc4`, and only inside the bed. Oriflamme has none: she has one red instead, and takes the other colours away. At the top, Thuban has no colour of her own but the light of all stars: violet blue `#4a46e6` that ends in white.
+Each champion so far has one light colour, and it gets rarer up the ladder: none (all commons), then the uncommons: wisp yellow-green (Sedge), stove orange (Oona), candle gold (Tallis), swallowed-lamp lime (Paddock), storm-lantern amber (Posy), sea green (Constance), firefly pink (Crispin), ruby (Aldous). The rares: deep cyan (Maren), cobalt and coloured glass (Lancet), noon gold (Ambry), live coal (Olibane), lamplit skin (Rackett), lantern yellow (Mawkin), window lamp (Quern), shell green (Dodman), wisp turquoise (Withy), honey (Hyssop), powder flash (Carronade), ring blue (Ottavo), lock violet (Lucan), lamp red (Pipette), dew white (Tarantelle). The epics have two tiers of light, often from two owners: rose (Velisande), stolen noon and starlight (Armilla), hearth fire through a seam (Nan), warm bulbs over embers (Fairlie), marsh gas (Turbary), gill peach (Amadou), a turning lighthouse over a tide pool (Skerry), plankton blue in the skull and a lamp in the chest (Baleen), lead that is still hot (Corbel), footlights and a sea-green voice (Esca), mantis green (Orison), window teal (Tymbal). Above them the legendaries: solar orange (Vorhelion), white moonlight (Perigee), tide teal (Diapason), a warm window (Ostiary), pollen gold (Anthesis), lightning in a jam jar (Brontide), a port and a starboard lamp, red and green (Kentledge). Colophon has none: he is the only one who is *painted*, lapis, vermilion and gold leaf, and his light is the colour of an empty page. Hazard's is opal pink `#ffc4e4`, the one pearl that runs round her hat. Turnpike's is a carriage lamp, `#ffe6a0`, and he has a whole row of them. Amalgam has none of her own: glass breaks the light of others, so hers is a white line with all colours at its edges. Counterpane's is the green of stars that glow on a nursery ceiling, `#b6ffc4`, and only inside the bed. From the heroes on, the light sits in the weapon only: living water `#3cccea` (Halcyon), venom `#b2e01c` (Sibylla). Oriflamme has none: she has one red instead, and takes the other colours away. At the top, Thuban has no colour of her own but the light of all stars: violet blue `#4a46e6` that ends in white.
 
 ## Sound
 
@@ -194,6 +222,8 @@ Status of the voices: **Approved** on 2027-01-01 ("Great"). The first effects we
 | Hazard | Low, sweet, a little sorry for you | Chips, cards, two heavy dice, an ivory ball on wood, coins by the bucket | The ball slowing down, and a small three-note tune when somebody wins |
 | Turnpike | Young, Yorkshire, cheerful, out of breath | Setts on setts, a ratchet, hooves, sheep, milk bottles, bicycle bells, a post horn | The road being wound in like a tape measure, and one copper penny |
 | Amalgam | Older English lady's maid, fond, a little vain about other people's faces | Thick glass and thin glass, gilt frames, silk, a finger on a window pane | A wet finger round the rim of a glass, and a waltz on a music box |
+| Halcyon | Calm, warm, deep. He says little and means it | One big wave after another, a blade drawn through water, plate, wet stone, wings | The silence between going under and the splash |
+| Sibylla | Dark, breathy, amused | Scales on stone, hissing in several sizes, a heavy body that uncoils, beads, drops | The rattle of beads before anything bites |
 | Counterpane | Scottish, whispering, endlessly patient. The child only cries, sobs and giggles | Brass pan, creaking bed, feathers, a growl under the bed, dogs in the next valley | The lullaby. And the silence after the toy squeaks |
 | Thuban, Base Form | Calm, cold, far away, a faint echo | One needle on stone, stars like small bells | The pin going into the ground |
 | Thuban, Awakened Form | The same woman with two deeper voices under hers | Claws, wings, torn air, a dragon's roar | The roar |
@@ -392,6 +422,19 @@ Status: **proposed** with Amalgam (legendary), not yet approved by the user.
 - **Stage**: Vigil, an eclipse over grey stone and candles. The darker it is, the more the glass has to show.
 - **Avoid**: blue glow on glass, mirrors without a frame, splinters all of one size, black crepe without folds.
 - **Vary it with**: another house in mourning (stopped clocks, a veil, a closed piano), a glazier, somebody from the other side.
+
+### Heroic (`heroic`)
+
+Status: **proposed** with Halcyon and Sibylla (legendary, 2027-01-02), not yet approved by the user. It is the answer to their order of the same day, so it is the default until they say otherwise.
+
+- **Idea**: the hero everybody knows from the cover of a fantasy game, with one twist.
+- **Palette**: two deep colours and one bright one over old gold `#c48a30`. Halcyon: kingfisher blue `#126286`, blued steel `#243042`, orange `#c8520f`. Sibylla: emerald `#18705a`, ivory linen `#e2d6ba`, venom `#b2e01c`. The next one needs another pair (red and black, white and violet, bronze and turquoise).
+- **Proportions**: `F.body`, 80 units for him and 76 for her.
+- **Techniques**: tapered blocks, so that limbs, plates and helmets have slanted sides; ornament as drawn lines with a light and a dark edge; cloth as one sheet of six to eight strips; painted cheekbones, lids and brows.
+- **Effects**: one element per hero, in solid blocks, with the champion visible in it.
+- **Stage**: Breakwater and Mirebronze, both with a painted distance.
+- **Avoid**: a second glowing thing, ornament built from blocks, floating parts, more than one animal, helmets that hide the whole face, bare skin for its own sake, white effects close to the lens.
+- **Vary it with**: another trade first (archer, assassin, berserker, paladin, necromancer, demon), then another headpiece, then another colour pair. Two knights in a row are one too many.
 
 ## Interface
 

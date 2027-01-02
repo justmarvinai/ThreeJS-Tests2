@@ -1,0 +1,204 @@
+{
+  "name": "Sibylla",
+  "title": "The Serpent's Voice",
+  "rarity": "legendary",
+  "faction": "sallow-fen",
+  "roles": [
+    "support",
+    "control"
+  ],
+  "style": "heroic",
+  "tagline": "She asks the snakes. The snakes are never wrong.",
+  "tags": [
+    "oracle",
+    "serpent",
+    "venom",
+    "healer",
+    "staff",
+    "swamp",
+    "support"
+  ],
+  "added": "2027-01-02",
+  "stage": "mirebronze",
+  "quote": "Ask your question. They already know the answer.",
+  "lore": [
+    "In the middle of the fen stands a temple that sinks by the width of a hand every year. Kings used to travel for weeks to ask one question there, and the priestesses gave them long answers. Sibylla, who only carried the water, noticed that the snakes left the room before every bad one. She began to ask them instead.",
+    "The priestesses are gone, and the kings have stopped coming. The snakes stayed. The python on her shoulders has never been wrong, and has never once said anything nice."
+  ],
+  "stats": {
+    "Health": 19400,
+    "Attack": 1120,
+    "Defense": 1140,
+    "Speed": 112,
+    "Crit rate": 15,
+    "Crit damage": 50,
+    "Accuracy": 95
+  },
+  "abilities": [
+    {
+      "name": "Fang",
+      "clip": "attack",
+      "kind": "Basic",
+      "text": "The staff points, the serpent answers. Hits one enemy and places Poison for 2 turns. If they were poisoned already, also lowers their turn meter by 15%.",
+      "icon": [
+        "..#######..",
+        ".#########.",
+        ".##.###.##.",
+        ".#########.",
+        "..#######..",
+        "..#.....#..",
+        "..#.....#..",
+        "...........",
+        ".....#.....",
+        "....###....",
+        ".....#....."
+      ]
+    },
+    {
+      "name": "The Nest",
+      "clip": "ability1",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "She does not have to call them. They were here first. Five cobras bite all enemies 5 times, and every bite has a 50% chance to place Poison for 2 turns. The last one places Decrease Defense for 2 turns.",
+      "icon": [
+        ".....#.....",
+        "....###....",
+        ".#.#####.#.",
+        "###.###.###",
+        "###..#..###",
+        ".#...#...#.",
+        ".#...#...#.",
+        ".##..##..##",
+        "..#...#...#",
+        ".##..##..##",
+        "###########"
+      ]
+    },
+    {
+      "name": "The Cure",
+      "clip": "ability2",
+      "kind": "Ability",
+      "cooldown": 4,
+      "text": "Poison and medicine come out of the same tooth. It is a matter of asking nicely. Removes all debuffs from all allies, heals them for 25% of her Health and places Continuous Heal for 2 turns.",
+      "icon": [
+        ".....#.....",
+        "..##.#.##..",
+        ".#..###..#.",
+        ".#...#...#.",
+        "..##.#.##..",
+        "....###....",
+        "..##.#.##..",
+        ".#...#...#.",
+        "..##.#.##..",
+        "....###....",
+        ".....#....."
+      ]
+    },
+    {
+      "name": "Mother of the Marsh",
+      "clip": "ultimate",
+      "kind": "Ultimate",
+      "cooldown": 7,
+      "text": "She bows, and the marsh bows back. Something very old gets up. Hits all enemies, sets off every Poison on them at once and places Stun for 1 turn. What is left comes down as rain: Poison on all enemies for 3 turns.",
+      "icon": [
+        "...#####...",
+        "..#######..",
+        ".##.###.##.",
+        "###########",
+        "###########",
+        ".####.####.",
+        "..###.###..",
+        "...##.##...",
+        "...##.##...",
+        "#..##.##..#",
+        ".##..#..##."
+      ]
+    },
+    {
+      "name": "Second Tongue",
+      "kind": "Passive",
+      "text": "Nobody on her team can be poisoned. Whenever an enemy takes damage from Poison, the ally with the lowest Health is healed for half of it. The first deadly blow of every battle misses: she saw it coming.",
+      "icon": [
+        ".....#.....",
+        "....###....",
+        "...#####...",
+        "..#######..",
+        ".###...###.",
+        ".##..#..##.",
+        ".###...###.",
+        ".#########.",
+        "..#######..",
+        "...#####...",
+        "..........."
+      ]
+    }
+  ],
+  "labels": {
+    "hit": "Hit",
+    "death": "Death",
+    "victory": "Victory"
+  },
+  "portrait": {
+    "clip": "idle",
+    "t": 1,
+    "az": -14,
+    "el": -6,
+    "dist": 7.4,
+    "y": 4.55,
+    "x": 0.1,
+    "fov": 31
+  },
+  "banner": {
+    "clip": "ultimate",
+    "t": 3.95,
+    "az": -28,
+    "el": -14,
+    "dist": 20,
+    "y": 7.2,
+    "x": -0.5,
+    "fov": 71
+  },
+  "render": {
+    "emissiveStrength": 2.6
+  },
+  "design": {
+    "palette": [
+      {
+        "name": "Emerald scale",
+        "hex": "#18705a"
+      },
+      {
+        "name": "Old gold",
+        "hex": "#c48a30"
+      },
+      {
+        "name": "Ivory linen",
+        "hex": "#e2d6ba"
+      },
+      {
+        "name": "Brown skin",
+        "hex": "#a06240"
+      },
+      {
+        "name": "Python",
+        "hex": "#8c7a38"
+      },
+      {
+        "name": "Venom",
+        "hex": "#b2e01c"
+      }
+    ],
+    "proportions": "Seven and a half heads, narrow waist, long skirt to the ankles. The open cobra hood behind her head is the whole silhouette; the staff is the only thing taller.",
+    "techniques": [
+      "One sentence is enough: an oracle with a live python on her shoulders and a cobra hood for a crown",
+      "Built on the shared human body, with a readable face under the crown",
+      "The python is alive in every clip: it looks where she does not",
+      "Eight calm panels of skirt instead of hundreds of scales; the scales are painted",
+      "Only the drop of venom in the staff glows",
+      "Bare arms, closed bodice, long skirt: a priestess, not a dancer",
+      "The cure is the same drop as the poison, only offered upwards",
+      "In the ultimate she bows first, and only then does the giant one rise behind her"
+    ],
+    "feedback": []
+  }
+}

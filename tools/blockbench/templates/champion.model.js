@@ -1,33 +1,36 @@
 /*
- * __NAME__ - geometry, rig and texture recipe. Runs inside Blockbench on top of tools/blockbench/forge.js.
- * Starter: the standard humanoid skeleton with one plain block per bone, so rig, IK and walk cycle work before any design exists.
- * Replace the blocks, keep the bone names: the motion toolkit and vfx.json refer to them.
- * Faces -Z. +X is the champion's right. 16 units = 1 m. Read docs/STYLE_GUIDE.md before designing.
+ * __NAME__ - geometry, rig and texture recipe. Runs inside Blockbench on top of tools/blockbench/forge.js and hero.js.
+ * Starter: a human hero with a face, plain clothes, a belt and a staff, so rig, IK, walk and run work before any design exists.
+ * Put armour, cloth, headpiece and weapon on top; `skip` the body parts that a plate replaces. Keep the bone names: the motion toolkit and vfx.json refer to them.
+ * Faces -Z. +X is the champion's right. 16 units = 1 m, the body is 80 units (76 with female: true). 4 pixels per unit.
+ * Read "The hero look" in docs/STYLE_GUIDE.md before designing. Examples: halcyon (armour), sibylla (robes).
  */
 (function () {
-  const F = Forge, B = F.bone;
-  F.begin('__ID__', { atlas: 256, density: 2, pad: 1, aoRays: 24, aoDist: 7, aoStrength: .6 });
+  const F = Forge, B = F.bone, both = F.both, box = F.box, G = window.HERO = {};
+  F.begin('__ID__', { atlas: 1024, density: 4, pad: 1, aoRays: 30, aoDist: 7, aoStrength: .55 });
 
-  // palette: dark -> light, shift the hue along the ramp
-  F.ramp('main', ['#14121c', '#26222f', '#3d3848', '#5d5667', '#857c8c', '#b3a9b4', '#e2d9dc']);
-  F.ramp('trim', ['#2c1a12', '#553320', '#875634', '#b67f4f', '#dba877', '#f6d6a8']);
-  F.mat('main', { ramp: 'main', painter: 'plate', metal: .3, rough: .55, base: .5 });
-  F.mat('trim', { ramp: 'trim', painter: 'gilt', metal: .8, rough: .4, base: .55 });
-  F.mat('skin', { ramp: 'trim', painter: 'carved', rough: .7, base: .7 });
-
-  // ---------------------------------------------------------------- skeleton (A-pose)
-  B('root', null, [0, 0, 0]); B('hips', 'root', [0, 24, 0]); B('spine', 'hips', [0, 26.5, 0]); B('chest', 'spine', [0, 31, 0]); B('neck', 'chest', [0, 42, .5]); B('head', 'neck', [0, 44, .5]);
-  F.box('hips', 'pelvis', [-4.5, 21.5, -2.8], [4.5, 26, 2.8], 'main'); F.box('hips', 'belt', [-4.8, 25, -3.1], [4.8, 26.6, 3.1], 'trim');
-  F.box('spine', 'waist', [-4, 26, -2.5], [4, 31.5, 2.5], 'main'); F.box('chest', 'ribs', [-7, 31, -3.6], [7, 41, 3.6], 'main'); F.box('chest', 'collar', [-4, 40.4, -3.8], [4, 42, 3.8], 'trim');
-  F.box('neck', 'neck', [-1.8, 41.5, -1.4], [1.8, 44.5, 2.2], 'skin'); F.box('head', 'skull', [-4, 44, -3.6], [4, 52, 4.4], 'skin');
-  F.both(({ bone, box }) => {
-    bone('pauldron', 'chest', [8, 41, .4]); box('pauldron_$', 'pauldron', [6.8, 37.5, -3.2], [12.4, 42, 3.8], 'trim');
-    bone('upperarm', 'chest', [9.6, 39.6, .3], [0, 0, 38]); bone('forearm', 'upperarm_$', [10.6, 29.6, .3]); bone('hand', 'forearm_$', [10.6, 19.6, .3]);
-    box('upperarm_$', 'upperarm', [8.6, 29.4, -1.7], [12.6, 39.8, 2.3], 'main'); box('forearm_$', 'forearm', [8.7, 19.6, -1.6], [12.5, 29.8, 2.2], 'trim'); box('hand_$', 'palm', [9, 16.4, -1.4], [12.2, 19.8, 2], 'skin');
-    bone('fingers', 'hand_$', [10.9, 16.6, .3]); box('fingers_$', 'fingers', [9.2, 14.2, -1.3], [12, 16.6, 1.9], 'skin');
-    bone('thigh', 'hips', [4.3, 22.4, 0], [0, 0, 7]); bone('shin', 'thigh_$', [4.3, 13, 0], [0, 0, -3]); bone('foot', 'shin_$', [4.3, 3.2, .3], [0, 0, -4]);
-    box('thigh_$', 'thigh', [2, 12.8, -2.4], [6.6, 22.8, 2.4], 'main'); box('shin_$', 'shin', [2.2, 3, -2.2], [6.4, 13.2, 2.2], 'trim'); box('foot_$', 'boot', [2, 0, -5.4], [6.6, 3.4, 2.6], 'main');
+  // palette: dark -> light, shift the hue along the ramp. Two deep colours, one bright one, one metal
+  F.palette({
+    main: '0a0a14 16182c 262c4c 3c4874 6076a0 94aecc ccdcec', accent: '24060a 4c0e14 821c1e b43a2a d86a44 f0a878', gold: '261206 54290c 8c5516 c48a30 ecc060 fff0b4', dark: '08080c 121218 201f28 322f3c 4a4656 6c6678',
+    skin: '1a0a07 3c1a12 643222 8e5038 b47654 d6a07a f0caa6 fbe6cc', hairk: '080505 140d0b 251812 3c281c 5a3e2c 866248', lips: '20080a 48161a 74302e 9c4e46 bc746a dc9c94', iris: '0a1420 16384c 2a6a86 5aa8c0 b0e4f0',
   });
+  F.faceMaterials();
+  F.materials({
+    main: { ramp: 'main', painter: 'cloth', rough: .8, base: .5 }, plate: { ramp: 'main', painter: 'enamel', metal: .5, rough: .3, base: .5 }, accent: { ramp: 'accent', painter: 'cloth', rough: .85, base: .5 }, gold: { ramp: 'gold', painter: 'gilt', metal: .95, rough: .28, base: .58 },
+    dark: { ramp: 'dark', painter: 'leather', rough: .8, base: .45 }, skin: { ramp: 'skin', painter: 'skin', rough: .52, base: .56, noise: .05, dither: .12 }, hair: { ramp: 'hairk', painter: 'hair', rough: .5, base: .4 }, lips: { ramp: 'lips', rough: .4, base: .5, noise: 0 }, iris: { ramp: 'iris', rough: .2, base: .5, noise: 0 },
+  });
+
+  // ---------------------------------------------------------------- body, face, hair
+  const H = G.H = F.body({ female: false, mats: { torso: 'main', belly: 'main', arms: 'main', hands: 'dark', pelvis: 'dark', legs: 'dark', feet: 'dark', neck: 'skin' } });
+  F.face({ at: H.head, skin: 'skin', hair: 'hair', lips: 'lips', iris: 'iris' });
+  { const [x, y, z] = H.head; box('head', 'hair', [x - 4.2, y + 7.6, z - 4.3], [x + 4.2, y + 11.2, z + 5.2], 'hair', { top: [.72, .7, 0, .4] }); box('head', 'hair_back', [x - 4.1, y + 1.6, z + 1.4], [x + 4.1, y + 8, z + 5.3], 'hair', { bot: [.8, .7, 0, -.3] }); }
+
+  // ---------------------------------------------------------------- clothes: one belt, one buckle, one shoulder on each side
+  box('hips', 'belt', [-7.2, 44.6, -5], [7.2, 47.4, 4.8], 'dark'); box('hips', 'buckle', [-2, 44, -5.8], [2, 48, -4.6], 'gold', { bot: [.7, 1] });
+  both(({ box }) => box('pauldron_$', 'pauldron', [H.sh[0] - 3.6, H.sh[1] - 3.4, -4.2], [H.sh[0] + 4, H.sh[1] + 3.6, 5], 'plate', { top: [.66, .7, -.6, 0] }));
+
+  // ---------------------------------------------------------------- weapon, held at its origin: +Y is its length, its foot is 43 below the hand
+  { const O = G.O = [H.wrist[0], H.wrist[1] - H.grip, H.wrist[2]]; B('weapon', 'hand_r', O); const W = F.local('weapon', O); W('pole', [-.8, -43, -.8], [.8, 44, .8], 'dark'); W('head', [-1.6, 42, -1.6], [1.6, 50, 1.6], 'gold', { top: [.2, .2] }); }
 
   window.MODEL_BUILD = F.build();
 })();

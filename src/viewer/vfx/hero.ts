@@ -18,6 +18,7 @@ import { Lane, Road, Signs, Tollgate, Traffic } from './roads';
 import { Banner, Legion, Volley, prepareFlags } from './war';
 import { Mirror, Pane, Ray, Splinters } from './glass';
 import { Beast, Mobile, Pillow, Quilt, Wail } from './sleep';
+import { Bulwark, Crown, Serpent, Slash, Spirit } from './myth';
 import { Bolt, Rain, Rainbow, Thunderhead, Twister } from './weather';
 import { envelope, hex, outCubic, outExpo, place, sat, smooth, type Ctx, type V3 } from './util';
 
@@ -62,11 +63,11 @@ export class Garden extends Shape {
 // ---------------------------------------------------------------- a sea made of columns
 makers.sea = () => {
   const N = 58, g = new THREE.BoxGeometry(1, 1, 1); g.translate(0, -.5, 0); const a = new Float32Array(N * N * 2); let n = 0; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const x = (i + .5) / N * 2 - 1, z = (j + .5) / N * 2 - 1; if (x * x + z * z < 1) { a[n * 2] = x; a[n * 2 + 1] = z; n++; } }
-  const u = { R: uniform(12), t: uniform(0), level: uniform(0), swell: uniform(.2), wh: uniform(0), wp: uniform(0), ww: uniform(2), wd: uniform(new THREE.Vector2(0, 1)), whirl: uniform(0), rip: uniform(0), rp: uniform(0), deep: col(), mid: col(), foam: col(), glow: uniform(.6), edge: uniform(.86) };
+  const u = { R: uniform(12), t: uniform(0), level: uniform(0), swell: uniform(.2), wh: uniform(0), wp: uniform(0), ww: uniform(2), wd: uniform(new THREE.Vector2(0, 1)), whirl: uniform(0), rip: uniform(0), rp: uniform(0), deep: col(), mid: col(), foam: col(), glow: uniform(.6), edge: uniform(.86), rough: uniform(.4) };
   const I = inst(a.slice(0, n * 2), 2), P = I.mul(u.R), m = new THREE.MeshStandardNodeMaterial({ roughness: .4, metalness: 0, flatShading: true }), size = u.R.mul(2 / N);
-  const H = Fn(([p]: any[]) => {
-    const r = length(p).toVar(), h = u.level.add(sin(p.x.mul(.55).add(u.t.mul(1.7))).add(sin(p.y.mul(.8).sub(u.t.mul(1.35)).add(p.x.mul(.3))).mul(.8)).add(mx_noise_float(vec3(p.mul(.42), u.t.mul(.6))).mul(1.5)).mul(u.swell)).toVar();
-    const s = dot(p, u.wd).sub(u.wp), q = p.x.mul(u.wd.y).sub(p.y.mul(u.wd.x)).div(u.R.mul(.74)), crest = bell(s.div(select(s.greaterThan(0), u.ww.mul(.34), u.ww))); h.addAssign(crest.mul(u.wh).mul(bell(sq(q))).mul(mx_noise_float(vec3(p.mul(.9), u.t.mul(1.8))).mul(.16).add(1)));
+  m.roughnessNode = u.rough; /* the two noises are worked out once for each block, not again for its neighbours (they only tell how steep it is, for the foam): six of them took the driver half a second */ const n1 = mx_noise_float(vec3(P.mul(.42), u.t.mul(.6))).toVar(), n2 = mx_noise_float(vec3(P.mul(.9), u.t.mul(1.8))).toVar(); const H = Fn(([p]: any[]) => {
+    const r = length(p).toVar(), h = u.level.add(sin(p.x.mul(.55).add(u.t.mul(1.7))).add(sin(p.y.mul(.8).sub(u.t.mul(1.35)).add(p.x.mul(.3))).mul(.8)).add(n1.mul(1.5)).mul(u.swell)).toVar();
+    const s = dot(p, u.wd).sub(u.wp), q = p.x.mul(u.wd.y).sub(p.y.mul(u.wd.x)).div(u.R.mul(.74)), crest = bell(s.div(select(s.greaterThan(0), u.ww.mul(.34), u.ww))); h.addAssign(crest.mul(u.wh).mul(bell(sq(q))).mul(n2.mul(.16).add(1)));
     h.addAssign(bell(r.sub(u.rp).div(.8)).mul(u.rip)); h.subAssign(bell(r.div(2.6)).mul(u.whirl)); h.addAssign(sin(atan(p.x, p.y).mul(3).add(r.mul(1.9)).sub(u.t.mul(6.5))).mul(exp(r.mul(-.24))).mul(u.whirl).mul(.17));
     return h.sub(smoothstep(u.edge, 1, r.div(u.R)).mul(max(h, 0).add(.8)));
   });
@@ -81,12 +82,12 @@ makers.sea = () => {
   const body = mix(u.deep, u.mid, floor(clamp(rel.mul(.75).add(.3).add(rip.mul(.22)).add(drop.mul(.25)).add(streak.sub(.5).mul(.5)), 0, 1).mul(6)).div(6)); m.colorNode = mix(body, u.foam, foam.mul(.85)); m.emissiveNode = mix(body.mul(.55), u.foam, foam.mul(.55)).add(u.mid.mul(smoothstep(.12, .6, vl)).mul(float(1).sub(foam)).mul(.9)).mul(u.glow).add(u.foam.mul(glint).mul(u.glow).mul(1.6));
   const mesh = new THREE.Mesh(many(g, n), m); mesh.frustumCulled = false; mesh.receiveShadow = true; return { obj: mesh, u, busy: false };
 };
-/** Water (or anything that flows) rising out of the ground. radius, level, swell, wave { h, w, dir [x, z], t0, t1, from, to }, whirl [depth, t0, t1], ripple { h, t0, t1, to }, colors [deep, middle, foam] */
+/** Water (or anything that flows) rising out of the ground. radius, level, swell, wave { h, w, dir [x, z], t0, t1, from, to }, whirl [depth, t0, t1], ripple { h, t0, t1, to }, colors [deep, middle, foam], rough (.4: shines under a low sun, .8: does not) */
 export class Sea extends Shape {
   constructor(ev: VfxEvent, p: ShapePool) { super(ev, p, 'sea', 4); }
   protected step(_: number, c: Ctx) {
     const { ev, it } = this, u = it.u, a = this.age, e = this.env(.8, .9), C = (ev.colors ?? ['#04202e', '#1a7a94', '#c8fff4']) as string[], L = ev.level ?? .5;
-    if (this.first) { c.point(ev.bone, ev.pos as V3, this.o, true); it.obj.position.set(this.o.x, c.ground, this.o.z); u.R.value = ev.radius ?? 12; setC(u.deep, C[0]); setC(u.mid, C[1]); setC(u.foam, C[2]); u.glow.value = ev.glow ?? .6; u.edge.value = ev.edge ?? .82; }
+    if (this.first) { c.point(ev.bone, ev.pos as V3, this.o, true); it.obj.position.set(this.o.x, c.ground, this.o.z); u.R.value = ev.radius ?? 12; setC(u.deep, C[0]); setC(u.mid, C[1]); setC(u.foam, C[2]); u.glow.value = ev.glow ?? .6; u.edge.value = ev.edge ?? .82; u.rough.value = ev.rough ?? .4; }
     u.t.value = a * (ev.flow ?? 1); u.level.value = -.75 + (L + .75) * e; u.swell.value = (ev.swell ?? .16) * e;
     const w = ev.wave; if (w) { const k = sat((a - w.t0) / (w.t1 - w.t0)), v = w.dir ?? [0, 1]; u.wd.value.set(v[0], v[1]).normalize(); u.wp.value = w.from + (w.to - w.from) * (w.ease === 'in' ? k ** 1.7 : k); u.ww.value = w.w ?? 2; u.wh.value = w.h * smooth((a - w.t0) / (w.rise ?? .5)) * (1 - smooth((k - .9) / .1)); } else u.wh.value = 0;
     const h = ev.whirl; u.whirl.value = h ? h[0] * smooth((a - h[1]) / .7) * (1 - smooth((a - h[2]) / .4)) * e : 0; const r = ev.ripple; if (r) { const k = sat((a - r.t0) / (r.t1 - r.t0)); u.rp.value = (r.to ?? 10) * outCubic(k); u.rip.value = a < r.t0 ? 0 : r.h * (1 - k); } else u.rip.value = 0;
@@ -339,7 +340,7 @@ export class Seal extends Shape {
 /** Drawings are made before the champion appears, not in the middle of an ability */
 export const prepare = (list: VfxEvent[]) => { prepareFlags(list); list.forEach(e => { if (e.type === 'seal' && e.art) seal(e.art); }); };
 
-export const HERO: Record<string, new (ev: VfxEvent, p: ShapePool, i?: number, n?: number) => Shape> = { garden: Garden, sea: Sea, swarm: Swarm, doors: Doors, moon: Moon, ghost: Ghost, shaft: Shaft, dome: Dome, lines: Lines, ribbon: Ribbon, seal: Seal, sun: Sun, blades: Blades, loops: Loops, scar: Scar, orbit: Orbit, constellation: Constellation, rift: Rift, night: Night, breath: Breath, starfall: Starfall, legion: Legion, volley: Volley, banner: Banner, bolt: Bolt, rain: Rain, twister: Twister, thunderhead: Thunderhead, rainbow: Rainbow, anchor: Anchor, chain: Chain, uplift: Uplift, clump: Clump, fleet: Fleet, dent: Dent, stroke: Stroke, blot: Blot, letters: Letters, page: Page, popup: Popup, dice: Dice, cards: Cards, coins: Coins, roulette: Roulette, road: Road, traffic: Traffic, lane: Lane, tollgate: Tollgate, signs: Signs, mirror: Mirror, ray: Ray, splinters: Splinters, pane: Pane, quilt: Quilt, pillow: Pillow, beast: Beast, mobile: Mobile, wail: Wail };
+export const HERO: Record<string, new (ev: VfxEvent, p: ShapePool, i?: number, n?: number) => Shape> = { garden: Garden, sea: Sea, swarm: Swarm, doors: Doors, moon: Moon, ghost: Ghost, shaft: Shaft, dome: Dome, lines: Lines, ribbon: Ribbon, seal: Seal, sun: Sun, blades: Blades, loops: Loops, scar: Scar, orbit: Orbit, constellation: Constellation, rift: Rift, night: Night, breath: Breath, starfall: Starfall, legion: Legion, volley: Volley, banner: Banner, bolt: Bolt, rain: Rain, twister: Twister, thunderhead: Thunderhead, rainbow: Rainbow, anchor: Anchor, chain: Chain, uplift: Uplift, clump: Clump, fleet: Fleet, dent: Dent, stroke: Stroke, blot: Blot, letters: Letters, page: Page, popup: Popup, dice: Dice, cards: Cards, coins: Coins, roulette: Roulette, road: Road, traffic: Traffic, lane: Lane, tollgate: Tollgate, signs: Signs, mirror: Mirror, ray: Ray, splinters: Splinters, pane: Pane, quilt: Quilt, pillow: Pillow, beast: Beast, mobile: Mobile, wail: Wail, slash: Slash, crown: Crown, bulwark: Bulwark, spirit: Spirit, serpent: Serpent };
 /** The pool an event draws from, for warming up */
 export const poolOf = (e: VfxEvent) => e.type === 'garden' ? 'garden-' + (e.kind ?? 'anemone') : e.type === 'traffic' ? 'traffic-' + (e.kind ?? 'coach') : e.type === 'swarm' ? 'swarm-' + (e.kind ?? 'moth') : e.type === 'orbit' ? 'orbit-' + (e.kind === 'stone' ? 'stone' : 'star') : e.type;
 void If;

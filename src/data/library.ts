@@ -27,7 +27,7 @@ type V3 = [number, number, number];
 export type StageDef = {
   id: string; name: string; about: string; order: number; swatch: [string, string]; exposure: number; bloom?: { strength?: number; radius?: number; threshold?: number };
   grade?: { saturation?: number; contrast?: number; vignette?: number };
-  sky: { top: string; mid: string; horizon: string; ground: string; stars: number; clouds?: { color: string; amount: number; scale: number } | null; sun: { dir: V3; size: number; color: string; eclipse: boolean; power: number } | null };
+  sky: { top: string; mid: string; horizon: string; ground: string; stars: number; clouds?: { color: string; amount: number; scale: number } | null; sun: { dir: V3; size: number; color: string; eclipse: boolean; power: number } | null; /** shapes in the distance, furthest first (viewer/vistas.ts) */ far?: import('../viewer/vistas').Far[] };
   fog: { color: string; density: number }; hemi: { sky: string; ground: string; intensity: number }; key: { color: string; intensity: number; pos: V3 };
   lights: { color: string; intensity: number; pos: V3 }[]; points: { color: string; intensity: number; pos: V3; distance: number; flicker?: number }[];
   env: { color: string; intensity: number; pos: V3; size: [number, number] }[]; envAmbient: string; envIntensity: number;

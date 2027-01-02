@@ -12,7 +12,7 @@
     "uncommon": { "label": "Uncommon", "rank": 2, "cubes": [90, 150], "maxHeight": 3.2, "color": "#7fb069", "abilities": [1, 1], "passives": 0 },
     "rare": { "label": "Rare", "rank": 3, "cubes": [140, 200], "maxHeight": 3.8, "color": "#5b9bd5", "abilities": [2, 2], "passives": 0 },
     "epic": { "label": "Epic", "rank": 4, "cubes": [240, 450], "color": "#b06adf", "abilities": [2, 3], "passives": 0 },
-    "legendary": { "label": "Legendary", "rank": 5, "cubes": [450, 650], "color": "#f2b23e", "abilities": [3, 3], "passives": 1, "audio": 450 },
+    "legendary": { "label": "Legendary", "rank": 5, "cubes": [180, 650], "color": "#f2b23e", "abilities": [3, 3], "passives": 1, "audio": 450 },
     "mythic": { "label": "Mythic", "rank": 6, "cubes": [600, 900], "color": "#ff4a5e", "foil": ["#ff3d57", "#ff9a5c", "#fff0cf", "#b9a2ff", "#5f86ff"], "abilities": [3, 3], "passives": 0, "forms": 2, "audio": 900 }
   },
   "maxCreatures": 3,
@@ -51,6 +51,7 @@
     }
   },
   "styles": {
+    "heroic": { "label": "Heroic", "about": "Classic fantasy heroes: human proportions, calm coloured plate or cloth with a thin gold edge, a headpiece you can tell from far away, and one weapon that glows. See docs/STYLE_GUIDE.md." },
     "gilded-relic": { "label": "Gilded Relic", "about": "Dark enamelled plate edged in antique gold, one hot emissive heart, sacred geometry behind the head. See docs/STYLE_GUIDE.md." },
     "hearth-timber": { "label": "Hearth and Timber", "about": "Weathered wood, quilted cloth and hand-forged iron. Household things pressed into service. Nothing shines." },
     "fen-wicker": { "label": "Fen Wicker", "about": "Woven reed, moss and patched waxed cloth with a little green copper, and one small stray light." },

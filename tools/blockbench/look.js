@@ -14,7 +14,7 @@
   const fs = window.__fs, repo = window.REPO.replace(/[\\/]*$/, '/'), out = repo + '.shots/', run = p => (0, eval)(fs.readFileSync(p, 'utf8')), dirOf = id => repo + 'library/champions/' + id;
   if (!fs.existsSync(out)) fs.mkdirSync(out);
   window.PREVIEW = (id, o) => {
-    run(repo + 'tools/blockbench/forge.js'); run(dirOf(id) + '/recipe/model.js'); const r = window.MODEL_BUILD;
+    run(repo + 'tools/blockbench/forge.js'); run(repo + 'tools/blockbench/hero.js'); run(dirOf(id) + '/recipe/model.js'); const r = window.MODEL_BUILD;
     Forge.sheet(Object.assign({ file: out + id + '-m.jpg', views: ['front', 'q1', 'right', 'back', 'q2', 'b1'], cols: 3, size: [560, 620], target: [0, 21, 0], dist: 135 }, o || {})); return r;
   };
   window.POSE = (id, list, o) => {

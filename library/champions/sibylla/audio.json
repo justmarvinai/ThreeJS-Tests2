@@ -1,0 +1,93 @@
+{
+ "voice": {
+  "name": "Raven Ashcroft",
+  "id": "Df0A8fHl2LOO7kDNIlpg",
+  "model": "eleven_v4",
+  "level": -16
+ },
+ "quote": "v_greet",
+ "lines": {
+  "greet": { "say": "[low, knowing] Ask your question. [pause] [amused] They already know the answer." },
+  "hit": { "say": "[short sharp gasp of pain] Ah!", "cut": [ 0, 0.6 ] },
+  "death": { "say": "[weak, serene] I saw this. [exhales] Long ago." },
+  "victory": { "say": "[amused, clear] I did tell them." }
+ },
+ "sounds": {
+  "air": { "seconds": 8, "prompt": "Warm swamp at dusk, soft frogs and crickets, slow dripping water, quiet", "loop": true, "level": -35 },
+  "step": { "seconds": 1.5, "prompt": "One bare foot step on wet stone, small gold anklet jingling", "vary": 0.06, "level": -25 },
+  "hisslet": { "seconds": 1.5, "prompt": "One small snake hissing softly and briefly, close microphone", "level": -22 },
+  "theme": { "seconds": 6, "prompt": "Duduk and deep frame drum playing one slow mysterious phrase in C minor, ends clearly", "level": -18 }
+ },
+ "sources": {
+  "bighiss": { "seconds": 4, "prompt": "Gigantic serpent hissing from enormous lungs, very deep and loud" },
+  "acidrain": { "seconds": 4, "prompt": "Heavy rain sizzling and steaming on red hot stone" },
+  "risen": { "seconds": 4, "prompt": "Giant creature rising out of deep swamp water, tons of water pouring off" },
+  "drone": { "seconds": 4, "prompt": "Deep male throat singing, one dark continuous low note in C" },
+  "choir": { "seconds": 4, "prompt": "Womens choir humming one warm soft C major chord" },
+  "hiss": { "seconds": 3, "prompt": "King cobra hissing loudly and aggressively, very close" },
+  "slither": { "seconds": 3, "prompt": "Huge scaly snake body sliding fast over stone, dry rasping scales" },
+  "rattle": { "seconds": 3, "prompt": "Rattlesnake tail rattling very fast, close microphone" },
+  "venom": { "seconds": 3, "prompt": "Acid splashing on stone, loud sizzling and bubbling" },
+  "marsh": { "seconds": 3, "prompt": "Thick swamp water flooding in, deep gurgling and bubbling" },
+  "drop": { "seconds": 3, "prompt": "One heavy water drop in a stone temple hall, pure, long echo" },
+  "strike": { "seconds": 2, "prompt": "Snake striking extremely fast, sharp whip of air" },
+  "mud": { "seconds": 2, "prompt": "Thick wet mud bursting open from below, one heavy splat" },
+  "sistrum": { "seconds": 2, "prompt": "Ancient Egyptian sistrum shaken once, many small bronze jingles" },
+  "staff": { "seconds": 2, "prompt": "Heavy wooden staff with metal rings knocked once on stone floor" },
+  "beads": { "seconds": 2, "prompt": "Dress with many gold beads and scales rustling in one turn" },
+  "bite": { "seconds": 1.5, "prompt": "Two long fangs biting through thick leather, sharp wet crunch" }
+ },
+ "mixes": {
+  "over": { "level": -16, "room": "stone", "wet": -10, "tail": 0.5, "lead": 0.25, "layers": [ { "use": "kit/whoosh", "rate": 0.9, "dur": 0.5 }, { "use": "sistrum", "db": -3, "dur": 0.6, "fade": [ 0.01, 0.35 ] }, { "use": "rattle", "db": -6, "dur": 0.5, "fade": [ 0.1, 0.15 ] } ] },
+  "lunge": { "level": -15, "room": "stone", "wet": -9, "tail": 0.05, "lead": 0.4, "layers": [ { "use": "hiss", "until": -0.05, "dur": 0.4, "fade": [ 0.12, 0.02 ] }, { "use": "strike", "db": -2, "until": -0.03, "dur": 0.35, "fade": [ 0.15, 0.02 ] }, { "use": "kit/riser", "db": -5, "until": -0.05, "dur": 0.35 } ] },
+  "fang": { "level": -8.8, "room": "valley", "wet": -9, "tail": 1.7, "layers": [ { "crack": { "tone": 2400 }, "db": 0 }, { "use": "bite", "rate": 0.8 }, { "use": "thuban/bite", "db": -2, "rate": 1.1, "dur": 1, "fade": [ 0.002, 0.6 ] }, { "use": "strike", "db": -2, "rate": 0.85 }, { "use": "venom", "db": -5, "at": 0.05, "dur": 1.4, "fade": [ 0.02, 0.9 ] }, { "use": "kit/cannon", "db": -2, "rate": 0.85 }, { "use": "kit/whip", "db": -5 }, { "sub": { "from": 124, "to": 38, "dur": 1.2 }, "db": 2, "wet": false } ] },
+  "knock": { "level": -10.5, "room": "cathedral", "wet": -7, "tail": 1.6, "layers": [ { "crack": { "tone": 1500 }, "db": -3 }, { "use": "staff", "rate": 0.85 }, { "use": "kit/slab", "db": -3, "rate": 0.8 }, { "use": "sistrum", "db": -5, "rate": 0.8, "dur": 1, "fade": [ 0.002, 0.7 ] }, { "use": "kit/taiko", "db": -2, "rate": 0.65 }, { "sub": { "from": 108, "to": 38, "dur": 1.1 }, "db": 1, "wet": false } ] },
+  "emerge": { "level": -13, "room": "stone", "wet": -9, "tail": 1, "layers": [ { "crack": { "tone": 900 }, "db": -7 }, { "use": "mud" }, { "use": "anthesis/earthburst", "db": -3, "rate": 1.1, "dur": 0.8, "fade": [ 0.01, 0.4 ] }, { "use": "slither", "db": -4, "hit": false, "rate": 1.15, "dur": 0.9, "fade": [ 0.1, 0.4 ] }, { "use": "hisslet", "db": -4, "at": 0.18, "rate": 0.85 }, { "sub": { "from": 92, "to": 46, "dur": 0.5 }, "db": -2, "wet": false } ] },
+  "warning": { "level": -16.5, "room": "stone", "wet": -9, "tail": 1.2, "layers": [ { "use": "rattle", "hit": false, "dur": 1.1, "fade": [ 0.3, 0.35 ] }, { "use": "hiss", "db": -4, "hit": false, "rate": 0.9, "dur": 1, "fade": [ 0.25, 0.4 ], "pan": 0.6 }, { "use": "hiss", "db": -5, "hit": false, "rate": 1.15, "dur": 1, "fade": [ 0.3, 0.4 ], "pan": -0.6 } ] },
+  "snap": { "level": -11, "room": "stone", "wet": -10, "tail": 0.75, "lead": 0.12, "layers": [ { "use": "strike", "db": -2, "at": -0.05, "rate": 1.1 }, { "crack": { "tone": 2800 }, "db": -2 }, { "use": "bite", "rate": 0.95 }, { "use": "venom", "db": -7, "at": 0.03, "dur": 0.6, "fade": [ 0.02, 0.4 ] }, { "use": "kit/whip", "db": -4, "rate": 1.1 }, { "use": "kit/taiko", "db": -4, "rate": 0.9 }, { "sub": { "from": 112, "to": 48, "dur": 0.5 }, "db": 0, "wet": false } ] },
+  "drawback": { "level": -14, "room": "stone", "wet": -9, "tail": 0.05, "lead": 0.5, "layers": [ { "use": "hiss", "until": -0.06, "rate": 0.9, "dur": 0.45, "fade": [ 0.25, 0.02 ] }, { "use": "rattle", "db": -2, "until": -0.06, "dur": 0.45, "fade": [ 0.25, 0.02 ] }, { "use": "kit/riser", "db": -3, "until": -0.06, "dur": 0.45 }, { "rise": { "dur": 0.35 }, "db": -9, "until": -0.06 } ] },
+  "allbite": { "level": -7.3, "room": "valley", "wet": -8, "tail": 2.5, "layers": [ { "crack": { "tone": 1300 }, "db": 1 }, { "use": "bite", "ats": [ 0, 0.02, 0.05 ], "rates": [ 0.6, 0.78, 0.95 ], "pans": [ 0, -0.8, 0.8 ] }, { "use": "thuban/bite", "rate": 0.8, "dur": 1.5, "fade": [ 0.002, 0.8 ] }, { "use": "mud", "db": -1, "rate": 0.7 }, { "use": "kit/blast", "db": -1, "rate": 0.62, "boom": 4 }, { "use": "kit/cannon", "db": -1, "rate": 0.7 }, { "use": "venom", "db": -5, "at": 0.1, "rate": 0.85, "dur": 2.3, "fade": [ 0.05, 1.4 ] }, { "use": "acidrain", "db": -9, "at": 0.3, "hit": false, "dur": 1.9, "fade": [ 0.3, 1.1 ] }, { "sub": { "from": 136, "to": 28, "dur": 2.2 }, "db": 3, "wet": false } ] },
+  "sinking": { "level": -18, "room": "stone", "wet": -9, "tail": 0.9, "layers": [ { "use": "slither", "hit": false, "rate": 0.9, "dur": 1.1, "fade": [ 0.1, 0.6 ] }, { "use": "marsh", "db": -3, "hit": false, "rate": 1.1, "dur": 1, "fade": [ 0.1, 0.6 ] }, { "use": "hisslet", "db": -6, "at": 0.3, "rate": 0.75 } ] },
+  "falling": { "level": -15.5, "room": "cathedral", "wet": -5, "tail": 1.5, "layers": [ { "use": "drop", "rate": 1, "dur": 1.6, "fade": [ 0.001, 0.9 ] }, { "use": "thuban/bowl", "db": -5, "rate": 2.0778, "dur": 1.5, "fade": [ 0.005, 1 ] } ] },
+  "offered": { "level": -16, "room": "cathedral", "wet": -7, "tail": 0.05, "lead": 0.62, "layers": [ { "use": "choir", "until": -0.05, "dur": 0.6, "fade": [ 0.35, 0.02 ] }, { "use": "kit/riser", "db": -5, "until": -0.05, "dur": 0.5 }, { "use": "sistrum", "db": -6, "until": -0.05, "reverse": true, "dur": 0.5, "fade": [ 0.3, 0.02 ] } ] },
+  "cured": { "level": -8.9, "room": "cathedral", "wet": -6, "tail": 2.6, "layers": [ { "crack": { "tone": 3000 }, "db": -4 }, { "use": "drop", "db": -1, "rate": 0.75, "dur": 2, "fade": [ 0.001, 1.2 ] }, { "use": "thuban/bowl", "rate": 1.0389, "dur": 2.6, "fade": [ 0.003, 1.5 ] }, { "use": "thuban/bowl", "db": -4, "rate": 1.5562722, "at": 0.04, "dur": 2.3, "fade": [ 0.003, 1.4 ], "pan": 0.6 }, { "use": "choir", "db": -2, "at": 0.05, "dur": 2.6, "fade": [ 0.15, 1.3 ] }, { "use": "sistrum", "db": -5, "rate": 0.85 }, { "use": "kit/blast", "db": -5, "rate": 0.7 }, { "use": "kit/cannon", "db": -3, "rate": 0.75 }, { "sub": { "from": 112, "to": 36, "dur": 1.7 }, "db": 2, "wet": false } ] },
+  "winding": { "level": -16, "room": "cathedral", "wet": -7, "tail": 1.7, "layers": [ { "use": "slither", "hit": false, "rate": 1.05, "dur": 1.9, "fade": [ 0.3, 0.7 ], "pan": -0.6 }, { "use": "slither", "db": -2, "hit": false, "rate": 0.85, "dur": 1.9, "fade": [ 0.4, 0.7 ], "pan": 0.6 }, { "use": "choir", "db": -2, "hit": false, "rate": 1, "dur": 2, "fade": [ 0.5, 0.9 ] }, { "use": "beads", "db": -7, "dur": 0.9 } ] },
+  "blessing": { "level": -18, "room": "meadow", "wet": -6, "tail": 1.8, "layers": [ { "use": "drop", "ats": [ 0, 0.3, 0.62, 0.95, 1.3 ], "rates": [ 1, 1.26, 1.498, 2, 1.26 ], "pans": [ -0.6, 0.5, -0.3, 0.6, 0 ], "dbs": [ 0, -1, -2, -3, -2 ], "dur": 0.8 }, { "use": "anthesis/gliss", "db": -5, "hit": false, "dur": 1.7, "fade": [ 0.1, 0.7 ] } ] },
+  "bowing": { "level": -12, "room": "cathedral", "wet": -7, "tail": 1.5, "layers": [ { "use": "staff", "rate": 0.7 }, { "use": "kit/taiko", "db": -1, "rate": 0.55 }, { "use": "drone", "db": -4, "hit": false, "dur": 1.6, "fade": [ 0.2, 0.8 ] }, { "use": "sistrum", "db": -6, "rate": 0.7 }, { "sub": { "from": 92, "to": 34, "dur": 1.3 }, "db": 1, "wet": false } ] },
+  "flooding": { "level": -14.5, "room": "valley", "wet": -9, "tail": 1.9, "layers": [ { "use": "marsh", "hit": false, "rate": 0.8, "dur": 2.1, "fade": [ 0.3, 0.7 ] }, { "use": "marsh", "db": -3, "hit": false, "rate": 1.05, "dur": 2, "fade": [ 0.4, 0.7 ], "pan": 0.7 }, { "use": "drone", "db": -2, "hit": false, "rate": 0.75, "dur": 2.1, "fade": [ 0.5, 0.8 ] }, { "use": "kit/quake", "db": -5, "hit": false, "dur": 1.9, "fade": [ 0.4, 0.8 ] } ] },
+  "arising": { "level": -9.8, "room": "valley", "wet": -8, "tail": 2.3, "lead": 0.15, "layers": [ { "use": "risen", "rate": 0.78, "dur": 2.3, "fade": [ 0.05, 1 ] }, { "use": "mud", "db": -1, "rate": 0.55 }, { "use": "kit/quake", "db": -1, "dur": 1.9, "fade": [ 0.05, 0.9 ] }, { "use": "slither", "db": -3, "rate": 0.6, "dur": 2, "fade": [ 0.1, 0.8 ], "pan": 0.5 }, { "use": "kit/cannon", "db": -3, "rate": 0.62 }, { "sub": { "from": 86, "to": 32, "dur": 1.8 }, "db": 2, "wet": false } ] },
+  "hooding": { "level": -7.9, "room": "valley", "wet": -8, "tail": 2.1, "layers": [ { "crack": { "tone": 900 }, "db": -4 }, { "use": "bighiss", "rate": 0.8, "dur": 2.1, "fade": [ 0.03, 1 ] }, { "use": "hiss", "db": -3, "rate": 0.62, "dur": 1.9, "fade": [ 0.04, 1 ], "pan": -0.6 }, { "use": "rattle", "db": -7, "rate": 0.55, "dur": 1.6, "fade": [ 0.2, 0.7 ], "pan": 0.6 }, { "use": "vorhelion/gong", "db": -7, "rate": 0.8, "dur": 1.9, "fade": [ 0.05, 1 ] }, { "use": "kit/gust", "db": -3, "rate": 0.7, "dur": 1.5 }, { "use": "kit/cannon", "db": -2, "rate": 0.65 }, { "sub": { "from": 104, "to": 32, "dur": 1.7 }, "db": 2, "wet": false } ] },
+  "dripping": { "level": -19, "room": "cathedral", "wet": -4, "tail": 1.1, "layers": [ { "use": "drop", "rate": 0.7, "dur": 1.1, "fade": [ 0.001, 0.7 ] }, { "use": "venom", "db": -5, "at": 0.05, "dur": 0.7, "fade": [ 0.03, 0.5 ] } ] },
+  "inhale": { "level": -12, "room": "valley", "wet": -8, "tail": 0.05, "lead": 0.8, "layers": [ { "use": "bighiss", "reverse": true, "until": -0.07, "rate": 0.9, "dur": 0.75, "fade": [ 0.4, 0.02 ] }, { "use": "kit/riser", "db": -1, "until": -0.07, "dur": 0.65 }, { "use": "drone", "db": -3, "until": -0.07, "rate": 1.2, "dur": 0.65, "fade": [ 0.35, 0.02 ] }, { "rise": { "dur": 0.55 }, "db": -7, "until": -0.06 } ] },
+  "devour": { "level": -6.3, "room": "valley", "wet": -7, "tail": 3.2, "layers": [ { "crack": { "tone": 900 }, "db": 1 }, { "use": "thuban/bite", "rate": 0.58, "dur": 2, "fade": [ 0.001, 1.1 ] }, { "use": "bite", "rate": 0.5 }, { "use": "risen", "db": -2, "rate": 0.7, "dur": 3, "fade": [ 0.01, 1.8 ] }, { "use": "mud", "rate": 0.5, "pan": -0.5 }, { "use": "kit/blast", "rate": 0.55, "boom": 5 }, { "use": "kit/cannon", "db": -1, "rate": 0.6 }, { "use": "kit/slab", "db": -3, "rate": 0.6, "pan": 0.6 }, { "use": "bighiss", "db": -7, "at": 0.15, "rate": 0.62, "dur": 2.4, "fade": [ 0.1, 1.3 ] }, { "sub": { "from": 145, "to": 23, "dur": 3.2 }, "db": 4, "wet": false } ] },
+  "acid": { "level": -13.5, "room": "valley", "wet": -9, "tail": 2.4, "layers": [ { "use": "acidrain", "hit": false, "rate": 0.9, "dur": 2.6, "fade": [ 0.3, 1 ] }, { "use": "venom", "db": -3, "hit": false, "rate": 0.8, "dur": 2.3, "fade": [ 0.2, 0.9 ], "pan": -0.7 }, { "use": "venom", "db": -4, "at": 0.5, "hit": false, "rate": 1.1, "dur": 2, "fade": [ 0.2, 0.9 ], "pan": 0.7 } ] },
+  "homing": { "level": -14, "room": "valley", "wet": -8, "tail": 1.9, "layers": [ { "use": "risen", "hit": false, "rate": 0.9, "dur": 2.1, "fade": [ 0.3, 1 ] }, { "use": "marsh", "db": -1, "hit": false, "rate": 0.75, "dur": 2, "fade": [ 0.2, 1 ] }, { "use": "slither", "db": -4, "hit": false, "rate": 0.6, "dur": 1.9, "fade": [ 0.2, 0.9 ] }, { "sub": { "from": 74, "to": 34, "dur": 1.4 }, "db": -1, "wet": false } ] },
+  "struck": { "level": -15.5, "room": "stone", "wet": -12, "tail": 0.5, "lead": 0.03, "layers": [ { "crack": { "tone": 2600 }, "db": -5 }, { "use": "beads", "dur": 0.5 }, { "use": "kit/slab", "db": -3, "rate": 1.15, "dur": 0.35 }, { "use": "kit/whip", "db": -4, "rate": 1.2 }, { "use": "hisslet", "db": -5, "at": 0.06 }, { "sub": { "from": 98, "to": 52, "dur": 0.3 }, "db": -5, "wet": false } ] },
+  "kneeling": { "level": -16.5, "room": "stone", "wet": -10, "tail": 0.9, "layers": [ { "use": "beads", "rate": 0.85 }, { "use": "kit/taiko", "db": -2, "rate": 0.75 }, { "use": "staff", "db": -4, "rate": 1, "at": -0.05 }, { "sub": { "from": 84, "to": 46, "dur": 0.4 }, "db": -4, "wet": false } ] },
+  "coming": { "level": -19, "room": "stone", "wet": -8, "tail": 1.5, "layers": [ { "use": "slither", "hit": false, "rate": 1.2, "dur": 1.6, "fade": [ 0.4, 0.7 ] }, { "use": "hisslet", "db": -3, "at": 0.5, "rate": 0.8, "pan": 0.5 } ] },
+  "mourning": { "level": -20, "room": "cathedral", "wet": -4, "tail": 2.3, "layers": [ { "use": "choir", "hit": false, "rate": 0.5, "dur": 2.6, "fade": [ 0.8, 1.3 ] }, { "use": "drop", "db": -3, "at": 0.5, "rate": 0.667, "dur": 1.6 } ] },
+  "petting": { "level": -20, "room": "stone", "wet": -10, "tail": 0.9, "layers": [ { "use": "slither", "hit": false, "rate": 1.3, "dur": 0.9, "fade": [ 0.2, 0.4 ] }, { "use": "beads", "db": -6, "dur": 0.7 }, { "use": "counterpane/purr", "db": -10, "hit": false, "rate": 0.9, "dur": 1, "fade": [ 0.3, 0.5 ] } ] },
+  "twins": { "level": -11.5, "room": "stone", "wet": -9, "tail": 1.2, "layers": [ { "crack": { "tone": 900 }, "db": -6 }, { "use": "mud", "ats": [ 0, 0.07 ], "rates": [ 0.9, 1.05 ], "pans": [ -0.7, 0.7 ] }, { "use": "anthesis/earthburst", "db": -3, "rate": 1, "dur": 0.9, "fade": [ 0.01, 0.5 ] }, { "use": "slither", "db": -4, "dur": 1, "fade": [ 0.1, 0.5 ] }, { "use": "kit/cannon", "db": -5, "rate": 0.9 }, { "sub": { "from": 98, "to": 42, "dur": 0.7 }, "db": 0, "wet": false } ] },
+  "twohiss": { "level": -14.5, "room": "stone", "wet": -9, "tail": 1.1, "layers": [ { "use": "hiss", "rate": 0.95, "dur": 1, "fade": [ 0.03, 0.5 ], "pan": -0.7 }, { "use": "hiss", "db": -1, "at": 0.08, "rate": 1.12, "dur": 1, "fade": [ 0.03, 0.5 ], "pan": 0.7 }, { "use": "rattle", "db": -7, "dur": 0.9, "fade": [ 0.1, 0.4 ] } ] }
+ },
+ "clips": {
+  "walk": [ { "t": 0.03, "play": "step" }, { "t": 0.71, "play": "step", "rate": 0.94 }
+  ],
+  "run": [ { "t": 0.02, "play": "step", "rate": 1.06 }, { "t": 0.4, "play": "step" }
+  ],
+  "attack": [ { "t": 0.66, "play": "over" }, { "t": 0.96, "play": "lunge" }, { "t": 0.96, "play": "fang" }, { "t": 1.55, "play": "hisslet", "gain": 1.2 }
+  ],
+  "ability1": [ { "t": 0.8, "play": "knock" }, { "t": 0.98, "play": "emerge", "rate": 0.9, "gain": 0.6 }, { "t": 1.13, "play": "emerge", "rate": 1.06, "gain": 0.5 }, { "t": 1.28, "play": "emerge", "rate": 0.96, "gain": 0.52 }, { "t": 1.43, "play": "emerge", "rate": 1.12, "gain": 0.5 }, { "t": 1.58, "play": "emerge", "rate": 1, "gain": 0.52 }, { "t": 1.75, "play": "warning", "hit": false, "gain": 0.75 }, { "t": 2.29, "play": "snap", "rate": 0.95, "gain": 0.58 }, { "t": 2.51, "play": "snap", "rate": 1.02, "gain": 0.6 }, { "t": 2.73, "play": "snap", "rate": 1.08, "gain": 0.64 }, { "t": 2.95, "play": "snap", "rate": 1.15, "gain": 0.68 }, { "t": 3.49, "play": "drawback" }, { "t": 3.49, "play": "allbite" }, { "t": 4.1, "play": "sinking", "hit": false }
+  ],
+  "ability2": [ { "t": 1.3, "play": "falling" }, { "t": 2.62, "play": "offered" }, { "t": 2.62, "play": "cured" }, { "t": 2.75, "play": "winding", "hit": false }, { "t": 3.5, "play": "blessing" }, { "t": 4.3, "play": "petting", "hit": false, "gain": 0.8 }
+  ],
+  "ultimate": [ { "t": 0.95, "play": "bowing" }, { "t": 1.1, "play": "flooding", "hit": false }, { "t": 1.55, "play": "arising", "gain": 0.85 }, { "t": 3.72, "play": "hooding", "gain": 0.85 }, { "t": 4.35, "play": "dripping" }, { "t": 4.75, "play": "dripping", "rate": 0.9 }, { "t": 5.35, "play": "inhale" }, { "t": 5.35, "play": "devour" }, { "t": 5.9, "play": "acid", "hit": false, "gain": 0.68 }, { "t": 7.3, "play": "homing", "hit": false, "gain": 0.75 }, { "t": 8.9, "play": "dripping", "rate": 1.1 }
+  ],
+  "hit": [ { "t": 0.08, "play": "struck" }, { "t": 0.1, "play": "v_hit" }
+  ],
+  "death": [ { "t": 0.04, "play": "struck", "gain": 0.7 }, { "t": 1.92, "play": "kneeling" }, { "t": 2.5, "play": "coming", "hit": false }, { "t": 3.5, "play": "coming", "hit": false, "rate": 0.9, "gain": 0.9 }, { "t": 3.3, "play": "v_death" }, { "t": 4.5, "play": "mourning", "hit": false }
+  ],
+  "victory": [ { "t": 0.3, "play": "theme", "hit": false, "gain": 0.8 }, { "t": 1.2, "play": "petting", "hit": false }, { "t": 2.3, "play": "petting", "hit": false, "rate": 1.08 }, { "t": 3.76, "play": "twins" }, { "t": 4.9, "play": "twohiss" }, { "t": 5.3, "play": "v_victory" }
+  ]
+ }
+}
